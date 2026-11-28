@@ -2094,24 +2094,25 @@
     @media (orientation: landscape) and (max-height: 500px) {
       body.touch #load-progress { right: var(--rail-space, 62px); }
     }
-    /* 目線を水平に戻す(傾いている時だけ。初期位置の右隣。データ名はその分右へ) */
+    /* 目線を水平に戻す(初期位置の右隣にいつも出し、傾いている時だけ押せる。データ名はその分右へ) */
     #level-btn {
       position: fixed; top: 16px; left: 144px; z-index: 110; height: 37px; padding: 0 12px;
       background: rgba(0,0,0,0.8); border: 1px solid #ffd24a; border-radius: 4px; color: #ffd24a;
       font: bold 13px sans-serif; cursor: pointer; touch-action: manipulation; backdrop-filter: blur(8px);
     }
     #level-btn[hidden] { display: none; }
+    #level-btn:disabled { opacity: 0.35; cursor: default; }
     #dataset-switch { transition: left 0.15s; }
-    body.tilted:not(.touch) #dataset-switch, body.tilted.touch.touch-wide #dataset-switch { left: 224px; }
+    body:not(.touch) #dataset-switch, body.touch.touch-wide #dataset-switch { left: 224px; }
     body.touch:not(.touch-wide) #level-btn { top: 4px; left: 52px; width: 40px; height: 32px; padding: 0; font-size: 12px; }
     body.touch.touch-wide #level-btn { top: 4px; }
-    body.tilted.touch:not(.touch-wide) #dataset-switch { left: 98px; max-width: calc(100vw - 106px); }
+    body.touch:not(.touch-wide) #dataset-switch { left: 98px; max-width: calc(100vw - 106px); }
     /* ★ 視点のブックマーク(データ名の隣) */
     .dataset-btn.bm-btn { padding: 8px 10px; color: #ffd24a; border-color: rgba(255,210,74,0.55); }
     .dataset-btn.bm-btn[aria-expanded="true"] { background: rgba(255,210,74,0.2); color: #fff; }
     body.touch .dataset-btn.bm-btn { padding: 6px 9px; }
     body.touch:not(.touch-wide) .dataset-btn.ds-current { max-width: calc(100vw - 124px); }
-    body.tilted.touch:not(.touch-wide) .dataset-btn.ds-current { max-width: calc(100vw - 166px); }
+    body.touch:not(.touch-wide) .dataset-btn.ds-current { max-width: calc(100vw - 166px); }
     #bm-pop {
       position: fixed; z-index: 1100; max-height: min(60vh, 420px); overflow-y: auto; padding: 8px 10px;
       background: rgba(10,12,16,0.96); border: 1px solid rgba(255,210,74,0.55); border-radius: 6px; color: #dcebf2; font: 12px sans-serif;
@@ -2292,6 +2293,62 @@
     #info-local .nw { white-space: nowrap; }
   
     .fx-sub-head.fx-sub-gap { margin-top: 6px; }
+  
+    .fx-mode-grid { grid-template-columns: 1fr 1fr; margin-top: 3px; }
+    .fx-sub.off .fx-mode-grid .dbg-btn { pointer-events: none; }
+  
+  
+    /* 右の列の ▲ ▼(歩くの時だけ押せる): 速さボタンと同じ大きさ(文字も同じ 11px)。押している間 上昇・下降 */
+    #tool-rail .tr-btn.tr-vert { font-size: 11px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    #tool-rail .tr-btn.tr-vert.active { background: rgba(0,200,255,0.3); color: #fff; border-color: #00c8ff; }
+  
+    /* 点の出し方: 上の行に付く設定(字下げ。上の行がオフの時は押せない) */
+    .fx-subrow { width: auto; margin: -2px 0 0 10px; padding-left: 8px; border-left: 2px solid rgba(0,200,255,0.15); }
+    .fx-subrow.off { opacity: 0.45; }
+    .fx-btn:disabled { opacity: 0.45; cursor: default; }
+  
+    /* ══ 道具のパネル(計測・断面・自動)の上部: 名前と四角枠の ×、その下に まとめて開閉。スクロールしても上に残る ══ */
+    .tp-head {
+      position: sticky; top: 0; z-index: 3; display: flex; flex-direction: column; gap: 6px;
+      margin: -8px -10px 0; padding: 8px 10px 7px; border-radius: 6px 6px 0 0;
+      background: rgba(0,0,0,0.86); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--psec-line, rgba(0,200,255,0.25));
+    }
+    .tp-head .m-top { justify-content: space-between; gap: 8px; }
+    .tp-head .m-title { font-size: 13px; letter-spacing: 2px; }
+    .tp-head .m-x {
+      display: flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 34px; height: 30px; padding: 0; margin-left: auto;
+      background: transparent; border: 1px solid rgba(154,170,187,0.45); border-color: color-mix(in srgb, var(--acc, #00c8ff) 45%, transparent);
+      border-radius: 4px; color: var(--acc, #00c8ff); font-size: 18px; line-height: 1; cursor: pointer; touch-action: manipulation;
+    }
+    .tp-head .m-x:hover { background: color-mix(in srgb, var(--acc, #00c8ff) 15%, transparent); }
+    .tp-head .psec-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .tp-head .psec-all { padding: 5px 4px; }
+    .tp-sub { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .tp-sub .m-info { margin-left: 0; }
+    .tp-sub .cut-on, .tp-sub .auto-play { margin-left: 0; }
+    #measure-panel .tp-sub { margin-top: 6px; }
+    #measure-panel #info-measure { margin-top: 6px; }
+  
+    /* すべて初期値に戻す: 確認の小窓 */
+    #reset-all-dialog {
+      position: fixed; inset: 0; z-index: 1300; display: flex; align-items: center; justify-content: center;
+      padding: 16px; background: rgba(4,6,10,0.72); backdrop-filter: blur(4px); font-family: sans-serif; color: #dcebf2;
+    }
+    #reset-all-dialog[hidden] { display: none; }
+    #reset-all-dialog .fd-card { width: min(440px, 100%); }
+    #reset-all-dialog .fd-row { align-items: center; }
+    #ra-rows:empty, #ra-rows:empty + .fd-note { display: none; }
+    .ra-seg { display: inline-flex; gap: 4px; }
+    .ra-seg button {
+      min-width: 64px; padding: 5px 10px; background: transparent; color: #00c8ff; border: 1px solid rgba(0,200,255,0.4);
+      border-radius: 3px; font: 12px sans-serif; cursor: pointer; touch-action: manipulation;
+    }
+    .ra-seg button[aria-pressed="true"] { background: rgba(0,200,255,0.3); color: #fff; border-color: #00c8ff; }
+    .ra-seg button[data-v="del"][aria-pressed="true"] { background: rgba(255,120,120,0.28); border-color: #ff9a9a; }
+  
+    /* 起動画面: 外したデータの「すべて一覧に戻す」 */
+    .ch-rm-all { margin: 4px 0 6px; }
   </style>
 </head>
 <body>
@@ -2316,7 +2373,7 @@
     <button type="button" id="controls-toggle" aria-label="設定を閉じる" title="設定を閉じる">×</button>
   </div>
   <div id="cp-toolbar" role="group" aria-label="まとめて開閉">
-    <button type="button" id="sec-all-btn" class="cp-info-all" aria-pressed="false" title="表示・移動・視点・データ・作業用と「個別に調整」を、まとめて開く・たたむ">▶ すべて開く</button>
+    <button type="button" id="sec-all-btn" class="cp-info-all" aria-pressed="false" title="表示・移動・視点・データ・作業用と「個別に調整」を、まとめて開く・たたむ">▼ すべて開く</button>
     <button type="button" id="info-all-btn" class="cp-info-all" aria-pressed="false" title="この設定パネルの ⓘ の説明を、まとめて開く・閉じる">ⓘ すべて開く</button>
   </div>
 
@@ -2356,7 +2413,7 @@
         <b>いま</b>: 実際に描いている点の数とフレームレート。<br>
         起動画面で選んだレベルが、先読みする範囲と自動調整の出発点になります。
       </div>
-      <button type="button" class="lv-more" id="lv-more" aria-expanded="false">細かさ・点の上限などを個別に調整 ▼</button>
+      <button type="button" class="lv-more" id="lv-more" aria-expanded="false">細かさ・点の上限などを個別に調整 ▶</button>
     </div>
     <div id="lv-advanced" hidden>
       <div class="cp-note">読み込む細かさ・描く点の上限を変えると、表示レベルは「カスタム」になり、自動調整は止まります。メモリに残す量は、表示レベルを選び直すとその標準に戻ります。描画解像度は表示レベルで決まります。</div>
@@ -2419,22 +2476,39 @@
             <div class="fx-sub-head"><span>細かく読む距離</span><span id="fx-near-dist-val" class="cp-mono">1.5 m</span></div>
             <input id="fx-near-dist" type="range" min="1" max="5" step="0.5" value="1.5" aria-label="細かく読む距離(m)">
             <div class="fx-sub-ends"><span>1 m</span><span>5 m</span></div>
-            <div class="fx-sub-head fx-sub-gap"><span>見ている所の点の大きさ</span><span id="fx-near-size-val" class="cp-mono">2.0 倍</span></div>
-            <input id="fx-near-size" type="range" min="1" max="4" step="0.5" value="2" aria-label="見ている所の点の大きさ(元の大きさの何倍か)">
+            <div class="fx-sub-head fx-sub-gap"><span>見ている所を探す範囲(半角)</span><span id="fx-near-cone-val" class="cp-mono">2.5°</span></div>
+            <input id="fx-near-cone" type="range" min="1" max="10" step="0.5" value="2.5" aria-label="見ている所を探す範囲(画面の中央からの半角・度)">
+            <div class="fx-sub-ends"><span>1°</span><span>10°</span></div>
+            <div class="fx-sub-head fx-sub-gap"><span>近くの点の大きさ(最大)</span><span id="fx-near-size-val" class="cp-mono">2.0 倍</span></div>
+            <input id="fx-near-size" type="range" min="1" max="4" step="0.5" value="2" aria-label="近くの点の大きさ(最大。元の大きさの何倍か)">
             <div class="fx-sub-ends"><span>1倍(同じ)</span><span>4倍</span></div>
+            <div id="fx-lod-ang-box">
+              <div class="fx-sub-head fx-sub-gap"><span>細かく読む角度(半角)</span><span id="fx-lod-ang-val" class="cp-mono">45°</span></div>
+              <input id="fx-lod-ang" type="range" min="10" max="60" step="5" value="45" aria-label="自分から細かく読む、視線の円錐の半角(度)">
+              <div class="fx-sub-ends"><span>10°</span><span>60°</span></div>
+            </div>
           </div>
+          <div class="fx-row"><span class="fx-cap">タイルの境界を和らげる</span><button type="button" class="dbg-btn fx-btn" data-fx="seam" aria-pressed="true">オン</button></div>
+          <div class="fx-row fx-subrow" id="fx-bell-row"><span class="fx-cap">近づいた所の密度も釣り鐘に</span><button type="button" class="dbg-btn fx-btn" data-fx="bell" aria-pressed="true" title="手前を細かく読む・タイルの境界を和らげるが、どちらもオンの時に使えます">オン</button></div>
           <div class="fx-row"><span class="fx-cap">タイルを少しずつ出し入れする</span><button type="button" class="dbg-btn fx-btn" data-fx="fade" aria-pressed="true">オン</button></div>
           <div class="fx-row"><span class="fx-cap">細かくしたタイルを少し長く保つ</span><button type="button" class="dbg-btn fx-btn" data-fx="hyst" aria-pressed="true">オン</button></div>
         </div>
         <div id="info-fx" class="ctrl-info-body" hidden>
           初期はすべてオンです。<br>
-          <b>手前を細かく読む</b>: 画面の中央(VR は顔の正面)に見えている一番手前の点(見ている所)に「細かく読む距離」(1〜5 m、0.5 m 刻み。初期 1.5 m)まで近づくと、
-          その周り(同じ距離の範囲)の点を大きくし、細かく読み込みます(彫刻などを近くで見る時に、点のすき間が目立たないように)。
-          大きさは見ている所で「見ている所の点の大きさ」(1〜4倍、0.5 倍刻み。初期 2倍。1倍は大きくしない)、範囲の端で元の大きさになるよう、釣り鐘の形で滑らかに戻します。
-          細かさも、見ている所は約2段階・中ほどは約1段階細かく、範囲の端で元の細かさです。
-          範囲の中は描く点の上限を超えても減らさず、超えた分は範囲の外の点を遠い順に減らします(見えている点がすべて範囲の中なら減らしません)。
-          見ている所は少し遅れて滑らかに追いかけ、近づいた時・離れた時は 0.4 秒かけて大きさを変えます。
-          それより 1 m 離れると元に戻ります。ふつうに立って見ている時は変わりません。真上・正対の間は使いません。<br>
+          <b>手前を細かく読む</b>: 画面の中央(VR は顔の正面)から「見ている所を探す範囲」(半角 1〜10°、0.5° 刻み。初期 2.5°)の中にある一番手前の点(見ている所)に、
+          「細かく読む距離」(1〜5 m、0.5 m 刻み。初期 1.5 m)まで近づくと働きます(彫刻などを近くで見る時に、点のすき間が目立たないように)。
+          それより 1 m 離れると元に戻ります。ふつうに立って見ている時は変わりません。真上・正対の間は使いません。
+          近づいた時・離れた時は 0.4 秒かけて変えます。<br>
+          ・<b>点の大きさ</b>: 自分(目)からの距離が「細かく読む距離」の所で元の大きさ、それより近いほど距離に反比例して大きくします
+          (距離が半分なら2倍。「近くの点の大きさ(最大)」(1〜4倍、0.5 倍刻み。初期 2倍。1倍は大きくしない)で止めます)。画面上のすき間は近いほど広がるので、それを打ち消す大きさです。<br>
+          ・<b>細かさ</b>: 自分(目)から「細かく読む距離」以内で、視線から「細かく読む角度」(半角 10〜60°、5° 刻み。初期 45°)の円錐の中を細かく読みます。
+          効きは、目からの距離と視線からの角度の、どちらも釣り鐘(コサイン)の形です(目の近く・視線の正面で約2段階、距離や角度の端で元の細かさ)。
+          視野の外(後ろ側など)はもともと細かく読みません。<br>
+          ・<b>点の上限</b>: 細かく読む所は、描く点の上限を超えても減らさず、超えた分はその外の点を遠い順に減らします(見えている点がすべて細かく読む所なら減らしません)。<br>
+          <b>タイルの境界を和らげる</b>: 細かい段階の点を、タイルごとに出したり消したりせず、点の距離に応じて少しずつ減らします(タイルの境目の段差が目立たないように)。
+          オフにすると、細かい段階はタイルごとに出し入れします。<br>
+          ・<b>近づいた所の密度も釣り鐘に</b>: 手前を細かく読んでいる間、その減らし方にも同じ「距離 × 角度」の釣り鐘を点ごとに掛けるので、点の密度が釣り鐘の形で滑らかに変わります。
+          オフにすると、タイルごとに同じ密度になり、近づいた所の密度はタイルの境目で段になります(手前を細かく読む・タイルの境界を和らげるが、どちらもオンの時に使えます)。<br>
           <b>タイルを少しずつ出し入れする</b>: タイル(データの区切り)が出る時も消える時も、0.4 秒かけて点を増やしたり減らしたりします(パッと現れたり消えたりしないように)。<br>
           <b>細かくしたタイルを少し長く保つ</b>: 一度細かくした所は、少し離れても細かいままにします。境目でタイルが出たり消えたりしにくくなりますが、メモリに残すタイルは少し増えます。
         </div>
@@ -2543,8 +2617,9 @@
         <b>真上</b>: 真上から見下ろした地図のような表示(真俯瞰図)。切り替えるとモデル全体が入るように表示します。表示範囲・全体・断面の高さ・画像保存などは画面下のバーで操作します。VR 中は使えません。<br>
         <b>正対</b>: 今向いている方角を、真横から遠近なしで見る図(立面図)。下のバーの「断面の位置」で、その向きの縦の面で切れます(断面パネルで東西の面・南北の面・今の方角を切っている時は、その断面のまま)。2本指のひねり(PC は右ドラッグ・← →)で向きが回ります。VR 中は使えません。<br>
         断面を切っている時は、真上は水平の断面の時だけ、正対は東西の面・南北の面・今の方角の断面の時だけ選べます。<br>
-        <b>移動の速さ</b>(歩く): 右端の列の一番下のボタンで 遅く→ふつう→速く を切り替えます。<br>
-        見上げ・見下ろしている時は、左上の「水平」で目線を水平に戻せます。<br>
+        <b>移動の速さ</b>(歩く): 右端の列の速さのボタンで 遅く→ふつう→速く を切り替えます。ふつうは、モデル全体を囲む箱の対角線を 20 秒で横切る速さです(大きいモデルは速く、小さいモデルはゆっくり)。<br>
+        <b>▲ ▼</b>(歩く): 速さのボタンの下。「歩く」の時だけ押せます。押している間、上昇・下降します。<br>
+        見上げ・見下ろしている時は、左上の「水平」で目線を水平に戻せます(水平な時は押せません)。<br>
         どちらもダブルクリック(ダブルタップ)でその地点へ移動します。キーや指の操作は「操作ガイド」をご覧ください。
       </div>
     </div>
@@ -2656,6 +2731,8 @@
   </section>
 
   <div class="cp-reset">
+    <button type="button" class="dbg-btn" id="reset-all-btn" title="設定・計測・断面・自動の設定値を、まとめて初期値に戻します(確認あり)">すべて初期値に戻す(設定・計測・断面・自動)</button>
+    <div class="cp-note" style="margin:6px 0 10px">設定に加えて、計測(種類)・断面(切っていない状態と向き・見せ方など)・自動(止めた状態と経路・視線・速さなど)を最初の状態に戻します。★ ブックマーク・計測の結果・自動の記録がある時は、消すか残すかを先に確かめます。</div>
     <button type="button" class="dbg-btn" id="settings-reset-btn">設定を初期値に戻す</button>
     <div class="cp-note" style="margin-top:6px">表示レベル・点のサイズ・表示するもの・視点・移動の速さ・表示倍率などを最初の状態に戻します(保存したデータ・重ねて表示・端末の3Dデータはそのまま)。</div>
   </div>
@@ -2671,7 +2748,7 @@
   <span class="rv-label">初期位置</span>
 </button>
 <!-- 目線を水平に戻す(見上げ・見下ろしている時だけ) -->
-<button type="button" id="level-btn" hidden title="目線を水平に戻す(H キー)" aria-label="目線を水平に戻す">水平</button>
+<button type="button" id="level-btn" disabled title="目線を水平に戻す(見上げ・見下ろしている時に押せます。H キー)" aria-label="目線を水平に戻す">水平</button>
 <!-- 視点のブックマーク(★ から開く) -->
 <div id="bm-pop" hidden role="dialog" aria-label="視点のブックマーク">
   <div class="m-top"><span class="m-title">視点のブックマーク</span><button type="button" class="m-x" id="bm-close" aria-label="閉じる">×</button></div>
@@ -2883,7 +2960,8 @@
         <div class="ch-fa-btns">
           <button type="button" class="ch-btn" id="ch-save-all-level" title="すべてのデータセットについて、今の表示レベルで見るのに必要なタイルを保存します">全データをレベル5で保存</button>
           <button type="button" class="ch-btn" id="ch-save-all-full" title="すべてのデータセットの全タイルを保存します(オフラインでも全部見られます)">全データを完全保存</button>
-          <button type="button" class="ch-btn warn" id="ch-delete-all" title="この端末に保存したタイルをすべて削除します(確認あり)">すべて削除</button>
+          <button type="button" class="ch-btn warn" id="ch-delete-all" title="この端末に保存したタイルをすべて削除します(確認あり)">保存をすべて削除</button>
+          <button type="button" class="ch-btn warn" id="ch-remove-all" title="一覧のデータをすべて外します(2回押し。保存したタイルは残り、「外したデータ」から戻せます。追加したデータは追加の取り消し)">すべて一覧から外す</button>
         </div>
         <div class="ch-sub" id="ch-full-all-info"></div>
       </div>
@@ -2900,8 +2978,17 @@
       </details>
       <details class="ch-more" id="ch-removed-box" hidden>
         <summary>外したデータ(<span id="ch-removed-n">0</span>件)</summary>
+        <div class="ch-fa-btns ch-rm-all"><button type="button" class="ch-btn" id="ch-restore-all" title="外したデータを、すべて一覧に戻します">すべて一覧に戻す</button></div>
         <div id="ch-removed" class="ch-removed"></div>
       </details>
+      <div class="ch-sec">端末の3Dデータ <span class="ch-sub">この端末に取り込んだ点群・3Dモデル</span></div>
+      <div id="ch-local" class="ch-list"></div>
+      <div class="ch-upload">
+        <button type="button" class="ch-btn" id="ch-open-files">ファイルを開く</button>
+        <button type="button" class="ch-btn" id="ch-open-folder">フォルダを開く</button>
+        <button type="button" class="ch-btn warn" id="ch-local-del-all" title="この端末に取り込んだ点群・3Dモデルを、すべて削除します(2回押し)" disabled>すべて削除</button>
+        <span class="ch-sub">画面へのドラッグ&amp;ドロップでも取り込めます(LAS/LAZ/COPC/PLY/XYZ/PCD/OBJ/glTF/GLB/STL)</span>
+      </div>
       <div class="ch-sec" id="ch-export-sec">CSV(データの設定) <span class="ch-sub">元データの切り替え・読み込み・作業中の変更の書き出し</span></div>
       <div class="ch-export" id="ch-csv">
         <div id="ch-csv-src" class="ch-sub"></div>
@@ -2926,13 +3013,6 @@
           <button type="button" class="ch-btn" id="ch-export-ann">annotations.csv を書き出す</button>
           <button type="button" class="ch-btn warn" id="ch-work-discard" title="作業中の変更(配置・名前・追加・一覧から外す・アノテーション)をすべて捨て、元データの値に戻します">作業中の変更を捨てる</button>
         </div>
-      </div>
-      <div class="ch-sec">端末の3Dデータ <span class="ch-sub">この端末に取り込んだ点群・3Dモデル</span></div>
-      <div id="ch-local" class="ch-list"></div>
-      <div class="ch-upload">
-        <button type="button" class="ch-btn" id="ch-open-files">ファイルを開く</button>
-        <button type="button" class="ch-btn" id="ch-open-folder">フォルダを開く</button>
-        <span class="ch-sub">画面へのドラッグ&amp;ドロップでも取り込めます(LAS/LAZ/COPC/PLY/XYZ/PCD/OBJ/glTF/GLB/STL)</span>
       </div>
       <div class="ch-foot" id="ch-foot"></div>
     </div>
@@ -3017,7 +3097,7 @@
 <!-- 左側をなぞると出るスティックの案内(歩くモード・スマホ/タブレットのみ) -->
 <div id="stick-hint" class="touch-ui" aria-hidden="true"><div class="sh-ring"></div><span>左側をなぞって移動</span></div>
 
-<!-- 右端の縦列(PC・スマホ共通): ⚙ 設定・回す/歩く/真上・計測・断面・自動・操作ガイド・移動の速さ -->
+<!-- 右端の縦列(PC・スマホ共通): ⚙ 設定・回す/歩く/真上・計測・断面・自動・操作ガイド・移動の速さ・(歩くの時)上へ/下へ -->
 <div id="tool-rail" role="toolbar" aria-label="操作">
   <button type="button" class="tr-btn" id="panel-toggle" aria-pressed="false" title="設定(表示レベル・点のサイズなど)を開く・閉じる" aria-label="設定">⚙</button>
   <button type="button" class="tr-btn" data-nav-mode="orbit" aria-pressed="true" title="回す(触った所を中心にモデルを回す)">回す</button>
@@ -3029,27 +3109,33 @@
   <button type="button" class="tr-btn" id="auto-btn" aria-pressed="false" title="自動(決まった経路で視点を自動で動かす)">自動</button>
   <button type="button" class="tr-btn" data-open-help title="操作ガイド(? キー)">?</button>
   <button type="button" class="tr-btn" id="speed-cycle" aria-pressed="false" disabled title="移動の速さ(「歩く」の時に押せます)">ふつう</button>
+  <button type="button" class="tr-btn tr-vert" id="rail-up" data-vert="up" disabled title="上へ(「歩く」の時、押している間 上昇)" aria-label="上へ">▲</button>
+  <button type="button" class="tr-btn tr-vert" id="rail-down" data-vert="down" disabled title="下へ(「歩く」の時、押している間 下降)" aria-label="下へ">▼</button>
 </div>
 <!-- 道具のパネル(計測・断面・自動)を縦に並べる入れ物 -->
 <div id="tool-panels"></div>
 <!-- 断面パネル -->
 <div id="cut-panel" hidden role="region" aria-label="断面">
+  <div class="tp-head">
   <div class="m-top">
     <span class="m-title">断面</span>
+    <button type="button" class="m-x" id="cut-close" aria-label="断面のパネルを閉じる(断面は残る)" title="パネルを閉じる(断面は残る)">×</button>
+  </div>
+  <div class="psec-tools" role="group" aria-label="まとめて開く・閉じる">
+    <button type="button" class="psec-all" data-psec-all aria-pressed="false" title="下の項目をまとめて開く・たたむ">▼ すべて開く</button>
+    <button type="button" class="psec-all" data-info-all aria-pressed="false" title="このパネルの説明(ⓘ)をまとめて開く・閉じる">ⓘ すべて開く</button>
+  </div>
+  </div>
+  <div class="tp-sub">
     <button type="button" class="ctrl-info m-info" aria-expanded="false" aria-controls="info-cut" aria-label="断面の説明">ⓘ</button>
     <button type="button" class="cut-on" id="cut-on" aria-pressed="false" title="断面で切る・切らない">切っていない</button>
-    <button type="button" class="m-x" id="cut-close" aria-label="断面のパネルを閉じる(断面は残る)" title="パネルを閉じる(断面は残る)">×</button>
   </div>
   <div id="info-cut" class="ctrl-info-body tool-info" hidden>
     モデルを1枚の面で切って、中や切り口を見ます。パネルを × で閉じても断面は残ります(右の列の「断面」が光ります)。<br>
     <b>切っている / 切っていない</b>: 断面の ON / OFF。初めは切っていません(パネルを開いても変わりません)。<br>
-    <b>▶ すべて開く / ⓘ すべて開く</b>: 下の項目(向き・位置・見せ方)と説明を、まとめて開く・閉じる。<br>
+    <b>▼ すべて開く / ⓘ すべて開く</b>: 下の項目(向き・位置・見せ方)と説明を、まとめて開く・閉じる。<br>
     <b>真上・正対</b>: 右の列の「真上」「正対」で、遠近なしの図にします。水平に切っている時は真上に、東西の面・南北の面・今の方角を切っている時は正対に、断面を引き継ぎます。<br>
     ★(視点のブックマーク)には断面も記録されます。
-  </div>
-  <div class="psec-tools" role="group" aria-label="まとめて開く・閉じる">
-    <button type="button" class="psec-all" data-psec-all aria-pressed="false" title="下の項目をまとめて開く・たたむ">▶ すべて開く</button>
-    <button type="button" class="psec-all" data-info-all aria-pressed="false" title="このパネルの説明(ⓘ)をまとめて開く・閉じる">ⓘ すべて開く</button>
   </div>
   <div id="cut-body">
     <section class="psec" data-sec="dir">
@@ -3143,12 +3229,20 @@
 
 <!-- 自動の視点移動パネル(項目ごとに折りたたむ。再生・状態・位置は常に上) -->
 <div id="auto-panel" hidden role="region" aria-label="自動の視点移動">
+  <div class="tp-head">
   <div class="m-top">
     <span class="m-title">自動</span>
+    <button type="button" class="m-x" id="auto-close" aria-label="自動のパネルを閉じる(動きは続く)" title="パネルを閉じる(動きは続く)">×</button>
+  </div>
+  <div class="psec-tools" role="group" aria-label="まとめて開く・閉じる">
+    <button type="button" class="psec-all" data-psec-all aria-pressed="false" title="下の項目をまとめて開く・たたむ">▼ すべて開く</button>
+    <button type="button" class="psec-all" data-info-all aria-pressed="false" title="このパネルの説明(ⓘ)をまとめて開く・閉じる">ⓘ すべて開く</button>
+  </div>
+  </div>
+  <div class="tp-sub">
     <button type="button" class="ctrl-info m-info" aria-expanded="false" aria-controls="info-auto" aria-label="自動の説明">ⓘ</button>
     <button type="button" class="auto-play" id="auto-play" aria-pressed="false" title="再生 / 一時停止">▶ 再生</button>
     <button type="button" class="auto-play" id="auto-stop" title="止めて終える(その場に止まる。「元の視点に戻る」なら戻る)">■ 止める</button>
-    <button type="button" class="m-x" id="auto-close" aria-label="自動のパネルを閉じる(動きは続く)" title="パネルを閉じる(動きは続く)">×</button>
   </div>
   <div id="info-auto" class="ctrl-info-body tool-info" hidden>
     決まった経路の上で、視点を自動で動かします。設定はこの端末に保存されます。<br>
@@ -3157,11 +3251,7 @@
     <b>操作すると</b>: ドラッグ・ホイール・キー(スマホ・タブレットは なぞる・ピンチ)で一時停止します。▶ 再生で、今の視点から滑らかに経路へ戻って続きを動きます。<br>
     再生中に経路・視線・大きさなどを変えると、今の視点から新しい経路へ滑らかに移ります。パネルを × で閉じても動き続けます(右の列の「自動」が光ります)。<br>
     真上(真俯瞰図)・正対の間は止まります。VR 中は位置だけが動きます(「表示とVR」)。<br>
-    <b>▶ すべて開く / ⓘ すべて開く</b>: 下の項目(経路・視線・速さ・再生の仕方・表示とVR)と説明を、まとめて開く・閉じる。
-  </div>
-  <div class="psec-tools" role="group" aria-label="まとめて開く・閉じる">
-    <button type="button" class="psec-all" data-psec-all aria-pressed="false" title="下の項目をまとめて開く・たたむ">▶ すべて開く</button>
-    <button type="button" class="psec-all" data-info-all aria-pressed="false" title="このパネルの説明(ⓘ)をまとめて開く・閉じる">ⓘ すべて開く</button>
+    <b>▼ すべて開く / ⓘ すべて開く</b>: 下の項目(経路・視線・速さ・再生の仕方・表示とVR)と説明を、まとめて開く・閉じる。
   </div>
   <div class="auto-status" id="auto-status">止まっています。▶ 再生で動き出します</div>
   <div class="cut-row"><span class="cut-k">位置</span>
@@ -3423,13 +3513,22 @@
 
 <!-- 計測パネル -->
 <div id="measure-panel" hidden>
+  <div class="tp-head">
   <div class="m-top">
     <span class="m-title">計測</span>
+    <button type="button" class="m-x" id="m-close" aria-label="計測を閉じる" title="計測を閉じる">×</button>
+  </div>
+  <div class="psec-tools" role="group" aria-label="まとめて開く・閉じる">
+    <button type="button" class="psec-all" data-psec-all aria-pressed="false" title="下の項目をまとめて開く・たたむ">▼ すべて開く</button>
+    <button type="button" class="psec-all" data-info-all aria-pressed="false" title="このパネルの説明(ⓘ)をまとめて開く・閉じる">ⓘ すべて開く</button>
+  </div>
+  </div>
+  <div class="tp-sub">
     <button type="button" class="ctrl-info m-info" aria-expanded="false" aria-controls="info-measure" aria-label="計測の説明">ⓘ</button>
-    <button type="button" class="m-x" id="m-close" aria-label="計測を閉じる">×</button>
   </div>
   <div id="info-measure" class="ctrl-info-body tool-info" hidden>
     点群の上の点をクリック(タップ)して測ります。「種類」を選んでから、点を選びます。<br>
+    <b>▼ すべて開く / ⓘ すべて開く</b>: 下の項目(種類・結果)と説明を、まとめて開く・閉じる。<br>
     真上(真俯瞰図)・正対の図でも測れます。VR 中は使えません。
   </div>
   <section class="psec" data-sec="tool">
@@ -3494,6 +3593,19 @@
     <div class="fd-actions">
       <button type="button" class="dbg-btn" id="fd-cancel">やめる</button>
       <button type="button" class="dbg-btn fd-primary btn-main" id="fd-ok">保存を始める</button>
+    </div>
+  </div>
+</div>
+<!-- すべて初期値に戻す: 確認の小窓(★・計測の結果・自動の記録がある時は、それぞれ 残す/消す) -->
+<div id="reset-all-dialog" role="dialog" aria-modal="true" aria-labelledby="ra-title" hidden>
+  <div class="fd-card">
+    <div class="fd-title" id="ra-title">すべて初期値に戻す</div>
+    <div class="fd-lead">設定・計測・断面・自動の設定値を初期値に戻します(断面は切っていない状態に、自動は止めた状態に)。保存したデータ・端末の3Dデータ・パネルの開閉はそのままです。</div>
+    <div id="ra-rows" class="fd-rows"></div>
+    <div class="fd-note" id="ra-note">消すのは今のデータの分だけです(ほかのデータの分は残ります)。</div>
+    <div class="fd-actions">
+      <button type="button" class="dbg-btn" id="ra-cancel">やめる</button>
+      <button type="button" class="dbg-btn fd-primary btn-main" id="ra-ok">初期値に戻す</button>
     </div>
   </div>
 </div>
@@ -4219,7 +4331,7 @@ function saveSetting(k, v) {
 
 // ── たためる中見出し(計測・断面・自動・配置の調整・アノテーション配置) ──
 // 見出し(名前・今の値・▸/▾)を押すと開閉、ⓘ は説明。開閉はこの端末に保存(自動は自動の設定と一緒)。
-// パネルの上の「▶ すべて開く」「ⓘ すべて開く」(設定パネルと同じ)で、そのパネルの中見出し・説明をまとめて開く・閉じる
+// パネルの上の「▼ すべて開く」「ⓘ すべて開く」(設定パネルと同じ)で、そのパネルの中見出し・説明をまとめて開く・閉じる
 const _psecSaved = Object.assign({}, savedSettings.panelSecs || {});
 const psecStore = {
   get: (k) => (k in _psecSaved ? !!_psecSaved[k] : true),
@@ -4242,7 +4354,7 @@ function psecSync(panel, store) {
   const all = panel.querySelector('[data-psec-all]');
   if (all) {
     const vis = secs.filter(s => !s.hidden), on = vis.length > 0 && vis.every(s => store.get(s.dataset.sec));
-    setTextIf(all, on ? '▼ すべてたたむ' : '▶ すべて開く'); setAttrIf(all, 'aria-pressed', on ? 'true' : 'false');
+    setTextIf(all, on ? '▶ すべてたたむ' : '▼ すべて開く'); setAttrIf(all, 'aria-pressed', on ? 'true' : 'false');
   }
   const ia = panel.querySelector('[data-info-all]');
   if (ia) {
@@ -4296,7 +4408,7 @@ const keys = {
   yawLeft: false, yawRight: false, up: false, down: false,
   fine: false, // Shift押下中=微調整モード(移動/回転/上下を低速化)
 };
-// 移動の速さの倍率(「遅く 0.3 / ふつう 1 / 速く 3」)。速さそのものは周りまでの距離で自動(navMoveSpeed)。
+// 移動の速さの倍率(「遅く 0.3 / ふつう 1 / 速く 3」)。速さそのものはモデルの大きさで自動(navMoveSpeed。ふつうで対角線を 20 秒)。
 let boostLevel = 1;
 // 入力欄にフォーカスがある間は移動キーを無視する(文字・数値・プルダウンの入力中は全部、スライダーは値を変える矢印キーだけ)
 function moveKeyBlockedByFocus(e) {
@@ -4367,7 +4479,7 @@ function handlePCInput(dt) {
   // Shift押下中は微調整(1/5)、画面ボタンの高速倍率(boostLevel)で移動・上下を加速。
   // 回転(turn)は高速化の対象外(速すぎ・酔い防止)。
   const f = keys.fine ? 0.2 : 1.0;
-  const move = navMoveSpeed() * f;   // 周りの点群までの距離に応じた速さ(倍率込み)
+  const move = navMoveSpeed() * f;   // モデルの大きさに応じた速さ(倍率込み)
   const turn = TURN_SPEED * f;       // 回転は速さの倍率を掛けない
   const vert = move * 0.7;
 
@@ -4378,8 +4490,8 @@ function handlePCInput(dt) {
 
   if (keys.yawLeft)  targetYawVel += turn;
   if (keys.yawRight) targetYawVel -= turn;
-  if (keys.up)       targetVel.y += vert;
-  if (keys.down)     targetVel.y -= vert;
+  if (keys.up   || railVert.up)   targetVel.y += vert;
+  if (keys.down || railVert.down) targetVel.y -= vert;
 }
 
 // ── タッチUI ──
@@ -4523,8 +4635,8 @@ if (!isTouchDevice) {
 const touchStick = { x: 0, y: 0 };
 // スワイプ視点回転：1フレームあたりのデルタ（処理後リセット）。横方向のみ使用。
 const swipeDelta = { x: 0, y: 0 };
-// 上下ボタン状態
-const touchVert = { up: false, down: false };
+// 上下ボタン状態(右の列の ▲ ▼。歩くの時だけ出る。PC・スマホ共通)
+const railVert = { up: false, down: false };
 
 // (スティック・スワイプ・2本指の操作は「視点操作」の部品 setupTouchNav で行う)
 
@@ -4548,9 +4660,9 @@ function handleTouchInput(dt) {
   if (swipeDelta.y) pitchTarget = Math.max(-PITCH_MAX + 0.02, Math.min(PITCH_MAX - 0.02, pitchTarget - swipeDelta.y * SWIPE_YAW_SENS));
   swipeDelta.x = 0;
   swipeDelta.y = 0;
-  // 上昇/下降ボタン
-  if (touchVert.up)   targetVel.y += speed * 0.7;
-  if (touchVert.down) targetVel.y -= speed * 0.7;
+  // 上昇/下降(右の列の ▲ ▼)
+  if (railVert.up)   targetVel.y += speed * 0.7;
+  if (railVert.down) targetVel.y -= speed * 0.7;
 }
 
 scene.add(new THREE.AmbientLight(0xffffff, 2.5));
@@ -6006,11 +6118,14 @@ function applyPointDensity() {
 }
 
 // ── 点の出し方(設定の「細かさ・点の上限などを個別に調整」の中。それぞれオン / オフ、初期はすべてオン) ──
-//   near : 手前を細かく読む(見ている所に近づいた時だけ、その周りの点を大きくして細かく読み、上限でも減らさない)。
-//          距離は 1〜5 m(0.5 m 刻み、初期 1.5 m)、見ている所の点の大きさは 1〜4倍(0.5 倍刻み、初期 2倍)
+//   near : 手前を細かく読む(見ている所に近づいた時だけ、自分(目)の近くの点を大きくし、視線の円錐の中を細かく読み、上限でも減らさない)。
+//          距離は 1〜5 m(0.5 m 刻み、初期 1.5 m)、近くの点の大きさ(最大)は 1〜4倍(0.5 倍刻み、初期 2倍)、細かく読む角度は 10〜60°(初期 45°)
+//   seam : タイルの境界を和らげる(細かい段階の点を、タイルごとではなく点ごとに少しずつ減らす)
+//   bell : 近づいた所の密度も釣り鐘に(近づいている間、細かい段階の点を減らし始める距離を、点ごとに 距離 × 角度 の釣り鐘で延ばす。
+//          オフはタイルごとに同じだけ延ばすので、密度はタイルの境目で段になる)
 //   fade : タイルを少しずつ出し入れする(出る時も消える時も 0.4 秒かけて)
 //   hyst : 細かくしたタイルを少し長く保つ(誤差が 1/1.3 に下がるまで)
-const PT_FX_KEYS = ['near', 'fade', 'hyst'];
+const PT_FX_KEYS = ['near', 'seam', 'bell', 'fade', 'hyst'];
 const ptFx = (() => { const sv = savedSettings.ptFx2 || {}; const o = {}; for (const k of PT_FX_KEYS) o[k] = sv[k] !== false; return o; })();
 const NEAR_FX_MIN = 1, NEAR_FX_MAX = 5, NEAR_FX_STEP = 0.5, NEAR_FX_DEF = 1.5;
 const NEAR_SZ_MIN = 1, NEAR_SZ_MAX = 4, NEAR_SZ_STEP = 0.5, NEAR_SZ_DEF = 2;
@@ -6025,7 +6140,14 @@ function nearFxClamp(v) {
   return Math.max(NEAR_FX_MIN, Math.min(NEAR_FX_MAX, Math.round(n / NEAR_FX_STEP) * NEAR_FX_STEP));
 }
 let nearFxM = nearFxClamp(savedSettings.nearFxDist ?? NEAR_FX_DEF); // 細かく読む距離(m)
-let nearFxSz = nearSzClamp(savedSettings.nearFxSize ?? NEAR_SZ_DEF); // 見ている所の点の大きさ(元の大きさの何倍か)
+let nearFxSz = nearSzClamp(savedSettings.nearFxSize ?? NEAR_SZ_DEF); // 近くの点の大きさ(最大。元の大きさの何倍か)
+// 見ている所を探す範囲: 画面の中央(VR は顔の正面)からの半角(1〜10°、0.5° 刻み、初期 2.5°)
+const NEAR_CONE_MIN = 1, NEAR_CONE_MAX = 10, NEAR_CONE_STEP = 0.5, NEAR_CONE_DEF = 2.5;
+const stepClamp = (v, mn, mx, st, def) => { const n = Number(v); return Number.isFinite(n) ? Math.max(mn, Math.min(mx, Math.round(n / st) * st)) : def; };
+let nearConeDeg = stepClamp(savedSettings.nearFxCone ?? NEAR_CONE_DEF, NEAR_CONE_MIN, NEAR_CONE_MAX, NEAR_CONE_STEP, NEAR_CONE_DEF);
+// 細かく読む角度: 自分(目)から細かく読む、視線の円錐の半角(10〜60°、5° 刻み、初期 45°。前の版の保存値は使わない)
+const NEAR_LANG_MIN = 10, NEAR_LANG_MAX = 60, NEAR_LANG_STEP = 5, NEAR_LANG_DEF = 45;
+let nearLodAng = stepClamp(savedSettings.nearFxLodAng2 ?? NEAR_LANG_DEF, NEAR_LANG_MIN, NEAR_LANG_MAX, NEAR_LANG_STEP, NEAR_LANG_DEF);
 
 // ── 点の細かさ(どの端末でも共通。点の出し方のトグルで変わる) ──
 // ・読み込み: 画面上の誤差だけで決める。「細かくしたタイルを少し長く保つ」なら、誤差が 1/1.3 に下がるまで細かくしたまま。
@@ -6044,8 +6166,43 @@ const nearFxOff = () => nearFxM + 1;  // 離れたと見なす距離(m)
 const nearFxR = () => nearFxM;        // 細かく読む範囲の半径(m)
 // 見ている所からの効き: 中心 1 → 範囲の端 0(釣り鐘・コサイン。中心は平らで、端でちょうど 0、折れ目なし)。t = 距離 / 半径
 function nearFxBell(t) { return t <= 0 ? 1 : t >= 1 ? 0 : 0.5 * (1 + Math.cos(Math.PI * t)); }
-// 読み込む細かさの倍率(誤差の見積もり): 中心 4倍 → 端 1倍
-const nearFxBoostAt = (d, R) => (d >= R ? 1 : 1 + (NEAR_FX_BOOST - 1) * nearFxBell(d / R));
+// タイルの境界を和らげる: 細かい段階(追加型の子)の点が 0 になる距離 = 親の段階が細かくなる距離 × (長く保つ時は 1.3)。
+// その手前の狭い範囲(0 になる距離の 6/7 から)だけで、点の距離に応じて少しずつ減らす(点ごと。シェーダと同じ式)
+const LOD_MORPH_K = 6;
+const lodMorphEnd = () => (ptFx.hyst ? LOD_NEAR_HYST : 1);
+// A: 子の点が 0 になる距離(座標の単位。近づいている間は 1 + 3 × 効き 倍に延ばしたもの)、d: 点までの距離。A が 0 なら減らさない
+function lodMorph(A, d) {
+  if (!(A > 0)) return 1;
+  const v = (A / Math.max(d, 1e-6) - 1) * LOD_MORPH_K;
+  return v <= 0 ? 0 : (v >= 1 ? 1 : v);
+}
+// タイル(ノード)全体で描く割合の見積もり: いちばん近い所・中心・いちばん遠い所の3か所から
+function lodMorphAvg(A, dN, dC, dF) {
+  if (!(A > 0)) return 1;
+  return (lodMorph(A, dN) + 2 * lodMorph(A, dC) + lodMorph(A, dF)) / 4;
+}
+// 真上・正対: 親の画面上の誤差 ÷ 目安(r)から。図全体で同じ
+function lodMorphOrtho(r) {
+  if (!(r > 0)) return 1;
+  const v = (r - 1) * LOD_MORPH_K;
+  return v <= 0 ? 0 : (v >= 1 ? 1 : v);
+}
+// ボリューム(箱など)の中で視線に一番近い所が、目(eye)から見て視線(dir。長さ 1)から何ラジアン離れているか。
+// 視線上の点とボリュームの一番近い所を交互に2回求める(目がボリュームの中・視線が通っていれば 0)。clamp(q, out) = ボリュームの中で q に一番近い点
+const _nfV = new THREE.Vector3(), _nfQ = new THREE.Vector3(), _nfP = new THREE.Vector3();
+function nearFxVolAng(clamp, center, eye, dir) {
+  let s = Math.max(0, _nfV.subVectors(center, eye).dot(dir));
+  for (let i = 0; i < 2; i++) {
+    _nfQ.copy(dir).multiplyScalar(s).add(eye);
+    clamp(_nfQ, _nfP);
+    s = Math.max(0, _nfV.subVectors(_nfP, eye).dot(dir));
+  }
+  _nfV.subVectors(_nfP, eye);
+  const L = _nfV.length();
+  return L < 1e-9 ? 0 : Math.acos(Math.max(-1, Math.min(1, _nfV.dot(dir) / L)));
+}
+// 自分から細かく読む効き: 目からの距離 d(範囲の半径 R)の釣り鐘 × 視線からの角度 a(半角 θ)の釣り鐘
+const nearFxPlayerW = (d, R, a) => (d >= R ? 0 : nearFxBell(d / R) * nearFxBell(a / (nearLodAng * Math.PI / 180)));
 
 // ── 点群シェーダ ──
 // 各点を画面上の正方形(または丸)として、設定の大きさ(画面上のピクセル数)で描く。
@@ -6056,8 +6213,12 @@ const CUBE_VERT = /* glsl */`
   uniform float uMaxPx;       // 1点の最大サイズ(描画バッファ px)
   uniform float uDensity; // 0.0〜1.0 (描画する点の割合)
   uniform float uTileDens; // このタイルの描く割合(タイルを少しずつ出し入れする・近づいている間に遠くを間引く)
-  uniform vec4  uFocus;    // 見ている所: xyz = 中心(ワールド)、w = 範囲の半径(ワールド。0 = 使わない)
-  uniform float uFocusK;   // 中心での大きさの増し分(倍率 − 1 に、出し入れの濃さを掛けたもの。0 = 大きくしない)
+  uniform vec4  uFocus;    // 近くの点を大きくする: w = 大きくし始める距離(ワールド。細かく読む距離)。xyz は使わない
+  uniform float uFocusK;   // 最大の大きさの増し分(倍率 − 1 に、出し入れの濃さを掛けたもの。0 = 大きくしない)
+  uniform float uFocusLv;  // 出し入れの濃さ(0〜1)
+  uniform float uLodA;     // タイルの境界を和らげる: このタイルの細かい段階の点が 0 になる距離(座標の単位)。0 = 減らさない
+  uniform float uMorphK;   // 減らし方の傾き
+  uniform vec4  uNearLod;  // 近づいている間に延ばす: x = 範囲の半径(ワールド)、y = 細かく読む角度(ラジアン)、z = 中心での増し分(3 × 出し入れの濃さ)
   uniform float uOrtho;   // 1.0=正射投影(真俯瞰), 0.0=透視投影
   uniform float uSliceMode;   // 断面: 0=なし / 1=片側を消す / 2=薄く切る
   uniform vec4  uSlicePlane;  // 断面(ワールド): xyz=法線(消す側を向く)、w=位置
@@ -6090,8 +6251,19 @@ const CUBE_VERT = /* glsl */`
     vEdge = 0.0;
     vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
 
-    // 描く割合: 全体(上限を超えた時の間引き) × タイル(少しずつ出し入れする等)
+    // 描く割合: 全体(上限を超えた時の間引き) × タイル(少しずつ出し入れする等) × 細かい段階をその点の距離で減らす割合(タイルの境界を和らげる)
     float dens = uDensity * uTileDens;
+    if (uLodA > 0.0 && uOrtho < 0.5) {
+      float dw = length(mvPos.xyz);                                  // 目からの距離(ワールド)
+      float dm = dw / max(length(modelViewMatrix[0].xyz), 1e-12);    // 目からの距離(座標の単位)
+      // 近づいている間: 子の点が 0 になる距離を 1 + 3 × 効き 倍に延ばす(効き = 目からの距離の釣り鐘 × 視線からの角度の釣り鐘)
+      float bo = 1.0;
+      if (uNearLod.z > 0.0 && dw < uNearLod.x) {
+        float ang = acos(clamp(-mvPos.z / max(dw, 1e-6), -1.0, 1.0));
+        if (ang < uNearLod.y) bo += uNearLod.z * 0.25 * (1.0 + cos(3.14159265 * dw / uNearLod.x)) * (1.0 + cos(3.14159265 * ang / uNearLod.y));
+      }
+      dens *= clamp((uLodA * bo / max(dm, 1e-6) - 1.0) * uMorphK, 0.0, 1.0);
+    }
     // 間引き: 位置ハッシュが割合を超えたらクリップ外へ飛ばして描画スキップ(gl_PointSize=0 と併用で確実に描画されない)
     // 割合100%のときはハッシュ値(0以上1未満)が必ず1未満で間引かれないため、計算自体を省く(結果は同一)。
     if (dens < 1.0 && hash13(position) >= dens) {
@@ -6120,12 +6292,12 @@ const CUBE_VERT = /* glsl */`
       }
     }
 
-    // 大きさ: 画面上で常に設定のピクセル数(どの端末・距離でも同じ)。
-    // 見ている所に近づいている間は、その周りを大きく(中心で 1 + uFocusK 倍 → 範囲の端で元の大きさ。釣り鐘)
+    // 大きさ: 画面上で常に設定のピクセル数(どの端末・距離でも同じ)。見ている所に近づいている間は、自分(目)の近くの点を大きく:
+    //   目からの距離が uFocus.w で 1倍、それより近いと uFocus.w ÷ 距離 倍(最大の倍率で止める。画面上のすき間を打ち消す大きさ)
     float sz = uSizePx;
     if (uFocusK > 0.0) {
-      float ft = distance((modelMatrix * vec4(position, 1.0)).xyz, uFocus.xyz) / uFocus.w;
-      if (ft < 1.0) sz *= 1.0 + uFocusK * 0.5 * (1.0 + cos(3.14159265 * ft));
+      float g = max(0.0, uFocus.w / max(length(mvPos.xyz), 1e-6) - 1.0);
+      sz *= 1.0 + min(uFocusK, g * uFocusLv);
     }
     gl_PointSize = clamp(sz * uPxScale, 1.0, uMaxPx);
     gl_Position = projectionMatrix * mvPos;
@@ -6196,6 +6368,10 @@ const cubeUniforms = {
   uTileDens: { value: 1.0 },  // タイルごと(描く直前に入れる)
   uFocus:   { value: new THREE.Vector4(0, 0, 0, 1) },  // 見ている所(nearFxFrame)
   uFocusK:  { value: 0.0 },
+  uLodA:    { value: 0.0 },   // タイルごと(描く直前に入れる)
+  uMorphK:  { value: LOD_MORPH_K },
+  uNearLod: { value: new THREE.Vector4(1, 1, 0, 0) },  // nearFxFrame
+  uFocusLv: { value: 0.0 },
   uOrtho:   { value: 0.0 },   // 真俯瞰(正射)中は1.0に
   uSliceMode:   { value: 0 },   // 断面(0=なし / 1=片側 / 2=薄く切る)
   uSlicePlane:  { value: new THREE.Vector4(0, 1, 0, 1e9) },
@@ -6223,13 +6399,13 @@ renderer.xr.addEventListener('sessionend', applyRenderScale);
 // ── 点のサイズ ──
 // 点のサイズは「画面上のピクセル数」で指定する。スマホ・タブレット・PC・VR のどれでも、近くでも遠くでも同じ大きさ。
 let pointShape = 'cube';     // 点の形('cube' 立方体 | 'round' 丸)
-// 点のマテリアルは全タイルで共有なので、タイルごとの値(描く割合)は描く直前に入れる。
+// 点のマテリアルは全タイルで共有なので、タイルごとの値(描く割合・細かい段階の点が 0 になる距離)は描く直前に入れる。
 // 値が前のタイルと同じなら送り直さない
 function pointsBeforeRender(r, scene, cam, geometry, material) {
   const u = material.uniforms;
   if (!u || !u.uTileDens) return;
-  const d = this.userData.tileDens ?? 1;
-  if (u.uTileDens.value !== d) { u.uTileDens.value = d; material.uniformsNeedUpdate = true; }
+  const ud = this.userData, d = ud.tileDens ?? 1, a = ud.lodA || 0;
+  if (u.uTileDens.value !== d || u.uLodA.value !== a) { u.uTileDens.value = d; u.uLodA.value = a; material.uniformsNeedUpdate = true; }
 }
 // 点群の Points: 描く直前の値を入れる
 function pointsHook(o) { o.onBeforeRender = pointsBeforeRender; }
@@ -6472,8 +6648,8 @@ function pcNodeFrame() {
       if (ud.pcPending) continue; // まだ出していない(出したら 0 から)
       const lv = pcFadeLv(ud, ud.pcBudgetHidden ? 0 : 1, dt);
       if (n.visible !== lv > 0) n.visible = lv > 0;
-      const dens = lv * (ud.densC || 1) * pcDensF(ud, dt);
-      for (const o of tile.__pts) o.userData.tileDens = dens;
+      const dens = lv * (ud.densC || 1) * pcDensF(ud, dt) * (ud.lodM ?? 1), la = ud.lodA || 0;
+      for (const o of tile.__pts) { o.userData.tileDens = dens; o.userData.lodA = la; }
     }
   }
   // 表示から外れたタイル: 薄くしてから外す(捨てられた・別の scene になったものは忘れる)
@@ -6481,7 +6657,7 @@ function pcNodeFrame() {
     if (!sc.parent || e.tile.engineData.scene !== sc || !e.tile.__pts) { pcFadeOut.delete(sc); continue; }
     const ud = sc.userData, lv = pcFadeLv(ud, 0, dt);
     if (lv <= 0) { pcFadeOut.delete(sc); sc.parent.remove(sc); continue; }
-    const dens = lv * (ud.densC || 1) * (ud.densF ?? 1);
+    const dens = lv * (ud.densC || 1) * (ud.densF ?? 1) * (ud.lodM ?? 1);
     for (const o of e.tile.__pts) o.userData.tileDens = dens;
   }
   for (const inst of localInstances.values()) {
@@ -6506,6 +6682,29 @@ function setAutoDensity(raw, force = false) {
 }
 const _pcOrder = [], _pcHid = new Set(), _lodItems = [];
 let _lodItemN = 0, _pcNearAct = false;
+// 3D Tiles: そのタイルが見えるかを決めている親(外部タイルセットの入口など、必ず細かくするタイルは飛ばす)
+function lodGateTile(tile) {
+  let g = tile.parent;
+  while (g && ((g.internal && g.internal.hasUnrenderableContent) || (g.parent && g.parent.geometricError < g.geometricError))) g = g.parent;
+  return g;
+}
+// 3D Tiles: 今のカメラ(真上・正対の間は正射カメラ)の、画面上の誤差を計算する値
+function lodCamInfo(tr) {
+  const cams = tr.cameras, info = tr.cameraInfo;
+  if (!cams || !info || !cams.length) return null;
+  let i = cams.indexOf(topdownState.active ? orthoCamera : camera);
+  if (i < 0) i = 0;
+  return info[i] || null;
+}
+// 3D Tiles: タイルを包む球(タイル群の座標。読込後は変わらないので1回だけ)
+function lodTileSphere(tile) {
+  if (!tile.__lodS) {
+    const s = new THREE.Sphere();
+    try { tile.engineData.boundingVolume.getSphere(s); } catch { s.radius = -1; }
+    tile.__lodS = s;
+  }
+  return tile.__lodS;
+}
 // 上限で描かないタイルを決める(粗い階層から順に並べた order で、細かいタイルから描かない。範囲の中は描かないことはしない)
 function pcHideOver(order, limit) {
   _pcHid.clear();
@@ -6529,19 +6728,36 @@ function pcApplyBudget() {
   // 今フレーム表示するタイルと、近づいた所(範囲の中)か
   _lodItemN = 0;
   let total = 0, inside = 0;
+  const seam = ptFx.seam, mEnd = lodMorphEnd();
   for (const tr of allTileRenderers()) {
-    const fx = act ? nearFxLocal(tr) : null, R = nearFxR();
+    const ci = seam ? lodCamInfo(tr) : null, et = tr.errorTarget || 1;
     for (const tile of tr.visibleTiles) {
       const n = tile.engineData && tile.engineData.scene;
       if (!n || !n.parent) continue;
       let it = _lodItems[_lodItemN];
-      if (!it) it = _lodItems[_lodItemN] = { tile: null, n: null, pts: 0, fx: false, bh: false, df: 1, dc: 0 };
+      if (!it) it = _lodItems[_lodItemN] = { tile: null, n: null, pts: 0, fx: false, w: 0, bh: false, df: 1, dc: 0, A: 0, dN: 0, dC: 0, dF: 0 };
       _lodItemN++;
-      it.tile = tile; it.n = n; it.pts = n.userData.pointCount || 0; it.bh = false; it.df = 1;
+      it.tile = tile; it.n = n; it.pts = n.userData.pointCount || 0; it.bh = false; it.df = 1; it.A = 0;
       it.dc = tile.traversal.distanceFromCamera || 0;
       total += it.pts;
-      it.fx = !!fx && tile.engineData.boundingVolume.distanceToPoint(fx) <= R;
+      // 減らさない範囲の中か・効き(自分から、距離 × 角度の釣り鐘)
+      it.w = act ? nearFxTileW(tr, tile) : 0;
+      it.fx = act && _nfIn;
       if (it.fx) inside += it.pts;
+      // タイルの境界を和らげる: 細かい段階(追加型の子)の点が 0 になる距離(置換型は親が消えるので減らすと穴になる)
+      if (!seam || !ci) continue;
+      const g = tile.parent ? lodGateTile(tile) : null;
+      if (!g || g.refine !== 'ADD' || !(g.geometricError > 0)) continue;
+      if (ortho) {
+        if (ci.isOrthographic && ci.pixelSize > 0) it.A = g.geometricError / (ci.pixelSize * et);
+      } else if (!ci.isOrthographic && ci.sseDenominator > 0) {
+        const dN = tile.traversal.distanceFromCamera;
+        if (!Number.isFinite(dN)) continue;
+        it.A = g.geometricError / (ci.sseDenominator * et) * mEnd;
+        const sp = lodTileSphere(tile);
+        const dC = sp.radius >= 0 ? sp.center.distanceTo(ci.position) : dN;
+        it.dN = dN; it.dC = Math.max(dN, dC); it.dF = Math.max(dN, dC + Math.max(0, sp.radius));
+      }
     }
   }
   const budget = pcVis.budget;
@@ -6582,13 +6798,24 @@ function pcApplyBudget() {
     }
   }
   _pcNearAct = act;
+  // 近づいている間は、細かい段階の点が 0 になる距離を 1 + 3 × 効き 倍に延ばす(シェーダは点ごと、ここはタイルの一番効く所で見積もる)。
+  // 「近づいた所の密度も釣り鐘に」がオフの時は、タイルの一番効く所で延ばした距離を、そのタイル全体に使う(タイルごとに同じ密度)
+  const lodK = act ? (NEAR_FX_BOOST - 1) * nearFx.lodLv : 0, bell = ptFx.bell;
   for (let i = 0; i < _lodItemN; i++) {
     const it = _lodItems[i], ud = it.n.userData;
+    let mMax = 1, mAvg = 1, a = 0;
+    if (it.A > 0) {
+      if (ortho) { mMax = mAvg = lodMorphOrtho(it.A); }
+      else { const ab = it.A * (1 + lodK * it.w); a = bell ? it.A : ab; mMax = lodMorph(ab, it.dN); mAvg = mMax > 0 ? lodMorphAvg(ab, it.dN, it.dC, it.dF) : 0; }
+    }
+    ud.lodA = a; ud.lodM = ortho ? mMax : 1;
     ud.densC = it.fx && pointDensity < 1 ? 1 / pointDensity : 1;
     ud.densFT = it.df; // 遠くを間引く割合(少しずつ近づける。pcNodeFrame)
     ud.nearFx = it.fx;
-    const hide = it.bh;
-    if (hide) { st.hiddenTiles++; st.hiddenPoints += it.pts; } else { st.shownPoints += it.pts * it.df; st.farCut += it.pts * (1 - it.df); }
+    // 上限で描かないタイル・点が1つも残らないタイルは描かない(頂点の処理も省く)
+    const hide = it.bh || mMax <= 0;
+    if (hide) { st.hiddenTiles++; st.hiddenPoints += it.pts; }
+    else { st.shownPoints += it.pts * it.df * mAvg; st.farCut += it.pts * (1 - it.df); st.hiddenPoints += Math.round(it.pts * (1 - mAvg)); }
     if (hide !== !!ud.pcBudgetHidden) {
       ud.pcBudgetHidden = hide;
       if (hide) pcVis.budgetHidden.add(it.n); else pcVis.budgetHidden.delete(it.n);
@@ -6629,11 +6856,11 @@ function lodNearWrap(t) {
   t.calculateTileViewError = (tile, target) => {
     orig(tile, target);
     if (!lodNearOn() || !target.inView) return;
-    // 手前を細かく読む: 見ている所に近づいた時、その周りのタイルは誤差を 中心 4倍 → 範囲の端 1倍 に見積もる
-    // (タイルの一番近い所の距離で。中心は約2段階・中ほどは約1段階細かく読み、範囲の端で元の細かさ)
+    // 手前を細かく読む: 見ている所に近づいた時、誤差を 1 + 3 × 効き 倍に見積もる(目の近く・視線の正面は約2段階細かく、距離や角度の端で元の細かさ)。
+    // 効き = 自分(目)からの距離の釣り鐘 × 視線からの角度の釣り鐘 (nearFxTileW)
     if (ptFx.near && nearFx.active) {
-      const f = nearFxLocal(t);
-      if (f) { const R = nearFxR(), d = tile.engineData.boundingVolume.distanceToPoint(f); if (d < R) target.error *= nearFxBoostAt(d, R); }
+      const w = nearFxTileW(t, tile);
+      if (w > 0) target.error *= 1 + (NEAR_FX_BOOST - 1) * w;
     }
     if (!ptFx.hyst) return;
     // 前のフレームで細かくしていたタイルは、誤差が 1/1.3 に下がるまで細かくしたまま(境目で出たり消えたりしないように)
@@ -9106,7 +9333,7 @@ class CopcSource {
 // ── 点群の詳細度表示(画面上で粗い所から細かくする。上限まで。近づいた所は細かく読み、上限でも減らさない) ──
 const _lpFrustum = new THREE.Frustum(), _lpProj = new THREE.Matrix4(), _lpBox = new THREE.Box3();
 const _lpCam = new THREE.Vector3(), _lpScale = new THREE.Vector3();
-const _lpInv = new THREE.Matrix4(), _lpCamL = new THREE.Vector3(), _lpFx = new THREE.Vector3();
+const _lpInv = new THREE.Matrix4(), _lpCamL = new THREE.Vector3(), _lpDirL = new THREE.Vector3(), _lpCtr = new THREE.Vector3(), _lpSize = new THREE.Vector3();
 class LocalPointCloud {
   constructor(source, parent) {
     this.src = source; this.parent = parent; this.root = null;
@@ -9135,9 +9362,10 @@ class LocalPointCloud {
     const near = !isOrtho && lodNearOn();
     _lpInv.copy(mw).invert();
     _lpCamL.copy(_lpCam).applyMatrix4(_lpInv); // カメラの位置(このデータの座標)
-    // 近づいた所(見ている所)。このデータの座標で
+    // 見ている所に近づいている間は、自分(目)から視線の円錐の中を細かく読む
     const fxOn = near && ptFx.near && nearFx.active;
-    if (fxOn) _lpFx.copy(nearFx.point).applyMatrix4(_lpInv);
+    if (fxOn) _lpDirL.set(0, 0, -1).transformDirection(cam.matrixWorld).transformDirection(_lpInv); // 視線(このデータの座標)
+    const mEnd = lodMorphEnd(), seam = ptFx.seam;
     const fxR = nearFxR() * (worldScale || 1) / Math.max(scaleW, 1e-9);
     // 見えるか・距離(このデータの座標の単位)・画面上の点の間隔
     const vis = (n) => {
@@ -9146,10 +9374,20 @@ class LocalPointCloud {
       n.fx = false;
       if (isOrtho) { n.sse = n.spacing * scaleW * k; return true; }
       const d = Math.max(0.05 / Math.max(scaleW, 1e-9), n.box.distanceToPoint(_lpCamL));
-      n.dN = d;
+      if (n.lodR === undefined) n.lodR = n.box.getSize(_lpSize).length() / 2;
+      const dc = n.box.getCenter(_lpCtr).distanceTo(_lpCamL);
+      n.dN = d; n.dC = Math.max(d, dc); n.dF = Math.max(d, dc + n.lodR);
       n.sse = n.spacing * k / d;
-      // 手前を細かく読む: 見ている所の周りは 中心 4倍 → 範囲の端 1倍 に見積もる(範囲の中は先に選び、上限でも減らさない)
-      if (fxOn) { const fd = n.box.distanceToPoint(_lpFx); if (fd <= fxR) { n.fx = true; n.sse *= nearFxBoostAt(fd, fxR); } }
+      n.fxW = 0;
+      // 手前を細かく読む: 目からの距離の釣り鐘 × 視線からの角度の釣り鐘 で 1 + 3 × 効き 倍に見積もる(範囲の中は先に選び、上限でも減らさない)
+      if (fxOn) {
+        const fd = n.box.distanceToPoint(_lpCamL);
+        if (fd < fxR) {
+          const bx = n.box;
+          const w = nearFxPlayerW(fd, fxR, nearFxVolAng((q, out) => bx.clampPoint(q, out), bx.getCenter(_lpCtr), _lpCamL, _lpDirL));
+          if (w > 0) { n.fx = true; n.fxW = w; n.sse *= 1 + (NEAR_FX_BOOST - 1) * w; }
+        }
+      }
       return true;
     };
     // 画面上の誤差が大きい順に取り出す(二分ヒープ)。描く候補は上限まで(近づいた所は上限を超えても入れる)
@@ -9170,16 +9408,27 @@ class LocalPointCloud {
         for (const c of n.children) if (vis(c)) { c.lodP = n; push(c); }
       }
     }
-    // 描くノード(親が描かれないノードは描かない)
+    // タイルの境界を和らげる: 細かい段階(子)の点が 0 になる距離 = 親の段階が細かくなる距離(長く保つ時は × 1.3)。真上・正対は 親の点の間隔 ÷ 目安。
+    // 近づいている間は 1 + 3 × 効き 倍に延ばす(シェーダは点ごと、ここはノードの一番効く所で見積もる)
+    const lodK = fxOn ? (NEAR_FX_BOOST - 1) * nearFx.lodLv : 0, bell = ptFx.bell;
+    for (const n of cand) {
+      const p = n.lodP;
+      n.lodAr = p && seam ? (isOrtho ? p.spacing * scaleW * k / target : p.spacing * k / target * mEnd) : 0;
+    }
+    // 描くノード: 点が1つでも残るもの(親が描かれないノードは描かない)
     const selected = [];
     let pts = 0;
     for (const n of cand) {
       n.lodSel = false;
       if (n.lodP && !n.lodP.lodSel) continue;
+      const a = n.lodAr, ab = a * (1 + lodK * (n.fxW || 0));
+      const mMax = isOrtho ? lodMorphOrtho(a) : lodMorph(ab, n.dN);
+      if (!(mMax > 0)) continue;
       n.lodSel = true;
+      n.lodA = isOrtho ? 0 : (bell ? a : ab); n.lodM = isOrtho ? mMax : 1;
       n.densC = n.fx && pointDensity < 1 ? 1 / pointDensity : 1;
       selected.push(n);
-      pts += n.count;
+      pts += n.count * (isOrtho || !(a > 0) ? mMax : lodMorphAvg(ab, n.dN, n.dC, n.dF));
     }
     const want = new Set(selected);
     // 外れたノード: 少しずつ出し入れするなら、薄くしてから外す(fadeFrame)
@@ -9192,7 +9441,7 @@ class LocalPointCloud {
       n.lastUsed = this.frame;
       if (n.obj) {
         if (!this.shown.has(n)) { this.fading.delete(n); this.parent.add(n.obj); this.shown.add(n); }
-        n.obj.userData.densC = n.densC || 1;
+        n.obj.userData.densC = n.densC || 1; n.obj.userData.lodA = n.lodA || 0; n.obj.userData.lodM = n.lodM ?? 1;
         shownPts += n.count;
       } else if (!n.loadingP && !n.failed && this.loading < LOCAL_MAX_CONCURRENT_LOADS && requested < 4) {
         requested++;
@@ -9241,7 +9490,7 @@ class LocalPointCloud {
       if (!n.obj) continue;
       const ud = n.obj.userData;
       if (ud.pcPending) continue;
-      ud.tileDens = pcFadeLv(ud, 1, dt) * (ud.densC || 1);
+      ud.tileDens = pcFadeLv(ud, 1, dt) * (ud.densC || 1) * (ud.lodM ?? 1);
     }
     for (const n of this.fading) {
       const ud = n.obj ? n.obj.userData : null;
@@ -11014,7 +11263,7 @@ function levelAutoTick(dt) {
   more?.addEventListener('click', () => {
     adv.hidden = !adv.hidden;
     more.setAttribute('aria-expanded', adv.hidden ? 'false' : 'true');
-    more.textContent = adv.hidden ? '細かさ・点の上限などを個別に調整 ▼' : '細かさ・点の上限などを個別に調整 ▲';
+    more.textContent = adv.hidden ? '細かさ・点の上限などを個別に調整 ▶' : '細かさ・点の上限などを個別に調整 ▼';
   });
   // 個別の値を手で変えたらカスタム(プログラムからの変更は isTrusted=false なので除外)
   lodSlider.addEventListener('input', (e) => { if (e.isTrusted) markLevelCustom(); });
@@ -11234,28 +11483,26 @@ function collectVisiblePointObjects(out) {
 }
 // 手前を細かく読む: 画面の中央(VR は顔の正面)に見えている面が「細かく読む距離」以内なら、その点の周りを細かく読む
 // (離れたと見なすのは、それより 1 m 遠くなってから)。
-// 表示中の点群から、正面の向き(半角 2.5°の円錐)に入る点を抜き取りで調べ、いちばん手前の点を「見ている所」にする
-const nearFx = { active: false, point: new THREE.Vector3(), dist: Infinity, at: 0, tick: 0, c: new THREE.Vector3(), lv: 0 };
-// 毎フレーム(pcNodeFrame): 点を大きくする中心(c)は見ている所を約 0.3 秒で追いかけ(0.2 秒ごとに調べた点へ跳ねないように)、
-// 大きくする濃さ(lv)は近づいた・離れた時に 0.4 秒かけて出し入れする。真上・正対の間は大きくしない
-const NEAR_FX_FOLLOW = 0.1; // 追いかける速さ(秒。約3倍で追いつく)
+// 表示中の点群から、正面の向き(半角は「見ている所を探す範囲」。初期 2.5°)の円錐に入る点を抜き取りで調べ、いちばん手前の点を「見ている所」にする
+const nearFx = { active: false, point: new THREE.Vector3(), dist: Infinity, at: 0, tick: 0, lv: 0, lodLv: 0 };
+// 毎フレーム(pcNodeFrame): 近づいた・離れた時に 0.4 秒かけて、近くの点を大きくする濃さ(lv)と、
+// 境界を和らげる時に細かい段階の点を延ばす濃さ(lodLv)を出し入れする。真上・正対の間は使わない
 function nearFxFrame(dt) {
-  const on = ptFx.near && nearFx.active && !topdownState.active && nearFxSz > 1;
-  if (on) {
-    if (nearFx.lv <= 0) nearFx.c.copy(nearFx.point); // 出始めは今見ている所から
-    else nearFx.c.lerp(nearFx.point, 1 - Math.exp(-dt / 1000 / NEAR_FX_FOLLOW));
-  }
+  const act = ptFx.near && nearFx.active && !topdownState.active;
+  const on = act && nearFxSz > 1;
   const st = dt / PC_FADE_MS;
   nearFx.lv = on ? Math.min(1, nearFx.lv + st) : Math.max(0, nearFx.lv - st);
-  if (gate.active) nearFx.lv = on ? 1 : 0;
-  const u = cubeUniforms;
-  u.uFocus.value.set(nearFx.c.x, nearFx.c.y, nearFx.c.z, Math.max(1e-6, nearFxR() * (worldScale || 1)));
+  nearFx.lodLv = act ? Math.min(1, nearFx.lodLv + st) : Math.max(0, nearFx.lodLv - st);
+  if (gate.active) { nearFx.lv = on ? 1 : 0; nearFx.lodLv = act ? 1 : 0; }
+  const u = cubeUniforms, ws = worldScale || 1;
+  u.uFocus.value.set(0, 0, 0, Math.max(1e-6, nearFxR() * ws));
   const k = topdownState.active ? 0 : (nearFxSz - 1) * nearFx.lv;
   if (u.uFocusK.value !== k) u.uFocusK.value = k;
+  u.uFocusLv.value = nearFx.lv;
+  u.uNearLod.value.set(Math.max(1e-6, nearFxR() * ws), nearLodAng * Math.PI / 180, ptFx.bell ? (NEAR_FX_BOOST - 1) * nearFx.lodLv : 0, 0);
 }
-const NEAR_FX_CONE = Math.tan(2.5 * Math.PI / 180);
 const _fxObjs = [], _fxC = new THREE.Vector3(), _fxDir = new THREE.Vector3(), _fxP = new THREE.Vector3(), _fxV = new THREE.Vector3(),
-  _fxS = new THREE.Sphere(), _fxBest = new THREE.Vector3(), _fxInv = new THREE.Matrix4();
+  _fxS = new THREE.Sphere(), _fxBest = new THREE.Vector3();
 function nearFxSet(on) {
   nearFx.active = on;
   setTextIf(document.getElementById('fx-near-now'), on ? 'いま細かく読んでいます' : '');
@@ -11269,7 +11516,7 @@ function nearFxTick() {
   camera.updateMatrixWorld();
   const camPos = _fxC.setFromMatrixPosition(camera.matrixWorld);
   _fxDir.set(0, 0, -1).transformDirection(camera.matrixWorld);
-  const ws = worldScale || 1, maxD = nearFxOff() * ws, minTol = 0.03 * ws;
+  const ws = worldScale || 1, maxD = nearFxOff() * ws, minTol = 0.03 * ws, cone = Math.tan(nearConeDeg * Math.PI / 180); // 探す範囲(半角)
   let best = Infinity;
   _fxObjs.length = 0;
   for (const o of collectVisiblePointObjects(_fxObjs)) {
@@ -11280,14 +11527,14 @@ function nearFxTick() {
     const t0 = _fxV.dot(_fxDir);
     if (t0 + _fxS.radius < 0 || _fxV.length() - _fxS.radius > maxD) continue;
     const perp = Math.sqrt(Math.max(0, _fxV.lengthSq() - t0 * t0));
-    if (perp - _fxS.radius > maxD * NEAR_FX_CONE + minTol) continue;
+    if (perp - _fxS.radius > maxD * cone + minTol) continue;
     const n = pos.count, step = Math.max(1, Math.floor(n / 3000)), m = o.matrixWorld;
     for (let i = 0; i < n; i += step) {
       _fxP.fromBufferAttribute(pos, i).applyMatrix4(m);
       _fxV.subVectors(_fxP, camPos);
       const t = _fxV.dot(_fxDir);
       if (t <= 0 || t >= best || t > maxD) continue;
-      const tol = Math.max(minTol, t * NEAR_FX_CONE);
+      const tol = Math.max(minTol, t * cone);
       if (_fxV.lengthSq() - t * t < tol * tol) { best = t; _fxBest.copy(_fxP); }
     }
   }
@@ -11296,14 +11543,40 @@ function nearFxTick() {
   if (on) nearFx.point.copy(_fxBest);
   if (on !== nearFx.active) nearFxSet(on);
 }
-// 見ている所を、そのタイル群の座標で(1フレームに1回だけ計算する)
-function nearFxLocal(t) {
-  if (!nearFx.active) return null;
-  if (t.__fxTick !== nearFx.tick) {
-    t.__fxTick = nearFx.tick;
-    t.__fxL = (t.__fxL || new THREE.Vector3()).copy(nearFx.point).applyMatrix4(_fxInv.copy(t.group.matrixWorld).invert());
+// 目の位置と視線の向きを、そのタイル群の座標で(1フレームに1回だけ計算する)
+const _nfM = new THREE.Matrix4();
+function nearFxEyeLocal(t) {
+  if (t.__nfEyeF !== _pcFrame) {
+    t.__nfEyeF = _pcFrame;
+    _nfM.copy(t.group.matrixWorld).invert();
+    t.__nfEye = (t.__nfEye || new THREE.Vector3()).setFromMatrixPosition(camera.matrixWorld).applyMatrix4(_nfM);
+    t.__nfDir = (t.__nfDir || new THREE.Vector3()).set(0, 0, -1).transformDirection(camera.matrixWorld).transformDirection(_nfM);
   }
-  return t.__fxL;
+  return t;
+}
+// 近づいている間の、そのタイルの効き(0〜1。細かく読む倍率は 1 + 3 × 効き)。_nfIn = 上限を超えても減らさない範囲の中か。
+// 効き = 自分(目)からの距離の釣り鐘 × 視線からの角度の釣り鐘(範囲の中 = 効きがある所。視野の外のタイルはもともと細かく読まない)
+let _nfIn = false;
+function nearFxTileW(t, tile) {
+  _nfIn = false;
+  const bv = tile.engineData.boundingVolume, R = nearFxR();
+  nearFxEyeLocal(t);
+  const d = bv.distanceToPoint(t.__nfEye);
+  if (d >= R) return 0;
+  const w = nearFxPlayerW(d, R, nearFxTileAng(tile, bv, t.__nfEye, t.__nfDir));
+  _nfIn = w > 0;
+  return w;
+}
+// タイルのバウンディングボリューム(箱・球)の、視線からの角度
+function nearFxTileAng(tile, bv, eye, dir) {
+  if (!tile.__nfC) {
+    const o = bv.obb || bv.regionObb, sp = new THREE.Sphere();
+    tile.__nfC = new THREE.Vector3();
+    if (o) o.box.getCenter(tile.__nfC).applyMatrix4(o.transform); else { bv.getSphere(sp); tile.__nfC.copy(sp.center); }
+    tile.__nfClamp = o ? (q, out) => o.clampPoint(q, out)
+      : (q, out) => { out.subVectors(q, sp.center); const l = out.length(); return l <= sp.radius ? out.copy(q) : out.multiplyScalar(sp.radius / l).add(sp.center); };
+  }
+  return nearFxVolAng(tile.__nfClamp, tile.__nfC, eye, dir);
 }
 function updateNearDistance() {
   const now = performance.now();
@@ -11359,12 +11632,31 @@ function tickNearDistance(dt) {
   const k = r < navState.near ? 1 - Math.exp(-10 * dt) : 1 - Math.exp(-1.5 * dt);
   navState.near += (r - navState.near) * k;
 }
-// 移動の速さ(m/秒): 周囲までの距離に比例。「遅く/ふつう/速く」ボタンの倍率を掛ける
+// 移動の速さ(m/秒): モデルの大きさ(境界の箱の対角線)に比例。ふつうで対角線を 20 秒で横切る(大きいモデルは速く、小さいモデルはゆっくり)。
+// 「遅く/ふつう/速く」ボタンの倍率を掛ける。対角線は 0.5 秒おきに測り直す(読み込みで箱が広がるので)。
+// モデルの箱がまだ無い時だけ、これまでの「周りまでの距離 × 0.6」を使う
+const NAV_CROSS_SEC = 20;
 const NAV_SPEED_PER_DIST = 0.6;
+const _navDiag = { at: -1e9, v: 0, box: new THREE.Box3() };
+function navModelDiag() {
+  const now = performance.now();
+  if (now - _navDiag.at >= 500) {
+    _navDiag.at = now;
+    const b = modelWorldBox(_navDiag.box);
+    const d = b.isEmpty() ? 0 : b.max.distanceTo(b.min);
+    _navDiag.v = Number.isFinite(d) && d > 0 ? d : 0;
+  }
+  return _navDiag.v;
+}
+function navBaseSpeed() {
+  const d = navModelDiag();
+  if (d > 0) return Math.max(0.02, Math.min(50000, d / NAV_CROSS_SEC));
+  return Math.max(0.4, Math.min(5000, navState.near * NAV_SPEED_PER_DIST));
+}
 function navMoveSpeed() {
   // 遅く/ふつう/速く は「歩く」(と VR)の時だけ。回す・真上の PC キーは常に ふつう
   const k = (navState.mode === 'walk' || renderer.xr.isPresenting) ? boostLevel : 1;
-  return Math.max(0.4, Math.min(5000, navState.near * NAV_SPEED_PER_DIST)) * k;
+  return navBaseSpeed() * k;
 }
 
 // ── その地点へ移動(アニメーション) ──
@@ -11795,6 +12087,7 @@ function syncNavUi() {
     setDisabledIf(spd, !can);
     spd.title = can ? '移動の速さ(押すごとに 遅く→ふつう→速く)' : '移動の速さ(「歩く」の時に押せます)';
   }
+  syncRailVert();
   const hint = document.getElementById('stick-hint');
   if (hint) hint.hidden = navState.mode !== 'walk' || topdownState.active;
   const bar = document.getElementById('topdown-bar');
@@ -11910,11 +12203,38 @@ function setSpeedStep(key) {
   if (cyc) { cyc.textContent = SPEED_LABEL[speedStepKey]; cyc.setAttribute('aria-pressed', speedStepKey !== 'normal' ? 'true' : 'false'); }
 }
 document.querySelectorAll('[data-speed]').forEach(b => b.addEventListener('click', () => setSpeedStep(b.dataset.speed)));
+// 右の列の ▲ ▼: いつも出し、「歩く」の時だけ押せる(真上・正対の間は押せない。速さのボタンと同じ)。押せなくする時は押している状態も戻す
+function syncRailVert() {
+  const can = !topdownState.active && navState.mode === 'walk';
+  for (const b of document.querySelectorAll('#tool-rail .tr-vert')) {
+    if (b.disabled === !can) continue;
+    b.disabled = !can;
+    if (!can) { railVert[b.dataset.vert] = false; b.classList.remove('active'); }
+  }
+}
+// 押している間だけ上昇・下降(指やマウスが外へ出ても、離すまで続ける)
+for (const b of document.querySelectorAll('#tool-rail .tr-vert')) {
+  const k = b.dataset.vert;
+  const set = (on) => { railVert[k] = on; b.classList.toggle('active', on); };
+  b.addEventListener('pointerdown', (e) => {
+    if (b.disabled || (e.button !== undefined && e.button !== 0)) return;
+    e.preventDefault();
+    try { b.setPointerCapture(e.pointerId); } catch {}
+    set(true);
+  });
+  for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(ev, () => set(false));
+  b.addEventListener('contextmenu', (e) => e.preventDefault());
+  // キーボード: Enter・Space を押している間
+  b.addEventListener('keydown', (e) => { if (!b.disabled && (e.code === 'Enter' || e.code === 'Space')) { e.preventDefault(); e.stopPropagation(); set(true); } });
+  b.addEventListener('keyup', (e) => { if (e.code === 'Enter' || e.code === 'Space') { e.preventDefault(); e.stopPropagation(); set(false); } });
+  b.addEventListener('blur', () => set(false));
+}
+window.addEventListener('blur', () => { railVert.up = railVert.down = false; document.querySelectorAll('#tool-rail .tr-vert.active').forEach(b => b.classList.remove('active')); });
 // 速さは右端の列の1つのボタンで切り替える(遅く→ふつう→速く。PC・スマホ共通)
 document.getElementById('speed-cycle')?.addEventListener('click', () => {
   const order = ['slow', 'normal', 'fast'];
   setSpeedStep(order[(order.indexOf(speedStepKey) + 1) % 3]);
-  showToast(`移動の速さ: ${SPEED_LABEL[speedStepKey]}(周りまでの距離に合わせた速さの ${SPEED_STEPS[speedStepKey]}倍)`);
+  showToast(`移動の速さ: ${SPEED_LABEL[speedStepKey]}(モデルの大きさに合わせた速さの ${SPEED_STEPS[speedStepKey]}倍)`);
 });
 setSpeedStep(SPEED_STEPS[savedSettings.speedStep] ? savedSettings.speedStep : 'normal');
 // 速さの表示(0.3秒おき)
@@ -11927,7 +12247,7 @@ function renderSpeedReadout() {
   if (!_speedEls) _speedEls = [document.getElementById('speed-readout'), ...document.querySelectorAll('.speed-readout')].filter(Boolean);
   if (!_speedEls.length) return;
   const v = topdownState.active ? topdownState.rangeM * 0.5 : navMoveSpeed();
-  const txt = v >= 100 ? `${Math.round(v)} m/秒` : `${v.toFixed(v >= 10 ? 0 : 1)} m/秒`;
+  const txt = v >= 100 ? `${Math.round(v)} m/秒` : `${v.toFixed(v >= 10 ? 0 : (v >= 1 ? 1 : 2))} m/秒`;
   for (const el of _speedEls) if (el.textContent !== txt) el.textContent = txt;
 }
 
@@ -11961,7 +12281,8 @@ function showToast(text, ms = 2200) {
     <dt>断面</dt><dd>モデルを面で切って中を見る(下の説明)</dd>
     <dt>自動</dt><dd>決まった経路で視点を自動で動かす(下の説明)</dd>
     <dt>?</dt><dd>この操作ガイド${isTouchDevice ? '' : '(? キー・F1 でも開閉。Esc で閉じる)'}</dd>
-    <dt>遅く / ふつう / 速く</dt><dd>「歩く」の時だけ、列の一番下に出る。移動の速さを押すごとに切り替える</dd></dl>`;
+    <dt>遅く / ふつう / 速く</dt><dd>「歩く」の時だけ押せる。移動の速さを押すごとに切り替える</dd>
+    <dt>▲ ▼</dt><dd>速さのボタンの下。「歩く」の時だけ押せる。押している間、上昇・下降</dd></dl>`;
   const cutHtml = (tap) => `
     <h3>断面</h3>
     <dl><dt>断面ボタン</dt><dd>断面のパネルを開く(最初は切った状態)。パネルを閉じても断面は残る</dd>
@@ -11991,7 +12312,7 @@ function showToast(text, ms = 2200) {
     <dt>W A S D / ↑ ↓ / ← →</dt><dd>前後左右に移動 / 上昇・下降 / 向きを変える</dd></dl>
     <h3>歩く(一人称)</h3>
     <dl><dt>W A S D</dt><dd>前後左右に移動</dd>
-    <dt>↑ ↓</dt><dd>上昇・下降</dd>
+    <dt>↑ ↓ / ▲ ▼(右の列)</dt><dd>上昇・下降(▲ ▼ は押している間)</dd>
     <dt>左ドラッグ / ← →</dt><dd>見回す</dd>
     <dt>ホイール</dt><dd>カーソルの所へ前進・後退</dd>
     <dt>右ドラッグ</dt><dd>平行移動(つかんで動かす)</dd>
@@ -12024,6 +12345,7 @@ function showToast(text, ms = 2200) {
     <dt>右側をなぞる</dt><dd>見回す</dd>
     <dt>ピンチ</dt><dd>指の間の所へ前進・後退</dd>
     <dt>2本指でなぞる</dt><dd>平行移動(上下にも)</dd>
+    <dt>▲ ▼(右の列)</dt><dd>押している間、上昇・下降</dd>
     <dt>2本指をひねる</dt><dd>向きを変える</dd>
     <dt>ダブルタップ</dt><dd>その地点へ移動</dd></dl>
     <h3>真上(真俯瞰図)</h3>
@@ -12042,15 +12364,15 @@ function showToast(text, ms = 2200) {
     <dt>ダブルタップ</dt><dd>距離・面積を確定(「完了」でも)</dd></dl>` + cutHtml('タップ') + autoHtml(true);
   const commonHtml = () => `
     <h3>移動の速さ</h3>
-    <dl><dt>自動</dt><dd>周りの点群までの距離に合わせて変わる(近くはゆっくり、ひらけた所や上空は速く)</dd>
-    <dt>遅く / ふつう / 速く</dt><dd>「歩く」の時だけ。その全体を 0.3倍 / 1倍 / 3倍 にする(列の一番下の速さボタン、設定の「移動・視点」)</dd>` +
+    <dl><dt>自動</dt><dd>モデルの大きさに合わせる(ふつうで、モデル全体を囲む箱の対角線を 20 秒で横切る速さ。大きいモデルは速く、小さいモデルはゆっくり)</dd>
+    <dt>遅く / ふつう / 速く</dt><dd>「歩く」の時だけ。その全体を 0.3倍 / 1倍 / 3倍 にする(右の列の速さボタン)</dd>` +
     (isTouchDevice ? '' : '<dt>Shift</dt><dd>押している間ゆっくり</dd>') + `</dl>
     <h3>表示とデータ</h3>
     <dl><dt>表示レベル</dt><dd>1(軽い)〜10(きれい)。「自動」は動きの滑らかさを見て調整します(設定 ⚙ の「表示」)</dd>
     <dt>レベルNで保存 / 完全保存</dt><dd>データの一覧で、そのレベルで見る分 / すべてのタイルを端末に保存(完全保存はオフラインでも全部見られる)。保存中もデータを開けます</dd>
     <dt>色分け</dt><dd>設定の「表示」で、元の色 / 高さ / 白色(切り替えると点の形も、元の色は立方体・高さと白色は丸に)</dd>
     <dt>外形の枠・目盛り</dt><dd>設定の「表示するもの」で、モデルの外形の枠と寸法、高さの目盛りと格子</dd>
-    <dt>設定の上のボタン</dt><dd>▶ すべて開く(項目と「個別に調整」をまとめて)・ⓘ(説明)をすべて開く</dd>
+    <dt>設定の上のボタン</dt><dd>▼ すべて開く / ▶ すべてたたむ(項目と「個別に調整」をまとめて)・ⓘ(説明)をすべて開く</dd>
     <dt>パネルの ⓘ</dt><dd>計測・断面・自動のパネルと真俯瞰図のバーの見出しの ⓘ で、その説明を開く・閉じる(自動は項目ごとにも)</dd></dl>`;
   const workHtml = () => (!devModes.place && !devModes.annotate) ? '' : `
     <h3>作業用(作業モード中)</h3>
@@ -12060,7 +12382,7 @@ function showToast(text, ms = 2200) {
     <dt>I J K L</dt><dd>アノテーション配置: 押している間、立方体の周りを回る</dd>`) + `</dl>`;
   const vrHtml = () => !document.body.classList.contains('vr-ok') ? '' : `
     <h3>VR</h3>
-    <dl><dt>左スティック</dt><dd>向いている方向に移動(速さは周りまでの距離に合わせて自動)</dd>
+    <dl><dt>左スティック</dt><dd>向いている方向に移動(速さはモデルの大きさに合わせて自動)</dd>
     <dt>右スティック ← →</dt><dd>向きを変える</dd>
     <dt>A / B</dt><dd>下降 / 上昇</dd>
     <dt>X / Y</dt><dd>点を小さく / 大きく</dd>
@@ -12583,7 +12905,9 @@ function renderChooser() {
   chooserLevelUi();
   const box = document.getElementById('ch-datasets');
   const last = savedSettings.lastDataset;
-  if (!DATASETS.length) { box.innerHTML = '<div class="ch-empty">データセットが定義されていません(datasets.csv を確認してください)</div>'; }
+  if (!DATASETS.length) box.innerHTML = REMOVED_DATASETS.length ? '<div class="ch-empty">一覧のデータはありません(下の「外したデータ」から戻せます)</div>'
+    : '<div class="ch-empty">データセットが定義されていません(datasets.csv を確認してください)</div>';
+  else box.querySelector(':scope > .ch-empty')?.remove();
   // カードは作り直さず中身だけ更新(ボタンの「もう一度押すと削除」状態を保つ)
   const have = new Set();
   for (const ds of DATASETS) {
@@ -12710,6 +13034,8 @@ function renderChooserLocal() {
   if (!chooser.open) return;
   const box = document.getElementById('ch-local');
   box.innerHTML = '';
+  const da = document.getElementById('ch-local-del-all');
+  if (da && da.dataset.armed !== '1') da.disabled = !localItems.size;
   if (!localItems.size) { box.innerHTML = '<div class="ch-empty">まだありません。下のボタンかドラッグ&ドロップで取り込めます</div>'; return; }
   for (const item of localItems.values()) {
     const card = document.createElement('div');
@@ -12785,6 +13111,32 @@ onLevelUiChange(() => { if (chooser.open) renderChooser(); });
   box.addEventListener('keydown', (e) => {
     if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('ch-card')) { e.preventDefault(); chooseDataset(e.target.dataset.id); }
   });
+  // すべて一覧から外す・すべて一覧に戻す・端末の3Dデータをすべて削除
+  document.getElementById('ch-remove-all')?.addEventListener('click', (e) => {
+    const b = e.currentTarget;
+    armDelete(b, () => {
+      const keep = !!(currentDataset && DATASETS.some(d => d.id === currentDataset));
+      const n = placeRemoveAllDatasets();
+      b.disabled = false; b.dataset.armed = '';
+      renderChooser();
+      showToast(n ? `${n}件を一覧から外しました(保存したタイルは残ります。「外したデータ」から戻せます)${keep ? '。今開いているデータは残しました' : ''}` : '外せるデータがありません');
+    }, { confirm: 'もう一度押すと すべて外す', busy: '外しています…' });
+  });
+  document.getElementById('ch-restore-all')?.addEventListener('click', () => {
+    const n = placeRestoreAllDatasets();
+    renderChooser();
+    showToast(n ? `${n}件を一覧に戻しました` : '戻すデータがありません');
+  });
+  document.getElementById('ch-local-del-all')?.addEventListener('click', (e) => {
+    const b = e.currentTarget;
+    armDelete(b, async () => {
+      const ids = [...localItems.keys()];
+      for (const id of ids) { try { await localDeleteItem(id); } catch {} }
+      b.dataset.armed = '';
+      renderChooserLocal();
+      showToast(ids.length ? `端末の3Dデータを ${ids.length}件 削除しました` : '削除するデータがありません');
+    }, { confirm: 'もう一度押すと すべて削除' });
+  });
   const lbox = document.getElementById('ch-local');
   lbox.addEventListener('click', (e) => {
     const card = e.target.closest('.ch-card');
@@ -12825,7 +13177,7 @@ onLevelUiChange(() => { if (chooser.open) renderChooser(); });
 
 // ═══════════════ 保存(この端末へのダウンロード) ═══════════════
 // 一覧の各データ: 「レベルNで保存」(今の表示レベルで見るのに必要な分)・「完全保存」(全タイル。オフラインでも全部見られる)。
-// 一覧の上: 「全データをレベルNで保存」「全データを完全保存」「すべて削除」。どれも確認してから始める。
+// 一覧の上: 「全データをレベルNで保存」「全データを完全保存」「保存をすべて削除」「すべて一覧から外す」。どれも確認してから始める。
 // ・保存中にデータを開いた時は、開いたデータの読み込み(読込画面・先読み)を優先して止め、終わったら裏で続ける
 //   (見ている間は同時ダウンロード数を 2 に抑える)。一覧を開いている間は通常の速さ。
 // ・途中で止めても保存した分は残り、もう一度押すと続きから保存する。
@@ -13182,6 +13534,8 @@ function renderChooserFullAll() {
   };
   const stored = DATASETS.some(ds => (dsInfo.get(ds.id) || {}).storedCount > 0);
   if (bd) bd.disabled = !stored && !fullDlActive();
+  const br = document.getElementById('ch-remove-all');
+  if (br && br.dataset.armed !== '1') br.disabled = !DATASETS.some(d => d.id !== currentDataset);
   if (fullDlActive()) {
     if (bl.dataset.armed !== '1') bl.textContent = '保存を中止';
     bl.disabled = false;
@@ -13235,7 +13589,7 @@ function pcPanelLayout() { return !isTouchDevice || isTabletLayout(); }
 function layoutRail() {
   const rail = document.getElementById('tool-rail');
   if (!rail) return;
-  const btns = [...rail.children].filter(b => getComputedStyle(b).display !== 'none');
+  const btns = [...rail.children].filter(b => b.classList.contains('tr-vert') || getComputedStyle(b).display !== 'none');
   const n = btns.length;
   if (!n) return;
   const h = btns[0].offsetHeight || 36;
@@ -13430,10 +13784,11 @@ function noteTopdownBarTop() {
 }
 
 // ── 設定を初期値に戻す(設定パネルの一番下。2回押しで実行) ──
-// 戻す: 表示レベル(端末の標準・自動)と個別の調整、点のサイズ(大きさ・立方体)、点の出し方(すべてオン・細かく読む距離 1.5 m・見ている所の点の大きさ 2倍)、
+// 戻す: 表示レベル(端末の標準・自動)と個別の調整、点のサイズ(大きさ・立方体)、点の出し方(すべてオン・細かく読む距離 1.5 m・探す範囲 2.5°・近くの点の大きさ 2倍・
+//       細かく読む角度 45°)、
 //       表示するもの(点群・説明パネルを表示、地図は非表示と地図の細かい設定)、視点(歩く)、移動の速さ(ふつう)、表示倍率(1.0)、描画解像度の上限
 // 残す: 保存したデータ・重ねて表示・端末の3Dデータ・パネルの開閉
-function resetSettingsToDefaults() {
+function resetSettingsToDefaults(o = {}) {
   setNavMode('orbit');
   saveSetting('navModeUser', undefined);
   setLevel(4, { keepAuto: true });
@@ -13441,7 +13796,9 @@ function resetSettingsToDefaults() {
   applyPointUI(1, false);
   for (const k of PT_FX_KEYS) setPtFx(k, true); // 点の出し方はすべてオン
   setNearFxM(NEAR_FX_DEF); // 細かく読む距離は 1.5 m
-  setNearFxSize(NEAR_SZ_DEF); // 見ている所の点の大きさは 2倍
+  setNearFxSize(NEAR_SZ_DEF); // 近くの点の大きさ(最大)は 2倍
+  setNearCone(NEAR_CONE_DEF); // 見ている所を探す範囲は 2.5°
+  setNearLodAng(NEAR_LANG_DEF); // 細かく読む角度は 45°
   const fire = (el, v) => { if (!el || el.value === v) return; el.value = v; el.dispatchEvent(new Event('input')); el.dispatchEvent(new Event('change')); };
   document.querySelector('[data-look-color="orig"]')?.click(); // 色分けは元の色
   document.querySelector('[data-point-shape="cube"]')?.click(); // 点の形は立方体
@@ -13459,8 +13816,84 @@ function resetSettingsToDefaults() {
   setSpeedStep('normal');
   const sc = document.getElementById('scale-slider');
   if (sc && Math.abs(parseFloat(sc.value) - 1) > 1e-6) { sc.value = '1.0'; sc.dispatchEvent(new Event('input')); }
-  showToast('設定を初期値に戻しました');
+  if (!o.quiet) showToast('設定を初期値に戻しました');
 }
+// ═══════════════ すべて初期値に戻す(設定・計測・断面・自動) ═══════════════
+// 計測: 計測中の点をやめ、種類を初期(パネルを開いていれば 距離)に。結果は「消す」を選んだ時だけ消す
+function resetMeasureToDefaults(clearResults) {
+  const open = !document.getElementById('measure-panel')?.hidden;
+  if (measureState.cur && !measureState.cur.done) { measureRemove(measureState.cur); measureState.cur = null; }
+  if (clearResults) measureClearAll();
+  measureSetTool(open ? 'distance' : null);
+}
+// 断面: 切っていない状態に戻し、向き(水平)・見せ方(片側を消す)・厚さ・往復の速さ・外枠・切り口・視線に追従の設定を初期値に
+function resetSliceToDefaults() {
+  sliceSetOn(false);
+  Object.assign(sliceState, { dir: 'h', mode: 'cut', flip: false, thick: 0.5, travelTilt: false, travelAhead: 10, auto: false, autoDir: 1, autoSpeed: 'normal', edge: false, frame: true });
+  sliceSavePrefs();
+  sliceApply();
+  sliceApplyMeshClipping(true);
+  sliceSyncUi();
+  updateSlicePanel();
+}
+// 自動: 止めた状態に戻し(記録中ならやめる。記録はしない)、経路・視線・速さ・再生の仕方・表示とVR・位置のずらしを初期値に。
+// 中見出しの開閉はそのまま。記録は「消す」を選んだ時だけ消す
+function resetAutoToDefaults(clearRecs) {
+  if (autoRec.on) { autoRec.on = false; autoRec.samples = []; }
+  autoStop();
+  const keepSec = autoState.secOpen;
+  Object.assign(autoState, autoPrefsFrom({}), { secOpen: keepSec, lookPreGaze: null, lookYaw: null, lookPitch: 0, place: null, anchor: null, origin: null });
+  Object.assign(autoState.off, { x: 0, y: 0, z: 0, r: 0 });
+  if (clearRecs) autoRecSetList([]);
+  autoSave();
+  _autoRecListSig = '';
+  autoSyncUi();
+}
+// 今のデータの ★・計測の結果・自動の記録の件数(確認の小窓に出す)
+function resetAllCounts() {
+  return { bm: bmList().length, meas: measureState.items.filter(it => it.done).length, rec: autoRecList().length };
+}
+// del: { bm, meas, rec } それぞれ消すか
+function resetAllToDefaults(del = {}) {
+  resetSettingsToDefaults({ quiet: true });
+  resetMeasureToDefaults(!!del.meas);
+  resetSliceToDefaults();
+  resetAutoToDefaults(!!del.rec);
+  if (del.bm) { bmSetList([]); bmRender(); }
+  const gone = [del.bm && '★', del.meas && '計測の結果', del.rec && '自動の記録'].filter(Boolean);
+  showToast(`設定・計測・断面・自動を初期値に戻しました${gone.length ? `(${gone.join('・')}を消しました)` : ''}`);
+}
+(function setupResetAll() {
+  const dlg = document.getElementById('reset-all-dialog'), rows = document.getElementById('ra-rows');
+  if (!dlg || !rows) return;
+  const LABEL = { bm: '★ ブックマーク', meas: '計測の結果', rec: '自動の記録' };
+  const close = () => { dlg.hidden = true; document.getElementById('reset-all-btn')?.focus(); };
+  const open = () => {
+    const c = resetAllCounts();
+    rows.innerHTML = Object.keys(LABEL).filter(k => c[k] > 0).map(k =>
+      `<div class="fd-row ra-row" data-ra-row="${k}"><span class="fd-name">${LABEL[k]} ${c[k]}件</span>` +
+      `<span class="ra-seg" role="group" aria-label="${LABEL[k]}"><button type="button" data-ra="${k}" data-v="keep" aria-pressed="true">残す</button>` +
+      `<button type="button" data-ra="${k}" data-v="del" aria-pressed="false">消す</button></span></div>`).join('');
+    dlg.hidden = false;
+    document.getElementById('ra-ok')?.focus();
+  };
+  document.getElementById('reset-all-btn')?.addEventListener('click', open);
+  rows.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-ra]');
+    if (!b) return;
+    rows.querySelectorAll(`[data-ra="${b.dataset.ra}"]`).forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+  });
+  document.getElementById('ra-cancel')?.addEventListener('click', close);
+  document.getElementById('ra-ok')?.addEventListener('click', () => {
+    const del = {};
+    rows.querySelectorAll('[data-v="del"][aria-pressed="true"]').forEach(b => { del[b.dataset.ra] = true; });
+    dlg.hidden = true;
+    resetAllToDefaults(del);
+  });
+  dlg.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } });
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
+  testHooks.resetAll = { open, counts: resetAllCounts, run: resetAllToDefaults, autoDefaults: () => autoPrefsFrom({}) };
+})();
 document.getElementById('settings-reset-btn')?.addEventListener('click', (e) => {
   const b = e.currentTarget;
   if (b.dataset.armed !== '1') {
@@ -13983,7 +14416,7 @@ function placeRecord(ds) {
   placeEmit();
 }
 // 一覧から外す(追加したデータは追加の取り消し)。datasets.csv・annotations.csv の書き出しからも除く
-function placeRemoveDataset(id) {
+function placeRemoveDataset(id, o = {}) {
   const ds = DATASETS.find(d => d.id === id);
   if (!ds) return false;
   const st = placeLoadStore();
@@ -13996,12 +14429,11 @@ function placeRemoveDataset(id) {
   }
   placeSaveStore(st);
   exportMetaTouch();
-  buildDatasetButtons(); updateDatasetButtons();
-  placeEmit();
+  if (!o.quiet) { buildDatasetButtons(); updateDatasetButtons(); placeEmit(); }
   return true;
 }
 // 外したデータを一覧に戻す(datasets.csv の並びの位置へ)
-function placeRestoreDataset(id) {
+function placeRestoreDataset(id, o = {}) {
   const i = REMOVED_DATASETS.findIndex(d => d.id === id);
   if (i < 0) return;
   const ds = REMOVED_DATASETS.splice(i, 1)[0];
@@ -14011,8 +14443,25 @@ function placeRestoreDataset(id) {
   if (at < 0) at = DATASETS.length;
   DATASETS.splice(at, 0, ds);
   exportMetaTouch();
-  buildDatasetButtons(); updateDatasetButtons();
-  placeEmit();
+  if (!o.quiet) { buildDatasetButtons(); updateDatasetButtons(); placeEmit(); }
+}
+// 一覧のデータをすべて外す(今開いているデータは外さない)。外した件数を返す
+function placeRemoveAllDatasets() {
+  const ids = DATASETS.map(d => d.id).filter(id => id !== currentDataset);
+  for (const id of ids) {
+    fullDlCancel(id);
+    if (overlayHas(id)) overlayRemove(id);
+    placeRemoveDataset(id, { quiet: true });
+  }
+  if (ids.length) { buildDatasetButtons(); updateDatasetButtons(); placeEmit(); }
+  return ids.length;
+}
+// 外したデータをすべて一覧に戻す。戻した件数を返す
+function placeRestoreAllDatasets() {
+  const ids = REMOVED_DATASETS.map(d => d.id);
+  for (const id of ids) placeRestoreDataset(id, { quiet: true });
+  if (ids.length) { buildDatasetButtons(); updateDatasetButtons(); placeEmit(); }
+  return ids.length;
 }
 function placeEmit() {
   if (typeof chooser !== 'undefined' && chooser.open) { chooserRefreshAll(); renderChooser(); } // 追加・戻したデータの件数も確かめる
@@ -14654,14 +15103,33 @@ function setPtFx(key, on, save = true) {
   const b = document.querySelector(`[data-fx="${key}"]`);
   if (b) { b.setAttribute('aria-pressed', ptFx[key] ? 'true' : 'false'); b.textContent = ptFx[key] ? 'オン' : 'オフ'; }
   if (key === 'near') { if (!on && nearFx.active) nearFxSet(false); syncNearFxUi(); }
+  syncBellUi();
   if (key === 'fade' && !on) pcFadeFlush();
   if (save) saveSetting('ptFx2', { ...ptFx });
+}
+// 近づいた所の密度も釣り鐘に: 手前を細かく読む・タイルの境界を和らげるが、どちらもオンの時だけ押せる
+function syncBellUi() {
+  const can = ptFx.near && ptFx.seam;
+  const b = document.querySelector('[data-fx="bell"]');
+  if (b && b.disabled !== !can) b.disabled = !can;
+  document.getElementById('fx-bell-row')?.classList.toggle('off', !can);
 }
 function setNearFxM(v, save = true) {
   nearFxM = nearFxClamp(v);
   nearFx.at = 0; // すぐ調べ直す
   syncNearFxUi();
   if (save) saveSetting('nearFxDist', nearFxM);
+}
+function setNearCone(v, save = true) {
+  nearConeDeg = stepClamp(v, NEAR_CONE_MIN, NEAR_CONE_MAX, NEAR_CONE_STEP, NEAR_CONE_DEF);
+  nearFx.at = 0; // すぐ調べ直す
+  syncNearFxUi();
+  if (save) saveSetting('nearFxCone', nearConeDeg);
+}
+function setNearLodAng(v, save = true) {
+  nearLodAng = stepClamp(v, NEAR_LANG_MIN, NEAR_LANG_MAX, NEAR_LANG_STEP, NEAR_LANG_DEF);
+  syncNearFxUi();
+  if (save) saveSetting('nearFxLodAng2', nearLodAng);
 }
 function setNearFxSize(v, save = true) {
   nearFxSz = nearSzClamp(v);
@@ -14681,12 +15149,26 @@ function syncNearFxUi() {
     ss.disabled = !ptFx.near;
   }
   setTextIf(document.getElementById('fx-near-size-val'), nearFxSz === 1 ? '1.0 倍(同じ)' : `${nearFxSz.toFixed(1)} 倍`);
+  const cs = document.getElementById('fx-near-cone');
+  if (cs) {
+    if (document.activeElement !== cs && Number(cs.value) !== nearConeDeg) cs.value = String(nearConeDeg);
+    cs.disabled = !ptFx.near;
+  }
+  setTextIf(document.getElementById('fx-near-cone-val'), `${nearConeDeg.toFixed(1)}°`);
+  const as = document.getElementById('fx-lod-ang');
+  if (as) {
+    if (document.activeElement !== as && Number(as.value) !== nearLodAng) as.value = String(nearLodAng);
+    as.disabled = !ptFx.near;
+  }
+  setTextIf(document.getElementById('fx-lod-ang-val'), `${nearLodAng}°`);
   const row = document.getElementById('fx-near-dist-row');
   if (row) row.classList.toggle('off', !ptFx.near);
 }
 document.querySelectorAll('[data-fx]').forEach(b => b.addEventListener('click', () => setPtFx(b.dataset.fx, !ptFx[b.dataset.fx])));
 document.getElementById('fx-near-dist')?.addEventListener('input', (e) => setNearFxM(e.target.value));
 document.getElementById('fx-near-size')?.addEventListener('input', (e) => setNearFxSize(e.target.value));
+document.getElementById('fx-near-cone')?.addEventListener('input', (e) => setNearCone(e.target.value));
+document.getElementById('fx-lod-ang')?.addEventListener('input', (e) => setNearLodAng(e.target.value));
 for (const k of PT_FX_KEYS) setPtFx(k, ptFx[k], false);
 setNearFxM(nearFxM, false);
 // 設定の「色分け」
@@ -14862,8 +15344,8 @@ function syncStructUi() {
 })();
 
 // ═══════════════ 目線を水平に戻す ═══════════════
-// 見上げ・見下ろしが3°を超えた時だけ、左上の「初期位置」の隣に「水平」を出す(1°未満で消す)。押すと なめらかに 0° へ。
-// 位置と左右の向きはそのまま。真上・正対・VR では出さない。PC は H キーでも。
+// 左上の「初期位置」の隣にいつも「水平」を出し、見上げ・見下ろしが3°を超えた時だけ押せる(1°未満で押せなくする)。押すと なめらかに 0° へ。
+// 位置と左右の向きはそのまま。真上・正対・VR では押せない。PC は H キーでも。
 let _levelShown = false;
 function levelNow() {
   if (topdownState.active || renderer.xr.isPresenting) return;
@@ -14877,9 +15359,8 @@ function levelTick() {
   if (show !== _levelShown) {
     _levelShown = show;
     const b = document.getElementById('level-btn');
-    if (b) b.hidden = !show;
+    if (b) b.disabled = !show;
     document.body.classList.toggle('tilted', show);
-    layoutBottomUi();
   }
 }
 (function setupLevel() {
@@ -15067,7 +15548,7 @@ function addBookmarkButton() {
   };
   const sync = () => {
     const all = allOpen();
-    const t = all ? '▼ すべてたたむ' : '▶ すべて開く';
+    const t = all ? '▶ すべてたたむ' : '▼ すべて開く';
     if (btn.textContent !== t) btn.textContent = t;
     btn.setAttribute('aria-pressed', all ? 'true' : 'false');
   };
@@ -15118,40 +15599,47 @@ function autoMulIndex(v) { let bi = 8, bd = Infinity; AUTO_MUL.forEach((x, i) =>
 function autoMulSnap(v) { v = Number(v); return Number.isFinite(v) ? AUTO_MUL[autoMulIndex(v)] : 1; }
 // 断面が「視線に追従」の間に選べる視線
 const AUTO_GAZE_LOOKS = new Set(['ahead', 'lead']);
+// 自動の設定値(次回も使うもの)を、保存した値 sv から作る(初期値は空の値 {} から)
+function autoPrefsFrom(sv) {
+  sv = sv || {};
+  return {
+    path: AUTO_PATHS[sv.path] ? sv.path : 'ellipse',
+    look: AUTO_LOOKS[sv.look] ? sv.look : 'center',
+    ease: sv.ease === true,                         // 緩急
+    speedMode: _aOne(sv.speedMode, ['speed', 'time'], 'speed'),
+    speed: autoNum(sv.speed, 1, 9, 5),               // 1(遅く)〜9(速く)
+    timeSec: autoNum(sv.timeSec, 2, 3600, 40),       // 時間で指定: 1周(片道・1巡)の秒数
+    // 経路の大きさ(1 = 外形の四隅を通る楕円。小さいとモデルの中を通る)。1 を超える値は初期値に戻す
+    size: Number(sv.size) > 1 ? 0.5 : autoNum(sv.size, 0.1, 1, 0.5),
+    height: autoNum(sv.height, 0, 3, 1.3),           // 経路の高さ(モデルの下端から。モデルの高さ(低い時は幅)の何倍か)
+    heightRef: _aOne(sv.heightRef, ['base', 'ground'], 'base'), // 高さの基準: モデルの下端 / 地面(真下の点群)
+    agl: autoNum(sv.agl, 0.1, 100000, 10),           // モデルからの高さ(m)(真下の点群から)
+    turns: autoNum(sv.turns, 1, 6, 3),               // 螺旋・寄りながら回る: 片道の巻き数
+    near: autoNum(sv.near, 0.1, 0.9, 0.5),           // 寄りながら回る: 寄る前の距離の何割まで寄るか
+    arc: autoNum(sv.arc, 15, 90, 60),                // 円弧の往復: 片側の角度(度)
+    floorH: autoNum(sv.floorH, 2, 8, 3.5),           // 階ごとに周回: 1段の高さ(m)
+    dir: sv.dir === -1 ? -1 : 1,                     // 1 = 左回り(上から見て反時計回り)
+    play: _aOne(sv.play, ['loop', 'pingpong', 'once'], 'loop'), // 繰り返し / 往復 / 1回
+    reverse: sv.reverse === true,                    // 逆向き
+    returnHome: sv.returnHome === true,              // 終わったら(■ 止めるも)元の視点に戻る
+    curveSlow: sv.curveSlow === true,                // 曲がる所で減速
+    distSlow: sv.distSlow === true,                  // 近い時はゆっくり
+    dwell: autoNum(sv.dwell, 0, 10, 2),              // ★の巡回: ★で止まる秒数
+    leadSec: autoNum(sv.leadSec, 0.5, 5, 2),         // 少し先: 何秒先を見るか
+    sideDir: sv.sideDir === -1 ? -1 : 1,             // 進行方向の横: 1=左 / -1=右
+    fixedMode: _aOne(sv.fixedMode, ['now', 'north'], 'now'),
+    focusSec: autoNum(sv.focusSec, 2, 20, 6),        // 注目点の切り替え(秒)
+    lineMode: _aOne(sv.lineMode, ['stopped', 'always', 'off'], 'stopped'), // 経路の線
+    vrCap: autoNum(sv.vrCap, 1, 10, 3),              // VR 中の速さの上限(m/秒)
+    recSel: typeof sv.recSel === 'string' ? sv.recSel : '',
+    secOpen: Object.assign({ path: true, look: true, speed: true, play: false, view: false }, sv.secOpen || {}),
+    lineDir: _aOne(sv.lineDir, ['par', 'perp'], 'par'), // 直線: 視線に並行 / 視線に直角
+    sx: autoMulSnap(sv.sx), sz: autoMulSnap(sv.sz), sy: autoMulSnap(sv.sy), // 形の倍率: 横・奥行き・高さ
+  };
+}
 const autoState = {
   // 設定(次回も)
-  path: AUTO_PATHS[_autoSaved.path] ? _autoSaved.path : 'ellipse',
-  look: AUTO_LOOKS[_autoSaved.look] ? _autoSaved.look : 'center',
-  ease: _autoSaved.ease === true,                         // 緩急
-  speedMode: _aOne(_autoSaved.speedMode, ['speed', 'time'], 'speed'),
-  speed: autoNum(_autoSaved.speed, 1, 9, 5),               // 1(遅く)〜9(速く)
-  timeSec: autoNum(_autoSaved.timeSec, 2, 3600, 40),       // 時間で指定: 1周(片道・1巡)の秒数
-  // 経路の大きさ(1 = 外形の四隅を通る楕円。小さいとモデルの中を通る)。1 を超える値は初期値に戻す
-  size: Number(_autoSaved.size) > 1 ? 0.5 : autoNum(_autoSaved.size, 0.1, 1, 0.5),
-  height: autoNum(_autoSaved.height, 0, 3, 1.3),           // 経路の高さ(モデルの下端から。モデルの高さ(低い時は幅)の何倍か)
-  heightRef: _aOne(_autoSaved.heightRef, ['base', 'ground'], 'base'), // 高さの基準: モデルの下端 / 地面(真下の点群)
-  agl: autoNum(_autoSaved.agl, 0.1, 100000, 10),           // モデルからの高さ(m)(真下の点群から)
-  turns: autoNum(_autoSaved.turns, 1, 6, 3),               // 螺旋・寄りながら回る: 片道の巻き数
-  near: autoNum(_autoSaved.near, 0.1, 0.9, 0.5),           // 寄りながら回る: 寄る前の距離の何割まで寄るか
-  arc: autoNum(_autoSaved.arc, 15, 90, 60),                // 円弧の往復: 片側の角度(度)
-  floorH: autoNum(_autoSaved.floorH, 2, 8, 3.5),           // 階ごとに周回: 1段の高さ(m)
-  dir: _autoSaved.dir === -1 ? -1 : 1,                     // 1 = 左回り(上から見て反時計回り)
-  play: _aOne(_autoSaved.play, ['loop', 'pingpong', 'once'], 'loop'), // 繰り返し / 往復 / 1回
-  reverse: _autoSaved.reverse === true,                    // 逆向き
-  returnHome: _autoSaved.returnHome === true,              // 終わったら(■ 止めるも)元の視点に戻る
-  curveSlow: _autoSaved.curveSlow === true,                // 曲がる所で減速
-  distSlow: _autoSaved.distSlow === true,                  // 近い時はゆっくり
-  dwell: autoNum(_autoSaved.dwell, 0, 10, 2),              // ★の巡回: ★で止まる秒数
-  leadSec: autoNum(_autoSaved.leadSec, 0.5, 5, 2),         // 少し先: 何秒先を見るか
-  sideDir: _autoSaved.sideDir === -1 ? -1 : 1,             // 進行方向の横: 1=左 / -1=右
-  fixedMode: _aOne(_autoSaved.fixedMode, ['now', 'north'], 'now'),
-  focusSec: autoNum(_autoSaved.focusSec, 2, 20, 6),        // 注目点の切り替え(秒)
-  lineMode: _aOne(_autoSaved.lineMode, ['stopped', 'always', 'off'], 'stopped'), // 経路の線
-  vrCap: autoNum(_autoSaved.vrCap, 1, 10, 3),              // VR 中の速さの上限(m/秒)
-  recSel: typeof _autoSaved.recSel === 'string' ? _autoSaved.recSel : '',
-  secOpen: Object.assign({ path: true, look: true, speed: true, play: false, view: false }, _autoSaved.secOpen || {}),
-  lineDir: _aOne(_autoSaved.lineDir, ['par', 'perp'], 'par'), // 直線: 視線に並行 / 視線に直角
-  sx: autoMulSnap(_autoSaved.sx), sz: autoMulSnap(_autoSaved.sz), sy: autoMulSnap(_autoSaved.sy), // 形の倍率: 横・奥行き・高さ
+  ...autoPrefsFrom(_autoSaved),
   off: { x: 0, y: 0, z: 0, r: 0, ds: '' }, // 位置のずらし(シーンの単位)と回転(ラジアン。上から見て左回りが +)。データを切り替えたら戻す
   lookPreGaze: null, // 断面が「視線に追従」の間: 元の視線
   // 動き
@@ -16547,14 +17035,18 @@ testHooks.auto = { autoState, autoPlay, autoPause, autoStop, autoBuild, autoEval
   autoGroundAt, autoLine: () => autoLine, autoIsPP, worldScale: () => worldScale,
   edit: autoEdit, editActive: autoEditActive, editSet: autoEditSet, rotate: autoRotate, editMove: autoEditMove, editScale: autoEditScale, editRotate: autoEditRotate, editHeight: autoEditHeight };
 testHooks.lod = {
-  nodeVals: () => { const out = []; for (const tr of allTileRenderers()) for (const t of tr.visibleTiles) { const n = t.engineData && t.engineData.scene; if (n && t.__pts) { const o = t.__pts[0]; out.push({ uri: t.content && t.content.uri, depth: t.internal.depth, dist: t.traversal.distanceFromCamera, error: t.traversal.error, ge: t.geometricError, tileDens: o ? o.userData.tileDens : null, hidden: !!n.userData.pcBudgetHidden, visible: n.visible, refine: t.refine, pts: n.userData.pointCount || 0, parentUri: t.parent && t.parent.content && t.parent.content.uri, fx: !!n.userData.nearFx, densC: n.userData.densC || 1, densF: n.userData.densF ?? 1, densFT: n.userData.densFT ?? 1, fadeLv: n.userData.fadeLv ?? null, fxD: nearFx.active ? t.engineData.boundingVolume.distanceToPoint(nearFxLocal(tr)) : null }); } } return out; },
+  nodeVals: () => { const out = []; for (const tr of allTileRenderers()) for (const t of tr.visibleTiles) { const n = t.engineData && t.engineData.scene; if (n && t.__pts) { const o = t.__pts[0]; out.push({ uri: t.content && t.content.uri, depth: t.internal.depth, dist: t.traversal.distanceFromCamera, error: t.traversal.error, ge: t.geometricError, tileDens: o ? o.userData.tileDens : null, hidden: !!n.userData.pcBudgetHidden, visible: n.visible, refine: t.refine, pts: n.userData.pointCount || 0, parentUri: t.parent && t.parent.content && t.parent.content.uri, fx: !!n.userData.nearFx, densC: n.userData.densC || 1, lodA: n.userData.lodA || 0, lodM: n.userData.lodM ?? 1, densF: n.userData.densF ?? 1, densFT: n.userData.densFT ?? 1, fadeLv: n.userData.fadeLv ?? null, fxD: nearFx.active ? t.engineData.boundingVolume.distanceToPoint(nearFxEyeLocal(tr).__nfEye) : null, fxW: nearFx.active ? nearFxTileW(tr, t) : 0 }); } } return out; },
   fadingVals: () => [...pcFadeOut.entries()].map(([sc, e]) => ({ uri: e.tile.content && e.tile.content.uri, fadeLv: sc.userData.fadeLv ?? null, tileDens: e.tile.__pts && e.tile.__pts[0] ? e.tile.__pts[0].userData.tileDens : null, inGroup: sc.parent === e.tr.group, visible: sc.visible })),
   groupKids: () => allTileRenderers().reduce((a, tr) => a + tr.group.children.length, 0),
-  localVals: () => { const out = []; for (const inst of localInstances.values()) { if (!inst.pc) continue; for (const nd of inst.pc.shown) out.push({ depth: nd.depth, count: nd.count, dN: nd.dN, tileDens: nd.obj ? nd.obj.userData.tileDens : null, fadeLv: nd.obj ? nd.obj.userData.fadeLv ?? null : null, fx: !!nd.fx }); out.push({ fading: inst.pc.fading.size, stats: { ...inst.pc.stats } }); } return out; } };
+  localVals: () => { const out = []; for (const inst of localInstances.values()) { if (!inst.pc) continue; for (const nd of inst.pc.shown) out.push({ depth: nd.depth, count: nd.count, dN: nd.dN, tileDens: nd.obj ? nd.obj.userData.tileDens : null, fadeLv: nd.obj ? nd.obj.userData.fadeLv ?? null : null, fx: !!nd.fx, fxW: nd.fxW || 0, lodA: nd.lodA || 0, lodM: nd.lodM ?? 1, lodAr: nd.lodAr || 0 }); out.push({ fading: inst.pc.fading.size, stats: { ...inst.pc.stats } }); } return out; } };
 testHooks.ptFx = { state: () => ({ ...ptFx }), set: setPtFx, keys: PT_FX_KEYS, dist: () => nearFxM, setDist: setNearFxM, size: () => nearFxSz, setSize: setNearFxSize,
-  bell: nearFxBell, boostAt: nearFxBoostAt, lv: () => nearFx.lv, center: () => nearFx.c.toArray(), farCut: () => pcVis.stats.farCut, nearAct: () => _pcNearAct, focus: () => ({ active: nearFx.active, dist: nearFx.dist, point: nearFx.point.toArray() }),
+  cone: () => nearConeDeg, setCone: setNearCone, lodAng: () => nearLodAng, setLodAng: setNearLodAng, lodLv: () => nearFx.lodLv, morph: lodMorph,
+  tileW: (tile) => { const w = nearFxTileW(tiles, tile); return [w, _nfIn]; }, volAng: nearFxVolAng, playerW: nearFxPlayerW,
+  bell: nearFxBell, lv: () => nearFx.lv, farCut: () => pcVis.stats.farCut, nearAct: () => _pcNearAct, focus: () => ({ active: nearFx.active, dist: nearFx.dist, point: nearFx.point.toArray() }),
   consts: { dist: nearFxDist(), off: nearFxOff(), r: nearFxR(), boost: NEAR_FX_BOOST, fadeMs: PC_FADE_MS, min: NEAR_FX_MIN, max: NEAR_FX_MAX, step: NEAR_FX_STEP, def: NEAR_FX_DEF,
-    szMin: NEAR_SZ_MIN, szMax: NEAR_SZ_MAX, szStep: NEAR_SZ_STEP, szDef: NEAR_SZ_DEF, follow: NEAR_FX_FOLLOW } };
+    szMin: NEAR_SZ_MIN, szMax: NEAR_SZ_MAX, szStep: NEAR_SZ_STEP, szDef: NEAR_SZ_DEF, angDef: NEAR_LANG_DEF, morphK: LOD_MORPH_K } };
+testHooks.nav = Object.assign(testHooks.nav || {}, { railVert: () => ({ ...railVert }), baseSpeed: navBaseSpeed, modelDiag: navModelDiag, crossSec: NAV_CROSS_SEC, moveSpeed: navMoveSpeed });
+testHooks.chooserAll = { removeAll: () => placeRemoveAllDatasets(), restoreAll: () => placeRestoreAllDatasets(), removed: () => REMOVED_DATASETS.map(d => d.id), list: () => DATASETS.map(d => d.id) };
 testHooks.autoPlace = { place: () => autoState.place && { ...autoState.place }, reset: () => autoPlaceAnchor(true) };
 testHooks.len = { lenStops, sliceAheadStops, autoLenStops, faceRotate, faceFlipSide, faceDirNow, layoutRail, isPhoneLandscape, sliceSyncLive };
 
@@ -17654,7 +18146,7 @@ function perfTick() {
     `描く点の上限   ${fmtPoints(pcVis.budget)} · いま描いた点 ${fmtInt(perf.points)}点 · 描画の回数 ${fmtInt(perf.calls)}`,
     ...(pcVis.budget ? [`  上限で描かない ${pcVis.stats.hiddenTiles}タイル(${fmtInt(pcVis.stats.hiddenPoints)}点)` +
       (pointDensity < 1 ? ` · 間引き ${Math.round(pointDensity * 100)}%` : '')] : []),
-    `点の出し方     ${PT_FX_KEYS.filter(k => ptFx[k]).map(k => ({ near: `手前を細かく(${nearFxM.toFixed(1)} m・点 ${nearFxSz.toFixed(1)}倍)`, fade: '少しずつ出し入れ', hyst: '長く保つ' })[k]).join('・') || 'すべてオフ'}` +
+    `点の出し方     ${PT_FX_KEYS.filter(k => ptFx[k]).map(k => ({ near: `手前を細かく(${nearFxM.toFixed(1)} m・探す ${nearConeDeg.toFixed(1)}°・点 最大 ${nearFxSz.toFixed(1)}倍・角度 ${nearLodAng}°)`, seam: '境界を和らげる', bell: '近づいた所も釣り鐘', fade: '少しずつ出し入れ', hyst: '長く保つ' })[k]).join('・') || 'すべてオフ'}` +
       (ptFx.near ? (nearFx.active ? ` · 見ている所 ${nearFx.dist.toFixed(1)} m を細かく読み中` : '') : '') + (pcFadeOut.size ? ` · 消える途中 ${pcFadeOut.size}タイル` : '') +
       (pcVis.stats.farCut > 0 ? ` · 遠くを減らす ${fmtInt(Math.round(pcVis.stats.farCut))}点` : ''),
     t ? `メモリに残す量 ${formatBytes(lruBytes(t))} / ${cacheMaxBytesMB} MB(端末の目安 ${CACHE_DEVICE_MB} MB)` : 'メモリに残す量 -',
@@ -17664,7 +18156,7 @@ function perfTick() {
       (sliceState.on ? ` · 断面 ${SLICE_DIR_LABEL[sliceState.dir]}(${sliceState.mode === 'slab' ? '薄く切る' : '片側'})${sliceState.auto ? ' 往復中' : ''}` : ''),
     '― 移動・視点 ―',
     `操作           ${navName}${autoState.status !== 'idle' ? ` · 自動 ${AUTO_PATHS[autoState.path]}(${autoState.status === 'play' ? '再生中' : '一時停止'})` : ''}`,
-    `移動の速さ     ${navMoveSpeed().toFixed(1)} m/秒(${SPEED_LABEL[speedStepKey]}) · 周りまで ${navState.near.toFixed(1)} m`,
+    `移動の速さ     ${navMoveSpeed().toFixed(navMoveSpeed() < 1 ? 2 : 1)} m/秒(${SPEED_LABEL[speedStepKey]}) · モデルの対角線 ${navModelDiag() > 0 ? `${navModelDiag().toFixed(1)} m ÷ ${NAV_CROSS_SEC} 秒` : '-(周りまでの距離から)'} · 周りまで ${navState.near.toFixed(1)} m`,
     '― 読み込み ―',
     t ? `タイル         画面に表示 ${t.visibleTiles?.size ?? 0} · 使用中 ${t.activeTiles?.size ?? 0} · メモリ上 ${fmtInt(lru)}` : 'タイル         -',
     t ? `読み込み待ち   通信 ${q(t.downloadQueue)} · 変換 ${q(t.parseQueue)} · GPU へ送る順番待ち ${pcVis.stats.pendingNodes}` : '読み込み待ち   -',

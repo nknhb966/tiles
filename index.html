@@ -99,7 +99,7 @@
     #credit-info {
       position: fixed;
       inset: 0;
-      z-index: 200;
+      z-index: 1500;   /* 起動画面・データを選ぶ画面の上にも出す */
       background: rgba(0,0,0,0.55);
       display: flex;
       align-items: center;
@@ -1170,6 +1170,17 @@
       color: rgba(200,221,232,0.7);
     }
     .boot-note { margin-top: 10px; font-size: 12px; line-height: 1.5; color: #ffb400; }
+    .boot-credit {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 10px;
+      margin-top: 14px; padding-top: 8px; border-top: 1px solid rgba(0,200,255,0.18);
+      font-size: 11px; color: #8fa7b3;
+    }
+    #boot-screen.choosing .boot-credit { flex: 0 0 auto; margin: 0; padding: 7px 18px 9px; background: rgba(10,12,16,0.96); }
+    .boot-credit-btn {
+      padding: 3px 9px; background: transparent; color: #00c8ff; border: 1px solid rgba(0,200,255,0.4); border-radius: 3px;
+      font: 11px sans-serif; cursor: pointer; touch-action: manipulation;
+    }
+    .boot-credit-btn:hover, .boot-credit-btn[aria-expanded="true"] { background: rgba(0,200,255,0.18); color: #fff; }
     .boot-note:empty { display: none; }
     #boot-start {
       display: block;
@@ -3152,6 +3163,11 @@
     <div class="boot-note" id="boot-note"></div>
     <button type="button" id="boot-start" hidden>体験を開始</button>
     <button type="button" id="boot-skip" hidden>読み込みを待たずに開始</button>
+    <!-- 起動中・データを選ぶ画面でも、出典とクレジットを見られるように -->
+    <div class="boot-credit">
+      <span class="boot-credit-data">3D Tiles データ: 産業技術総合研究所 (AIST)</span>
+      <button type="button" class="boot-credit-btn" data-credit-open aria-controls="credit-info" aria-expanded="false">クレジットとライセンス ⓘ</button>
+    </div>
   </div>
 </div>
 
@@ -3192,7 +3208,6 @@
         <a href="https://github.com/NASA-AMMOS/3DTilesRendererJS" target="_blank" rel="noopener">3D Tiles Renderer</a>,
         <a href="https://google.github.io/draco/" target="_blank" rel="noopener">Draco</a>,
         <a href="https://github.com/hobuinc/laz-perf" target="_blank" rel="noopener">laz-perf</a>,
-        <a href="https://github.com/MIERUNE/japan-geoid" target="_blank" rel="noopener">japan-geoid</a>,
         <a href="https://github.com/immersive-web/webxr-input-profiles" target="_blank" rel="noopener">WebXR Input Profiles</a>,
         <a href="https://github.com/stegu/webgl-noise" target="_blank" rel="noopener">webgl-noise</a>
       </div>
@@ -3215,11 +3230,6 @@
         <a href="https://github.com/hobuinc/laz-perf" target="_blank" rel="noopener">github.com/hobuinc/laz-perf</a>
       </p>
       <p>
-        <b>japan-geoid</b> (MIT License) — ジオイド高の計算(端末の3Dデータの位置合わせの時だけ)<br>
-        Copyright (c) 2023 Taku Fukada / Copyright (c) 2023 MIERUNE Inc. <a href="https://github.com/MIERUNE/japan-geoid" target="_blank" rel="noopener">github.com/MIERUNE/japan-geoid</a><br>
-        同梱のジオイドデータは、国土地理院の「日本のジオイド2011」v.2.2 を元にしたものです(測量法に基づく国土地理院長承認(使用)R 5JHs 560)。このライブラリは国土地理院が提供するものではありません。
-      </p>
-      <p>
         <b>WebXR Input Profiles</b>(VR のコントローラーの3Dモデル。MIT License)<br>
         Copyright (c) 2019 Amazon. <a href="https://github.com/immersive-web/webxr-input-profiles" target="_blank" rel="noopener">github.com/immersive-web/webxr-input-profiles</a><br>
         モデルに写っている機器の商標は、それぞれの持ち主のものです。
@@ -3232,7 +3242,7 @@
         Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
         The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
         THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-        (MIT License の本文。three.js・japan-geoid・WebXR Input Profiles・webgl-noise に共通)
+        (MIT License の本文。three.js・WebXR Input Profiles・webgl-noise に共通)
       </p>
     </div>
   </div>
@@ -3581,7 +3591,7 @@
     点群に動きを付けます。パネルを × で閉じても続きます(右の列の「演出」が光ります)。設定はこの端末に保存されます。<br>
     <b>▶ 再生 / ❚❚ 一時停止 / ■ 止める</b>: 動かす・その場で止める・やめて元の形に戻す。<b>見本を順に再生</b>: 「モデルを順に」「モデルと文字を順に」以外の 12 種類を 8 秒ずつ順に見せます(遊覧と一緒にも動かせます)。<br>
     <b>うねる・光る・切る時に舞う</b>は、今の点群をそのまま動かします。<b>散る・変形</b>は、動いている間だけ、今見えている点から取り出した粒子(PC 60万・スマホ 20万・VR 15万点まで)に置き換えるので、普段より少し粗く見えます。
-    「元の点群で待つ」(調整)がオンなら、元の形の間は元の点群のまま見せ、動き出す前に点を間引いてから粒子に替え、戻り終えたら点を戻します。<br>
+    「元の点群で待つ」(調整)がオンなら、元の形の間は元の点群のまま見せ、粒子が動き出す所から元の点を間引きながら動かし、粒子が元の場所に戻った所から元の点を戻します。<br>
     計測を使っている間は止めて元の形にします(計測の種類を外すと続きから)。ダブルクリックの移動・回す中心は、見えている位置で拾います。<br>
     断面・切抜で見えていない点は、演出にも出ません。★(視点のブックマーク)と共有リンクには演出も記録され、開くと始まります。<br>
     VR 中は、左スティックの押し込みで 再生 / 一時停止、左グリップを握りながら押し込むと次の種類。目のすぐ近くは動きを弱めます。
@@ -3606,8 +3616,9 @@
     <div id="info-fx-tune" class="ctrl-info-body tool-info" hidden>
       種類ごとに、強さ(動く量)・速さ・細かさ(波や渦の細かさ)を 1/4〜4倍 に変えられます(真ん中が ×1)。量はモデルの大きさ(切り抜いている時は切り抜いた範囲)に合わせて決まります。<br>
       <b>前線</b>(散るの4種類): 動き出す順番。1階ずつ は、切抜パネルの「階を見つける」で階を見つけてある時に使えます。<br>
-      <b>元の点群で待つ</b>(散る・変形。初めはオン): 元の形で止まっている間は元の点群のまま見せ、動き出す直前に点を間引いてから動き出します(戻り終えたら、同じように点を戻します)。
-      間引き方は <b>前線の順</b>(これから動き出す所から先に消える。変形は下から) と <b>全体を一斉に</b>(モデル全体で同じように、点が少しずつ消える)。オフなら、動いていない間も粒子のままです。<br>
+      <b>元の点群で待つ</b>(散る・変形。初めはオン): 元の形で止まっている間は元の点群のまま見せます。オフなら、動いていない間も粒子のままです。
+      間引き方は <b>前線の順</b>(その場所の粒子が動き出す直前に元の点が消え、間引きながら動く。粒子が元の場所に戻った所から元の点が現れる。変形は下から)
+      と <b>全体を一斉に</b>(動き出しと同時に、約 1 秒でモデル全体の元の点が消える。最後の粒子が戻ったら、全体が一斉に現れる)。<br>
       <b>この種類の初期値に戻す</b>: 強さ・速さ・細かさ・前線を初期値に戻します(文字に・モデルと文字を順に では、今のモデルの文字もタイトルに戻します)。
     </div>
     <div class="psec-b">
@@ -3627,10 +3638,10 @@
       </div>
       <div class="cut-row" id="fx-wait-row" hidden><span class="cut-k">待つ</span>
         <div class="fx-wait-b">
-          <button type="button" class="cut-b" id="fx-wait" aria-pressed="true" title="元の形の間は元の点群のまま見せ、動き出す前に間引く">元の点群で待つ</button>
+          <button type="button" class="cut-b" id="fx-wait" aria-pressed="true" title="元の形の間は元の点群のまま見せ、動き出す所から間引きながら動かす">元の点群で待つ</button>
           <div class="cut-seg" role="group" aria-label="間引き方">
-            <button type="button" class="cut-b" data-fx-thin="front" aria-pressed="true" title="これから動き出す所から先に消える">前線の順</button>
-            <button type="button" class="cut-b" data-fx-thin="all" aria-pressed="false" title="モデル全体で同じように、点が少しずつ消える">全体を一斉に</button>
+            <button type="button" class="cut-b" data-fx-thin="front" aria-pressed="true" title="その場所の粒子が動き出す直前に元の点が消え、戻った所から現れる">前線の順</button>
+            <button type="button" class="cut-b" data-fx-thin="all" aria-pressed="false" title="動き出しと同時に全体の元の点が消え、全部が戻ったら全体が現れる">全体を一斉に</button>
           </div>
         </div>
       </div>
@@ -4097,7 +4108,7 @@
     </div>
     <label class="imp-radio"><input type="radio" name="imp-place" value="anchor"> <span id="imp-anchor-label">今のデータセットに重ねて手動で合わせる</span></label>
     <div class="imp-row imp-geoid-row">ジオイド高 <input id="imp-geoid" type="number" step="0.01" class="imp-num"> m
-      <span class="imp-hint">標高を地球の楕円体の高さに直す補正(国土地理院のジオイド・モデルから自動取得)</span>
+      <span class="imp-hint">標高を地球の楕円体の高さに直す補正。分かれば入力してください(本州はおおむね 30〜45m。国土地理院のウェブサイトの「ジオイド高計算」などで調べられます)。空なら 0 で、後から位置合わせで上下も調整できます</span>
     </div>
 
     <label class="imp-row"><input type="checkbox" id="imp-save" checked> この端末に保存する(次回から選び直し不要)</label>
@@ -4553,8 +4564,6 @@ function heightRampFixed(pos, n, col, mn, mx) {
 //   3D Tiles Renderer 0.4.21 .... Apache License 2.0. Copyright 2020 California Institute of Technology(CDN から読み込む)
 //   Draco デコーダ 1.5.6 ......... Apache License 2.0. © Google Inc.(CDN から読み込む)
 //   laz-perf 0.0.7 ............... Apache License 2.0(LAZ の読み込み。必要な時だけ CDN から読み込む)
-//   japan-geoid 0.4.2 ............ MIT License. Copyright (c) 2023 Taku Fukada, Copyright (c) 2023 MIERUNE Inc.(ジオイド高。必要な時だけ CDN から読み込む)
-//                                  同梱のジオイドデータは国土地理院「日本のジオイド2011」v.2.2 を元にしたもの(測量法に基づく国土地理院長承認(使用)R 5JHs 560)
 //   WebXR Input Profiles assets .. MIT License. Copyright (c) 2019 Amazon(VR のコントローラーの3Dモデル。XRControllerModelFactory が CDN から読み込む)
 //   webgl-noise .................. MIT License. Copyright (C) 2011 Ashima Arts, Copyright (C) 2011-2016 Stefan Gustavson
 //                                  (演出のシンプレックス・ノイズ FX_NOISE_GLSL はこれを元にしている。許諾の文はその場所に)
@@ -6786,25 +6795,44 @@ const FX_LIVE_GLSL = /* glsl */`
   uniform vec2  uFxNear;   // 動かさない距離・弱め終わる距離(ワールド)
   uniform vec4  uFxCut;    // 切る時に舞う: x=断面の進み(0〜1。1 は終わり) y=断面の幅 z=切り抜きの進み w=切り抜きの幅(ワールド)
   uniform vec4  uFxCutK;   // x=断面の向き(1=隠れる 0=隠れるだけ -1=現れる) y=切り抜きの向き z=やめた直後の断面の見せ方 w=やめた直後の切り抜きの残す側
-  uniform vec4  uFxTh;     // 粒子と入れ替え中: x=進み(0〜1) y=1 間引く / -1 戻す z=0 全体を一斉に(どこも同じように減る) / 1 前線の順 / 2 前線の逆順 w=ぼかし幅
+  uniform vec4  uFxTh;     // 粒子と入れ替え中: x=区間の始まりからの時間 y=1 粒子が離れていく(元の点が消える) / -1 粒子が戻ってくる(元の点が現れる)
+                           //   z=0 ばらばら(全体を一斉に) / 1 前線の順 / 2 前線の逆順 w=ばらばらの時に消える・現れるのにかける時間
+  uniform vec4  uFxTs;     // 前線の順: x=前線が端から端まで進む時間(区間 − 1粒が動く時間) y=1粒が動く時間 z=消え始めを早める幅
   uniform vec4  uFxFa;     // 前線の式: xyz=向き(中心からの距離の時は中心。ワールド)
-  uniform vec4  uFxFb;     // 前線の式: x=足す値 y=0 向き / 1 中心からの距離 / 2 ばらばら z=掛ける値
+  uniform vec4  uFxFb;     // 前線の式: x=足す値 y=0 向き / 1 中心からの距離 / 2 ばらばら / 3 1階ずつ z=掛ける値
+  uniform float uFxFl[16]; // 1階ずつ: 各階の床の高さ(W系。下から)
+  uniform vec4  uFxFlP;    // 1階ずつ: x=階の数 y=いちばん上(W系) z=原点の高さ(ワールド) w=縮尺
   ${FX_NOISE_GLSL}
-  // 粒子と入れ替え中の大きさの倍率(0 で消える)。順番の値 f(0〜1)が進みに追い越された点から 小さくなって消える(戻す時は現れる)。
-  // 全体を一斉に: f は点ごとの乱数(どこも同じように減る) / 前線の順: f は前線の式(+ 少しの乱数)
-  float fxThinVis(vec3 p, float h) {
-    float prog = uFxTh.x;
-    float f;
-    if (uFxTh.z < 0.5 || uFxFb.y > 1.5) f = h;
-    else if (uFxFb.y < 0.5) f = dot(p, uFxFa.xyz) * uFxFb.z + uFxFb.x;
-    else if (uFxFb.y < 1.5) { vec3 d = p - uFxFa.xyz; d.y *= 0.6; f = length(d) * uFxFb.z + uFxFb.x; }
-    if (uFxTh.z > 0.5 && uFxFb.y < 1.5) {
-      f = clamp(f, 0.0, 1.0);
-      if (uFxTh.z > 1.5) f = 1.0 - f;
-      f = f * 0.85 + h * 0.15; // 粒子が動き出す順番と同じく、少しばらつかせる
+  // 前線の値(0〜1。粒子が動き出す順番と同じ式)
+  float fxFrontF(vec3 p, float h) {
+    float v;
+    if (uFxFb.y < 0.5) v = dot(p, uFxFa.xyz);
+    else if (uFxFb.y < 1.5) { vec3 d = p - uFxFa.xyz; d.y *= 0.6; v = length(d); }
+    else if (uFxFb.y < 2.5) return h;
+    else {
+      float y = (p.y - uFxFlP.z) / max(uFxFlP.w, 1e-9);
+      int n = int(uFxFlP.x + 0.5);
+      float k = 0.0, bot = uFxFl[0], top = uFxFlP.y;
+      for (int j = 0; j < 16; j++) {
+        if (j >= n) break;
+        if (y >= uFxFl[j] - 0.15) { k = float(j); bot = uFxFl[j]; top = j + 1 < n ? uFxFl[min(j + 1, 15)] : uFxFlP.y; }
+      }
+      v = k + 0.35 * clamp((y - bot) / max(0.1, top - bot), 0.0, 1.0);
     }
-    float a = clamp((prog * (1.0 + uFxTh.w) - f) / uFxTh.w, 0.0, 1.0);
-    return uFxTh.y > 0.0 ? 1.0 - a : a;
+    return clamp(v * uFxFb.z + uFxFb.x, 0.0, 1.0);
+  }
+  // 粒子と入れ替え中に、元の点を描くか(1 = 描く / 0 = 描かない)。
+  // 前線の順: その場所の粒子が動き出す前に消え、その場所の粒子が戻り終える頃に現れる / ばらばら: 時間 w の間に、点ごとに決まった時に消える・現れる
+  float fxSyncVis(vec3 p, float h) {
+    float t = uFxTh.x, th;
+    if (uFxTh.z < 0.5) {
+      th = h * uFxTh.w;
+    } else {
+      float f = fxFrontF(p, h);
+      if (uFxTh.z > 1.5) f = 1.0 - f;
+      th = uFxTh.y > 0.0 ? f * 0.85 * uFxTs.x - h * uFxTs.z : (f * 0.85 + 0.15 * h) * uFxTs.x + uFxTs.y;
+    }
+    return uFxTh.y > 0.0 ? (t < th ? 1.0 : 0.0) : (t >= th ? 1.0 : 0.0);
   }
   // 描く位置をずらす(fly: 切る時に舞う の舞い上がりの量 0〜1)。スキャン波は通った所の色を変える
   vec3 fxDisplace(vec3 p, float fly) {
@@ -6970,7 +6998,7 @@ const CUBE_VERT = /* glsl */`
         vColor = heightRamp(t);
       }
       // 演出: 描く位置をずらす(切り抜き・断面・色分けは元の位置で決める)。粒子と入れ替え中は、間引く・戻す
-      if (uFxMode > 7.5) sizeK = min(sizeK, fxThinVis(worldPos.xyz, hash13(position)));
+      if (uFxMode > 7.5) sizeK = min(sizeK, fxSyncVis(worldPos.xyz, hash13(position)));
       else if (uFxMode > 0.5) worldPos.xyz = fxDisplace(worldPos.xyz, fly);
       mvPos = viewMatrix * worldPos;
     } else {
@@ -7087,7 +7115,10 @@ const cubeUniforms = {
   uFxNear:  { value: new THREE.Vector2(1, 3) },
   uFxCut:   { value: new THREE.Vector4(1, 0, 1, 0) },
   uFxCutK:  { value: new THREE.Vector4(0, 0, 0, 0) },
-  uFxTh:    { value: new THREE.Vector4(0, 1, 0, 0.25) },
+  uFxTh:    { value: new THREE.Vector4(0, 1, 0, 1) },
+  uFxTs:    { value: new THREE.Vector4(1, 1, 0, 0) },
+  uFxFl:    { value: new Array(16).fill(0) },
+  uFxFlP:   { value: new THREE.Vector4(0, 0, 0, 1) },
   uFxFa:    { value: new THREE.Vector4(0, 1, 0, 0) },
   uFxFb:    { value: new THREE.Vector4(0, 0, 1, 0) },
 
@@ -9326,7 +9357,7 @@ async function warmupGpu() {
   for (const g of tmpGeos) g.dispose();
 }
 
-// ── 測地計算(平面直角座標系 → 緯度経度、地球中心座標、ジオイド高) ──
+// ── 測地計算(平面直角座標系 → 緯度経度、地球中心座標) ──
 // 平面直角座標系(JGD2011/JGD2000)の逆計算は、国土地理院の計算式(クリューゲル級数)による。
 // 系の原点(緯度, 経度)。I〜XIX系。
 const JPRCS_ORIGINS = [
@@ -9393,30 +9424,6 @@ function latLonDeltaToEN(lat, dLat, dLon) {
   return { e: dLon * Math.PI / 180 * N * Math.cos(la), n: dLat * Math.PI / 180 * M };
 }
 
-// ジオイド高(m)。国土地理院の「日本のジオイド2011」を使う japan-geoid(MITライセンス)を必要な時だけ読み込む。
-// 標高(ジオイド基準) + ジオイド高 = 楕円体高(地球中心座標の計算に使う高さ)。取得できなければ null。
-const LOCAL_GEOID_URL = 'https://cdn.jsdelivr.net/npm/japan-geoid@0.4.2/japan_geoid.js';
-let _geoidPromise = null;
-async function geoidHeight(lat, lon) {
-  if (typeof LOCAL_WASM_OK !== 'undefined' && !LOCAL_WASM_OK) return null;
-  try {
-    if (!_geoidPromise) {
-      _geoidPromise = (async () => {
-        const mod = await import(LOCAL_GEOID_URL);
-        await mod.default();
-        return mod.loadEmbeddedGSIGEO2011();
-      })();
-    }
-    const g = await _geoidPromise;
-    const h = g.getHeight(lon, lat);
-    return Number.isFinite(h) && Math.abs(h) < 200 ? h : null;
-  } catch (e) {
-    console.warn('ジオイド高を取得できません(高さは手動で補正してください)', e);
-    _geoidPromise = null;
-    return null;
-  }
-}
-
 // ── 座標系情報(LASのWKT / GeoKey)から平面直角座標系の系番号を判定 ──
 function epsgToJprcs(code) {
   code = Number(code);
@@ -9476,7 +9483,7 @@ const LOCAL_MAX_CONCURRENT_LOADS = 4;
 const LOCAL_SSE_PER_TARGET = 0.08;
 const LOCAL_FORMAT_LABEL = { las: 'LAS', laz: 'LAZ', copc: 'COPC', ply: 'PLY', xyz: 'XYZ/テキスト', pcd: 'PCD', obj: 'OBJ', gltf: 'glTF', glb: 'GLB', stl: 'STL' };
 
-// WebAssembly が使えるか(LAZ/COPC の展開とジオイド高の計算に必要。埋め込み表示などでは禁止されていることがある)
+// WebAssembly が使えるか(LAZ/COPC の展開に必要。埋め込み表示などでは禁止されていることがある)
 const LOCAL_WASM_OK = (() => {
   try { return typeof WebAssembly === 'object' && !!new WebAssembly.Module(new Uint8Array([0x00, 0x61, 0x73, 0x6d, 0x01, 0x00, 0x00, 0x00])); }
   catch { return false; }
@@ -10666,31 +10673,13 @@ function syncPlaceAvail() {
   impEl('imp-latlon-fields').hidden = place !== 'latlon';
   document.querySelector('.imp-geoid-row').hidden = !(place === 'plane' || place === 'latlon');
 }
-async function updateGeoidField() {
+// ジオイド高(標高を楕円体高に直す補正)は手で入れる(空なら 0。後から位置合わせで上下も調整できる)
+function updateGeoidField() {
   syncPlaceAvail();
   const place = document.querySelector('input[name=imp-place]:checked')?.value;
   const field = impEl('imp-geoid');
   if (place !== 'plane' && place !== 'latlon') { field.value = ''; field.placeholder = '-'; return; }
-  let lat, lon;
-  if (place === 'latlon') { lat = +impEl('imp-lat').value; lon = +impEl('imp-lon').value; }
-  else {
-    const c = selectedCands()[0]; if (!c) return;
-    const swap = impEl('imp-swap').checked;
-    let cx = (c.info.min[0] + c.info.max[0]) / 2, cy = (c.info.min[1] + c.info.max[1]) / 2;
-    if (swap) { const t = cx; cx = cy; cy = t; }
-    const ll = jprcsToLatLon(cy, cx, +impEl('imp-zone').value); lat = ll.lat; lon = ll.lon;
-  }
-  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
-  field.placeholder = '取得中…';
-  const hint = document.querySelector('.imp-geoid-row .imp-hint');
-  const n = await geoidHeight(lat, lon);
-  if (n != null) {
-    field.value = n.toFixed(2);
-    hint.textContent = '標高を地球の楕円体の高さに直す補正(国土地理院のジオイド・モデルから自動取得)';
-  } else {
-    field.value = '0'; field.placeholder = '取得できません';
-    hint.textContent = '自動取得できませんでした。分かれば入力してください(本州はおおむね 30〜45m)。後から位置合わせで上下も調整できます';
-  }
+  if (field.placeholder === '-' || !field.placeholder) field.placeholder = '0';
 }
 async function runImport() {
   if (importState.busy) return;
@@ -12987,7 +12976,7 @@ function showToast(text, ms = 2200) {
     <dt>光る</dt><dd>スキャン波(輪): 点群を${touch ? 'タップ' : 'クリック'}した所から光の輪が広がる / スキャン波(面): 光る水平の面が下から上へ</dd>
     <dt>変形</dt><dd>モデルを順に(データの一覧のほかのデータの形へ順に変わり、戻る。大きさをそろえる / 本来の大きさ) / 文字に(モデルごとに指定した文字に変わり、戻る。3行まで・ゴシック / 明朝・色) / モデルと文字を順に(モデル→その文字→次のモデル→その文字…)</dd>
     <dt>文字</dt><dd>モデルごとにこの端末に覚える。空ならタイトル。「タイトルに戻す」、相手の一覧の ↺ でタイトルに。「すべて初期値に戻す」ではすべてのモデルの文字がタイトルに戻る</dd>
-    <dt>元の点群で待つ</dt><dd>散る・変形で、元の形の間は元の点群のまま見せ、動き出す前に点を間引く(前線の順 / 全体を一斉に)。戻り終えたら点を戻す。調整の欄で オン / オフ</dd>
+    <dt>元の点群で待つ</dt><dd>散る・変形で、元の形の間は元の点群のまま見せる。前線の順: 粒子が動き出す所から元の点を間引きながら動き、戻った所から元の点が現れる / 全体を一斉に: 動き出しと同時に全体が減り、全部が戻ったら全体が現れる。調整の欄で オン / オフ</dd>
     <dt>切る時に舞う</dt><dd>断面・切抜を切った時・動かした時に、消える点が舞い散り、戻る点が集まってくる</dd>
     <dt>調整</dt><dd>種類ごとに 強さ・速さ・細かさ(1/4〜4倍)。量はモデル(切り抜いている時は その範囲)の大きさに合わせる</dd>
     <dt>動画で保存</dt><dd>画面の 3D の絵を録画して保存(10〜120 秒。WebM か MP4。出典・データ名などを焼き込む)。演出のパネル・★ の中${touch ? '' : '・V キー'}から。録画中は上に「● 録画中」が出て、押すと止めて保存</dd>
@@ -13100,7 +13089,7 @@ function showToast(text, ms = 2200) {
 
 // ═══════════════ 計測(座標・距離・高さ・面積・角度) ═══════════════
 // 点をクリック(タップ)すると、画面に見えている点群の位置を拾って計測する。
-// 座標はデータセット座標(m)。地理的な位置が分かる表示では緯度経度・楕円体高・標高(ジオイド高を引いた値)・平面直角座標も出す。
+// 座標はデータセット座標(m)。地理的な位置が分かる表示では緯度経度・楕円体高・平面直角座標も出す(保存した記録にジオイド高があれば標高も)。
 // 計測結果はデータごとにこの端末に保存し、次にそのデータを開いた時に戻す(コピー・CSV で持ち出せる)。
 const MEASURE_TOOLS = {
   point:  { label: '座標', need: 1, hint: '測りたい点をクリック(タップ)' },
@@ -13200,10 +13189,6 @@ function measureRebuild(it) {
       it.detail.push(`緯度 ${geo.lat.toFixed(8)} / 経度 ${geo.lon.toFixed(8)}`);
       it.detail.push(`楕円体高 ${geo.h.toFixed(3)} m` + (it.geoid != null ? ` / 標高 ${(geo.h - it.geoid).toFixed(3)} m(ジオイド高 ${it.geoid.toFixed(3)} m)` : ''));
       it.detail.push(`平面直角座標 第${JPRCS_ROMAN[geo.zone - 1]}系(推定): X ${geo.X.toFixed(3)} / Y ${geo.Y.toFixed(3)}`);
-      if (it.geoid === undefined) {
-        it.geoid = null;
-        geoidHeight(geo.lat, geo.lon).then(n => { if (n != null) { it.geoid = n; measureRebuild(it); renderMeasurePanel(); if (it.done && measureState.items.includes(it)) measureStoreSave(); } });
-      }
     }
     const lb = measureLabel(it, geo && it.geoid != null ? `標高 ${(geo.h - it.geoid).toFixed(2)} m` : `Y ${p.y.toFixed(2)} m`);
     lb.pos.copy(p);
@@ -20138,32 +20123,37 @@ function drawExportOverlays(ctx, W, H, s, notes = []) {
 
 // ── ライセンス詳細パネル開閉 ──
 // クレジット行の ⓘ ボタンで開く、✕ボタンまたはパネル外クリックで閉じる、Escでも閉じる。
+// 開くボタンは、左下のクレジットの ⓘ と、起動画面・データを選ぶ画面の下の「クレジットとライセンス」。
 (function setupCreditInfo() {
   const btn   = document.getElementById('credit-info-btn');
   const panel = document.getElementById('credit-info');
   const close = document.getElementById('credit-info-close');
   if (!btn || !panel || !close) return;
+  const openers = [btn, ...document.querySelectorAll('[data-credit-open]')];
+  const setExpanded = (v) => openers.forEach(b => b.setAttribute('aria-expanded', v ? 'true' : 'false'));
   const open = () => {
     panel.removeAttribute('hidden');
-    btn.setAttribute('aria-expanded', 'true');
+    setExpanded(true);
+    close.focus({ preventScroll: true });
   };
   const hide = () => {
     panel.setAttribute('hidden', '');
-    btn.setAttribute('aria-expanded', 'false');
+    setExpanded(false);
   };
-  btn.addEventListener('click', (e) => {
+  openers.forEach(b => b.addEventListener('click', (e) => {
     e.stopPropagation();
     if (panel.hasAttribute('hidden')) open(); else hide();
-  });
+  }));
   close.addEventListener('click', (e) => { e.stopPropagation(); hide(); });
   // パネル背景(=panel自身)クリックで閉じる。内側 .credit-info-inner のクリックは
   // バブリングするが、inner要素自身のクリックでは閉じないよう event.target で判定。
   panel.addEventListener('click', (e) => {
     if (e.target === panel) hide();
   });
+  // Esc: このパネルだけを閉じる(後ろのデータを選ぶ画面などは閉じない)
   window.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !panel.hasAttribute('hidden')) hide();
-  });
+    if (e.key === 'Escape' && !panel.hasAttribute('hidden')) { e.stopPropagation(); hide(); }
+  }, true);
 })();
 
 // ── 「初期位置」ボタン: dolly を初期位置へアニメで戻す ──
@@ -20883,7 +20873,7 @@ const fxState = {
   text: { font: _fxSaved.text?.font === 'mincho' ? 'mincho' : 'gothic',
           color: ['orig', 'one', 'height'].includes(_fxSaved.text?.color) ? _fxSaved.text.color : 'orig' },
   texts: fxCleanTexts(_fxSaved.texts),   // モデルごとの文字 { データの id: 文字 }。無いモデルはタイトル
-  // 元の点群で待つ(散る・変形): 元の形の間は元の点群を出し、動き出す前に間引く。kind: 'front'=前線の順 / 'all'=全体を一斉に
+  // 元の点群で待つ(散る・変形): 元の形の間は元の点群を出し、動き出す所から間引く。kind: 'front'=前線の順 / 'all'=全体を一斉に
   wait: { on: _fxSaved.wait?.on !== false, kind: _fxSaved.wait?.kind === 'all' ? 'all' : 'front' },
   pre: 0,                    // 始める前に元の点群を見せる残りの時間(秒)
   morph: { targets: Array.isArray(_fxSaved.morph?.targets) ? _fxSaved.morph.targets.map(String) : null, align: _fxSaved.morph?.align === 'real' ? 'real' : 'fit' },
@@ -20920,11 +20910,11 @@ function fxSetText(id, v) {
   fxSavePrefs();
 }
 // ── 元の点群で待つ ──
-const FX_WAIT_D = 1;        // 間引く・戻すのにかける時間(秒。速さを掛ける)
-const FX_WAIT_EXTRA = 1.5;  // 元の形で止まる区間に足す時間(秒。元の点群を見せる)
 const FX_WAIT_PRE = 0.8;    // 始める前に元の点群を見せる時間(秒)
+const FX_WAIT_ALL = 1;      // 全体を一斉に: 動き出してから元の点が消え終わるまでの時間(秒。速さを掛ける)
+const FX_WAIT_REVEAL = 0.4; // 全体を一斉に: 最後の粒子が戻ってから元の点が出そろうまでの時間(秒)
+const FX_WAIT_LEAD = 0.25;  // 前線の順: 粒子が動き出す少し前から元の点を消し始める幅(秒)
 const fxWaitOn = (p = fxState.pattern) => fxState.wait.on && fxIsPart(p);
-const fxWaitD = (T) => Math.min(FX_WAIT_D, T / 3);
 // 端末に合わせた粒子の数・流す回数(表示レベルが低い時は減らす)
 function fxBudget() {
   let n = renderer.xr.isPresenting ? 150000 : isTouchDevice ? 200000 : 600000;
@@ -21197,15 +21187,15 @@ function fxComputeFront(front, pos, n, box, meta) {
   }
   const sp = Math.max(1e-6, mx - mn);
   for (let i = 0; i < n; i++) { meta[i * 2] = Math.max(0, Math.min(1, (vals[i] - mn) / sp)); meta[i * 2 + 1] = Math.random(); }
-  // 元の点群を同じ順番で間引くための式(W系): 向き lin なら dot(W, axis) + off、中心からの距離 rad なら |(W − c)・(1, 0.6, 1)|
+  // 元の点群を同じ順番で消す・出すための式(W系): 向き lin なら dot(W, axis) + off、中心からの距離 rad なら |(W − c)・(1, 0.6, 1)|、1階ずつ は床の高さの並び
   let lin = null, rad = null, lmn = mn, lmx = mx;
   if (kind === 'top') lin = { axis: [0, -1, 0], off: 0 };
   else if (kind === 'center') rad = { c: box.C.clone() };
   else if (kind === 'near') lin = { axis: [fwd.x, fwd.y, fwd.z], off: -(eye.x * fwd.x + eye.y * fwd.y + eye.z * fwd.z) };
   else if (kind === 'wind') lin = { axis: [fxState.dirW.x, 0, fxState.dirW.z], off: 0 };
-  else if (kind === 'floors') { lin = { axis: [0, 1, 0], off: 0 }; lmn = box.min.y; lmx = box.max.y; } // 1階ずつ は高さの順で近づける
-  else if (kind !== 'random') lin = { axis: [0, 1, 0], off: 0 };
-  return { kind, lin, rad, mn: lmn, mx: lmx };
+  else if (kind !== 'random' && kind !== 'floors') lin = { axis: [0, 1, 0], off: 0 };
+  const floors = kind === 'floors' ? { fl: fl.slice(0, 16).map(f => f.floor), top: box.max.y } : null;
+  return { kind, lin, rad, floors, mn: lmn, mx: lmx };
 }
 // ── 対応づけ: 両方の点を それぞれの箱の中の Z 曲線(モートン順)で並べ、同じ順番どうしをつなぐ(近い所どうしが移る) ──
 function fxMorton(x) { x &= 0x3ff; x = (x | (x << 16)) & 0x030000FF; x = (x | (x << 8)) & 0x0300F00F; x = (x | (x << 4)) & 0x030C30C3; x = (x | (x << 2)) & 0x09249249; return x >>> 0; }
@@ -21532,8 +21522,8 @@ function fxPartStart(p, { demo = false } = {}) {
   fxState.seg = 0;
   fxState.segT = 0;
   fxState.thin = false;
-  // 元の点群で待つ: 始める前に元の点群を見せてから間引く
-  fxState.pre = fxWaitOn(p) ? FX_WAIT_PRE + FX_WAIT_D : 0;
+  // 元の点群で待つ: 始める前に、少し元の点群を見せる
+  fxState.pre = fxWaitOn(p) ? FX_WAIT_PRE : 0;
   if (P.kind === 'part') {
     // 組み上がる: 一人で再生する時は、散った所から始める(見本は元の形から)
     if (P.start && !demo) { fxState.pre = 0; let t = P.start; for (let i = 0; i < P.cycle.length; i++) { if (t < P.cycle[i].T) { fxState.seg = i; fxState.segT = t; break; } t -= P.cycle[i].T; } }
@@ -21574,12 +21564,6 @@ function fxMorphDrop(key, e) {
   fxMorph.prepared = -1;
   fxState.waiting = '';
   if (L.length < 2) { showToast(`${FX_PATTERNS[fxState.pattern].label}: 相手を読み込めませんでした(${fxMorph.err})`, 4000); fxStop(); }
-}
-// その相手に変われるか(読み込み済みか)。まだなら読み込みを始める
-function fxMorphKeyReady(key) {
-  if (!key || key === 'cur' || key.startsWith('txt:') || fxTargets.cache.has(key)) return true;
-  fxMorphLoad(key);
-  return false;
 }
 // 今の形(posA)の大きさ: 文字をその形に合わせて置く
 function fxShapeBox(pos, n) {
@@ -21626,9 +21610,18 @@ function fxMorphPrepare() {
     fxMorph.scale = scale;
     fxMorph.label = `${c.label}${fxState.morph.align === 'real' ? '(本来の大きさ)' : `(大きさ ×${scale < 0.1 ? scale.toFixed(3) : scale.toFixed(2)})`}`;
   }
-  fxPartDirty('aPosB', 'aColB', 'aDust');
+  // 元のモデルから離れる・元のモデルへ戻る変形は、元のモデルでの高さの順に動かす(元の点が消える・現れる順番とそろえる)
+  const from = fxMorph.list[fxMorph.idx];
+  if (next === 'cur') fxMetaBottom(fxPart.posB, n);
+  else if (from === 'cur') fxMetaBottom(fxPart.posA, n);
+  fxPartDirty('aPosB', 'aColB', 'aDust', 'aMeta');
   fxMorph.prepared = fxMorph.idx;
   return true;
+}
+// 動き出す順番を、その位置の高さ(元のモデルの高さの範囲で 0〜1)にする
+function fxMetaBottom(pos, n) {
+  const fr = fxPart.front, mn = fr ? fr.mn : 0, sp = Math.max(1e-6, (fr ? fr.mx : 1) - mn), m = fxPart.meta;
+  for (let i = 0; i < n; i++) m[i * 2] = Math.max(0, Math.min(1, (pos[i * 3 + 1] - mn) / sp));
 }
 // 変形が終わって見せ終えた: 相手を新しい「今」にする
 function fxMorphSwap() {
@@ -21650,18 +21643,11 @@ function fxCycle(p) {
   if (P.kind === 'part') return P.cycle;
   return [{ k: 'change', T: P.change, tau: Math.min(2.6, P.change * 0.65) }, { k: 'hold', T: P.hold }];
 }
-// 区間の長さ(元の点群で待つ時は、元の形で止まる区間を長くする)
-function fxSegLen(s, p = fxState.pattern) {
-  if (!fxWaitOn(p)) return s.T;
-  if (s.k === 'hold0' || (s.k === 'hold' && fxMorphHoldCur())) return s.T + FX_WAIT_EXTRA;
-  return s.T;
-}
 // 1回りの長さ(見本で 8 秒に収めるのに使う。文字に は 文字へ・戻る の2回)
 function fxCycleLen(p) {
-  const P = FX_PATTERNS[p], w = fxWaitOn(p);
-  const pre = w ? FX_WAIT_PRE + FX_WAIT_D : 0;
-  if (P.kind === 'part') return P.cycle.reduce((a, s) => a + s.T + (w && s.k === 'hold0' ? FX_WAIT_EXTRA : 0), 0) + pre;
-  return (P.change + P.hold) * 2 + (w ? FX_WAIT_EXTRA : 0) + pre;
+  const P = FX_PATTERNS[p], pre = fxWaitOn(p) ? FX_WAIT_PRE : 0;
+  if (P.kind === 'part') return P.cycle.reduce((a, s) => a + s.T, 0) + pre;
+  return (P.change + P.hold) * 2 + pre;
 }
 
 // ── 断面・切り抜きが変わった時(切る時に舞う) ──
@@ -21817,43 +21803,27 @@ function fxTick(dt) {
   if (vr) { const e = fxCamW().eye; pu.uPEye.value.set(e.x, e.y, e.z, 1); pu.uPNear.value.set(1, 3); } else pu.uPEye.value.w = 0;
   const cyc = fxCycle(p);
   if (!fxWaitOn(p)) fxState.pre = 0;
-  // 始める前(元の点群で待つ): 元の点群を見せてから間引く。変形の相手を読み込み中は、間引く手前で待つ
+  // 始める前(元の点群で待つ): 少し元の点群を見せる
   if (fxState.pre > 0) {
-    let pre = fxState.pre - (run ? dt * mul : 0);
-    if (morph && pre <= FX_WAIT_D) {
-      const k1 = fxMorph.list[1];
-      if (!fxMorphKeyReady(k1)) { pre = FX_WAIT_D + 1e-3; fxState.waiting = fxTargetLabel(k1); } else if (fxState.waiting) fxState.waiting = '';
-    }
-    fxState.pre = Math.max(0, pre);
-    if (fxState.pre > 0) {
-      pu.uPSeg.value.set(1, 1, 0, 0); pu.uPT.value = 0;
-      if (fxState.pre > FX_WAIT_D) fxWaitApply(null);
-      else { if (!fxState.thin) { fxState.thin = true; fxPartRefill(p); } fxWaitApply({ prog: 1 - fxState.pre / FX_WAIT_D, dir: 1, order: cyc[fxState.seg].rand ? 'rand' : 'front' }); }
-      return;
-    }
+    if (run) fxState.pre = Math.max(0, fxState.pre - dt * mul);
+    if (fxState.pre > 0) { pu.uPSeg.value.set(1, 1, 0, 0); pu.uPT.value = 0; fxSyncApply(null); return; }
   }
   let s = cyc[fxState.seg % cyc.length];
+  // 元のモデルの形で止まっているか(元の点群で待つ時は元の点群を見せる)
+  const atCur = () => !morph || fxMorph.list[fxMorph.idx] === 'cur';
   if (morph && s.k === 'change' && fxState.segT === 0) {
     // 相手を用意できるまで待つ(読み込み中)
-    if (!fxMorphPrepare()) { pu.uPSeg.value.set(1, 1, 0, 0); pu.uPT.value = 0; fxWaitApply('part'); return; }
+    if (!fxMorphPrepare()) { pu.uPSeg.value.set(1, 1, 0, 0); pu.uPT.value = 0; fxSyncApply(fxWaitOn(p) && atCur() ? null : 'part'); return; }
   }
   if (run) fxState.segT += dt * mul;
-  let T = fxSegLen(s, p);
-  // 元の点群で待つ: 元のモデルの形で止まっている間に次の相手を読み込む(読み込めるまで間引かずに待つ)
-  if (morph && fxWaitOn(p) && s.k === 'hold' && fxMorphHoldCur()) {
-    const nk = fxMorph.list[(fxMorph.idx + 2) % fxMorph.list.length];
-    const D = fxWaitD(T);
-    if (!fxMorphKeyReady(nk)) { if (fxState.segT > T - D) fxState.segT = T - D - 1e-3; fxState.waiting = fxTargetLabel(nk); }
-    else if (fxState.waiting) fxState.waiting = '';
-  }
-  while (fxState.segT >= T) {
-    fxState.segT -= T;
+  while (fxState.segT >= s.T) {
+    fxState.segT -= s.T;
     if (morph && s.k === 'hold') fxMorphSwap();
     fxState.seg = (fxState.seg + 1) % cyc.length;
     s = cyc[fxState.seg];
-    T = fxSegLen(s, p);
-    if (morph && s.k === 'change') { if (!fxMorphPrepare()) { fxState.segT = 0; pu.uPSeg.value.set(1, 1, 0, 0); fxWaitApply('part'); return; } }
+    if (morph && s.k === 'change') { if (!fxMorphPrepare()) { fxState.segT = 0; pu.uPSeg.value.set(1, 1, 0, 0); fxSyncApply(fxWaitOn(p) && atCur() ? null : 'part'); return; } }
   }
+  const T = s.T;
   pu.uPT.value = fxState.segT;
   const tau = s.tau || 1;
   if (s.k === 'out' || s.k === 'change') pu.uPSeg.value.set(T, Math.min(tau, T), 1, 0);
@@ -21864,45 +21834,59 @@ function fxTick(dt) {
   if (P.kind === 'part' && fxFront(p) === 'floors' && clipState.floors && clipState.floors.ok && clipState.floors.floors.length >= 2 && (s.k === 'out' || s.k === 'back') && !s.rand) {
     pu.uPSeg.value.y = Math.min(pu.uPSeg.value.y, T / (clipState.floors.floors.length + 0.5));
   }
-  // 元の点群で待つ: 元の形で止まっている区間は、初めに点を戻し(元の点群へ)、終わりに間引く(粒子へ)
-  let wst = 'part';
-  if (fxWaitOn(p) && (s.k === 'hold0' || (morph && s.k === 'hold' && fxMorphHoldCur()))) {
-    const D = fxWaitD(T), t = fxState.segT;
-    const prev = cyc[(fxState.seg + cyc.length - 1) % cyc.length], next = cyc[(fxState.seg + 1) % cyc.length];
-    if (t < D) wst = { prog: t / D, dir: -1, order: prev.rev ? 'rev' : 'front' };
-    else if (t > T - D) wst = { prog: (t - (T - D)) / D, dir: 1, order: next.rand ? 'rand' : 'front' };
-    else wst = null;
+  // 元の点群で待つ: 元の形の間は元の点群。粒子が離れていく区間は、その場所の粒子が動き出す前に元の点を消し、
+  // 戻ってくる区間は、その場所の粒子が戻った所から元の点を出す(全体を一斉に: 動き出しと同時に全体を消し、全部が戻ってから全体を出す)
+  let vis = 'part';
+  if (fxWaitOn(p)) {
+    const all = fxState.wait.kind === 'all', t = fxState.segT;
+    const leave = morph ? s.k === 'change' && atCur() : s.k === 'out';
+    const arrive = morph ? s.k === 'change' && fxMorph.list[(fxMorph.idx + 1) % fxMorph.list.length] === 'cur' : s.k === 'back';
+    const rest = morph ? s.k === 'hold' && fxMorphHoldCur() : s.k === 'hold0';
+    if (leave) vis = { dir: 1, order: all ? 'all' : s.rand ? 'rand' : 'front' };
+    else if (arrive) vis = all ? 'part' : { dir: -1, order: s.rev ? 'rev' : 'front' };
+    else if (rest) vis = all && t < FX_WAIT_REVEAL ? { dir: -1, order: 'all', span: FX_WAIT_REVEAL } : null;
   }
-  // 間引き始める時: 元の点群を見せている間に断面・切り抜きが変わっていたら、粒子を取り出し直す
-  const thinning = wst && wst !== 'part' && wst.dir > 0;
-  if (thinning && !fxState.thin) fxPartRefill(p);
-  fxState.thin = !!thinning;
-  fxWaitApply(wst);
+  // 粒子が離れ始める時: 元の点群を見せている間に断面・切り抜きが変わっていたら、粒子を取り出し直す
+  const leaving = vis && vis !== 'part' && vis.dir > 0;
+  if (leaving && !fxState.thin) fxPartRefill(p);
+  fxState.thin = !!leaving;
+  fxSyncApply(vis);
 }
-// 元の点群と粒子の出し方: null = 元の点群だけ / 'part' = 粒子だけ / { prog, dir, order } = 元の点群を間引く(dir 1)・戻す(dir -1)
-function fxWaitApply(st) {
+// 元の点群と粒子の出し方: null = 元の点群だけ / 'part' = 粒子だけ / { dir, order, span } = 粒子と一緒に、元の点を消していく(dir 1)・出していく(dir -1)
+function fxSyncApply(st) {
   const u = cubeUniforms;
   if (st === null) { u.uFxMode.value = 0; fxPart.obj.visible = false; return; }
   fxPart.obj.visible = true;
   if (st === 'part') { u.uFxMode.value = 9; return; }
   u.uFxMode.value = 8;
-  const all = fxState.wait.kind === 'all';
-  u.uFxTh.value.set(Math.max(0, Math.min(1, st.prog)), st.dir, all ? 0 : st.order === 'rev' ? 2 : 1, all ? 0.1 : 0.25);
-  if (all) return;
+  const pu = fxPartUniforms, segLen = pu.uPSeg.value.x, tau = pu.uPSeg.value.y;
+  const span = Math.max(1e-3, max0(segLen - tau));
+  // ばらばら: 全体を一斉に(決まった時間) / ランダムの順(粒子が動き出す間ずっと)
+  if (st.order === 'all' || st.order === 'rand') {
+    u.uFxTh.value.set(fxState.segT, st.dir, 0, st.span || (st.order === 'all' ? FX_WAIT_ALL : span));
+    return;
+  }
+  u.uFxTh.value.set(fxState.segT, st.dir, st.order === 'rev' ? 2 : 1, 0);
+  u.uFxTs.value.set(max0(segLen - tau), tau, FX_WAIT_LEAD, 0);
   // 前線の式を ワールド座標の式に直す(W = (ワールド − 原点) / 縮尺)
   const fr = fxPart.front, ws = worldScale || 1, O = datasetFrame.position;
-  if (st.order === 'rand' || !fr || (!fr.lin && !fr.rad)) { u.uFxFb.value.set(0, 2, 0, 0); return; }
-  const sp = Math.max(1e-6, fr.mx - fr.mn), A = 1 / (ws * sp);
-  if (fr.lin) {
+  const sp = Math.max(1e-6, fr.mx - fr.mn), A = 1 / sp;
+  if (fr.floors) {
+    const fl = fr.floors.fl, arr = u.uFxFl.value;
+    for (let i = 0; i < 16; i++) arr[i] = fl[Math.min(i, fl.length - 1)];
+    u.uFxFlP.value.set(fl.length, fr.floors.top, O.y, ws);
+    u.uFxFb.value.set(-fr.mn / sp, 3, A, 0);
+  } else if (fr.lin) {
     const a = fr.lin.axis, dO = O.x * a[0] + O.y * a[1] + O.z * a[2];
     u.uFxFa.value.set(a[0], a[1], a[2], 0);
-    u.uFxFb.value.set((-dO / ws + fr.lin.off - fr.mn) / sp, 0, A, 0);
-  } else {
+    u.uFxFb.value.set((-dO / ws + fr.lin.off - fr.mn) / sp, 0, A / ws, 0);
+  } else if (fr.rad) {
     const c = fr.rad.c;
     u.uFxFa.value.set(O.x + ws * c.x, O.y + ws * c.y, O.z + ws * c.z, 0);
-    u.uFxFb.value.set(-fr.mn / sp, 1, A, 0);
-  }
+    u.uFxFb.value.set(-fr.mn / sp, 1, A / ws, 0);
+  } else u.uFxFb.value.set(0, 2, 0, 0);
 }
+const max0 = (v) => (v > 0 ? v : 0);
 // 見本の「切る時に舞う」: 水平の断面を自動で上から下へ切り、最後にやめる(終わったら元の断面に戻す)
 const fxDemoSlice = { saved: null, step: -1 };
 function fxRecDemoSlice(on) {

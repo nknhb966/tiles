@@ -413,7 +413,7 @@
     body.touch.touch-wide #controls-body {
       max-height: calc(100vh - 160px);
     }
-    /* 説明文: タブレットは計測・断面・自動の ⓘ と同じ 11.5px(スマホは 11px のまま) */
+    /* 説明文: タブレットは計測・断面・遊覧の ⓘ と同じ 11.5px(スマホは 11px のまま) */
     body.touch.touch-wide .ctrl-info-body {
       font-size: 11.5px;
       padding: 10px 12px;
@@ -2060,7 +2060,7 @@
     #cut-pos, #cut-thick { flex: 1 1 120px; min-width: 100px; accent-color: #ffd24a; }
     .cut-val { font-family: monospace; color: #fff; font-size: 11px; }
     .cut-hint { color: #9ab; font-size: 11px; }
-    /* ══ 自動の視点移動 ══ */
+    /* ══ 遊覧(決まった経路で視点を自動で動かす) ══ */
     #auto-panel {
       display: flex; flex-direction: column; gap: 6px;
       padding: 8px 10px; background: rgba(0,0,0,0.86); border: 1px solid rgba(125,255,176,0.5); border-radius: 6px;
@@ -2079,7 +2079,7 @@
     #auto-panel .cut-val { min-width: 4.5em; }
     #tool-rail #auto-btn.on { border-color: #7dffb0; color: #7dffb0; box-shadow: inset 0 0 0 1px rgba(125,255,176,0.5); }
     #tool-rail #auto-btn.on[aria-pressed="true"] { background: rgba(125,255,176,0.22); color: #fff; }
-    /* 自動 */
+    /* 遊覧 */
     #auto-rec-box[hidden], #auto-focus-box[hidden] { display: none; }
     #auto-rec-box, #auto-focus-box { display: flex; flex-direction: column; gap: 6px; }
     #auto-panel .cut-k { min-width: 4.2em; }
@@ -2173,7 +2173,7 @@
     /* 計測パネル: 求めた値(高さ・水平距離など)を強調 */
     #measure-panel .m-head .m-main { font-size: 14px; font-weight: bold; color: #fff; }
   
-    /* ══ 道具のパネル(計測・断面・自動)と真俯瞰図のバーの ⓘ ══ */
+    /* ══ 道具のパネル(計測・切り抜き・断面・遊覧・演出)と真俯瞰図のバーの ⓘ ══ */
     .m-top .m-info { margin-left: 6px; }
     .tool-info { margin-top: 0; padding: 7px 9px; font-size: 12px; line-height: 1.6; word-break: break-word; overflow-wrap: anywhere; }
     body.touch .tool-info, body.touch.touch-wide .tool-info { font-size: 11.5px; padding: 7px 9px; line-height: 1.55; }
@@ -2196,13 +2196,13 @@
     /* タブレット: PC と同じく左下(クレジットの上)、幅は計測・断面のパネルと同じ */
     body.touch.tablet #topdown-bar, body.touch.touch-wide.tablet #topdown-bar { left: 16px; right: auto; width: 300px; max-width: none; margin: 0; }
   
-    /* 自動の経路の位置 */
+    /* 遊覧の経路の位置 */
     .auto-off-row { align-items: flex-start; }
     .auto-off { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
     .auto-off-btns .cut-b { min-width: 30px; padding-left: 6px; padding-right: 6px; }
     .auto-off-st { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   
-    /* ══ たためる中見出し(計測・断面・自動・配置の調整・アノテーション配置で共通) ══
+    /* ══ たためる中見出し(計測・切り抜き・断面・遊覧・演出・配置の調整・アノテーション配置で共通) ══
        見出し = 名前・今の値・▸/▾(押すと開閉)・ⓘ。中は左に名前、右に操作 */
     #cut-panel { --acc: #ffd24a; --psec-line: rgba(255,210,74,0.25); }
     #auto-panel { --acc: #7dffb0; --psec-line: rgba(125,255,176,0.2); }
@@ -2279,7 +2279,7 @@
     #struct-box-toggle, #struct-grid-toggle { font-weight: normal; }
     .dbg-btn.btn-main, .cut-b.btn-main, .btn-main { font-weight: bold; }
   
-    /* 自動: 経路を直接直す */
+    /* 遊覧: 経路を直接直す */
     .auto-edit-row { flex-wrap: wrap; align-items: center; gap: 2px 8px; }
     .auto-edit-chk { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #c8e0ec; cursor: pointer; white-space: nowrap; }
     .auto-edit-chk input { margin: 0; accent-color: #ffd24a; }
@@ -2303,7 +2303,7 @@
   
     .fx-btn:disabled { opacity: 0.45; cursor: default; }
   
-    /* ══ 道具のパネル(計測・断面・自動)の上部: 名前と四角枠の ×、その下に まとめて開閉。スクロールしても上に残る ══ */
+    /* ══ 道具のパネル(計測・切り抜き・断面・遊覧・演出)の上部: 名前と四角枠の ×、その下に まとめて開閉。スクロールしても上に残る ══ */
     .tp-head {
       position: sticky; top: 0; z-index: 3; display: flex; flex-direction: column; gap: 6px;
       margin: -8px -10px 0; padding: 8px 10px 7px; border-radius: 6px 6px 0 0;
@@ -2406,13 +2406,14 @@
     .clip-fl-name { flex: 1 1 120px; min-width: 0; color: #fff; }
     .clip-fl-name small { color: #9ab; margin-left: 4px; }
     .clip-fl .cut-b { flex: 0 0 auto; }
-    #tool-rail .tr-btn.tr-small { font-size: 10.5px; letter-spacing: -0.3px; }
+    .clip-fl.band { padding-left: 10px; border-top-style: dotted; }
+    .clip-fl.band .clip-fl-name { color: #d9c6ff; }
     #tool-rail #clip-btn.on { border-color: #c79bff; color: #c79bff; box-shadow: inset 0 0 0 1px rgba(199,155,255,0.5); }
     #tool-rail #clip-btn.on[aria-pressed="true"] { background: rgba(199,155,255,0.25); color: #fff; }
     #tool-rail #clip-btn[aria-pressed="true"]:not(.on) { background: rgba(0,200,255,0.3); color: #fff; }
     body.clip-drawing canvas { cursor: crosshair; }
     /* ★: 共有リンク・画像で保存 */
-    .bm-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 0 0 8px; }
+    .bm-acts { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin: 0 0 8px; }
     .bm-acts .m-act { margin: 0; }
     /* 計測: コピー・CSV・すべて消去 */
     .m-acts.m-acts3 { grid-template-columns: repeat(3, 1fr); margin-top: 0; }
@@ -2423,6 +2424,40 @@
     #batch-step { width: 5em; font: 12px monospace; background: rgba(0,0,0,0.4); color: #fff; border: 1px solid rgba(0,200,255,0.5); border-radius: 3px; padding: 3px 4px; }
     .tdb-batch-btns { display: inline-flex; gap: 4px; margin-left: auto; }
     #batch-toggle[aria-expanded="true"] { background: rgba(0,200,255,0.3); color: #fff; }
+    /* ══ 演出 ══ */
+    #fx-panel {
+      display: flex; flex-direction: column; gap: 6px;
+      padding: 8px 10px; background: rgba(0,0,0,0.86); border: 1px solid rgba(255,169,77,0.55); border-radius: 6px;
+      color: #dcebf2; font: 12px sans-serif; backdrop-filter: blur(8px);
+      --acc: #ffa94d; --psec-line: rgba(255,169,77,0.25);
+    }
+    #fx-panel[hidden] { display: none; }
+    #fx-panel .m-title { color: #ffa94d; }
+    #fx-panel .fx-play { color: #ffa94d; border-color: rgba(255,169,77,0.6); }
+    #fx-panel .fx-play[aria-pressed="true"] { background: rgba(255,169,77,0.28); color: #fff; }
+    #fx-panel .auto-status.play { color: #ffa94d; }
+    #fx-panel input[type="range"] { accent-color: #ffa94d; }
+    #fx-panel .sl-b { color: var(--acc); border-color: color-mix(in srgb, var(--acc) 45%, transparent); background: color-mix(in srgb, var(--acc) 8%, transparent); }
+    #fx-panel .sl-b.held { background: color-mix(in srgb, var(--acc) 35%, transparent); color: #fff; }
+    #fx-panel .cut-b[hidden] { display: none; }
+    .fx-kinds { display: flex; flex-direction: column; gap: 5px; }
+    .fx-grp { display: flex; align-items: flex-start; gap: 4px; }
+    .fx-grp .cut-k { padding-top: 6px; }
+    .fx-morph-list { display: flex; flex-direction: column; gap: 3px; max-height: 160px; overflow-y: auto; }
+    .fx-mt { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #dcebf2; cursor: pointer; }
+    .fx-mt input { margin: 0; accent-color: #ffa94d; }
+    .fx-text { width: 100%; box-sizing: border-box; resize: vertical; min-height: 56px; padding: 5px 6px; background: #0b1016; color: #fff; border: 1px solid rgba(255,169,77,0.6); border-radius: 3px; font: 13px sans-serif; }
+    #tool-rail #fx-btn.on { border-color: #ffa94d; color: #ffa94d; box-shadow: inset 0 0 0 1px rgba(255,169,77,0.5); }
+    #tool-rail #fx-btn.on[aria-pressed="true"] { background: rgba(255,169,77,0.25); color: #fff; }
+    /* 録画中の印 */
+    #rec-chip {
+      position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 1200; display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 12px; background: rgba(40,0,0,0.85); border: 1px solid #ff5a5a; border-radius: 16px; color: #fff; font: bold 12px sans-serif; cursor: pointer;
+    }
+    #rec-chip[hidden] { display: none; }
+    #rec-chip .rec-dot { color: #ff5a5a; animation: recBlink 1s steps(2, start) infinite; }
+    #rec-chip .rec-x { color: #ffb3b3; }
+    @keyframes recBlink { to { visibility: hidden; } }
   </style>
 </head>
 <body>
@@ -2796,8 +2831,8 @@
   </section>
 
   <div class="cp-reset">
-    <button type="button" class="dbg-btn" id="reset-all-btn" title="設定・計測・断面・切り抜き・自動の設定値を、まとめて初期値に戻します(確認あり)">すべて初期値に戻す(設定・計測・断面・切り抜き・自動)</button>
-    <div class="cp-note" style="margin:6px 0 10px">設定に加えて、計測(種類)・断面(切っていない状態と向き・見せ方など)・自動(止めた状態と経路・視線・速さなど)を最初の状態に戻します。★ ブックマーク・計測の結果・自動の記録がある時は、消すか残すかを先に確かめます。</div>
+    <button type="button" class="dbg-btn" id="reset-all-btn" title="設定・計測・切り抜き・断面・遊覧・演出の設定値を、まとめて初期値に戻します(確認あり)">すべて初期値に戻す(設定・計測・切り抜き・断面・遊覧・演出)</button>
+    <div class="cp-note" style="margin:6px 0 10px">設定に加えて、計測(種類)・断面(切っていない状態と向き・見せ方など)・遊覧(止めた状態と経路・視線・速さなど)を最初の状態に戻します。★ ブックマーク・計測の結果・遊覧の記録がある時は、消すか残すかを先に確かめます。</div>
     <button type="button" class="dbg-btn" id="settings-reset-btn">設定を初期値に戻す</button>
     <div class="cp-note" style="margin-top:6px">表示レベル・点のサイズ・表示するもの・視点・移動の速さ・表示倍率などを最初の状態に戻します(保存したデータ・重ねて表示・端末の3Dデータはそのまま)。</div>
   </div>
@@ -2819,11 +2854,12 @@
   <div class="m-top"><span class="m-title">視点のブックマーク</span><button type="button" class="m-x" id="bm-close" aria-label="閉じる">×</button></div>
   <button type="button" class="m-act" id="bm-add">＋ 今の視点を追加</button>
   <div class="bm-acts">
-    <button type="button" class="m-act" id="bm-share" title="今の視点・断面・切り抜きを開くリンクを作って、コピー(スマホは共有)します">共有リンク</button>
+    <button type="button" class="m-act" id="bm-share" title="今の視点・断面・切り抜き・演出を開くリンクを作って、コピー(スマホは共有)します">共有リンク</button>
     <button type="button" class="m-act" id="bm-shot" title="今の画面を画像(PNG)で保存します(出典・計測の値入り。P キー)">画像で保存</button>
+    <button type="button" class="m-act" id="bm-rec" aria-pressed="false" title="今の画面を動画で保存します(もう一度押すと止めて保存。V キー)">動画で保存</button>
   </div>
   <div id="bm-list"></div>
-  <div class="cut-hint">このデータの視点(位置・向き・回す/歩く/真上/正対)と断面・切り抜きを、この端末に記録します。共有リンクは、同じデータを開いて同じ視点にするリンクです(端末の3Dデータは共有できません)。</div>
+  <div class="cut-hint">このデータの視点(位置・向き・回す/歩く/真上/正対)と断面・切り抜き・演出を、この端末に記録します。共有リンクは、同じデータを開いて同じ視点にするリンクです(端末の3Dデータは共有できません)。</div>
 </div>
 
 
@@ -3176,7 +3212,7 @@
 <!-- 左側をなぞると出るスティックの案内(歩くモード・スマホ/タブレットのみ) -->
 <div id="stick-hint" class="touch-ui" aria-hidden="true"><div class="sh-ring"></div><span>左側をなぞって移動</span></div>
 
-<!-- 右端の縦列(PC・スマホ共通): ⚙ 設定・回す/歩く/真上・計測・断面・切り抜き・自動・操作ガイド・移動の速さ・(歩くの時)上へ/下へ -->
+<!-- 右端の縦列(PC・スマホ共通): ⚙ 設定・回す/歩く/真上/正対・計測・切抜・断面・遊覧・演出・操作ガイド・移動の速さ・(歩くの時)上へ/下へ -->
 <div id="tool-rail" role="toolbar" aria-label="操作">
   <button type="button" class="tr-btn" id="panel-toggle" aria-pressed="false" title="設定(表示レベル・点のサイズなど)を開く・閉じる" aria-label="設定">⚙</button>
   <button type="button" class="tr-btn" data-nav-mode="orbit" aria-pressed="true" title="回す(触った所を中心にモデルを回す)">回す</button>
@@ -3184,15 +3220,16 @@
   <button type="button" class="tr-btn" data-nav-mode="top" aria-pressed="false" title="真上(真上から見下ろす真俯瞰図)">真上</button>
   <button type="button" class="tr-btn" data-nav-mode="face" aria-pressed="false" title="正対(真横から遠近なしで見る。断面も切れる)">正対</button>
   <button type="button" class="tr-btn" id="measure-toggle" aria-pressed="false" title="計測(座標・距離・水平・高さ・勾配・面積・角度)">計測</button>
+  <button type="button" class="tr-btn" id="clip-btn" aria-pressed="false" title="切抜(箱・楕円・多角形の柱で切り抜いて、中や外を見る)">切抜</button>
   <button type="button" class="tr-btn" id="cut-btn" aria-pressed="false" title="断面(モデルを面で切って中を見る)">断面</button>
-  <button type="button" class="tr-btn tr-small" id="clip-btn" aria-pressed="false" title="切り抜き(箱・楕円・多角形の柱で切り抜いて、中や外を見る)">切り抜き</button>
-  <button type="button" class="tr-btn" id="auto-btn" aria-pressed="false" title="自動(決まった経路で視点を自動で動かす)">自動</button>
+  <button type="button" class="tr-btn" id="auto-btn" aria-pressed="false" title="遊覧(決まった経路で視点を自動で動かす)">遊覧</button>
+  <button type="button" class="tr-btn" id="fx-btn" aria-pressed="false" title="演出(うねる・散る・光る・変形などの動きを付ける)">演出</button>
   <button type="button" class="tr-btn" data-open-help title="操作ガイド(? キー)">?</button>
   <button type="button" class="tr-btn" id="speed-cycle" aria-pressed="false" disabled title="移動の速さ(「歩く」の時に押せます)">ふつう</button>
   <button type="button" class="tr-btn tr-vert" id="rail-up" data-vert="up" disabled title="上へ(「歩く」の時、押している間 上昇)" aria-label="上へ">▲</button>
   <button type="button" class="tr-btn tr-vert" id="rail-down" data-vert="down" disabled title="下へ(「歩く」の時、押している間 下降)" aria-label="下へ">▼</button>
 </div>
-<!-- 道具のパネル(計測・断面・自動)を縦に並べる入れ物 -->
+<!-- 道具のパネル(計測・切り抜き・断面・遊覧・演出)を縦に並べる入れ物 -->
 <div id="tool-panels"></div>
 <!-- 断面パネル -->
 <div id="cut-panel" hidden role="region" aria-label="断面">
@@ -3225,7 +3262,7 @@
         <b>水平</b>: 水平に切る(上下に動かす)。<b>東西の面 / 南北の面</b>: 東西・南北に伸びる縦の面。<br>
         <b>今の方角</b>: 向いている方角の縦の面。<b>今の視線</b>: 視線に直角な面(見下ろしていれば面も傾く)。
         今の方角・今の視線は、選んだ時の向きのままです(「合わせ直す」で取り直し)。<br>
-        <b>視線に追従</b>: カメラの「前方」の距離に視線に直角な面を置き、見回したり動いたりすると付いていきます(自動の視点移動でも)。
+        <b>視線に追従</b>: カメラの「前方」の距離に視線に直角な面を置き、見回したり動いたりすると付いていきます(遊覧でも)。
         手前を消すので、目線の先に切り口、その奥に点群が見えます。「形」で 球 にすると、自分(目)を中心にした球で切ります
         (片側を消す = 球の内側を消す、反転 = 外側を消す、薄く切る = 球の表面の厚さだけ残す)。
       </div>
@@ -3237,7 +3274,7 @@
             <button type="button" class="cut-b" data-cut-dir="ns" aria-pressed="false" title="南北に伸びる縦の面(東西に動かす)">南北の面</button>
             <button type="button" class="cut-b" data-cut-dir="view" aria-pressed="false" title="向いている方角の縦の面(水平に前後に動かす)">今の方角</button>
             <button type="button" class="cut-b" data-cut-dir="gaze" aria-pressed="false" title="視線に直角な面(傾きも合わせ、視線の方向に前後に動かす)">今の視線</button>
-            <button type="button" class="cut-b" data-cut-dir="travel" aria-pressed="false" title="視線に直角な面をカメラの前方に置き、見回したり動いたりすると付いていく(自動でも手で動かしても)">視線に追従</button>
+            <button type="button" class="cut-b" data-cut-dir="travel" aria-pressed="false" title="視線に直角な面をカメラの前方に置き、見回したり動いたりすると付いていく(遊覧でも手で動かしても)">視線に追従</button>
           </div>
         </div>
         <div class="cut-row cut-sub" id="cut-reaim-row" hidden><button type="button" class="cut-b" id="cut-reaim">今の方角に合わせ直す</button></div>
@@ -3316,9 +3353,9 @@
     <button type="button" class="cut-on" id="clip-on" aria-pressed="false" title="切り抜く・切り抜かない">切り抜いていない</button>
   </div>
   <div id="info-clip" class="ctrl-info-body tool-info" hidden>
-    モデルを 箱・楕円(円)・多角形 の柱で切り抜いて、内側だけ(または外側だけ)を見ます。パネルを × で閉じても切り抜きは残ります(右の列の「切り抜き」が光ります)。<br>
+    モデルを 箱・楕円(円)・多角形 の柱で切り抜いて、内側だけ(または外側だけ)を見ます。パネルを × で閉じても切り抜きは残ります(右の列の「切抜」が光ります)。<br>
     <b>切り抜いている / 切り抜いていない</b>: 切り抜きの ON / OFF。範囲はデータごとにこの端末に残ります。<br>
-    切り抜いている間は、残った点の範囲(境界)を取り直して、断面の位置のスライダー・真上 / 正対の「全体」・外形の枠と寸法・目盛り・高さの色分け・自動の経路が、その範囲に合わせて動きます。
+    切り抜いている間は、残った点の範囲(境界)を取り直して、断面の位置のスライダー・真上 / 正対の「全体」・外形の枠と寸法・目盛り・高さの色分け・遊覧の経路が、その範囲に合わせて動きます。
     断面と一緒に使うと、切り抜いた範囲の中で断面を切れます。<br>
     ★(視点のブックマーク)と共有リンクには切り抜きも記録されます。VR では左トリガーで範囲を持って動かせます。
   </div>
@@ -3452,6 +3489,8 @@
         <b>階を見つける</b>: 点の高さの分布から、床・天井のような水平な面がまとまっている高さを探して、階に分けます(切り抜いている時は、その範囲の横の広がりの中で。上下は切らずに探します)。<br>
         <b>この階だけ</b>: その階の床から上の階の床の手前までに切り抜きます(横の範囲は今のまま。切り抜いていない時はモデル全体)。<br>
         <b>平面図</b>: その階だけにして、床から 1.2 m の高さで水平に切り(上を消す)、真上から見ます。<br>
+        <b>床下・階と階の間・屋根裏</b>: 点の下端から1階の床まで / 下の階の天井から上の階の床まで(天井裏・床の厚み) / いちばん上の階の天井から屋根まで。
+        「この間だけ」でそこだけに切り抜き、「断面」でそこだけにして真ん中の高さで水平に切り、真上から見ます。<br>
         読み込んでいる点で探すので、全体が見える所から使うと確かです。屋根や地面も階に数えることがあります。
       </div>
       <div class="psec-b">
@@ -3482,12 +3521,12 @@
   </div>
 </div>
 
-<!-- 自動の視点移動パネル(項目ごとに折りたたむ。再生・状態・位置は常に上) -->
-<div id="auto-panel" hidden role="region" aria-label="自動の視点移動">
+<!-- 演出パネル(うねる・散る・光る・変形・連動。見本を順に再生・動画で保存) -->
+<div id="fx-panel" hidden role="region" aria-label="演出">
   <div class="tp-head">
   <div class="m-top">
-    <span class="m-title">自動</span>
-    <button type="button" class="m-x" id="auto-close" aria-label="自動のパネルを閉じる(動きは続く)" title="パネルを閉じる(動きは続く)">×</button>
+    <span class="m-title">演出</span>
+    <button type="button" class="m-x" id="fx-close" aria-label="演出のパネルを閉じる(演出は続く)" title="パネルを閉じる(演出は続く)">×</button>
   </div>
   <div class="psec-tools" role="group" aria-label="まとめて開く・閉じる">
     <button type="button" class="psec-all" data-psec-all aria-pressed="false" title="下の項目をまとめて開く・たたむ">▼ すべて開く</button>
@@ -3495,7 +3534,131 @@
   </div>
   </div>
   <div class="tp-sub">
-    <button type="button" class="ctrl-info m-info" aria-expanded="false" aria-controls="info-auto" aria-label="自動の説明">ⓘ</button>
+    <button type="button" class="ctrl-info m-info" aria-expanded="false" aria-controls="info-fx-panel" aria-label="演出の説明">ⓘ</button>
+    <button type="button" class="auto-play fx-play" id="fx-play" aria-pressed="false" title="再生 / 一時停止">▶ 再生</button>
+    <button type="button" class="auto-play fx-play" id="fx-stop" title="止めて元の形に戻す">■ 止める</button>
+    <button type="button" class="auto-play fx-play" id="fx-demo" aria-pressed="false" title="「モデルを順に」以外の種類を 8 秒ずつ順に見せる">見本を順に再生</button>
+  </div>
+  <div class="auto-status" id="fx-status">止まっています</div>
+  <div id="info-fx-panel" class="ctrl-info-body tool-info" hidden>
+    点群に動きを付けます。パネルを × で閉じても続きます(右の列の「演出」が光ります)。設定はこの端末に保存されます。<br>
+    <b>▶ 再生 / ❚❚ 一時停止 / ■ 止める</b>: 動かす・その場で止める・やめて元の形に戻す。<b>見本を順に再生</b>: 「モデルを順に」以外の 12 種類を 8 秒ずつ順に見せます(遊覧と一緒にも動かせます)。<br>
+    <b>うねる・光る・切る時に舞う</b>は、今の点群をそのまま動かします。<b>散る・変形</b>は、演出の間だけ、今見えている点から取り出した粒子(PC 60万・スマホ 20万・VR 15万点まで)に置き換えるので、普段より少し粗く見えます。<br>
+    計測を使っている間は止めて元の形にします(計測の種類を外すと続きから)。ダブルクリックの移動・回す中心は、見えている位置で拾います。<br>
+    断面・切抜で見えていない点は、演出にも出ません。★(視点のブックマーク)と共有リンクには演出も記録され、開くと始まります。<br>
+    VR 中は、左スティックの押し込みで 再生 / 一時停止、左グリップを握りながら押し込むと次の種類。目のすぐ近くは動きを弱めます。
+  </div>
+  <section class="psec" data-sec="kind">
+    <div class="psec-top"><button type="button" class="psec-h" aria-expanded="true">種類<span class="psec-v" id="fx-sum-kind"></span></button><button type="button" class="ctrl-info psec-i" aria-expanded="false" aria-controls="info-fx-kind" aria-label="種類の説明">ⓘ</button></div>
+    <div id="info-fx-kind" class="ctrl-info-body tool-info" hidden>
+      <b>うねる</b>: ゆらぎ(ノイズの向き) / 波(上下。水面のように一方向へ進む) / 呼吸(中心から外へ膨らんで縮む) / ねじれ(高さに比べて回る)。<br>
+      <b>散る</b>: 舞い散る(渦を巻いて散り、戻る) / 風に流れる(始めた時の画面の左から右へ) / 崩れる(落ちて地面に積もり、組み直る) / 組み上がる(周りから舞い上がって集まる)。
+      どれも「前線」(下から・上から・中心から・手前から・1階ずつ など)が通った所から順に動きます。<br>
+      <b>光る</b>: スキャン波(輪)は押した所(初めはモデルの中心の地面)から光の輪が広がり、点群を押すとそこから広がります。スキャン波(面)は光る水平の面が下から上へ走ります。<br>
+      <b>変形</b>: モデルを順に(データの一覧のほかのデータの形へ順に変わり、戻る) / 文字に(入れた文字に変わり、戻る)。<br>
+      <b>連動</b>: 切る時に舞う(断面・切抜を切った時・動かした時に、消える点が舞い散り、戻る点が集まってくる)。
+    </div>
+    <div class="psec-b">
+      <div id="fx-kinds" class="fx-kinds"></div>
+      <div class="cut-row cut-sub"><span class="cut-hint" id="fx-desc"></span></div>
+    </div>
+  </section>
+  <section class="psec" data-sec="tune">
+    <div class="psec-top"><button type="button" class="psec-h" aria-expanded="true">調整<span class="psec-v" id="fx-sum-tune"></span></button><button type="button" class="ctrl-info psec-i" aria-expanded="false" aria-controls="info-fx-tune" aria-label="調整の説明">ⓘ</button></div>
+    <div id="info-fx-tune" class="ctrl-info-body tool-info" hidden>
+      種類ごとに、強さ(動く量)・速さ・細かさ(波や渦の細かさ)を 1/4〜4倍 に変えられます(真ん中が ×1)。量はモデルの大きさ(切り抜いている時は切り抜いた範囲)に合わせて決まります。<br>
+      <b>前線</b>(散るの4種類): 動き出す順番。1階ずつ は、切抜パネルの「階を見つける」で階を見つけてある時に使えます。<br>
+      <b>この種類の初期値に戻す</b>: 強さ・速さ・細かさ・前線を初期値に戻します。
+    </div>
+    <div class="psec-b">
+      <div class="cut-row sl-row"><div class="sl-head"><span class="cut-k">強さ</span><span class="cut-val" data-fx-gval="amp">×1</span></div><div class="sl-line"><input type="range" min="0" max="1000" step="1" value="500" data-fx-gain="amp" aria-label="強さ"></div><div class="sl-ends"><span>弱く</span><span>強く</span></div></div>
+      <div class="cut-row sl-row"><div class="sl-head"><span class="cut-k">速さ</span><span class="cut-val" data-fx-gval="speed">×1</span></div><div class="sl-line"><input type="range" min="0" max="1000" step="1" value="500" data-fx-gain="speed" aria-label="速さ"></div><div class="sl-ends"><span>遅く</span><span>速く</span></div></div>
+      <div class="cut-row sl-row"><div class="sl-head"><span class="cut-k">細かさ</span><span class="cut-val" data-fx-gval="detail">×1</span></div><div class="sl-line"><input type="range" min="0" max="1000" step="1" value="500" data-fx-gain="detail" aria-label="細かさ"></div><div class="sl-ends"><span>大きく</span><span>細かく</span></div></div>
+      <div class="cut-row" id="fx-front-row" hidden><span class="cut-k">前線</span>
+        <div class="cut-seg" role="group" aria-label="前線">
+          <button type="button" class="cut-b" data-fx-front="bottom">下から</button>
+          <button type="button" class="cut-b" data-fx-front="top">上から</button>
+          <button type="button" class="cut-b" data-fx-front="center">中心から</button>
+          <button type="button" class="cut-b" data-fx-front="near">手前から</button>
+          <button type="button" class="cut-b" data-fx-front="floors">1階ずつ</button>
+          <button type="button" class="cut-b" data-fx-front="wind">風上から</button>
+          <button type="button" class="cut-b" data-fx-front="random">ばらばら</button>
+        </div>
+      </div>
+      <div class="cut-row"><span class="cut-k"></span><button type="button" class="cut-b" id="fx-gain-reset">この種類の初期値に戻す</button></div>
+    </div>
+  </section>
+  <section class="psec" data-sec="morph" hidden>
+    <div class="psec-top"><button type="button" class="psec-h" aria-expanded="true">変形の相手<span class="psec-v" id="fx-sum-morph"></span></button><button type="button" class="ctrl-info psec-i" aria-expanded="false" aria-controls="info-fx-morph" aria-label="変形の相手の説明">ⓘ</button></div>
+    <div id="info-fx-morph" class="ctrl-info-body tool-info" hidden>
+      チェックを入れたデータへ、一覧の順に変わり、最後に今のデータへ戻ります(1つにつき 変わる 4 秒 + 見せる 3 秒)。相手は粗い段階だけを読み込みます(保存してあれば通信しません)。
+      端末の3Dデータは、取り込んだ点群(LAS・LAZ・PLY・XYZ・PCD)が使えます。<br>
+      <b>大きさをそろえる</b>: 今のモデルの場所に、中心・地面・北をそろえ、いちばん長い辺を今のモデルに合わせます(状態に倍率を出します)。<b>本来の大きさ</b>: 大きさは変えません。
+    </div>
+    <div class="psec-b">
+      <div id="fx-morph-list" class="fx-morph-list"></div>
+      <div class="cut-row"><span class="cut-k">置き方</span>
+        <div class="cut-seg" role="group" aria-label="置き方">
+          <button type="button" class="cut-b" data-fx-align="fit" aria-pressed="true">大きさをそろえる</button>
+          <button type="button" class="cut-b" data-fx-align="real" aria-pressed="false">本来の大きさ</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="psec" data-sec="text" hidden>
+    <div class="psec-top"><button type="button" class="psec-h" aria-expanded="true">文字<span class="psec-v" id="fx-sum-text"></span></button><button type="button" class="ctrl-info psec-i" aria-expanded="false" aria-controls="info-fx-text" aria-label="文字の説明">ⓘ</button></div>
+    <div id="info-fx-text" class="ctrl-info-body tool-info" hidden>
+      3行・1行 30 文字まで。空のままならデータの名前になります。文字はモデルの中ほどの高さに立てて、始めた時に見ている人の方へ向けます(VR は目の前 4 m)。字形は端末のフォントで変わります。<br>
+      <b>色</b>: 元の点の色(建物の色のまま文字になる) / 1色 / 高さの色。文字に使い切れない粒子は、文字のまわりを粉のように漂います。
+    </div>
+    <div class="psec-b">
+      <textarea id="fx-text" class="fx-text" rows="3" maxlength="92" aria-label="変形する文字"></textarea>
+      <div class="cut-row"><span class="cut-k">書体</span>
+        <div class="cut-seg" role="group" aria-label="書体">
+          <button type="button" class="cut-b" data-fx-font="gothic" aria-pressed="true">ゴシック</button>
+          <button type="button" class="cut-b" data-fx-font="mincho" aria-pressed="false">明朝</button>
+        </div>
+      </div>
+      <div class="cut-row"><span class="cut-k">色</span>
+        <div class="cut-seg" role="group" aria-label="文字の色">
+          <button type="button" class="cut-b" data-fx-tcolor="orig" aria-pressed="true">元の点の色</button>
+          <button type="button" class="cut-b" data-fx-tcolor="one" aria-pressed="false">1色</button>
+          <button type="button" class="cut-b" data-fx-tcolor="height" aria-pressed="false">高さの色</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="psec" data-sec="rec">
+    <div class="psec-top"><button type="button" class="psec-h" aria-expanded="true">動画で保存<span class="psec-v" id="fx-sum-rec"></span></button><button type="button" class="ctrl-info psec-i" aria-expanded="false" aria-controls="info-fx-rec" aria-label="動画で保存の説明">ⓘ</button></div>
+    <div id="info-fx-rec" class="ctrl-info-body tool-info" hidden>
+      画面の 3D の絵を録画して保存します(ボタンやパネルは映りません)。もう一度押すか、「長さ」になると止めて保存します。★ の中・V キーでも始められます。<br>
+      大きさは今の画面のまま(長い辺は 1920 まで)・30 コマ/秒・音なし。形式は端末が対応するもの(PC・Android は WebM、iPhone・iPad は MP4)。
+      データ名・日時・断面・切り抜き・演出の様子を左上、出典を左下に焼き込み、計測の値も入ります。VR 中は録画できません。
+    </div>
+    <div class="psec-b">
+      <div class="cut-row"><button type="button" class="cut-b btn-main" id="fx-rec" aria-pressed="false">● 動画で保存</button></div>
+      <div class="cut-row sl-row"><div class="sl-head"><span class="cut-k">長さ</span><span class="cut-val" id="fx-rec-len-val">30 秒</span></div><div class="sl-line"><input type="range" id="fx-rec-len" min="10" max="120" step="5" value="30" aria-label="録画の長さ(秒)"></div></div>
+    </div>
+  </section>
+</div>
+
+<!-- 録画中の印(画面の上の中央。押すと止めて保存) -->
+<button type="button" id="rec-chip" hidden title="録画を止めて保存"><span class="rec-dot">●</span><span class="rec-t">録画中</span><span class="rec-x">■</span></button>
+
+<!-- 遊覧のパネル(項目ごとに折りたたむ。再生・状態・位置は常に上) -->
+<div id="auto-panel" hidden role="region" aria-label="遊覧">
+  <div class="tp-head">
+  <div class="m-top">
+    <span class="m-title">遊覧</span>
+    <button type="button" class="m-x" id="auto-close" aria-label="遊覧のパネルを閉じる(動きは続く)" title="パネルを閉じる(動きは続く)">×</button>
+  </div>
+  <div class="psec-tools" role="group" aria-label="まとめて開く・閉じる">
+    <button type="button" class="psec-all" data-psec-all aria-pressed="false" title="下の項目をまとめて開く・たたむ">▼ すべて開く</button>
+    <button type="button" class="psec-all" data-info-all aria-pressed="false" title="このパネルの説明(ⓘ)をまとめて開く・閉じる">ⓘ すべて開く</button>
+  </div>
+  </div>
+  <div class="tp-sub">
+    <button type="button" class="ctrl-info m-info" aria-expanded="false" aria-controls="info-auto" aria-label="遊覧の説明">ⓘ</button>
     <button type="button" class="auto-play" id="auto-play" aria-pressed="false" title="再生 / 一時停止">▶ 再生</button>
     <button type="button" class="auto-play" id="auto-stop" title="止めて終える(その場に止まる。「元の視点に戻る」なら戻る)">■ 止める</button>
   </div>
@@ -3504,7 +3667,7 @@
     <b>▶ 再生 / ❚❚ 一時停止</b>: 動かす・その場で一時停止。<b>■ 止める</b>: 終える(「終わったら元の視点に戻る」なら戻ります)。<br>
     <b>位置</b>: 経路の上のどこへでも移れます(止まっている時は、そこで一時停止)。<br>
     <b>操作すると</b>: ドラッグ・ホイール・キー(スマホ・タブレットは なぞる・ピンチ)で一時停止します。▶ 再生で、今の視点から滑らかに経路へ戻って続きを動きます。<br>
-    再生中に経路・視線・大きさなどを変えると、今の視点から新しい経路へ滑らかに移ります。パネルを × で閉じても動き続けます(右の列の「自動」が光ります)。<br>
+    再生中に経路・視線・大きさなどを変えると、今の視点から新しい経路へ滑らかに移ります。パネルを × で閉じても動き続けます(右の列の「遊覧」が光ります)。<br>
     真上(真俯瞰図)・正対の間は止まります。VR 中は位置だけが動きます(「表示とVR」)。<br>
     <b>▼ すべて開く / ⓘ すべて開く</b>: 下の項目(経路・視線・速さ・再生の仕方・表示とVR)と説明を、まとめて開く・閉じる。
   </div>
@@ -3682,7 +3845,7 @@
       </div>
       <div class="cut-row sl-head" id="auto-speed-head"><span class="cut-k"></span><span class="cut-val" id="auto-speed-val">-</span></div>
       <div class="cut-row sl-row" id="auto-speed-row">
-        <div class="sl-line"><input id="auto-speed" type="range" min="1" max="9" step="0.5" value="5" aria-label="自動の速さ"></div>
+        <div class="sl-line"><input id="auto-speed" type="range" min="1" max="9" step="0.5" value="5" aria-label="遊覧の速さ"></div>
         <div class="sl-ends"><span>遅く</span><span>速く</span></div>
       </div>
       <div class="cut-row" id="auto-time-row" hidden><span class="cut-k"></span>
@@ -3824,11 +3987,11 @@
     </div>
   </div>
 </div>
-<!-- すべて初期値に戻す: 確認の小窓(★・計測の結果・自動の記録がある時は、それぞれ 残す/消す) -->
+<!-- すべて初期値に戻す: 確認の小窓(★・計測の結果・遊覧の記録がある時は、それぞれ 残す/消す) -->
 <div id="reset-all-dialog" role="dialog" aria-modal="true" aria-labelledby="ra-title" hidden>
   <div class="fd-card">
     <div class="fd-title" id="ra-title">すべて初期値に戻す</div>
-    <div class="fd-lead">設定・計測・断面・切り抜き・自動の設定値を初期値に戻します(断面・切り抜きは切っていない状態に、自動は止めた状態に。今のデータの切り抜きの範囲は消します)。保存したデータ・端末の3Dデータ・パネルの開閉はそのままです。</div>
+    <div class="fd-lead">設定・計測・切り抜き・断面・遊覧・演出の設定値を初期値に戻します(切り抜き・断面は切っていない状態に、遊覧・演出は止めた状態に。今のデータの切り抜きの範囲は消します)。保存したデータ・端末の3Dデータ・パネルの開閉はそのままです。</div>
     <div id="ra-rows" class="fd-rows"></div>
     <div class="fd-note" id="ra-note">消すのは今のデータの分だけです(ほかのデータの分は残ります)。</div>
     <div class="fd-actions">
@@ -4557,8 +4720,8 @@ function saveSetting(k, v) {
   try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(savedSettings)); } catch { /* 保存できない環境 */ }
 }
 
-// ── たためる中見出し(計測・断面・自動・配置の調整・アノテーション配置) ──
-// 見出し(名前・今の値・▸/▾)を押すと開閉、ⓘ は説明。開閉はこの端末に保存(自動は自動の設定と一緒)。
+// ── たためる中見出し(計測・切り抜き・断面・遊覧・演出・配置の調整・アノテーション配置) ──
+// 見出し(名前・今の値・▸/▾)を押すと開閉、ⓘ は説明。開閉はこの端末に保存(遊覧は遊覧の設定と一緒)。
 // パネルの上の「▼ すべて開く」「ⓘ すべて開く」(設定パネルと同じ)で、そのパネルの中見出し・説明をまとめて開く・閉じる
 const _psecSaved = Object.assign({}, savedSettings.panelSecs || {});
 const psecStore = {
@@ -5325,7 +5488,7 @@ function modelContentScan() {
   });
 }
 // 表示中のモデルの範囲。切り抜いている間は、切り抜いて残った点の範囲(境界の取り直し。clipBoundsWorldBox)。
-// 断面の範囲・外枠、真上/正対の「全体」、外形の枠と寸法、目盛りと格子、高さの色分け、自動の経路、移動の速さがこれに従う
+// 断面の範囲・外枠、真上/正対の「全体」、外形の枠と寸法、目盛りと格子、高さの色分け、遊覧の経路、移動の速さがこれに従う
 let _clipBoundsHook = null;
 function modelWorldBox(target = new THREE.Box3()) {
   if (_clipBoundsHook && _clipBoundsHook(target)) return target;
@@ -6461,6 +6624,133 @@ const CLIP_GLSL = /* glsl */`
   }
 `;
 
+// ── 演出のノイズ(GLSL): シンプレックス・ノイズ(3次元。勾配つき)と、2つのノイズの勾配の外積で作る渦(カールノイズ。湧き出しが無い流れ) ──
+const FX_NOISE_GLSL = /* glsl */`
+  vec3 fxMod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+  vec4 fxMod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
+  vec4 fxPermute(vec4 x) { return fxMod289(((x * 34.0) + 10.0) * x); }
+  vec4 fxInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }
+  // 値(-1〜1 くらい)と勾配
+  float fxNoise(vec3 v, out vec3 grad) {
+    const vec2 C = vec2(1.0 / 6.0, 1.0 / 3.0);
+    const vec4 D = vec4(0.0, 0.5, 1.0, 2.0);
+    vec3 i = floor(v + dot(v, C.yyy));
+    vec3 x0 = v - i + dot(i, C.xxx);
+    vec3 g = step(x0.yzx, x0.xyz);
+    vec3 l = 1.0 - g;
+    vec3 i1 = min(g.xyz, l.zxy);
+    vec3 i2 = max(g.xyz, l.zxy);
+    vec3 x1 = x0 - i1 + C.xxx;
+    vec3 x2 = x0 - i2 + C.yyy;
+    vec3 x3 = x0 - D.yyy;
+    i = fxMod289(i);
+    vec4 p = fxPermute(fxPermute(fxPermute(i.z + vec4(0.0, i1.z, i2.z, 1.0)) + i.y + vec4(0.0, i1.y, i2.y, 1.0)) + i.x + vec4(0.0, i1.x, i2.x, 1.0));
+    float n_ = 0.142857142857;
+    vec3 ns = n_ * D.wyz - D.xzx;
+    vec4 j = p - 49.0 * floor(p * ns.z * ns.z);
+    vec4 x_ = floor(j * ns.z);
+    vec4 y_ = floor(j - 7.0 * x_);
+    vec4 x = x_ * ns.x + ns.yyyy;
+    vec4 y = y_ * ns.x + ns.yyyy;
+    vec4 h = 1.0 - abs(x) - abs(y);
+    vec4 b0 = vec4(x.xy, y.xy);
+    vec4 b1 = vec4(x.zw, y.zw);
+    vec4 s0 = floor(b0) * 2.0 + 1.0;
+    vec4 s1 = floor(b1) * 2.0 + 1.0;
+    vec4 sh = -step(h, vec4(0.0));
+    vec4 a0 = b0.xzyw + s0.xzyw * sh.xxyy;
+    vec4 a1 = b1.xzyw + s1.xzyw * sh.zzww;
+    vec3 p0 = vec3(a0.xy, h.x);
+    vec3 p1 = vec3(a0.zw, h.y);
+    vec3 p2 = vec3(a1.xy, h.z);
+    vec3 p3 = vec3(a1.zw, h.w);
+    vec4 norm = fxInvSqrt(vec4(dot(p0, p0), dot(p1, p1), dot(p2, p2), dot(p3, p3)));
+    p0 *= norm.x; p1 *= norm.y; p2 *= norm.z; p3 *= norm.w;
+    vec4 m = max(0.5 - vec4(dot(x0, x0), dot(x1, x1), dot(x2, x2), dot(x3, x3)), 0.0);
+    vec4 m2 = m * m;
+    vec4 m4 = m2 * m2;
+    vec4 pdotx = vec4(dot(p0, x0), dot(p1, x1), dot(p2, x2), dot(p3, x3));
+    vec4 temp = m2 * m * pdotx;
+    grad = -8.0 * (temp.x * x0 + temp.y * x1 + temp.z * x2 + temp.w * x3);
+    grad += m4.x * p0 + m4.y * p1 + m4.z * p2 + m4.w * p3;
+    grad *= 105.0;
+    return 105.0 * dot(m4, pdotx);
+  }
+  // 渦の向き(単位ベクトル): 2つのノイズの勾配の外積
+  vec3 fxCurl(vec3 p) {
+    vec3 g1, g2;
+    fxNoise(p, g1);
+    fxNoise(p + vec3(31.416, -47.853, 12.679), g2);
+    vec3 c = cross(g1, g2);
+    return c / max(length(c), 1e-5);
+  }
+`;
+// ── 演出(今の点群をそのまま動かすもの): うねる・光る・切る時に舞う ──
+const FX_LIVE_GLSL = /* glsl */`
+  uniform float uFxMode;   // 0=なし / 1=ゆらぎ / 2=波 / 3=呼吸 / 4=ねじれ / 5=スキャン波(輪) / 6=スキャン波(面) / 7=切る時に舞う / 9=粒子に置き換え中(描かない)
+  uniform float uFxTime;   // 経過時間(秒。速さを掛けたもの)
+  uniform float uFxPhase;  // 周期の進み(ラジアン)。スキャン波では後ろのかすかな光の強さ
+  uniform float uFxAmp;    // 強さ(ワールド m。ねじれはラジアン)
+  uniform float uFxFreq;   // 細かさ(1 / 波の長さ。ワールド)
+  uniform vec3  uFxC;      // モデルの中心(ワールド)
+  uniform vec4  uFxB;      // x=下端 y=上端(ワールドの高さ) z=大きさ S(ワールド)
+  uniform vec3  uFxDir;    // 波の進む向き(水平の単位ベクトル)
+  uniform vec4  uFxScan;   // スキャン波: xyz=輪の中心(ワールド) w=輪の半径(面は高さ)
+  uniform float uFxScanW;  // スキャン波の幅(ワールド)
+  uniform vec4  uFxEye;    // xyz=目(ワールド) w=1 なら目の近くは動きを弱める(VR)
+  uniform vec2  uFxNear;   // 動かさない距離・弱め終わる距離(ワールド)
+  uniform vec4  uFxCut;    // 切る時に舞う: x=断面の進み(0〜1。1 は終わり) y=断面の幅 z=切り抜きの進み w=切り抜きの幅(ワールド)
+  uniform vec4  uFxCutK;   // x=断面の向き(1=隠れる 0=隠れるだけ -1=現れる) y=切り抜きの向き z=やめた直後の断面の見せ方 w=やめた直後の切り抜きの残す側
+  ${FX_NOISE_GLSL}
+  // 描く位置をずらす(fly: 切る時に舞う の舞い上がりの量 0〜1)。スキャン波は通った所の色を変える
+  vec3 fxDisplace(vec3 p, float fly) {
+    float att = uFxEye.w > 0.5 ? smoothstep(uFxNear.x, uFxNear.y, distance(p, uFxEye.xyz)) : 1.0;
+    vec3 g;
+    if (uFxMode < 1.5) {
+      // ゆらぎ: ノイズの勾配の向きに
+      fxNoise(p * uFxFreq + vec3(uFxTime * 0.07, uFxTime * 0.13, -uFxTime * 0.05), g);
+      return p + g * (uFxAmp * 0.35 * att);
+    }
+    if (uFxMode < 2.5) {
+      // 波: 上下。一方向へ進む波に、少しノイズを混ぜる
+      float ph = dot(p.xz, uFxDir.xz) * 6.2831853 * uFxFreq - uFxPhase;
+      float n = fxNoise(vec3(p.xz * uFxFreq * 0.7, uFxTime * 0.15), g);
+      return p + vec3(0.0, uFxAmp * (0.75 * sin(ph) + 0.25 * n) * att, 0.0);
+    }
+    if (uFxMode < 3.5) {
+      // 呼吸: 中心から外へ膨らむ・縮む(外側ほど大きく)
+      float b = 0.5 - 0.5 * cos(uFxPhase);
+      return mix(p, uFxC + (p - uFxC) * (1.0 + 2.0 * uFxAmp / max(uFxB.z, 1e-6) * b), att);
+    }
+    if (uFxMode < 4.5) {
+      // ねじれ: 高さに比べて回る(下の端は回らない)
+      float hN = clamp((p.y - uFxB.x) / max(uFxB.y - uFxB.x, 1e-6), 0.0, 1.0);
+      float a = uFxAmp * hN * sin(uFxPhase) * att;
+      vec2 r = p.xz - uFxC.xz;
+      float cs = cos(a), sn = sin(a);
+      return vec3(uFxC.x + r.x * cs + r.y * sn, p.y, uFxC.z - r.x * sn + r.y * cs);
+    }
+    if (uFxMode < 6.5) {
+      // スキャン波: 輪(球)は中心からの距離、面は高さ。通った所は光って少し浮き、後ろはかすかに光る
+      float d = uFxMode < 5.5 ? distance(p, uFxScan.xyz) : p.y;
+      float off = d - uFxScan.w;
+      float glow = 1.0 - smoothstep(0.0, uFxScanW, abs(off));
+      float trail = off < 0.0 ? exp(off / max(uFxB.z * 0.12, 1e-6)) * uFxPhase : 0.0;
+      // 光る色は水色(前はまぶしく。白色の時は切り口の強調の色で)
+      if (uColorMode > 1.5) vEdge = max(vEdge, max(glow * 0.9, trail));
+      else vColor = mix(mix(vColor, vec3(0.45, 1.0, 1.0), trail), vec3(0.7, 1.6, 1.7), glow);
+      return p + vec3(0.0, glow * uFxAmp * att, 0.0);
+    }
+    // 切る時に舞う: 境界から舞い上がる・集まってくる
+    if (fly > 0.0) {
+      fxNoise(p * uFxFreq + vec3(0.0, uFxTime * 0.1, 0.0), g);
+      vec3 dir = normalize(g + vec3(0.0, 1.5, 0.0));
+      return p + dir * (uFxAmp * fly * att);
+    }
+    return p;
+  }
+`;
+
 // ── 点群シェーダ ──
 // 各点を画面上の正方形(または丸)として、設定の大きさ(画面上のピクセル数)で描く。
 // 立方体はワールド固定の3面(上・左・右)の明るさと暗い縁、丸は球のような陰影。
@@ -6485,6 +6775,7 @@ const CUBE_VERT = /* glsl */`
   ${CLIP_GLSL}
   varying vec3 vColor;
   varying float vEdge;        // 切り口の強調(0〜1)
+  ${FX_LIVE_GLSL}
 
   // 高さの色: 青 → 水色 → 緑 → 黄 → 赤
   vec3 heightRamp(float t) {
@@ -6506,7 +6797,13 @@ const CUBE_VERT = /* glsl */`
   void main() {
     vColor = color;
     vEdge = 0.0;
-    vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+    // 演出で粒子に置き換えている間は描かない
+    if (uFxMode > 8.5) {
+      gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+      gl_PointSize = 0.0;
+      return;
+    }
+    vec4 mvPos;
 
     // 描く割合: 全体(上限を超えた時の間引き) × タイル(少しずつ出し入れする等)
     float dens = uDensity * uTileDens;
@@ -6518,35 +6815,61 @@ const CUBE_VERT = /* glsl */`
       return;
     }
 
-    // 切り抜き・断面・色分けの高さ(どれもワールド座標を使う)
-    if (uSliceMode > 0.5 || uClipMode != 0.0 || (uColorMode > 0.5 && uColorMode < 1.5)) {
+    // 切り抜き・断面・色分けの高さ・演出(どれもワールド座標を使う)
+    float sizeK = 1.0;
+    bool cutFx = uFxMode > 6.5 && uFxMode < 7.5; // 切る時に舞う
+    if (uSliceMode > 0.5 || uClipMode != 0.0 || uFxMode > 0.5 || (uColorMode > 0.5 && uColorMode < 1.5)) {
       vec4 worldPos = modelMatrix * vec4(position, 1.0);
-      if (uClipMode != 0.0) {
+      float fly = 0.0; // 切る時に舞う: 舞い上がりの量(0〜1)
+      // 切り抜き(やめた直後は、消えていた点が集まってくる)
+      float cm = uClipMode != 0.0 ? uClipMode : (cutFx ? uFxCutK.w : 0.0);
+      if (cm != 0.0) {
         // 残す側までの余裕(0 未満なら消す): 内側を残す = 範囲の内側 / 外側を残す = 範囲の外側
         float csd = clipSD(worldPos.xyz);
-        float ck = uClipMode > 0.0 ? -csd : csd;
-        if (ck < 0.0) {
-          gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
-          gl_PointSize = 0.0;
-          return;
+        float ck = cm > 0.0 ? -csd : csd;
+        if (uClipMode == 0.0) {
+          if (ck < 0.0) fly = max(fly, 1.0 - uFxCut.z);
+        } else if (ck < 0.0) {
+          if (cutFx && uFxCut.z < 1.0 && uFxCutK.y >= 0.0 && -ck < uFxCut.w) { fly = max(fly, uFxCut.z); sizeK = min(sizeK, 1.0 - uFxCut.z); }
+          else {
+            gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+            gl_PointSize = 0.0;
+            return;
+          }
+        } else {
+          if (cutFx && uFxCut.z < 1.0 && uFxCutK.y < 0.0 && ck < uFxCut.w) fly = max(fly, 1.0 - uFxCut.z);
+          if (uClipEdgeW > 0.0) vEdge = 1.0 - smoothstep(0.0, uClipEdgeW, ck);
         }
-        if (uClipEdgeW > 0.0) vEdge = 1.0 - smoothstep(0.0, uClipEdgeW, ck);
       }
-      if (uSliceMode > 0.5) {
+      // 断面(やめた直後は、消えていた点が集まってくる)
+      float sm = uSliceMode > 0.5 ? uSliceMode : (cutFx ? uFxCutK.z : 0.0);
+      if (sm > 0.5) {
         float sd = uSliceSph != 0.0 ? uSliceSph * (uSliceSphere.w - distance(worldPos.xyz, uSliceSphere.xyz)) : dot(uSlicePlane.xyz, worldPos.xyz) - uSlicePlane.w;
         // 残す側までの余裕(0 未満なら消す): 片側を消す=面の手前側 / 薄く切る=厚さの内側
-        float keep = uSliceMode < 1.5 ? -sd : (uSliceHalf - abs(sd));
-        if (keep < 0.0) {
-          gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
-          gl_PointSize = 0.0;
-          return;
+        float keep = sm < 1.5 ? -sd : (uSliceHalf - abs(sd));
+        if (uSliceMode < 0.5) {
+          if (keep < 0.0) fly = max(fly, 1.0 - uFxCut.x);
+        } else if (keep < 0.0) {
+          if (cutFx && uFxCut.x < 1.0 && uFxCutK.x >= 0.0 && -keep < uFxCut.y) { fly = max(fly, uFxCut.x); sizeK = min(sizeK, 1.0 - uFxCut.x); }
+          else {
+            gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
+            gl_PointSize = 0.0;
+            return;
+          }
+        } else {
+          if (cutFx && uFxCut.x < 1.0 && uFxCutK.x < 0.0 && keep < uFxCut.y) fly = max(fly, 1.0 - uFxCut.x);
+          if (uSliceEdgeW > 0.0) vEdge = max(vEdge, 1.0 - smoothstep(0.0, uSliceEdgeW, keep));
         }
-        if (uSliceEdgeW > 0.0) vEdge = max(vEdge, 1.0 - smoothstep(0.0, uSliceEdgeW, keep));
       }
       if (uColorMode > 0.5 && uColorMode < 1.5) {
         float t = clamp((worldPos.y - uHeightRange.x) / max(1e-6, uHeightRange.y - uHeightRange.x), 0.0, 1.0);
         vColor = heightRamp(t);
       }
+      // 演出: 描く位置をずらす(切り抜き・断面・色分けは元の位置で決める)
+      if (uFxMode > 0.5) worldPos.xyz = fxDisplace(worldPos.xyz, fly);
+      mvPos = viewMatrix * worldPos;
+    } else {
+      mvPos = modelViewMatrix * vec4(position, 1.0);
     }
 
     // 大きさ: 画面上で常に設定のピクセル数(どの端末・距離でも同じ)。見ている所に近づいている間は、自分(目)の近くの点を大きく:
@@ -6556,6 +6879,7 @@ const CUBE_VERT = /* glsl */`
       float g = max(0.0, uFocus.w / max(length(mvPos.xyz), 1e-6) - 1.0);
       sz *= 1.0 + min(uFocusK, g * uFocusLv);
     }
+    if (sizeK < 1.0) { if (sizeK <= 0.02) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); gl_PointSize = 0.0; return; } sz *= sizeK; }
     gl_PointSize = clamp(sz * uPxScale, 1.0, uMaxPx);
     gl_Position = projectionMatrix * mvPos;
   }
@@ -6643,6 +6967,21 @@ const cubeUniforms = {
   uClipPoly:    { value: Array.from({ length: CLIP_POLY_MAX }, () => new THREE.Vector2()) },
   uClipPolyN:   { value: 0 },
   uClipEdgeW:   { value: 0 },
+  // 演出(fxApplyLive が毎フレーム設定)
+  uFxMode:  { value: 0 },
+  uFxTime:  { value: 0 },
+  uFxPhase: { value: 0 },
+  uFxAmp:   { value: 0 },
+  uFxFreq:  { value: 0.1 },
+  uFxC:     { value: new THREE.Vector3() },
+  uFxB:     { value: new THREE.Vector4(0, 1, 1, 0) },
+  uFxDir:   { value: new THREE.Vector3(1, 0, 0) },
+  uFxScan:  { value: new THREE.Vector4(0, 0, 0, -1e9) },
+  uFxScanW: { value: 1 },
+  uFxEye:   { value: new THREE.Vector4(0, 0, 0, 0) },
+  uFxNear:  { value: new THREE.Vector2(1, 3) },
+  uFxCut:   { value: new THREE.Vector4(1, 0, 1, 0) },
+  uFxCutK:  { value: new THREE.Vector4(0, 0, 0, 0) },
 
   uShape:   { value: 0.0 },   // 点の形(0=立方体 / 1=丸)
 };
@@ -7365,7 +7704,7 @@ function applyCacheSettings(t) {
 // の順で解決する。これにより体験中はネットワーク待ちが発生しない。
 // 保存済みデータは次回起動時も使い回す。ルート tileset.json の内容が変わっていたら破棄して取り直す。
 // Cache Storage が使えない環境(http配信・一部のプライベートモード等)では、
-// 従来の「先読み」と同じくブラウザの HTTP キャッシュに乗せる方式にフォールバックする。
+// ブラウザの HTTP キャッシュに乗せる方式に切り替える。
 
 const PRELOAD_CACHE_PREFIX = 'tiles-preload-v1-';
 const PRELOAD_MANIFEST_NAME = '__preload_manifest__.json';
@@ -7489,7 +7828,7 @@ class TilePreloadStore {
       let lastErr = null;
       for (let attempt = 0; attempt <= PRELOAD_RETRIES; attempt++) {
         try {
-          // Cache Storage が無い場合は HTTP キャッシュに乗せる(従来の先読みと同じ方式)
+          // Cache Storage が無い場合は HTTP キャッシュに乗せる
           const res = await fetch(url, this.cache ? undefined : { cache: 'force-cache' });
           if (!res.ok) {
             // 404 等は再試行しても変わらないので即終了
@@ -8203,6 +8542,8 @@ function loadTileset(id, opts = {}) {
   sliceReset();
   // 切り抜きもやめる(範囲はデータごとに端末に残す)
   clipReset();
+  // 演出も止める
+  fxReset();
 
   // 読込画面を出し、このデータセットの全タイル先読みを開始する。
   // (進行中の別データセットの先読みは startPreloadJob 内で中止される)
@@ -9943,6 +10284,7 @@ function teardownCurrentScene() {
   }
   sliceReset();
   clipReset();
+  fxReset();
   cancelPreloadJob();
   setProgressStage('idle');
   overlayDisposeAll();
@@ -10632,7 +10974,7 @@ testHooks.local = {
 // 設定パネルの「作業モード」のボタンで、実行中に ON/OFF できる(URL パラメータでも開く)。
 //   debug        : カメラ位置/向きを表示(datasets.csv 作成用)。R=初期位置, C=datasets行コピー
 //   annotate     : 黄色い立方体でアノテーション設置点を指定 + IJKL オービット(annotations.csv 作成用)。
-//                  座標表示パネルも合わせて出る(従来の ?annotate=1 と同じ)。A=annotations行コピー
+//                  座標表示パネルも合わせて出る。A=annotations行コピー
 //   heightadjust : モデル位置調整(datasets.csv の heightAdjust/xAdjust/zAdjust を測る)。Y=補正込み行コピー
 // URL パラメータ(?debug=1 等)は初期状態として引き続き有効。ボタン操作は URL にも反映する(再読込で維持)。
 const _params = new URLSearchParams(location.search);
@@ -10698,7 +11040,7 @@ async function copyText(text, btn) {
     }
   } catch { /* フォールバックへ */ }
   if (!ok) {
-    // http 配信などで Clipboard API が使えない場合の旧方式
+    // http 配信などで Clipboard API が使えない場合は execCommand('copy') でコピーする
     const ta = document.createElement('textarea');
     ta.value = text;
     ta.setAttribute('readonly', '');
@@ -12099,7 +12441,8 @@ const navDrag = { id: null, mode: null, x0: 0, y0: 0, x: 0, y: 0, moved: false, 
 // クリック・タップ(動かさずに離した): 計測中なら点を追加
 function navTap(cx, cy, kind) {
   if (window.__clipDrawTap && window.__clipDrawTap(cx, cy)) return;   // 切り抜き: 多角形の頂点を足す
-  if (window.__autoFocusTap && window.__autoFocusTap(cx, cy)) return; // 自動: 注目点の追加
+  if (!measureState.tool && window.__fxTap && window.__fxTap(cx, cy)) return; // 演出: スキャン波(輪)の起点
+  if (window.__autoFocusTap && window.__autoFocusTap(cx, cy)) return; // 遊覧: 注目点の追加
   if (measureState.tool) measureAddAt(cx, cy);
 }
 
@@ -12481,20 +12824,21 @@ function showToast(text, ms = 2200) {
   const ov = document.getElementById('help-overlay');
   if (!ov) return;
   const body = document.getElementById('help-body');
-  // 並び: 画面のボタン → 回す(最初はこちら) → 歩く → 真上 → 計測 → 断面 → 切り抜き → 自動 → 移動の速さ → 表示とデータ → 作業用(作業モード中) → VR(VR 対応端末)
+  // 並び: 画面のボタン → 回す(最初はこちら) → 歩く → 真上 → 計測 → 切り抜き → 断面 → 遊覧 → 演出 → 移動の速さ → 表示とデータ → 作業用(作業モード中) → VR(VR 対応端末)
   const btnHtml = () => `
     <p class="help-lead">右端の列のボタンで操作を切り替えます。迷ったら ⌂(初期位置)で最初の場所に戻れます。</p>
     <h3>画面のボタン</h3>
     <dl><dt>⌂ 初期位置</dt><dd>最初に見る場所と向きに戻る</dd>
     <dt>水平</dt><dd>見上げ・見下ろしている時だけ出る。目線を水平に戻す${isTouchDevice ? '' : '(H キーでも)'}</dd>
     <dt>データ名 ▼</dt><dd>データの一覧(切り替え・保存・重ねて表示・CSV の読み込みと書き出し)</dd>
-    <dt>★</dt><dd>視点のブックマーク。今の視点(断面・切り抜きも)を記録して、すぐ戻れる。「共有リンク」で同じ視点を開くリンクを、「画像で保存」で今の画面の画像(出典・計測の値入り${isTouchDevice ? '' : '。P キーでも'})を作る</dd>
+    <dt>★</dt><dd>視点のブックマーク。今の視点(断面・切り抜き・演出も)を記録して、すぐ戻れる。「共有リンク」で同じ視点を開くリンクを、「画像で保存」で今の画面の画像(出典・計測の値入り${isTouchDevice ? '' : '。P キーでも'})を、「動画で保存」で録画を${isTouchDevice ? '' : '(V キーでも)'}作る</dd>
     <dt>⚙</dt><dd>設定(表示レベル・色分け・点のサイズ・表示するもの など)を開く・閉じる</dd>
     <dt>回す / 歩く / 真上 / 正対</dt><dd>操作の種類(下の説明)。最初は「回す」。正対は真横から遠近なしで見る図(断面も切れる)</dd>
     <dt>計測</dt><dd>座標・距離・水平・高さ・勾配・面積・角度を測る</dd>
+    <dt>切抜</dt><dd>箱・楕円・多角形の柱で切り抜いて、内側だけ(外側だけ)を見る(下の説明)</dd>
     <dt>断面</dt><dd>モデルを面で切って中を見る(下の説明)</dd>
-    <dt>切り抜き</dt><dd>箱・楕円・多角形の柱で切り抜いて、内側だけ(外側だけ)を見る(下の説明)</dd>
-    <dt>自動</dt><dd>決まった経路で視点を自動で動かす(下の説明)</dd>
+    <dt>遊覧</dt><dd>決まった経路で視点を自動で動かす(下の説明)</dd>
+    <dt>演出</dt><dd>うねる・散る・光る・変形などの動きを付ける。動画でも保存できる(下の説明)</dd>
     <dt>?</dt><dd>この操作ガイド${isTouchDevice ? '' : '(? キー・F1 でも開閉。Esc で閉じる)'}</dd>
     <dt>遅く / ふつう / 速く</dt><dd>「歩く」の時だけ押せる。移動の速さを押すごとに切り替える</dd>
     <dt>▲ ▼</dt><dd>速さのボタンの下。「歩く」の時だけ押せる。押している間、上昇・下降</dd></dl>`;
@@ -12502,24 +12846,24 @@ function showToast(text, ms = 2200) {
     <h3>断面</h3>
     <dl><dt>断面ボタン</dt><dd>断面のパネルを開く(最初は切った状態)。パネルを閉じても断面は残る</dd>
     <dt>向き</dt><dd>水平 / 東西の面 / 南北の面 / 今の方角(向いている方角の縦の面。水平に前後) / 今の視線(視線に直角な面。傾きも合わせ、視線の方向に前後) / 視線に追従(視線に直角な面がカメラに付いていく)</dd>
-    <dt>視線に追従</dt><dd>カメラの前方(「前方」の距離)に視線に直角な面を置き、見回したり動いたりすると付いていく(自動でも手で動かしても)。手前を消すので、目線の先に切り口、その奥に点群が見える。面は「縦の面のまま」(見ている方角だけ)か「傾きも」</dd>
+    <dt>視線に追従</dt><dd>カメラの前方(「前方」の距離)に視線に直角な面を置き、見回したり動いたりすると付いていく(遊覧でも手で動かしても)。手前を消すので、目線の先に切り口、その奥に点群が見える。面は「縦の面のまま」(見ている方角だけ)か「傾きも」</dd>
     <dt>見せ方</dt><dd>片側を消す(反転で残す側を入れ替え) / 薄く切る(厚さだけ残す)</dd>
     <dt>自動・速さ・位置</dt><dd>パネルの上: 「▶ 自動で往復」(モデルの端から端。「■ 往復を止める」で止める)と速さ、位置のスライダー・−/＋(長押しで続けて)</dd>
     <dt>外枠を表示</dt><dd>断面の外枠(白い線)を表示する・しない</dd>
     <dt>切り口を強調</dt><dd>断面のすぐ近くの点を白にする(色分けが白色の時は水色)</dd>
     <dt>真上・正対</dt><dd>水平の断面は真上、東西の面・南北の面・今の方角の断面は正対で、そのまま遠近なしで見られる(${tap}で計測・画像保存も)。バーの「連続保存」で、決まった間隔の断面の画像をまとめて ZIP で保存</dd></dl>
     <h3>切り抜き</h3>
-    <dl><dt>切り抜きボタン</dt><dd>切り抜きのパネルを開く。パネルを閉じても切り抜きは残る。範囲はデータごとに端末に残る</dd>
+    <dl><dt>切抜ボタン</dt><dd>切り抜きのパネルを開く。パネルを閉じても切り抜きは残る。範囲はデータごとに端末に残る</dd>
     <dt>形</dt><dd>箱 / 楕円・円 / 多角形(点群を${tap}して頂点を置き、ダブル${tap}${tap === 'クリック' ? '・Enter' : ''}・「完了」で閉じる。真上で描くと地図のように描ける)</dd>
     <dt>作り直す</dt><dd>今見ている所の周り / モデル全体 / 計測の「面積」で囲んだ点</dd>
     <dt>範囲</dt><dd>4つの横の端・下端・上端のスライダーと −/＋(刻み 1 cm / 10 cm / 1 m)、向き(今の方角に合わせる)</dd>
     <dt>見せ方</dt><dd>内側を残す / 外側を残す(じゃまな所だけ消す)、外枠(紫の線)・切り口の強調、外は細かく読まない</dd>
-    <dt>境界</dt><dd>残った点の範囲を取り直し(自動で追従 / 固定)、断面の範囲・真上 / 正対の「全体」・外形の枠・目盛り・高さの色分け・自動の経路をそれに合わせる</dd>
-    <dt>階</dt><dd>「階を見つける」で床の高さを探し、「この階だけ」に切り抜く・「平面図」(床から 1.2 m で切って真上から)</dd>
+    <dt>境界</dt><dd>残った点の範囲を取り直し(自動で追従 / 固定)、断面の範囲・真上 / 正対の「全体」・外形の枠・目盛り・高さの色分け・遊覧の経路をそれに合わせる</dd>
+    <dt>階</dt><dd>「階を見つける」で床の高さを探し、「この階だけ」に切り抜く・「平面図」(床から 1.2 m で切って真上から)。床下・階と階の間(天井裏)・屋根裏も「この間だけ」「断面」で見られる</dd>
     <dt>点の書き出し</dt><dd>残った点を PLY・CSV で保存(「範囲の中を細かく読む」で細かくしてから)</dd></dl>`;
   const autoHtml = (touch) => `
-    <h3>自動(視点を自動で動かす)</h3>
-    <dl><dt>自動ボタン</dt><dd>パネルを開く。▶ 再生で動き出す(パネルを閉じても動き続ける)。■ 止めるで終わる。「位置」で経路の上のどこへでも</dd>
+    <h3>遊覧(決まった経路で視点を自動で動かす)</h3>
+    <dl><dt>遊覧ボタン</dt><dd>パネルを開く。▶ 再生で動き出す(パネルを閉じても動き続ける)。■ 止めるで終わる。「位置」で経路の上のどこへでも</dd>
     <dt>経路</dt><dd>楕円 / 螺旋 / 寄りながら回る(寄る前の距離の何割まで寄るか) / 円弧の往復 / 直線(モデルの前を往復) / 縦の楕円(上と下を通る) / 外形に沿う / 階ごとに周回(1段の高さ) / 降下・上昇 / 引き / 8の字 / ★の巡回(★で止まる秒数) / 記録(自分で動かした視点を記録して再生) / 断面と一緒</dd>
     <dt>高さの基準</dt><dd>モデルの下端から / モデルから一定(真下の点群から同じ高さを保つ。楕円・直線・外形・8の字・円弧)</dd>
     <dt>視線</dt><dd>モデル中央 / 進行方向 / 少し先 / 水平 / 進行方向の横 / 向きを固定 / 注目点(${touch ? 'タップ' : 'クリック'}で追加、複数は順に) / 真下 / ★の向き / 記録の向き</dd>
@@ -12527,6 +12871,17 @@ function showToast(text, ms = 2200) {
     <dt>再生の仕方</dt><dd>繰り返し / 往復 / 1回、逆向き、終わったら元の視点に戻る</dd>
     <dt>表示とVR</dt><dd>経路の線(止まっている時 / 常に / 表示しない)、VR 中の速さの上限</dd>
     <dt>操作すると</dt><dd>${touch ? 'なぞる・ピンチ' : 'ドラッグ・ホイール・キー'}で一時停止。▶ 再生で今の視点から滑らかに経路へ戻って続きを動く</dd></dl>`;
+  const fxHtml = (touch) => `
+    <h3>演出(動きを付ける)</h3>
+    <dl><dt>演出ボタン</dt><dd>パネルを開く。種類を選ぶと動き出す。❚❚ 一時停止 / ■ 止める(元の形に戻る)。パネルを閉じても続く。「見本を順に再生」で 12 種類を 8 秒ずつ</dd>
+    <dt>うねる</dt><dd>ゆらぎ / 波(一方向へ進む) / 呼吸(膨らんで縮む) / ねじれ(上ほど回る)</dd>
+    <dt>散る</dt><dd>舞い散る / 風に流れる(画面の左から右へ) / 崩れる(落ちて積もり、組み直る) / 組み上がる。「前線」(下から・上から・中心から・手前から・1階ずつ など)が通った所から順に動く</dd>
+    <dt>光る</dt><dd>スキャン波(輪): 点群を${touch ? 'タップ' : 'クリック'}した所から光の輪が広がる / スキャン波(面): 光る水平の面が下から上へ</dd>
+    <dt>変形</dt><dd>モデルを順に(データの一覧のほかのデータの形へ順に変わり、戻る。大きさをそろえる / 本来の大きさ) / 文字に(入れた文字に変わり、戻る。3行まで・ゴシック / 明朝・色)</dd>
+    <dt>切る時に舞う</dt><dd>断面・切抜を切った時・動かした時に、消える点が舞い散り、戻る点が集まってくる</dd>
+    <dt>調整</dt><dd>種類ごとに 強さ・速さ・細かさ(1/4〜4倍)。量はモデル(切り抜いている時は その範囲)の大きさに合わせる</dd>
+    <dt>動画で保存</dt><dd>画面の 3D の絵を録画して保存(10〜120 秒。WebM か MP4。出典・データ名などを焼き込む)。演出のパネル・★ の中${touch ? '' : '・V キー'}から。録画中は上に「● 録画中」が出て、押すと止めて保存</dd>
+    <dt>ほかの機能と</dt><dd>散る・変形は、演出の間だけ今見えている点から取り出した粒子(断面・切抜で見えていない点は除く)に置き換えるので、少し粗く見える。計測を使う間は止めて元の形に。★ と共有リンクには演出も記録される</dd></dl>`;
   const pcHtml = `
     <h3>回す(最初はこちら)</h3>
     <dl><dt>左ドラッグ</dt><dd>つかんだ所を中心にモデルを回す</dd>
@@ -12557,7 +12912,7 @@ function showToast(text, ms = 2200) {
     <h3>計測</h3>
     <dl><dt>計測ボタン</dt><dd>種類(座標・距離・水平・高さ・勾配・面積・角度)を選び、点をクリック</dd>
     <dt>ダブルクリック / Enter</dt><dd>距離・面積を確定(「完了」でも)</dd>
-    <dt>結果</dt><dd>データごとに端末に残る。「コピー」(文字)・「CSV」(表)で持ち出せる</dd></dl>` + cutHtml('クリック') + autoHtml(false);
+    <dt>結果</dt><dd>データごとに端末に残る。「コピー」(文字)・「CSV」(表)で持ち出せる</dd></dl>` + cutHtml('クリック') + autoHtml(false) + fxHtml(false);
   const touchHtml = `
     <h3>回す(最初はこちら)</h3>
     <dl><dt>1本指でなぞる</dt><dd>触った所を中心にモデルを回す</dd>
@@ -12587,7 +12942,7 @@ function showToast(text, ms = 2200) {
     <h3>計測</h3>
     <dl><dt>計測ボタン</dt><dd>種類(座標・距離・水平・高さ・勾配・面積・角度)を選び、点をタップ</dd>
     <dt>ダブルタップ</dt><dd>距離・面積を確定(「完了」でも)</dd>
-    <dt>結果</dt><dd>データごとに端末に残る。「コピー」(文字)・「CSV」(表)で持ち出せる</dd></dl>` + cutHtml('タップ') + autoHtml(true);
+    <dt>結果</dt><dd>データごとに端末に残る。「コピー」(文字)・「CSV」(表)で持ち出せる</dd></dl>` + cutHtml('タップ') + autoHtml(true) + fxHtml(true);
   const commonHtml = () => `
     <h3>移動の速さ</h3>
     <dl><dt>自動</dt><dd>モデルの大きさに合わせる(ふつうで、モデル全体を囲む箱の対角線を 20 秒で横切る速さ。大きいモデルは速く、小さいモデルはゆっくり)</dd>
@@ -12599,7 +12954,7 @@ function showToast(text, ms = 2200) {
     <dt>色分け</dt><dd>設定の「表示」で、元の色 / 高さ / 白色(切り替えると点の形も、元の色は立方体・高さと白色は丸に)</dd>
     <dt>外形の枠・目盛り</dt><dd>設定の「表示するもの」で、モデルの外形の枠と寸法、高さの目盛りと格子</dd>
     <dt>設定の上のボタン</dt><dd>▼ すべて開く / ▶ すべてたたむ(項目と「個別に調整」をまとめて)・ⓘ(説明)をすべて開く</dd>
-    <dt>パネルの ⓘ</dt><dd>計測・断面・自動のパネルと真俯瞰図のバーの見出しの ⓘ で、その説明を開く・閉じる(自動は項目ごとにも)</dd></dl>`;
+    <dt>パネルの ⓘ</dt><dd>計測・切り抜き・断面・遊覧・演出のパネルと真俯瞰図のバーの見出しの ⓘ で、その説明を開く・閉じる(遊覧・切り抜き・演出は項目ごとにも)</dd></dl>`;
   const workHtml = () => (!devModes.place && !devModes.annotate) ? '' : `
     <h3>作業用(作業モード中)</h3>
     <dl><dt>−/＋ を長押し</dt><dd>押している間、続けて動かす(1回の量は各パネルの 0.01 / 0.10 / 1.00 m)</dd>` +
@@ -12614,7 +12969,8 @@ function showToast(text, ms = 2200) {
     <dt>X / Y</dt><dd>点を小さく / 大きく</dd>
     <dt>右グリップ</dt><dd>握るほど速く(最大5倍)</dd>
     <dt>左グリップ + X / Y</dt><dd>描く点の上限を下げる / 上げる</dd>
-    <dt>右スティックを押し込む</dt><dd>自動の視点移動の再生 / 一時停止(VR 中は位置だけ動き、向きは自由)</dd>
+    <dt>右スティックを押し込む</dt><dd>遊覧の再生 / 一時停止(VR 中は位置だけ動き、向きは自由)</dd>
+    <dt>左スティックを押し込む</dt><dd>演出の再生 / 一時停止。左グリップを握りながら押し込むと次の種類(目のすぐ近くは動きを弱める。録画は VR の外で)</dd>
     <dt>右トリガー(人差し指)</dt><dd>押している間、右手の向きに直角な面を手の少し先に置いて、手前を消す(断面。離すとその面のまま)。素早く2回押すと断面をやめる</dd>
     <dt>左トリガー</dt><dd>押している間、切り抜きの範囲を左手で持って動かす(手をひねると向きも回る。範囲が無ければ左手の周りに箱を作る)。素早く2回押すと 切り抜く / 切り抜かない</dd></dl>`;
   // 開く時に作る(作業モード中かどうか・VR 対応かで中身が変わる)
@@ -12819,6 +13175,7 @@ function measureGeoInfo(pW) {
 function measureSetTool(tool) {
   if (measureState.cur && !measureState.cur.done) measureFinish();
   measureState.tool = tool && MEASURE_TOOLS[tool] ? tool : null;
+  if (window.__fxMeasure) window.__fxMeasure(!!measureState.tool); // 演出: 計測の間は止めて元の形に
   document.querySelectorAll('[data-mtool]').forEach(b => b.setAttribute('aria-pressed', b.dataset.mtool === measureState.tool ? 'true' : 'false'));
   document.body.classList.toggle('measuring', !!measureState.tool);
   renderMeasurePanel();
@@ -13990,9 +14347,9 @@ function layoutToolPanelsTouch() {
   const dp = document.getElementById('dbg-panel');
   if (wp && dp) wp.appendChild(dp);
   document.body.classList.toggle('tablet', isTabletLayout());
-  // 道具のパネル: 計測 → 断面 → 切り抜き → 自動
+  // 道具のパネル: 計測 → 切り抜き → 断面 → 遊覧 → 演出
   const tp = document.getElementById('tool-panels');
-  for (const id of ['measure-panel', 'cut-panel', 'clip-panel', 'auto-panel']) { const el = document.getElementById(id); if (tp && el) tp.appendChild(el); }
+  for (const id of ['measure-panel', 'clip-panel', 'cut-panel', 'auto-panel', 'fx-panel']) { const el = document.getElementById(id); if (tp && el) tp.appendChild(el); }
   window.__layoutReady = true;
   layoutBottomUi();
   window.addEventListener('resize', layoutBottomUi);
@@ -14001,7 +14358,7 @@ function layoutToolPanelsTouch() {
     for (const id of ['credit', 'work-panels', 'controls', 'tool-rail', 'dataset-switch', 'tool-panels']) { const el = document.getElementById(id); if (el) ro.observe(el); }
   }
   const mo = new MutationObserver(layoutBottomUi);
-  for (const id of ['measure-panel', 'place-panel', 'dbg-panel', 'controls', 'cut-panel', 'clip-panel', 'auto-panel', 'level-btn']) {
+  for (const id of ['measure-panel', 'place-panel', 'dbg-panel', 'controls', 'cut-panel', 'clip-panel', 'auto-panel', 'fx-panel', 'level-btn']) {
     const el = document.getElementById(id);
     if (el) mo.observe(el, { attributes: true, attributeFilter: ['hidden', 'style', 'class'] });
   }
@@ -14049,7 +14406,7 @@ function resetSettingsToDefaults(o = {}) {
   if (sc && Math.abs(parseFloat(sc.value) - 1) > 1e-6) { sc.value = '1.0'; sc.dispatchEvent(new Event('input')); }
   if (!o.quiet) showToast('設定を初期値に戻しました');
 }
-// ═══════════════ すべて初期値に戻す(設定・計測・断面・切り抜き・自動) ═══════════════
+// ═══════════════ すべて初期値に戻す(設定・計測・切り抜き・断面・遊覧・演出) ═══════════════
 // 計測: 計測中の点をやめ、種類を初期(パネルを開いていれば 距離)に。結果は「消す」を選んだ時だけ消す
 function resetMeasureToDefaults(clearResults) {
   const open = !document.getElementById('measure-panel')?.hidden;
@@ -14078,7 +14435,7 @@ function resetClipToDefaults() {
   clipBoundsReset(); clipApply(); clipRenderFloors(); clipSyncUi();
   setTextIf(document.getElementById('clip-floors-st'), '');
 }
-// 自動: 止めた状態に戻し(記録中ならやめる。記録はしない)、経路・視線・速さ・再生の仕方・表示とVR・位置のずらしを初期値に。
+// 遊覧: 止めた状態に戻し(記録中ならやめる。記録はしない)、経路・視線・速さ・再生の仕方・表示とVR・位置のずらしを初期値に。
 // 中見出しの開閉はそのまま。記録は「消す」を選んだ時だけ消す
 function resetAutoToDefaults(clearRecs) {
   if (autoRec.on) { autoRec.on = false; autoRec.samples = []; }
@@ -14091,7 +14448,7 @@ function resetAutoToDefaults(clearRecs) {
   _autoRecListSig = '';
   autoSyncUi();
 }
-// 今のデータの ★・計測の結果・自動の記録の件数(確認の小窓に出す)
+// 今のデータの ★・計測の結果・遊覧の記録の件数(確認の小窓に出す)
 function resetAllCounts() {
   return { bm: bmList().length, meas: measureState.items.filter(it => it.done).length, rec: autoRecList().length };
 }
@@ -14102,14 +14459,15 @@ function resetAllToDefaults(del = {}) {
   resetSliceToDefaults();
   resetClipToDefaults();
   resetAutoToDefaults(!!del.rec);
+  resetFxToDefaults();
   if (del.bm) { bmSetList([]); bmRender(); }
-  const gone = [del.bm && '★', del.meas && '計測の結果', del.rec && '自動の記録'].filter(Boolean);
-  showToast(`設定・計測・断面・切り抜き・自動を初期値に戻しました${gone.length ? `(${gone.join('・')}を消しました)` : ''}`);
+  const gone = [del.bm && '★', del.meas && '計測の結果', del.rec && '遊覧の記録'].filter(Boolean);
+  showToast(`設定・計測・切り抜き・断面・遊覧・演出を初期値に戻しました${gone.length ? `(${gone.join('・')}を消しました)` : ''}`);
 }
 (function setupResetAll() {
   const dlg = document.getElementById('reset-all-dialog'), rows = document.getElementById('ra-rows');
   if (!dlg || !rows) return;
-  const LABEL = { bm: '★ ブックマーク', meas: '計測の結果', rec: '自動の記録' };
+  const LABEL = { bm: '★ ブックマーク', meas: '計測の結果', rec: '遊覧の記録' };
   const close = () => { dlg.hidden = true; document.getElementById('reset-all-btn')?.focus(); };
   const open = () => {
     const c = resetAllCounts();
@@ -14940,7 +15298,7 @@ const sliceNearlyHorizontal = () => !sliceIsSphere() && ( sliceState.dir === 'h'
 // ── 視線に追従: 面の向きは今の視線(縦の面のまま=見ている方角だけ / 傾きも)、位置はカメラの前方。手前(カメラの側)を消す ──
 const _travelEye = new THREE.Vector3(), _travelN = new THREE.Vector3(), _travelD = new THREE.Vector3();
 function sliceTravelTick() {
-  // 真上・正対の間、自動の「断面と一緒」の間は動かさない
+  // 真上・正対の間、遊覧の「断面と一緒」の間は動かさない
   if (topdownState.active || (autoState.status === 'play' && autoState.path === 'slice')) return;
   const d = camera.getWorldDirection(_travelD); // VR では頭の向き
   if (Math.hypot(d.x, d.z) > 1e-4) sliceState.viewYaw = Math.atan2(-d.x, -d.z); // 真上・真下を見ている間は方角をそのまま
@@ -15429,7 +15787,7 @@ window.__sliceReady = true;
 // 範囲は W系(データセット座標、m)で持ち、毎フレーム「ワールド → 切り抜きの座標」の行列にして、点群とメッシュのシェーダに渡す(clipApply)。
 // 底面の形は「切り抜きの座標」(u: 東 / v: 北 を 向き yaw で左回りに回したもの。中心 C)の長方形 [-hu, hu]×[-hv, hv] の中(CLIP_GLSL)。
 // 上下は y0〜y1(±CLIP_INF は切らない)。範囲はデータごとにこの端末に保存する。
-// 切り抜いている間は、残った点を数えて範囲(境界)を取り直し、modelWorldBox に返す(断面・全体・枠・目盛り・高さの色・自動が追従)。
+// 切り抜いている間は、残った点を数えて範囲(境界)を取り直し、modelWorldBox に返す(断面・全体・枠・目盛り・高さの色・遊覧が追従)。
 const CLIP_INF = 1e9;
 const CLIP_SHAPE_LABEL = { box: '箱', ellipse: '楕円・円', poly: '多角形' };
 const CLIP_KEY = 'tilesViewer.clip.v1';
@@ -16238,8 +16596,10 @@ function clipFindFloors() {
   }
   if (!peaks.length) return { ok: false, n };
   // 点の上端(上の 0.1% 以下の宙に浮いた点は除く)
-  let topY = ys.raw1;
+  let topY = ys.raw1, botY = ys.raw0;
   { let acc = 0; for (let k = B - 1; k >= 0; k--) { acc += h[k]; if (acc > n * 0.001) { topY = ys.raw0 + (k + 1) * BIN; break; } } }
+  // 点の下端(下の 0.1% 以下の点は除く)
+  { let acc = 0; for (let k = 0; k < B; k++) { acc += h[k]; if (acc > n * 0.001) { botY = ys.raw0 + k * BIN; break; } } }
   const groups = [];
   for (const y of peaks) { const g = groups[groups.length - 1]; if (g && y - g.hi < 1.2) g.hi = y; else groups.push({ lo: y, hi: y }); }
   const floors = [];
@@ -16249,7 +16609,49 @@ function clipFindFloors() {
     if (top - g.hi < 1.5) continue; // 次の面(いちばん上は点の上端)まで 1.5 m 未満(屋根の上など)は階にしない
     floors.push({ floor: g.hi, ceil: nx ? nx.lo : null, next: nx ? nx.hi : null });
   }
-  return { ok: floors.length > 0, n, floors, groups };
+  // 下から順の一覧: 床下(点の下端 〜 1階の床) → 1階 → 1階と2階の間(天井 〜 上の階の床) → 2階 … → 屋根裏(いちばん上の階の天井 〜 屋根)
+  const rows = [];
+  if (floors.length && floors[0].floor - botY >= 0.1) rows.push({ kind: 'under', a: botY, b: floors[0].floor });
+  floors.forEach((f, i) => {
+    rows.push({ kind: 'floor', i, f });
+    const nf = floors[i + 1];
+    if (nf && f.ceil != null && nf.floor >= f.ceil) rows.push({ kind: 'between', i, a: f.ceil, b: nf.floor });
+  });
+  const last = floors[floors.length - 1];
+  if (last && last.ceil != null && topY - last.ceil >= 0.1) rows.push({ kind: 'attic', a: last.ceil, b: topY });
+  return { ok: floors.length > 0, n, floors, groups, rows, botY, topY };
+}
+// 間(床下・階と階の間・屋根裏)の名前
+function clipBandLabel(r) { return r.kind === 'under' ? '床下' : r.kind === 'attic' ? '屋根裏' : `${r.i + 1}階と${r.i + 2}階の間`; }
+// その間だけに切り抜く(上下の面が入るよう、少し広げる)
+function clipBandOnly(k) {
+  const r = clipState.floors && clipState.floors.rows && clipState.floors.rows[k];
+  if (!r || r.kind === 'floor') return;
+  if (!clipEditBegin()) return;
+  clipState.y0 = r.a - 0.1; clipState.y1 = r.b + 0.1; clipState.keep = 'in';
+  clipChanged({ resetBounds: true });
+  showToast(`切り抜き: ${clipBandLabel(r)}だけにしました(${fmtYm(r.a)} 〜 ${fmtYm(r.b)})`);
+}
+// 断面: その間だけにして、真ん中の高さで水平に切り(上を消す)、真上から見る
+function clipBandCut(k) {
+  const r = clipState.floors && clipState.floors.rows && clipState.floors.rows[k];
+  if (!r || r.kind === 'floor') return;
+  clipBandOnly(k);
+  clipHSliceTop((r.a + r.b) / 2);
+  showToast(`断面: ${clipBandLabel(r)}の真ん中(${fmtYm((r.a + r.b) / 2)})で切って、真上から見ています`, 3000);
+}
+// 高さ y(W系)で水平に切って上を消し、真上から見る(平面図・間の断面で共通)
+function clipHSliceTop(y) {
+  const inTop = topdownState.active && topdownState.view === 'top';
+  if (topdownState.active && !inTop) setNavMode(navState.mode);
+  sliceSusp = null;
+  sliceState.dir = 'h'; sliceState.mode = 'cut'; sliceState.flip = false; sliceState.auto = false;
+  sliceSavePrefs();
+  if (!sliceState.on) { sliceState.on = true; sliceApplyMeshClipping(true); }
+  sliceState.pos = y; sliceState.movedAt = performance.now();
+  sliceApply(); sliceSyncUi(); updateSlicePanel();
+  clipBounds.fitAfter = true;
+  if (inTop) topdownFit(); else setNavMode('top');
 }
 function clipFloorRange(f) {
   return { y0: f.floor - 0.1, y1: f.ceil != null ? f.ceil + 0.1 : CLIP_INF };
@@ -16270,16 +16672,7 @@ function clipFloorPlan(i) {
   clipFloorOnly(i);
   const hgt = (f.ceil != null ? f.ceil : clipYSpan().raw1) - f.floor;
   const y = f.floor + Math.min(1.2, hgt * 0.5);
-  const inTop = topdownState.active && topdownState.view === 'top';
-  if (topdownState.active && !inTop) setNavMode(navState.mode);
-  sliceSusp = null;
-  sliceState.dir = 'h'; sliceState.mode = 'cut'; sliceState.flip = false; sliceState.auto = false;
-  sliceSavePrefs();
-  if (!sliceState.on) { sliceState.on = true; sliceApplyMeshClipping(true); }
-  sliceState.pos = y; sliceState.movedAt = performance.now();
-  sliceApply(); sliceSyncUi(); updateSlicePanel();
-  clipBounds.fitAfter = true;
-  if (inTop) topdownFit(); else setNavMode('top');
+  clipHSliceTop(y);
   showToast(`平面図: ${i + 1}階の床から ${fmtLenM(y - f.floor)} m で切って、真上から見ています`, 3000);
 }
 // 高さの表示(モデルの下端から)
@@ -16289,11 +16682,18 @@ function clipRenderFloors() {
   if (!box) return;
   const r = clipState.floors;
   if (!r || !r.ok) { box.innerHTML = ''; return; }
-  box.innerHTML = r.floors.map((f, i) => {
-    const hgt = f.ceil != null ? `天井まで ${(f.ceil - f.floor).toFixed(2)} m` : '上まで';
-    return `<div class="clip-fl"><span class="clip-fl-name">${i + 1}階<small>床 ${fmtYm(f.floor)} · ${hgt}</small></span>` +
-      `<button type="button" class="cut-b" data-clip-floor="${i}" title="この階だけに切り抜く">この階だけ</button>` +
-      `<button type="button" class="cut-b" data-clip-plan="${i}" title="この階だけにして、床から 1.2 m で切り、真上から見る">平面図</button></div>`;
+  box.innerHTML = (r.rows || []).map((row, k) => {
+    if (row.kind === 'floor') {
+      const f = row.f, i = row.i;
+      const hgt = f.ceil != null ? `天井まで ${(f.ceil - f.floor).toFixed(2)} m` : '上まで';
+      return `<div class="clip-fl"><span class="clip-fl-name">${i + 1}階<small>床 ${fmtYm(f.floor)} · ${hgt}</small></span>` +
+        `<button type="button" class="cut-b" data-clip-floor="${i}" title="この階だけに切り抜く">この階だけ</button>` +
+        `<button type="button" class="cut-b" data-clip-plan="${i}" title="この階だけにして、床から 1.2 m で切り、真上から見る">平面図</button></div>`;
+    }
+    const name = clipBandLabel(row), th = row.kind === 'between' ? '厚さ' : '高さ';
+    return `<div class="clip-fl band"><span class="clip-fl-name">${name}<small>${fmtYm(row.a)} 〜 ${fmtYm(row.b)} · ${th} ${(row.b - row.a).toFixed(2)} m</small></span>` +
+      `<button type="button" class="cut-b" data-clip-band="${k}" title="${name}だけに切り抜く">この間だけ</button>` +
+      `<button type="button" class="cut-b" data-clip-bandcut="${k}" title="${name}だけにして、真ん中の高さで切り、真上から見る">断面</button></div>`;
   }).join('');
 }
 
@@ -16630,8 +17030,11 @@ function clipSyncUi() {
   });
   $('clip-floors').addEventListener('click', (e) => {
     const a = e.target.closest('[data-clip-floor]'), p = e.target.closest('[data-clip-plan]');
+    const b = e.target.closest('[data-clip-band]'), c = e.target.closest('[data-clip-bandcut]');
     if (a) clipFloorOnly(Number(a.dataset.clipFloor));
     if (p) clipFloorPlan(Number(p.dataset.clipPlan));
+    if (b) clipBandOnly(Number(b.dataset.clipBand));
+    if (c) clipBandCut(Number(c.dataset.clipBandcut));
   });
   $('clip-fine').addEventListener('click', () => {
     if (!clipState.on) return;
@@ -16646,7 +17049,7 @@ function clipSyncUi() {
 window.__clipReady = true;
 testHooks.clip = { state: clipState, bounds: clipBounds, setOn: clipSetOn, fromModel: clipMakeFromModel, setEnd: (k, v) => { clipEditBegin(); clipSetEnd(k, v); clipChanged(); },
   setPolygonW: (pts) => { const ok = clipSetPolygonW(pts); if (ok) { clipEditBegin(); clipChanged({ resetBounds: true }); } return ok; },
-  findFloors: () => { const r = clipFindFloors(); clipState.floors = r; clipRenderFloors(); clipSyncUi(); return r; }, floorOnly: clipFloorOnly, floorPlan: clipFloorPlan,
+  findFloors: () => { const r = clipFindFloors(); clipState.floors = r; clipRenderFloors(); clipSyncUi(); return r; }, floorOnly: clipFloorOnly, floorPlan: clipFloorPlan, bandOnly: clipBandOnly, bandCut: clipBandCut,
   collect: () => { const r = clipCollectPoints(); return r.total; }, rawW: () => { const b = clipRawBoxW(); return b.isEmpty() ? null : [b.min.toArray(), b.max.toArray()]; },
   boundsW: () => { const b = clipBoundsW(new THREE.Box3()); return b.isEmpty() ? null : [b.min.toArray(), b.max.toArray()]; }, keepW: (x, y, z) => clipKeepW(clipParams(), x, y, z),
   extentsEN: () => { const ax = clipAxes(0); let e0 = Infinity, e1 = -Infinity, n0 = Infinity, n1 = -Infinity, y0 = Infinity, y1 = -Infinity, c = 0;
@@ -16983,12 +17386,13 @@ function bmCapture(name) {
     top: topdownState.active ? { center: topdownState.center.toArray(), range: topdownState.rangeM, heading: topdownState.heading, northUp: topdownState.northUp } : null,
     slice: sliceState.on ? { dir: sliceState.dir, mode: sliceState.mode, flip: sliceState.flip, thick: sliceState.thick, pos: sliceState.pos, viewYaw: sliceState.viewYaw, viewPitch: sliceState.viewPitch, edge: sliceState.edge } : null,
     clip: clipState.on && clipState.has ? clipRegionSnap() : null,
+    fx: fxCaptureState(),
   };
 }
 // 記録した視点へ戻る(共有リンクも。instant: なめらかに動かさず、すぐその視点に)
 function bmGo(b, { instant = false } = {}) {
   if (!b) return;
-  // 切り抜き(記録していない古い ★ は今のまま。null は切り抜いていない)
+  // 切り抜き(切り抜きを記録していない ★ は今のまま。null は切り抜いていない)
   if (b.clip !== undefined) {
     if (b.clip && clipRegionLoad(b.clip)) {
       if (clipState.drawing) clipDrawCancel();
@@ -17007,6 +17411,8 @@ function bmGo(b, { instant = false } = {}) {
     sliceSetOn(false);
   }
   sliceSyncUi(); updateSlicePanel();
+  // 演出(記録していない ★ は今のまま。null は演出なし)
+  if (b.fx !== undefined) fxApplyCaptured(b.fx);
   if (topdownState.active) exitTopdown();
   navState.mode = b.nav === 'walk' ? 'walk' : (b.nav === 'orbit' ? 'orbit' : navState.mode);
   // 位置と向き(なめらかに)
@@ -17050,7 +17456,7 @@ function bmRender() {
   const el = document.getElementById('bm-list');
   el.innerHTML = !id ? '<div class="m-empty">データを開くと使えます</div>' : (list.length ? list.map((b, i) => `
     <div class="bm-item" data-i="${i}">
-      <button type="button" class="bm-go" data-bm-go="${i}" title="この視点へ">${escapeHtml(b.name)}<span class="bm-sub">${BM_NAV_LABEL[b.nav] || ''}${b.slice ? ' · 断面' : ''}${b.clip ? ' · 切り抜き' : ''}</span></button>
+      <button type="button" class="bm-go" data-bm-go="${i}" title="この視点へ">${escapeHtml(b.name)}<span class="bm-sub">${BM_NAV_LABEL[b.nav] || ''}${b.slice ? ' · 断面' : ''}${b.clip ? ' · 切り抜き' : ''}${b.fx ? ' · 演出' : ''}</span></button>
       <button type="button" class="bm-ic" data-bm-ren="${i}" title="名前を変える" aria-label="名前を変える">✎</button>
       <button type="button" class="bm-ic warn" data-bm-del="${i}" title="削除(2回押し)" aria-label="削除">×</button>
     </div>`).join('') : '<div class="m-empty">まだありません。「＋ 今の視点を追加」で記録できます</div>');
@@ -17169,7 +17575,7 @@ function addBookmarkButton() {
   sync();
 })();
 
-// ═══════════════ 自動の視点移動 ═══════════════
+// ═══════════════ 遊覧(決まった経路で視点を自動で動かす) ═══════════════
 // 経路 × 視線 × 速さ × 再生の仕方 で視点を自動で動かす。経路の大きさ・高さはモデルの外形に合わせ、パネルで調整する。
 // しくみ: 経路はそれぞれ「形」P(s)(s=0〜1)だけを持ち、進め方は共通にする。
 //   ・一周する経路(楕円など)は s がそのまま進む。往復する経路(円弧・直線など)は 0→1→0 と進み、折り返しの手前で滑らかに減速・加速する
@@ -17203,7 +17609,7 @@ const AUTO_MUL = [0.25, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1, 1.1, 1.25, 1.5, 1.
 function autoMulIndex(v) { let bi = 8, bd = Infinity; AUTO_MUL.forEach((x, i) => { const d = Math.abs(x - v); if (d < bd) { bd = d; bi = i; } }); return bi; }
 function autoMulSnap(v) { v = Number(v); return Number.isFinite(v) ? AUTO_MUL[autoMulIndex(v)] : 1; }
 // 断面が「視線に追従」の間に選べる視線
-// 自動の設定値(次回も使うもの)を、保存した値 sv から作る(初期値は空の値 {} から)
+// 遊覧の設定値(次回も使うもの)を、保存した値 sv から作る(初期値は空の値 {} から)
 function autoPrefsFrom(sv) {
   sv = sv || {};
   return {
@@ -17265,7 +17671,7 @@ const autoState = {
 };
 if (autoState.look === 'bm' && autoState.path !== 'tour') autoState.look = 'center';
 if (autoState.look === 'rec' && autoState.path !== 'record') autoState.look = 'center';
-// 自動の中見出しの開閉(自動の設定と一緒に保存)
+// 遊覧の中見出しの開閉(遊覧の設定と一緒に保存)
 const autoSecStore = { get: (k) => !!autoState.secOpen[k], set: (k, v) => { autoState.secOpen[k] = !!v; autoSave(); } };
 function autoSave() {
   const s = autoState;
@@ -17985,7 +18391,7 @@ function autoEval(g, u, out = _autoE) {
 }
 // 1回で進む量(一周する経路は1周、往復する経路は片道、「往復」なら行って戻る)
 function autoOnceLen(g) { return AUTO_NATURAL_PP.has(g.kind) && autoState.play === 'once' ? 0.5 : 1; }
-// 断面を「視線に追従」にした時: 自動の視線を 進行方向 にする(ほかの視線も選べる)。
+// 断面を「視線に追従」にした時: 遊覧の視線を 進行方向 にする(ほかの視線も選べる)。
 // 追従をやめた時、進行方向のままなら元の視線に戻す(途中で選び直した視線はそのまま)
 function autoGazeSync() {
   const s = autoState, on = sliceState.on && sliceState.dir === 'travel';
@@ -18094,7 +18500,7 @@ function autoPlay() {
   const g = autoBuild();
   if (!g) {
     showToast(s.path === 'tour' ? '★の巡回: このデータの★が2件以上必要です(データ名の隣の ★ で今の視点を追加)'
-      : s.path === 'record' ? '記録: まだ記録がありません(「● 記録を始める」で、動かした視点を記録)' : '自動: モデルの読み込みを待っています');
+      : s.path === 'record' ? '記録: まだ記録がありません(「● 記録を始める」で、動かした視点を記録)' : '遊覧: モデルの読み込みを待っています');
     autoSyncUi();
     return false;
   }
@@ -18112,7 +18518,7 @@ function autoPause(reason) {
   const s = autoState;
   if (s.status !== 'play') return;
   s.status = 'pause'; s.pausedBy = reason || 'button'; s.blend = null; s.last = null;
-  if (reason === 'user') showToast('自動: 操作したので一時停止しました(▶ 再生で続きから)');
+  if (reason === 'user') showToast('遊覧: 操作したので一時停止しました(▶ 再生で続きから)');
   autoSyncUi();
 }
 // 元の視点へ滑らかに戻る
@@ -18519,7 +18925,7 @@ function autoSyncUi() {
     if (open && s.status === 'idle') autoPlaceAnchor(true); // 開いた時の向きで経路を置く
     if (!open) autoFocusArmed = false;
     autoSyncUi();
-    if (open && s.status === 'idle') showToast('自動: 経路・視線・速さを選んで ▶ 再生。パネルを閉じても動き続けます');
+    if (open && s.status === 'idle') showToast('遊覧: 経路・視線・速さを選んで ▶ 再生。パネルを閉じても動き続けます');
   });
   $('auto-close').addEventListener('click', () => { panel.hidden = true; autoFocusArmed = false; autoSyncUi(); });
   $('auto-play').addEventListener('click', () => { if (s.status === 'play') autoPause('button'); else autoPlay(); });
@@ -18563,7 +18969,7 @@ function autoSyncUi() {
   setupNudgeButtons(panel, 'data-auto-rot', (v) => autoRotate(Number(v)));
   $('auto-off-reset').addEventListener('click', () => { const o = s.off; o.x = 0; o.y = 0; o.z = 0; o.r = 0; autoRefresh(); });
   $('auto-edit').addEventListener('change', (e) => autoEditSet(e.target.checked));
-  $('auto-replace').addEventListener('click', () => { autoPlaceAnchor(true); autoRefresh(); showToast('自動: 今の向きで経路を置き直しました'); });
+  $('auto-replace').addEventListener('click', () => { autoPlaceAnchor(true); autoRefresh(); showToast('遊覧: 今の向きで経路を置き直しました'); });
   const bindTg = (id, key) => $(id).addEventListener('click', () => { s[key] = !s[key]; autoRefresh(); });
   bindTg('auto-reverse', 'reverse'); bindTg('auto-home', 'returnHome'); bindTg('auto-curve', 'curveSlow'); bindTg('auto-dist', 'distSlow');
   // スライダー(形が変わるものは作り直す。速さ・切り替えの秒数などは表示だけ)
@@ -19469,7 +19875,7 @@ function layoutTopdownBar() {
   window.addEventListener('resize', layoutTopdownBar);
   if ('ResizeObserver' in window) new ResizeObserver(layoutTopdownBar).observe(bar);
   const mo = new MutationObserver(layoutTopdownBar);
-  for (const id of ['measure-panel', 'cut-panel', 'clip-panel', 'auto-panel', 'gsi-attribution']) {
+  for (const id of ['measure-panel', 'cut-panel', 'clip-panel', 'auto-panel', 'fx-panel', 'gsi-attribution']) {
     const el = document.getElementById(id);
     if (el) mo.observe(el, { attributes: true, attributeFilter: ['hidden'] });
   }
@@ -19745,7 +20151,7 @@ function perfTick() {
     `色分け         ${{ orig: '元の色', height: '高さ', glow: '白色' }[lookState.color]}` +
       (sliceState.on ? ` · 断面 ${SLICE_DIR_LABEL[sliceState.dir]}(${sliceState.mode === 'slab' ? '薄く切る' : '片側'})${sliceState.auto ? ' 往復中' : ''}` : ''),
     '― 移動・視点 ―',
-    `操作           ${navName}${autoState.status !== 'idle' ? ` · 自動 ${AUTO_PATHS[autoState.path]}(${autoState.status === 'play' ? '再生中' : '一時停止'})` : ''}`,
+    `操作           ${navName}${autoState.status !== 'idle' ? ` · 遊覧 ${AUTO_PATHS[autoState.path]}(${autoState.status === 'play' ? '再生中' : '一時停止'})` : ''}`,
     `移動の速さ     ${navMoveSpeed().toFixed(navMoveSpeed() < 1 ? 2 : 1)} m/秒(${SPEED_LABEL[speedStepKey]}) · モデルの対角線 ${navModelDiag() > 0 ? `${navModelDiag().toFixed(1)} m ÷ ${NAV_CROSS_SEC} 秒` : '-(周りまでの距離から)'} · 周りまで ${navState.near.toFixed(1)} m`,
     '― 読み込み ―',
     t ? `タイル         画面に表示 ${t.visibleTiles?.size ?? 0} · 使用中 ${t.activeTiles?.size ?? 0} · メモリ上 ${fmtInt(lru)}` : 'タイル         -',
@@ -19994,7 +20400,7 @@ function b64urlDecode(s) {
 function shareCan() { return !!currentDataset && !localStandaloneId && !LOCAL_DATASETS.has(currentDataset) && !!getDataset(currentDataset); }
 function shareCapture() {
   const b = bmCapture('');
-  return { v: 1, ds: currentDataset, label: datasetLabel(currentDataset), nav: b.nav, pos: b.pos, yaw: b.yaw, pitch: b.pitch, top: b.top, slice: b.slice, clip: b.clip };
+  return { v: 1, ds: currentDataset, label: datasetLabel(currentDataset), nav: b.nav, pos: b.pos, yaw: b.yaw, pitch: b.pitch, top: b.top, slice: b.slice, clip: b.clip, fx: b.fx };
 }
 function shareUrl() { return `${location.origin}${location.pathname}#view=${b64urlEncode(JSON.stringify(shareCapture()))}`; }
 function shareParse(hash = location.hash) {
@@ -20277,6 +20683,7 @@ function vrClipGrabEnd() {
 function vrToolsTick() {
   const session = renderer.xr.getSession();
   if (!session) return;
+  fxVrButtons(session); // 左スティックの押し込み: 演出の再生 / 一時停止(左グリップを握りながら: 次の種類)
   const now = performance.now();
   for (const src of session.inputSources) {
     const hand = src.handedness;
@@ -20310,6 +20717,1404 @@ testHooks.choose = (id) => chooseDataset(id);
 testHooks.tools = { measureState, measureClearAll, measureSetTool, measureCsv, measureStoreSave, measureRestore, shareUrl, shareParse, shareCapture, shareOpen, makeZip, crc32, batchPositions, batchRun, renderViewCanvas, exportNoteLines,
   vrSliceBegin, vrSliceHold, vrClipGrabBegin, vrClipGrabHold, vrClipGrabEnd, vrTools, vrCtrls };
 
+
+// ═══════════════ 演出 ═══════════════
+// うねる(ゆらぎ・波・呼吸・ねじれ)・光る(スキャン波)・切る時に舞う は、今の点群をそのまま点群シェーダでずらす(FX_LIVE_GLSL)。
+// 散る(舞い散る・風に流れる・崩れる・組み上がる)・変形(モデルを順に・文字に)は、演出の間だけ「今見えている点から取り出した粒子」に置き換えて動かす
+// (タイルの入れ替わりで形が崩れないように)。粒子は W系(データセット座標)で持ち、datasetFrame の子にする。
+// 大きさの基準 S = モデル(切り抜いている時は切り抜いた範囲)のいちばん長い辺。強さ・速さ・細かさは種類ごとに 1/4〜4倍。
+const FX_PATTERNS = {
+  sway:     { label: 'ゆらぎ', kind: 'live', mode: 1, amp: 0.01, len: 0.2, period: 8, desc: 'ノイズの向きにゆらぐ' },
+  wave:     { label: '波', kind: 'live', mode: 2, amp: 0.01, len: 0.25, period: 6, desc: '上下に。水面のように一方向へ進む' },
+  breathe:  { label: '呼吸', kind: 'live', mode: 3, amp: 0.02, period: 4, desc: '中心から外へ膨らんで縮む' },
+  twist:    { label: 'ねじれ', kind: 'live', mode: 4, angle: 15, period: 8, desc: '高さに比べて回る(上の端で ±15°)' },
+  scatter:  { label: '舞い散る', kind: 'part', pmode: 1, dist: 0.3, len: 1 / 6, front: 'bottom', fronts: ['bottom', 'top', 'center', 'near', 'random'],
+              cycle: [{ k: 'out', T: 6, tau: 2 }, { k: 'hold1', T: 2 }, { k: 'back', T: 6, tau: 2 }, { k: 'hold0', T: 2 }], desc: '渦を巻いて散り、戻る' },
+  wind:     { label: '風に流れる', kind: 'part', pmode: 2, dist: 0.5, len: 1 / 6, front: 'wind', fronts: ['wind', 'bottom', 'top', 'near', 'random'],
+              cycle: [{ k: 'out', T: 6, tau: 2 }, { k: 'hold1', T: 2 }, { k: 'back', T: 6, tau: 2 }, { k: 'hold0', T: 2 }], desc: '画面の左から右へ吹き流され、戻る' },
+  collapse: { label: '崩れる', kind: 'part', pmode: 3, dist: 0.04, len: 1 / 6, front: 'top', fronts: ['top', 'bottom', 'center', 'near', 'random'],
+              cycle: [{ k: 'out', T: 5, tau: 1.8 }, { k: 'hold1', T: 2 }, { k: 'back', T: 5, tau: 1.8, rev: true }, { k: 'hold0', T: 2 }], desc: '重力で落ちて地面に積もり、組み直る' },
+  build:    { label: '組み上がる', kind: 'part', pmode: 4, dist: 0.3, len: 1 / 6, front: 'floors', fronts: ['floors', 'bottom', 'center', 'near', 'random'],
+              cycle: [{ k: 'out', T: 2, tau: 1, rand: true }, { k: 'hold1', T: 1 }, { k: 'back', T: 6, tau: 2 }, { k: 'hold0', T: 3 }], start: 3, desc: '周りから舞い上がって組み上がる' },
+  ring:     { label: 'スキャン波(輪)', kind: 'live', mode: 5, travel: 3, interval: 4, width: 0.035, lift: 0.004, desc: '押した所から光の輪が広がる' },
+  plane:    { label: 'スキャン波(面)', kind: 'live', mode: 6, travel: 4, interval: 5, width: 0.025, lift: 0.004, desc: '光る水平の面が下から上へ' },
+  morph:    { label: 'モデルを順に', kind: 'morph', change: 4, hold: 3, dist: 0.15, len: 1 / 5, desc: 'ほかのデータの形へ順に変わる' },
+  text:     { label: '文字に', kind: 'text', change: 4, hold: 3, dist: 0.15, len: 1 / 5, desc: '指定した文字に変わり、戻る' },
+  cut:      { label: '切る時に舞う', kind: 'live', mode: 7, dur: 0.8, amp: 0.05, len: 0.15, desc: '断面・切抜で消える点が舞い散り、戻る点が集まる' },
+};
+const FX_GROUPS = [['うねる', ['sway', 'wave', 'breathe', 'twist']], ['散る', ['scatter', 'wind', 'collapse', 'build']], ['光る', ['ring', 'plane']],
+  ['変形', ['morph', 'text']], ['連動', ['cut']]];
+const FX_DEMO = ['sway', 'wave', 'breathe', 'twist', 'scatter', 'wind', 'collapse', 'build', 'ring', 'plane', 'text', 'cut'];
+const FX_DEMO_SEC = 8;
+const FX_FRONT_LABEL = { bottom: '下から', top: '上から', center: '中心から', near: '手前から', floors: '1階ずつ', wind: '風上から', random: 'ばらばら' };
+const FX_GAIN_MIN = 0.25, FX_GAIN_MAX = 4;
+const _fxSaved = savedSettings.fx || {};
+const fxGainDef = () => ({ amp: 1, speed: 1, detail: 1 });
+const fxState = {
+  pattern: FX_PATTERNS[_fxSaved.pattern] ? _fxSaved.pattern : 'sway',
+  status: 'idle',            // 'idle' | 'play' | 'pause'
+  pausedBy: null,            // 'user' | 'measure'
+  t: 0,                      // うねる・光る: 経過時間(秒。速さを掛けたもの)
+  seg: 0, segT: 0,           // 粒子: 区間の番号と、その中の時間(秒。速さを掛けたもの)
+  waiting: '',               // 変形: 相手を読み込み中の名前
+  demo: false, demoIdx: 0, demoT: 0, demoMul: 1,
+  gains: Object.assign({}, _fxSaved.gains || {}),
+  fronts: Object.assign({}, _fxSaved.fronts || {}),
+  text: { str: typeof _fxSaved.text?.str === 'string' ? _fxSaved.text.str : '', font: _fxSaved.text?.font === 'mincho' ? 'mincho' : 'gothic',
+          color: ['orig', 'one', 'height'].includes(_fxSaved.text?.color) ? _fxSaved.text.color : 'orig' },
+  morph: { targets: Array.isArray(_fxSaved.morph?.targets) ? _fxSaved.morph.targets.map(String) : null, align: _fxSaved.morph?.align === 'real' ? 'real' : 'fit' },
+  recLen: Number.isFinite(_fxSaved.recLen) ? Math.max(10, Math.min(120, _fxSaved.recLen)) : 30,
+  ringW: null,               // スキャン波(輪)の中心(W系)
+  dirW: new THREE.Vector3(1, 0, 0), // 波・風の向き(始めた時の画面の左→右。W系の水平)
+  status2: '',               // パネルに出す状態の補足
+};
+function fxSavePrefs() {
+  saveSetting('fx', { pattern: fxState.pattern, gains: fxState.gains, fronts: fxState.fronts, text: fxState.text,
+    morph: fxState.morph, recLen: fxState.recLen });
+}
+function fxGain(p = fxState.pattern) { return Object.assign(fxGainDef(), fxState.gains[p] || {}); }
+function fxFront(p = fxState.pattern) { const P = FX_PATTERNS[p]; const f = fxState.fronts[p]; return P.fronts && P.fronts.includes(f) ? f : P.front; }
+const fxIsPart = (p = fxState.pattern) => FX_PATTERNS[p].kind !== 'live';
+// 端末に合わせた粒子の数・流す回数(表示レベルが低い時は減らす)
+function fxBudget() {
+  let n = renderer.xr.isPresenting ? 150000 : isTouchDevice ? 200000 : 600000;
+  let steps = renderer.xr.isPresenting || isTouchDevice ? 2 : 4;
+  if (levelState.current <= 3) { n = Math.round(n * 0.6); steps = 2; }
+  return { n, steps };
+}
+
+// ── 粒子のシェーダ ──
+const FX_PART_VERT = /* glsl */`
+  uniform float uSizePx;
+  uniform float uPxScale;
+  uniform float uMaxPx;
+  uniform float uColorMode;
+  uniform vec2  uHeightRange;
+  uniform float uPMode;    // 1=舞い散る / 2=風に流れる / 3=崩れる / 4=組み上がる / 5=変形
+  uniform vec4  uPSeg;     // x=区間の長さ y=1粒が動く時間 z=向き(1=散る・変わる / -1=戻る / 0=止まっている) w=止まっている時の量(0 か 1)
+  uniform float uPT;       // 区間の始まりからの時間
+  uniform float uPTime;    // 経過時間(漂いに使う)
+  uniform float uPDist;    // 散る距離(W系 m)
+  uniform float uPFreq;    // 細かさ(1 / 渦の大きさ。W系)
+  uniform vec3  uPWind;    // 風の向き(W系)
+  uniform vec4  uPBox;     // x=下端 y=上端 z=大きさ S w=地面の高さ(W系)
+  uniform vec3  uPC;       // 中心(W系)
+  uniform float uPSteps;   // 流す回数
+  uniform vec4  uPEye;     // xyz=目(W系) w=1 なら目の近くは動きを弱める(VR)
+  uniform vec2  uPNear;    // 動かさない距離・弱め終わる距離(W系)
+  uniform vec2  uPFront;   // x=1 なら前線を使わず ばらばらに / y=1 なら前線を逆に
+  attribute vec3 aPosB;    // 変形の相手の位置(W系)
+  attribute vec3 aColB;    // 変形の相手の色
+  attribute vec2 aMeta;    // x=前線(0〜1) y=乱数(0〜1)
+  attribute vec2 aDust;    // 文字のまわりを漂う粒子か(x=今 y=相手)
+  varying vec3 vColor;
+  varying float vEdge;
+  ${FX_NOISE_GLSL}
+  vec3 heightRamp(float t) {
+    vec3 c0 = vec3(0.15, 0.25, 0.95), c1 = vec3(0.0, 0.85, 0.95), c2 = vec3(0.2, 0.9, 0.2), c3 = vec3(1.0, 0.9, 0.1), c4 = vec3(0.95, 0.2, 0.1);
+    float x = t * 4.0;
+    if (x < 1.0) return mix(c0, c1, x);
+    if (x < 2.0) return mix(c1, c2, x - 1.0);
+    if (x < 3.0) return mix(c2, c3, x - 2.0);
+    return mix(c3, c4, x - 3.0);
+  }
+  // この粒子の進み(0〜1): 前線が通った所から順に動き出す
+  float fxProgress() {
+    if (uPSeg.z == 0.0) return uPSeg.w;
+    float f = uPFront.x > 0.5 ? aMeta.y : aMeta.x;
+    if (uPFront.y > 0.5) f = 1.0 - f;
+    float start = (f * 0.85 + aMeta.y * 0.15) * max(uPSeg.x - uPSeg.y, 0.0);
+    float e = clamp((uPT - start) / max(uPSeg.y, 1e-3), 0.0, 1.0);
+    e = e * e * (3.0 - 2.0 * e);
+    return uPSeg.z > 0.0 ? e : 1.0 - e;
+  }
+  // 渦に沿って len だけ流した位置
+  vec3 fxFlow(vec3 p0, vec3 bias, float len) {
+    vec3 x = p0;
+    float st = len / max(uPSteps, 1.0);
+    for (int k = 0; k < 6; k++) {
+      if (float(k) >= uPSteps) break;
+      x += normalize(fxCurl(x * uPFreq + vec3(0.0, uPTime * 0.05, 0.0)) + bias) * st;
+    }
+    return x;
+  }
+  void main() {
+    vec3 p0 = position;
+    float e = fxProgress();
+    float att = uPEye.w > 0.5 ? smoothstep(uPNear.x, uPNear.y, distance(p0, uPEye.xyz)) : 1.0;
+    float S = uPBox.z;
+    vec3 q = p0;
+    vec3 col = color;
+    float dust = 0.0;
+    if (uPMode < 1.5) {
+      if (e > 0.0) q = fxFlow(p0, vec3(0.0, 0.25, 0.0), uPDist * e * att);
+    } else if (uPMode < 2.5) {
+      if (e > 0.0) q = fxFlow(p0, uPWind * 1.6, uPDist * e * att);
+    } else if (uPMode < 3.5) {
+      if (e > 0.0) {
+        float ground = uPBox.w;
+        vec3 c = fxCurl(p0 * uPFreq);
+        vec2 o2 = (p0.xz - uPC.xz) * 0.18 * e + c.xz * S * uPDist / max(S, 1e-6) * e;
+        float y = mix(p0.y, ground + (p0.y - ground) * 0.03 + aMeta.y * S * 0.004, e * e);
+        q = mix(p0, vec3(p0.x + o2.x, y, p0.z + o2.y), att);
+      }
+    } else if (uPMode < 4.5) {
+      if (e > 0.0) {
+        vec2 r = p0.xz - uPC.xz;
+        vec2 dirOut = r / max(length(r), 1e-3);
+        vec3 c = fxCurl(p0 * uPFreq + vec3(0.0, uPTime * 0.05, 0.0));
+        vec3 sc = vec3(p0.x + dirOut.x * uPDist, uPBox.w + aMeta.y * S * 0.08, p0.z + dirOut.y * uPDist) + c * S * 0.1;
+        q = mix(p0, sc, e * att) + vec3(0.0, sin(3.14159265 * e) * S * 0.15 * att, 0.0);
+      }
+    } else {
+      q = mix(p0, aPosB, e);
+      float mid = sin(3.14159265 * e);
+      if (mid > 0.001) q += fxCurl(q * uPFreq + vec3(0.0, uPTime * 0.05, 0.0)) * (uPDist * mid * att);
+      col = mix(color, aColB, e);
+      dust = mix(aDust.x, aDust.y, e);
+      if (dust > 0.0) q += fxCurl(q * uPFreq * 1.7 + vec3(uPTime * 0.12, 0.0, 0.0)) * (S * 0.02 * dust);
+    }
+    vColor = col;
+    vEdge = 0.0;
+    vec4 wp = modelMatrix * vec4(q, 1.0);
+    if (uColorMode > 0.5 && uColorMode < 1.5) {
+      float t = clamp((wp.y - uHeightRange.x) / max(1e-6, uHeightRange.y - uHeightRange.x), 0.0, 1.0);
+      vColor = heightRamp(t);
+    }
+    vec4 mvPos = viewMatrix * wp;
+    gl_PointSize = clamp(uSizePx * (1.0 - 0.4 * dust) * uPxScale, 1.0, uMaxPx);
+    gl_Position = projectionMatrix * mvPos;
+  }
+`;
+const fxPartUniforms = {
+  uSizePx: cubeUniforms.uSizePx, uPxScale: cubeUniforms.uPxScale, uMaxPx: cubeUniforms.uMaxPx,
+  uColorMode: cubeUniforms.uColorMode, uHeightRange: cubeUniforms.uHeightRange, uShape: cubeUniforms.uShape,
+  uPMode: { value: 1 }, uPSeg: { value: new THREE.Vector4(1, 1, 0, 0) }, uPT: { value: 0 }, uPTime: { value: 0 },
+  uPDist: { value: 1 }, uPFreq: { value: 0.1 }, uPWind: { value: new THREE.Vector3(1, 0, 0) },
+  uPBox: { value: new THREE.Vector4(0, 1, 1, 0) }, uPC: { value: new THREE.Vector3() }, uPSteps: { value: 4 },
+  uPEye: { value: new THREE.Vector4() }, uPNear: { value: new THREE.Vector2(1, 3) }, uPFront: { value: new THREE.Vector2() },
+};
+const fxPartMaterial = new THREE.ShaderMaterial({
+  uniforms: fxPartUniforms, vertexShader: FX_PART_VERT, fragmentShader: CUBE_FRAG,
+  vertexColors: true, depthWrite: true, alphaToCoverage: true,
+});
+// 粒子(作った時の数を上限に使い回す)
+const fxPart = {
+  obj: null, n: 0, cap: 0,
+  snap: null,           // 今の点から取り出した粒子 { pos, col, n, box: { min, max, C, S, ground }, key, at }
+  posA: null, colA: null, posB: null, colB: null, dust: null, meta: null,
+};
+function fxPartAlloc(n) {
+  if (fxPart.obj && fxPart.cap >= n) { fxPart.n = n; fxPart.obj.geometry.setDrawRange(0, n); return; }
+  fxPartFree();
+  const g = new THREE.BufferGeometry();
+  fxPart.posA = new Float32Array(n * 3); fxPart.colA = new Uint8Array(n * 3);
+  fxPart.posB = new Float32Array(n * 3); fxPart.colB = new Uint8Array(n * 3);
+  fxPart.meta = new Float32Array(n * 2); fxPart.dust = new Float32Array(n * 2);
+  g.setAttribute('position', new THREE.BufferAttribute(fxPart.posA, 3));
+  g.setAttribute('color', new THREE.BufferAttribute(fxPart.colA, 3, true));
+  g.setAttribute('aPosB', new THREE.BufferAttribute(fxPart.posB, 3));
+  g.setAttribute('aColB', new THREE.BufferAttribute(fxPart.colB, 3, true));
+  g.setAttribute('aMeta', new THREE.BufferAttribute(fxPart.meta, 2));
+  g.setAttribute('aDust', new THREE.BufferAttribute(fxPart.dust, 2));
+  g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e7);
+  const o = new THREE.Points(g, fxPartMaterial);
+  o.frustumCulled = false;
+  o.name = 'fx-particles';
+  datasetFrame.add(o);
+  fxPart.obj = o; fxPart.cap = n; fxPart.n = n;
+  g.setDrawRange(0, n);
+}
+function fxPartFree() {
+  if (!fxPart.obj) return;
+  fxPart.obj.removeFromParent();
+  fxPart.obj.geometry.dispose();
+  fxPart.obj = null; fxPart.cap = 0; fxPart.n = 0;
+  fxPart.posA = fxPart.colA = fxPart.posB = fxPart.colB = fxPart.meta = fxPart.dust = null;
+}
+function fxPartDirty(...names) {
+  const g = fxPart.obj && fxPart.obj.geometry;
+  if (!g) return;
+  for (const k of names) { const a = g.getAttribute(k); if (a) a.needsUpdate = true; }
+}
+// ── 今の点から粒子を取り出す(断面・切り抜きで見えていない点は除く) ──
+function fxSliceKeepWorld(x, y, z) {
+  const u = cubeUniforms;
+  if (u.uSliceMode.value < 0.5) return true;
+  let sd;
+  if (u.uSliceSph.value !== 0) { const s = u.uSliceSphere.value; sd = u.uSliceSph.value * (s.w - Math.hypot(x - s.x, y - s.y, z - s.z)); }
+  else { const pl = u.uSlicePlane.value; sd = pl.x * x + pl.y * y + pl.z * z - pl.w; }
+  return (u.uSliceMode.value < 1.5 ? -sd : (u.uSliceHalf.value - Math.abs(sd))) >= 0;
+}
+function fxVisibleChain(o) { for (let p = o; p; p = p.parent) if (p.visible === false) return false; return true; }
+function fxSnapKey() {
+  return `${bmCurId()}|${clipState.on ? clipState.ver : 'off'}|${sliceState.on ? [sliceState.dir, sliceState.mode, sliceState.flip, sliceState.pos.toFixed(3), sliceState.thick].join(',') : 'off'}|${worldScale}`;
+}
+function fxTakeSnapshot(N) {
+  const key = fxSnapKey();
+  const s0 = fxPart.snap;
+  if (s0 && s0.key === key && performance.now() - s0.at < 20000 && s0.n >= Math.min(N, s0.want)) return s0;
+  const objs = clipPointObjects(true).filter(fxVisibleChain);
+  let total = 0;
+  for (const o of objs) total += o.geometry?.attributes?.position?.count || 0;
+  if (!total) return null;
+  const P = clipState.on && clipState.has ? clipParams() : null;
+  const sliceOn = cubeUniforms.uSliceMode.value > 0.5;
+  const pr = Math.min(1, (N * 1.25) / total);
+  const cap = Math.min(total, Math.ceil(N * 1.4) + 1000);
+  let pos = new Float32Array(cap * 3), col = new Uint8Array(cap * 3), n = 0;
+  const ws = worldScale || 1, O = datasetFrame.position;
+  for (const o of objs) {
+    const pa = o.geometry.attributes.position, ca = o.geometry.attributes.color;
+    if (!pa || !pa.count) continue;
+    const cs = ca ? ((ca.normalized || ca.array instanceof Float32Array) ? 255 : 1) : 0;
+    clipForEachPoint(o, 0, pa.count, clipObjToW(o, _clipScanM), (x, y, z, i) => {
+      if (n >= cap || (pr < 1 && Math.random() > pr)) return;
+      if (P && !clipKeepW(P, x, y, z)) return;
+      if (sliceOn && !fxSliceKeepWorld(O.x + x * ws, O.y + y * ws, O.z + z * ws)) return;
+      const k = n * 3;
+      pos[k] = x; pos[k + 1] = y; pos[k + 2] = z;
+      if (ca) { col[k] = Math.min(255, Math.round(ca.getX(i) * cs)); col[k + 1] = Math.min(255, Math.round(ca.getY(i) * cs)); col[k + 2] = Math.min(255, Math.round(ca.getZ(i) * cs)); }
+      else col[k] = col[k + 1] = col[k + 2] = 200;
+      n++;
+    });
+  }
+  if (!n) return null;
+  // 多すぎる分は、ばらばらに選んで減らす
+  if (n > N) {
+    for (let i = 0; i < N; i++) {
+      const j = i + Math.floor(Math.random() * (n - i));
+      for (let c = 0; c < 3; c++) { const a = i * 3 + c, b = j * 3 + c; let t = pos[a]; pos[a] = pos[b]; pos[b] = t; t = col[a]; col[a] = col[b]; col[b] = t; }
+    }
+    n = N;
+  }
+  pos = pos.slice(0, n * 3); col = col.slice(0, n * 3);
+  const snap = { pos, col, n, want: N, key, at: performance.now(), box: fxRobustBox(pos, n) };
+  fxPart.snap = snap;
+  return snap;
+}
+// 点の範囲(宙に浮いた少しの点は除く)・中心・大きさ・地面
+function fxRobustBox(pos, n) {
+  const lo = [0, 0, 0], hi = [0, 0, 0];
+  for (let a = 0; a < 3; a++) {
+    let mn = Infinity, mx = -Infinity;
+    for (let i = 0; i < n; i++) { const v = pos[i * 3 + a]; if (v < mn) mn = v; if (v > mx) mx = v; }
+    const B = 512, sp = Math.max(1e-6, mx - mn), h = new Uint32Array(B);
+    for (let i = 0; i < n; i++) h[Math.min(B - 1, Math.floor((pos[i * 3 + a] - mn) / sp * B))]++;
+    const t = clipHistTrim(h, n);
+    lo[a] = t && t.cutA ? mn + t.a * sp / B : mn;
+    hi[a] = t && t.cutB ? mn + (t.b + 1) * sp / B : mx;
+  }
+  const min = new THREE.Vector3(...lo), max = new THREE.Vector3(...hi);
+  const C = min.clone().add(max).multiplyScalar(0.5);
+  const S = Math.max(0.5, max.x - min.x, max.y - min.y, max.z - min.z);
+  return { min, max, C, S, ground: min.y };
+}
+// ── 前線(粒子が動き出す順番 0〜1) ──
+function fxCamW() {
+  const cam = topdownState.active ? orthoCamera : camera;
+  cam.updateMatrixWorld();
+  const eye = clipWorldToW(new THREE.Vector3().setFromMatrixPosition(cam.matrixWorld));
+  const fwd = new THREE.Vector3(0, 0, -1).transformDirection(cam.matrixWorld);
+  const right = new THREE.Vector3(1, 0, 0).transformDirection(cam.matrixWorld);
+  right.y = 0;
+  if (right.lengthSq() < 1e-8) right.set(1, 0, 0);
+  right.normalize();
+  return { eye, fwd, right };
+}
+function fxComputeFront(front, pos, n, box, meta) {
+  const { eye, fwd } = fxCamW();
+  const fl = clipState.floors && clipState.floors.ok ? clipState.floors.floors : null;
+  let kind = front;
+  if (kind === 'floors' && !(fl && fl.length >= 2)) kind = 'bottom';
+  const vals = new Float32Array(n);
+  let mn = Infinity, mx = -Infinity;
+  for (let i = 0; i < n; i++) {
+    const x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2];
+    let v;
+    if (kind === 'top') v = -y;
+    else if (kind === 'center') v = Math.hypot(x - box.C.x, (y - box.C.y) * 0.6, z - box.C.z);
+    else if (kind === 'near') v = (x - eye.x) * fwd.x + (y - eye.y) * fwd.y + (z - eye.z) * fwd.z;
+    else if (kind === 'wind') v = x * fxState.dirW.x + z * fxState.dirW.z;
+    else if (kind === 'floors') {
+      let k = 0;
+      for (let j = 0; j < fl.length; j++) if (y >= fl[j].floor - 0.15) k = j;
+      const top = fl[k + 1] ? fl[k + 1].floor : box.max.y, bot = fl[k].floor;
+      v = k + 0.35 * Math.max(0, Math.min(1, (y - bot) / Math.max(0.1, top - bot)));
+    } else if (kind === 'random') v = Math.random();
+    else v = y;
+    vals[i] = v; if (v < mn) mn = v; if (v > mx) mx = v;
+  }
+  const sp = Math.max(1e-6, mx - mn);
+  for (let i = 0; i < n; i++) { meta[i * 2] = Math.max(0, Math.min(1, (vals[i] - mn) / sp)); meta[i * 2 + 1] = Math.random(); }
+  return kind;
+}
+// ── 対応づけ: 両方の点を それぞれの箱の中の Z 曲線(モートン順)で並べ、同じ順番どうしをつなぐ(近い所どうしが移る) ──
+function fxMorton(x) { x &= 0x3ff; x = (x | (x << 16)) & 0x030000FF; x = (x | (x << 8)) & 0x0300F00F; x = (x | (x << 4)) & 0x030C30C3; x = (x | (x << 2)) & 0x09249249; return x >>> 0; }
+function fxOrder(pos, n) {
+  const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+  for (let i = 0; i < n; i++) for (let a = 0; a < 3; a++) { const v = pos[i * 3 + a]; if (v < lo[a]) lo[a] = v; if (v > hi[a]) hi[a] = v; }
+  const k = [0, 1, 2].map(a => 1023 / Math.max(1e-6, hi[a] - lo[a]));
+  const keys = new Float64Array(n);
+  for (let i = 0; i < n; i++) {
+    const m = (fxMorton((pos[i * 3] - lo[0]) * k[0]) | (fxMorton((pos[i * 3 + 1] - lo[1]) * k[1]) << 1) | (fxMorton((pos[i * 3 + 2] - lo[2]) * k[2]) << 2)) >>> 0;
+    keys[i] = m * 1048576 + i;
+  }
+  keys.sort();
+  const ord = new Uint32Array(n);
+  for (let i = 0; i < n; i++) ord[i] = keys[i] % 1048576;
+  return ord;
+}
+// 相手の点の集まり(tpos, tcol, tn)から n 点を選び、今の粒子(fxPart.posA)の並びに合わせて posB・colB に入れる
+function fxMatchInto(tpos, tcol, tn, n, dustT = null) {
+  const sel = new Float32Array(n * 3), sc = new Uint8Array(n * 3), sd = new Float32Array(n);
+  const idx = new Uint32Array(n);
+  if (tn >= n) {
+    const perm = new Uint32Array(tn); for (let i = 0; i < tn; i++) perm[i] = i;
+    for (let i = 0; i < n; i++) { const j = i + Math.floor(Math.random() * (tn - i)); const t = perm[i]; perm[i] = perm[j]; perm[j] = t; idx[i] = perm[i]; }
+  } else for (let i = 0; i < n; i++) idx[i] = i < tn ? i : Math.floor(Math.random() * tn);
+  const jit = tn < n ? 0.002 : 0;
+  for (let i = 0; i < n; i++) {
+    const j = idx[i];
+    for (let c = 0; c < 3; c++) { sel[i * 3 + c] = tpos[j * 3 + c] + (i >= tn && jit ? (Math.random() - 0.5) * jit : 0); sc[i * 3 + c] = tcol[j * 3 + c]; }
+    sd[i] = dustT ? dustT[j] : 0;
+  }
+  const oa = fxOrder(fxPart.posA, n), ob = fxOrder(sel, n);
+  for (let k = 0; k < n; k++) {
+    const a = oa[k], b = ob[k];
+    fxPart.posB[a * 3] = sel[b * 3]; fxPart.posB[a * 3 + 1] = sel[b * 3 + 1]; fxPart.posB[a * 3 + 2] = sel[b * 3 + 2];
+    fxPart.colB[a * 3] = sc[b * 3]; fxPart.colB[a * 3 + 1] = sc[b * 3 + 1]; fxPart.colB[a * 3 + 2] = sc[b * 3 + 2];
+    fxPart.dust[a * 2 + 1] = sd[b];
+  }
+}
+
+// ── 変形の相手: ほかのデータセット(Web)・端末の点群・文字 ──
+const fxTargets = { cache: new Map(), loading: new Map() };
+// 相手の点を、その データの「上が +Y・北が今のデータの北」の向きで、底面の中心を原点に置いた形で返す
+function fxCloudNormalize(pos, col, n, label) {
+  const box = fxRobustBox(pos, n);
+  for (let i = 0; i < n; i++) { pos[i * 3] -= box.C.x; pos[i * 3 + 1] -= box.min.y; pos[i * 3 + 2] -= box.C.z; }
+  const size = box.max.clone().sub(box.min);
+  return { pos, col, n, label, S: Math.max(0.5, size.x, size.y, size.z) };
+}
+// データセット: 見えない所で別にタイルセットを開き、粗い段階のタイルを読んで点を取る
+function fxLoadDataset(id, want) {
+  return new Promise((resolve, reject) => {
+    let t;
+    try {
+      t = new TilesRenderer(tilesetUrl(id));
+      t.registerPlugin(new PreloadStorePlugin(getPreloadStore(id)));
+      t.registerPlugin(new GLTFExtensionsPlugin({ dracoLoader }));
+    } catch (e) { reject(e); return; }
+    for (const q of [t.downloadQueue, t.parseQueue, t.processNodeQueue]) if (q && typeof q.schedulingCallback === 'function') q.schedulingCallback = (cb) => setTimeout(cb, 0);
+    t.errorTarget = 10;
+    const cam = new THREE.PerspectiveCamera(50, 1, 0.1, 1e8);
+    t.setCamera(cam);
+    t.setResolution(cam, 900, 900);
+    let root = false, placed = false, idle = 0, failed = false;
+    const t0 = performance.now();
+    t.addEventListener('load-root-tileset', () => { root = true; });
+    t.addEventListener('load-error', (e) => { if (!e || !e.tile) failed = true; });
+    const center = new THREE.Vector3();
+    const q = (pq) => (pq?.items?.length ?? 0) + (pq?.currJobs ?? 0);
+    const finish = () => {
+      try {
+        t.group.updateMatrixWorld(true);
+        const objs = [];
+        t.group.traverse(o => { if (o.isPoints && o.geometry?.attributes?.position) objs.push(o); });
+        let total = 0; for (const o of objs) total += o.geometry.attributes.position.count;
+        if (!total) { t.dispose(); reject(new Error('点がありません')); return; }
+        const pr = Math.min(1, want * 1.2 / total), cap = Math.min(total, Math.ceil(want * 1.3) + 1000);
+        const pos = new Float32Array(cap * 3), col = new Uint8Array(cap * 3);
+        const up = center.clone().normalize(), rot = new THREE.Quaternion().setFromUnitVectors(up, new THREE.Vector3(0, 1, 0));
+        // 北を今のデータの北にそろえる
+        const zAxis = new THREE.Vector3(0, 0, 1), north = zAxis.clone().sub(up.clone().multiplyScalar(zAxis.dot(up)));
+        let nyT = 0; if (north.lengthSq() > 1e-9) { north.normalize().applyQuaternion(rot); nyT = Math.atan2(-north.x, -north.z); }
+        const yawFix = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), (topdownState.northYaw || 0) - nyT);
+        rot.premultiply(yawFix);
+        const m = new THREE.Matrix4(), v = new THREE.Vector3();
+        let n = 0;
+        for (const o of objs) {
+          const pa = o.geometry.attributes.position, ca = o.geometry.attributes.color;
+          const cs = ca ? ((ca.normalized || ca.array instanceof Float32Array) ? 255 : 1) : 0;
+          // 地球中心座標から、データの中心を引いてから回す(精度を保つ)
+          m.copy(o.matrixWorld);
+          const e = m.elements;
+          for (let i = 0; i < pa.count && n < cap; i++) {
+            if (pr < 1 && Math.random() > pr) continue;
+            const x = pa.getX(i), y = pa.getY(i), z = pa.getZ(i);
+            v.set(e[0] * x + e[4] * y + e[8] * z + (e[12] - center.x), e[1] * x + e[5] * y + e[9] * z + (e[13] - center.y), e[2] * x + e[6] * y + e[10] * z + (e[14] - center.z)).applyQuaternion(rot);
+            pos[n * 3] = v.x; pos[n * 3 + 1] = v.y; pos[n * 3 + 2] = v.z;
+            if (ca) { col[n * 3] = Math.min(255, Math.round(ca.getX(i) * cs)); col[n * 3 + 1] = Math.min(255, Math.round(ca.getY(i) * cs)); col[n * 3 + 2] = Math.min(255, Math.round(ca.getZ(i) * cs)); }
+            else col[n * 3] = col[n * 3 + 1] = col[n * 3 + 2] = 200;
+            n++;
+          }
+        }
+        t.dispose();
+        resolve(fxCloudNormalize(pos.slice(0, n * 3), col.slice(0, n * 3), n, datasetLabel(id)));
+      } catch (e) { try { t.dispose(); } catch { /* 片付け済み */ } reject(e); }
+    };
+    const step = () => {
+      if (failed) { try { t.dispose(); } catch { /* 片付け済み */ } reject(new Error('読み込めませんでした')); return; }
+      if (root && !placed) {
+        const sp = new THREE.Sphere();
+        t.getBoundingSphere(sp);
+        center.copy(sp.center);
+        const up = sp.center.clone().normalize();
+        // 斜め上から全体を見るカメラ(粗い段階を読む)
+        const side = new THREE.Vector3(0, 0, 1).cross(up); if (side.lengthSq() < 1e-6) side.set(1, 0, 0); side.normalize();
+        cam.position.copy(sp.center).addScaledVector(up, sp.radius * 1.6).addScaledVector(side, sp.radius * 1.6);
+        cam.up.copy(up);
+        cam.lookAt(sp.center);
+        cam.near = Math.max(0.1, sp.radius * 0.01); cam.far = sp.radius * 20; cam.updateProjectionMatrix();
+        placed = true;
+      }
+      cam.updateMatrixWorld(true);
+      t.update();
+      if (placed) {
+        const busy = q(t.downloadQueue) + q(t.parseQueue) + q(t.processNodeQueue);
+        idle = busy ? 0 : idle + 1;
+        let pts = 0; t.group.traverse(o => { if (o.isPoints) pts += o.geometry?.attributes?.position?.count || 0; });
+        if ((idle > 8 && pts > 0) || pts > want * 2) { finish(); return; }
+      }
+      if (performance.now() - t0 > 30000) { if (placed) finish(); else { try { t.dispose(); } catch { /* 片付け済み */ } reject(new Error('時間内に読み込めませんでした')); } return; }
+      setTimeout(step, 30);
+    };
+    step();
+  });
+}
+// 端末の点群(八分木): 粗い階層のノードから順に取る
+async function fxLoadLocal(item, want) {
+  if (item.format !== 'octree' || !item.octree) throw new Error('この形式は変形の相手にできません(LAS・PLY・XYZ・PCD を取り込んだ点群が使えます)');
+  const blob = await localDB.getBlob(item, 'data');
+  if (!blob) throw new Error('保存データが見つかりません');
+  const buf = await blob.arrayBuffer();
+  // 粗い階層(浅いノード)から順に
+  const nodes = item.octree.nodes.slice().sort((a, b) => (a.d || 0) - (b.d || 0));
+  let total = 0, use = 0;
+  for (const nd of nodes) { if (total >= want * 1.2) break; total += nd.c; use++; }
+  const pos = new Float32Array(total * 3), col = new Uint8Array(total * 3);
+  let n = 0;
+  for (let k = 0; k < use; k++) {
+    const nd = nodes[k];
+    pos.set(new Float32Array(buf.slice(nd.o, nd.o + nd.c * 12)), n * 3);
+    col.set(new Uint8Array(buf, nd.o + nd.c * 12, nd.c * 3), n * 3);
+    n += nd.c;
+  }
+  // 北(−Z)を今のデータの北にそろえる
+  const ny = topdownState.northYaw || 0;
+  if (Math.abs(ny) > 1e-6) {
+    const c = Math.cos(ny), s = Math.sin(ny);
+    for (let i = 0; i < n; i++) { const x = pos[i * 3], z = pos[i * 3 + 2]; pos[i * 3] = x * c + z * s; pos[i * 3 + 2] = -x * s + z * c; }
+  }
+  return fxCloudNormalize(pos, col, n, item.name || '端末の3Dデータ');
+}
+function fxTargetLabel(key) {
+  if (key.startsWith('ds:')) return datasetLabel(key.slice(3));
+  if (key.startsWith('local:')) { const it = localItems.get(key.slice(6)); return it ? it.name : '端末の3Dデータ'; }
+  return key;
+}
+function fxTargetGet(key, want) {
+  const c = fxTargets.cache.get(key);
+  if (c && c.n >= Math.min(want, c.want || want)) return Promise.resolve(c);
+  if (fxTargets.loading.has(key)) return fxTargets.loading.get(key);
+  let p;
+  if (key.startsWith('ds:')) p = fxLoadDataset(key.slice(3), want);
+  else if (key.startsWith('local:')) { const it = localItems.get(key.slice(6)); p = it ? fxLoadLocal(it, want) : Promise.reject(new Error('見つかりません')); }
+  else p = Promise.reject(new Error('相手が分かりません'));
+  p = p.then(r => { r.want = want; fxTargets.cache.set(key, r); fxTargets.loading.delete(key); return r; },
+    e => { fxTargets.loading.delete(key); throw e; });
+  fxTargets.loading.set(key, p);
+  return p;
+}
+// 変形の相手の候補(今のデータは除く): Web のデータセットと、端末の点群
+function fxMorphCandidates() {
+  const cur = bmCurId();
+  const out = [];
+  for (const ds of DATASETS) {
+    if (LOCAL_DATASETS.has(ds.id)) continue;
+    if (String(ds.id) !== String(cur)) out.push({ key: `ds:${ds.id}`, label: ds.label || ds.id });
+  }
+  for (const it of localItems.values()) if (it.id !== cur && it.format === 'octree') out.push({ key: `local:${it.id}`, label: `端末: ${it.name}` });
+  return out;
+}
+function fxMorphTargets() {
+  const cand = fxMorphCandidates();
+  const sel = fxState.morph.targets;
+  return sel ? cand.filter(c => sel.includes(c.key)) : cand;
+}
+// 文字を点にする(1行 30 文字・3 行まで)。返すのは u(横)・v(上)・w(奥行き)。文字の幅を 1 とした大きさ
+function fxTextShape(str, font) {
+  const lines = String(str || '').replace(/\r/g, '').split('\n').map(l => l.trim()).filter(Boolean).slice(0, 3);
+  if (!lines.length) return null;
+  const px = 160;
+  const fam = font === 'mincho' ? '"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",serif'
+    : '"Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Noto Sans JP","Noto Sans CJK JP",Meiryo,sans-serif';
+  const c = document.createElement('canvas'), ctx = c.getContext('2d', { willReadFrequently: true });
+  const f = `${font === 'mincho' ? '' : 'bold '}${px}px ${fam}`;
+  ctx.font = f;
+  const wmax = Math.max(...lines.map(l => ctx.measureText(l).width));
+  const W = Math.ceil(wmax + px * 0.4), lh = px * 1.25, H = Math.ceil(lines.length * lh + px * 0.3);
+  c.width = W; c.height = H;
+  ctx.font = f; ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  lines.forEach((l, i) => ctx.fillText(l, W / 2, px * 0.15 + lh * (i + 0.5)));
+  const img = ctx.getImageData(0, 0, W, H).data;
+  const pix = [];
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (img[(y * W + x) * 4 + 3] > 127) pix.push(x, y);
+  if (!pix.length) return null;
+  return { pix: Int32Array.from(pix), W, H, wText: wmax, thick: px * 0.15 };
+}
+// 文字の点を W系に置く。letters 点は文字、残りは文字のまわりを漂う粒子
+function fxTextTarget(n) {
+  const id = bmCurId();
+  const str = fxState.text.str.trim() || (id ? datasetLabel(id) : '3D');
+  const sh = fxTextShape(str.slice(0, 90), fxState.text.font);
+  if (!sh) return null;
+  const box = fxPart.snap.box;
+  const { eye, fwd, right } = fxCamW();
+  const f2 = new THREE.Vector3(fwd.x, 0, fwd.z);
+  if (f2.lengthSq() < 1e-8) f2.set(-right.z, 0, right.x);
+  f2.normalize();
+  const R = new THREE.Vector3(-f2.z, 0, f2.x);
+  let center, width;
+  if (renderer.xr.isPresenting) {
+    center = eye.clone().addScaledVector(f2, 4); width = 3.2;
+  } else {
+    center = box.C.clone();
+    // モデルの幅(見る向きに直角な広がり)の 80%
+    let mn = Infinity, mx = -Infinity;
+    const p = fxPart.snap.pos;
+    for (let i = 0; i < fxPart.snap.n; i += 7) { const v = p[i * 3] * R.x + p[i * 3 + 2] * R.z; if (v < mn) mn = v; if (v > mx) mx = v; }
+    width = Math.max(1, (mx - mn) * 0.8);
+  }
+  const k = width / sh.wText;
+  const letters = n < 20000 ? n : Math.round(n * 0.75);
+  const pos = new Float32Array(n * 3), col = new Uint8Array(n * 3), dust = new Float32Array(n);
+  const ph = sh.pix.length / 2;
+  const hTxt = sh.H * k;
+  for (let i = 0; i < n; i++) {
+    let u, v, w;
+    if (i < letters) {
+      const j = Math.floor(Math.random() * ph);
+      u = (sh.pix[j * 2] + Math.random() - sh.W / 2) * k;
+      v = (sh.H / 2 - sh.pix[j * 2 + 1] - Math.random()) * k;
+      w = (Math.random() - 0.5) * sh.thick * k;
+    } else {
+      u = (Math.random() - 0.5) * sh.W * k * 1.25;
+      v = (Math.random() - 0.5) * hTxt * 1.4;
+      w = (Math.random() - 0.5) * width * 0.3;
+      dust[i] = 1;
+    }
+    pos[i * 3] = center.x + R.x * u + f2.x * w;
+    pos[i * 3 + 1] = center.y + v;
+    pos[i * 3 + 2] = center.z + R.z * u + f2.z * w;
+    if (fxState.text.color === 'one') { col[i * 3] = 205; col[i * 3 + 1] = 240; col[i * 3 + 2] = 255; }
+    else if (fxState.text.color === 'height') {
+      const t = Math.max(0, Math.min(1, (v + hTxt / 2) / Math.max(1e-6, hTxt)));
+      const c = fxHeightRampRgb(t); col[i * 3] = c[0]; col[i * 3 + 1] = c[1]; col[i * 3 + 2] = c[2];
+    }
+  }
+  return { pos, col, n, dust, colorOrig: fxState.text.color === 'orig', label: `文字「${str.replace(/\n/g, ' ').slice(0, 20)}」` };
+}
+function fxHeightRampRgb(t) {
+  const C = [[0.15, 0.25, 0.95], [0.0, 0.85, 0.95], [0.2, 0.9, 0.2], [1.0, 0.9, 0.1], [0.95, 0.2, 0.1]];
+  const x = Math.max(0, Math.min(3.9999, t * 4)), i = Math.floor(x), f = x - i;
+  return C[i].map((v, k) => Math.round((v + (C[i + 1][k] - v) * f) * 255));
+}
+
+// ── 粒子の演出を始める ──
+// 戻り値: true=始めた / null=点の読み込みを待つ / false=始められない
+function fxTilesBusy() {
+  const q = (pq) => (pq?.items?.length ?? 0) + (pq?.currJobs ?? 0);
+  return allTileRenderers().some(t => q(t.downloadQueue) + q(t.parseQueue) > 0);
+}
+function fxPartStart(p, { demo = false } = {}) {
+  const { n: N, steps } = fxBudget();
+  const now = performance.now();
+  // 開いた直後(共有リンク・★など)は、点が読み込まれるのを少し待つ
+  const early = now - (fxState.waitAt || 0) < 15000;
+  if (early && now < (fxState.retryAt || 0)) return null;
+  const snap = fxTakeSnapshot(N);
+  if (!snap || (early && snap.n < Math.min(N, 50000) && fxTilesBusy())) {
+    if (early) { fxState.retryAt = now + 500; fxState.status2 = '点が読み込まれるのを待っています…'; return null; }
+    if (!snap) { showToast('演出: 見えている点がありません'); return false; }
+  }
+  fxState.status2 = '';
+  const n = snap.n;
+  fxPartAlloc(n);
+  fxPart.posA.set(snap.pos); fxPart.colA.set(snap.col);
+  fxPart.posB.set(snap.pos); fxPart.colB.set(snap.col);
+  fxPart.dust.fill(0);
+  const P = FX_PATTERNS[p], g = fxGain(p), box = snap.box;
+  const { right } = fxCamW();
+  fxState.dirW.copy(right);
+  const used = fxComputeFront(P.kind === 'part' ? fxFront(p) : 'bottom', snap.pos, n, box, fxPart.meta);
+  if (P.kind === 'part' && fxFront(p) === 'floors' && used !== 'floors') fxState.status2 = '階を見つけていないので「下から」組み上がります(切抜パネルの「階を見つける」で1階ずつに)';
+  fxPartDirty('position', 'color', 'aPosB', 'aColB', 'aMeta', 'aDust');
+  const u = fxPartUniforms;
+  u.uPMode.value = P.kind === 'part' ? P.pmode : 5;
+  u.uPBox.value.set(box.min.y, box.max.y, box.S, box.ground);
+  u.uPC.value.copy(box.C);
+  u.uPDist.value = (P.dist || 0.15) * box.S * g.amp;
+  u.uPFreq.value = 1 / Math.max(1e-3, (P.len || 1 / 6) * box.S / g.detail);
+  u.uPWind.value.copy(fxState.dirW);
+  u.uPSteps.value = steps;
+  u.uPTime.value = 0;
+  fxState.seg = 0;
+  fxState.segT = 0;
+  if (P.kind === 'part') {
+    // 組み上がる: 一人で再生する時は、散った所から始める(見本は元の形から)
+    if (P.start && !demo) { let t = P.start; for (let i = 0; i < P.cycle.length; i++) { if (t < P.cycle[i].T) { fxState.seg = i; fxState.segT = t; break; } t -= P.cycle[i].T; } }
+  } else {
+    fxMorph.list = P.kind === 'text' ? ['cur', 'text'] : ['cur', ...fxMorphTargets().map(c => c.key)];
+    fxMorph.idx = 0;
+    fxMorph.ready = false;
+    fxMorph.skipped = []; fxMorph.err = ''; fxMorph.label = '';
+    fxMorph.prepared = -1;
+    fxMorph.base = { pos: snap.pos, col: snap.col, n };
+    if (P.kind === 'morph' && fxMorph.list.length < 2) { showToast('モデルを順に: 変形の相手がありません(データの一覧に、ほかのデータが要ります)', 3500); return false; }
+  }
+  return true;
+}
+// 変形: 次の相手を posB に用意する(用意できたら true)
+const fxMorph = { list: [], idx: 0, ready: false, prepared: -1, base: null, err: '', skipped: [] };
+function fxMorphPrepare() {
+  const n = fxPart.n, P = FX_PATTERNS[fxState.pattern];
+  const next = fxMorph.list[(fxMorph.idx + 1) % fxMorph.list.length];
+  if (fxMorph.prepared === fxMorph.idx) return true;
+  const box = fxPart.snap.box;
+  if (next === 'cur') {
+    // 元のモデルへ: 文字からは それぞれの粒子が元の位置へ戻る。ほかのモデルからは近い所どうしで
+    if (P.kind === 'text') { fxPart.posB.set(fxMorph.base.pos); fxPart.colB.set(fxMorph.base.col); for (let i = 0; i < n; i++) fxPart.dust[i * 2 + 1] = 0; }
+    else fxMatchInto(fxMorph.base.pos, fxMorph.base.col, fxMorph.base.n, n);
+    fxMorph.label = fxTargetLabel(`ds:${bmCurId()}`);
+  } else if (next === 'text') {
+    const t = fxTextTarget(n);
+    if (!t) { fxMorph.err = '文字を点にできませんでした'; return false; }
+    // 文字の色を「元の点の色」にする時は、粒子は自分の色のまま
+    fxMatchInto(t.pos, t.col, t.n, n, t.dust);
+    if (t.colorOrig) fxPart.colB.set(fxPart.colA.subarray(0, n * 3));
+    fxMorph.label = t.label;
+  } else {
+    const want = n;
+    const c = fxTargets.cache.get(next);
+    if (!c) {
+      fxState.waiting = fxTargetLabel(next);
+      if (fxTargets.loading.has(next)) return false; // 読み込み中
+      fxTargetGet(next, want).catch(e => {
+        const i = fxMorph.list.indexOf(next);
+        if (i < 0) return;
+        fxMorph.err = `${fxTargetLabel(next)}: ${e.message}`;
+        // 読めない相手は飛ばす
+        fxMorph.list.splice(i, 1);
+        fxMorph.skipped.push(fxTargetLabel(next));
+        fxState.waiting = '';
+        if (fxMorph.list.length < 2) { showToast(`モデルを順に: 相手を読み込めませんでした(${fxMorph.err})`, 4000); fxStop(); }
+      });
+      return false;
+    }
+    fxState.waiting = '';
+    const scale = fxState.morph.align === 'real' ? 1 : box.S / c.S;
+    const tp = new Float32Array(c.n * 3);
+    for (let i = 0; i < c.n; i++) {
+      tp[i * 3] = box.C.x + c.pos[i * 3] * scale;
+      tp[i * 3 + 1] = box.ground + c.pos[i * 3 + 1] * scale;
+      tp[i * 3 + 2] = box.C.z + c.pos[i * 3 + 2] * scale;
+    }
+    fxMatchInto(tp, c.col, c.n, n);
+    fxMorph.scale = scale;
+    fxMorph.label = `${c.label}${fxState.morph.align === 'real' ? '(本来の大きさ)' : `(大きさ ×${scale < 0.1 ? scale.toFixed(3) : scale.toFixed(2)})`}`;
+  }
+  // 文字のまわりの粒子(今の側): A の側の印は posA と一緒に入れ替える
+  fxPartDirty('aPosB', 'aColB', 'aDust');
+  fxMorph.prepared = fxMorph.idx;
+  return true;
+}
+// 変形が終わって見せ終えた: 相手を新しい「今」にする
+function fxMorphSwap() {
+  const n = fxPart.n;
+  fxPart.posA.set(fxPart.posB.subarray(0, n * 3));
+  fxPart.colA.set(fxPart.colB.subarray(0, n * 3));
+  for (let i = 0; i < n; i++) fxPart.dust[i * 2] = fxPart.dust[i * 2 + 1];
+  fxPartDirty('position', 'color', 'aDust');
+  fxMorph.idx = (fxMorph.idx + 1) % fxMorph.list.length;
+  // 次の次の相手を先に読み込んでおく
+  const nn = fxMorph.list[(fxMorph.idx + 1) % fxMorph.list.length];
+  if (nn && nn.startsWith && (nn.startsWith('ds:') || nn.startsWith('local:'))) fxTargetGet(nn, n).catch(() => {});
+}
+// 区間の並び(粒子の演出)
+function fxCycle(p) {
+  const P = FX_PATTERNS[p];
+  if (P.kind === 'part') return P.cycle;
+  return [{ k: 'change', T: P.change, tau: Math.min(2.6, P.change * 0.65) }, { k: 'hold', T: P.hold }];
+}
+const fxCycleLen = (p) => fxCycle(p).reduce((a, s) => a + s.T, 0) * (FX_PATTERNS[p].kind === 'text' ? 2 : 1);
+
+// ── 断面・切り抜きが変わった時(切る時に舞う) ──
+const fxCut = { s: { prev: null, t0: -1, band: 0, kind: 0, ghost: 0, plane: null }, c: { prev: null, t0: -1, band: 0, kind: 0, ghost: 0 } };
+function fxCutReset() {
+  for (const k of ['s', 'c']) Object.assign(fxCut[k], { prev: null, t0: -1, ghost: 0, plane: null });
+  const u = cubeUniforms; u.uFxCut.value.set(1, 0, 1, 0); u.uFxCutK.value.set(0, 0, 0, 0);
+}
+function fxCutStart(k, kind, band, ghost = 0) { Object.assign(fxCut[k], { t0: performance.now(), kind, band, ghost }); }
+// 向き・形が変わった時(全体が入れ替わる): 回し続けている間(VR の手・ドラッグ)は舞わせない(切った形がずっと見えないままになるので)
+function fxCutWhole(k) {
+  const c = fxCut[k], now = performance.now();
+  if (now - (c.lastAt || 0) > 300) fxCutStart(k, 0, 1e9);
+  else c.t0 = -1;
+  c.lastAt = now;
+}
+function fxCutTick(g, S) {
+  const ws = worldScale || 1, BIG = 1e9;
+  // 断面
+  const sCur = { on: sliceState.on, mode: sliceState.mode, dir: sliceState.dir, flip: sliceState.flip, thick: sliceState.thick,
+    yaw: sliceState.viewYaw, pitch: sliceState.viewPitch, sph: sliceIsSphere(), ws, umode: cubeUniforms.uSliceMode.value };
+  const plane = sliceState.on && !sliceIsSphere() ? (() => { const p = sliceWorldPlane(); return { n: p.n.clone(), d: p.d }; })() : null;
+  const sp = fxCut.s.prev;
+  if (sp) {
+    if (!sp.on && sCur.on) fxCutStart('s', 1, BIG);
+    else if (sp.on && !sCur.on) fxCutStart('s', 0, 0, sp.umode);
+    else if (sp.on && sCur.on && sCur.dir !== 'travel') {
+      const struct = ['mode', 'dir', 'flip', 'sph', 'ws'].some(k => sp[k] !== sCur[k]) || Math.abs(sp.yaw - sCur.yaw) > 1e-6 || Math.abs(sp.pitch - sCur.pitch) > 1e-6;
+      if (struct) fxCutWhole('s');
+      else if (plane && fxCut.s.plane) {
+        const dd = plane.d - fxCut.s.plane.d, dh = (sCur.thick - sp.thick) * 0.5 * ws;
+        if (Math.abs(dd) > 1e-5 || Math.abs(dh) > 1e-5) {
+          if (sCur.mode === 'cut') fxCutStart('s', dd > 0 ? -1 : 1, Math.abs(dd));
+          else fxCutStart('s', 0, Math.abs(dd) + Math.abs(dh));
+        }
+      }
+    }
+  }
+  fxCut.s.prev = sCur; fxCut.s.plane = plane;
+  // 切り抜き
+  const en = clipState.has ? clipEnds() : null;
+  const cCur = { on: clipState.on && clipState.has, ver: clipState.ver, keep: clipState.keep, shape: clipState.shape, yaw: clipState.yaw, poly: clipState.poly, ws,
+    ends: en ? [en.w, en.e, en.s, en.n, clipState.y0, clipState.y1] : null, umode: cubeUniforms.uClipMode.value };
+  const cp = fxCut.c.prev;
+  if (cp) {
+    if (!cp.on && cCur.on) fxCutStart('c', 1, BIG);
+    else if (cp.on && !cCur.on) fxCutStart('c', 0, 0, cp.umode);
+    else if (cp.on && cCur.on && cp.ver !== cCur.ver) {
+      if (cp.keep !== cCur.keep || cp.shape !== cCur.shape || cp.poly !== cCur.poly || Math.abs(cp.yaw - cCur.yaw) > 1e-6 || cp.ws !== cCur.ws) fxCutWhole('c');
+      else {
+        // 端が外へ動いた量(内側を残す時、外へ = 現れる・内へ = 隠れる)
+        const a = cp.ends, b = cCur.ends, sg = [-1, 1, -1, 1, -1, 1];
+        let mx = 0, allOut = true, allIn = true, inf = false;
+        for (let i = 0; i < 6; i++) {
+          if (!clipFinite(a[i]) || !clipFinite(b[i])) { if (clipFinite(a[i]) !== clipFinite(b[i])) inf = true; continue; }
+          const d = (b[i] - a[i]) * sg[i];
+          if (Math.abs(d) < 1e-6) continue;
+          mx = Math.max(mx, Math.abs(d)); if (d < 0) allOut = false; if (d > 0) allIn = false;
+        }
+        if (inf) fxCutWhole('c');
+        else if (mx > 0) {
+          let kind = allOut ? -1 : allIn ? 1 : 0;
+          if (cCur.keep === 'out') kind = -kind;
+          fxCutStart('c', kind, mx * ws);
+        }
+      }
+    }
+  }
+  fxCut.c.prev = cCur;
+  // 進み
+  const dur = FX_PATTERNS.cut.dur / Math.max(0.05, g.speed) * 1000, now = performance.now();
+  const prog = (k) => { const c = fxCut[k]; if (c.t0 < 0) return 1; const p = (now - c.t0) / dur; if (p >= 1) { c.t0 = -1; c.ghost = 0; return 1; } return p; };
+  const ps = prog('s'), pc = prog('c');
+  const u = cubeUniforms;
+  u.uFxCut.value.set(ps, fxCut.s.band, pc, fxCut.c.band);
+  u.uFxCutK.value.set(fxCut.s.kind, fxCut.c.kind, ps < 1 ? fxCut.s.ghost : 0, pc < 1 ? fxCut.c.ghost : 0);
+}
+
+// ── 毎フレーム ──
+const _efBox = new THREE.Box3(), _efC = new THREE.Vector3(), _efV = new THREE.Vector3();
+function fxShowOriginal() {
+  const u = cubeUniforms;
+  if (u.uFxMode.value !== 0) u.uFxMode.value = 0;
+  if (fxPart.obj) fxPart.obj.visible = false;
+}
+function fxTick(dt) {
+  const u = cubeUniforms;
+  const st = fxState.status;
+  if (st === 'idle' || (st === 'pause' && fxState.pausedBy === 'measure')) { fxShowOriginal(); fxRecDemoSlice(false); return; }
+  const p = fxState.pattern, P = FX_PATTERNS[p], g = fxGain(p);
+  const run = st === 'play';
+  const mul = (fxState.demo ? fxState.demoMul : 1) * g.speed;
+  // 見本を順に再生: 8 秒ずつ次の種類へ
+  if (run && fxState.demo) {
+    fxState.demoT += dt;
+    if (fxState.demoT >= FX_DEMO_SEC) { fxDemoNext(); return; }
+  }
+  // 目(VR では近くの動きを弱める)
+  const vr = renderer.xr.isPresenting;
+  if (P.kind === 'live') {
+    if (fxPart.obj) fxPart.obj.visible = false;
+    if (run) fxState.t += dt * mul;
+    const box = modelWorldBox(_efBox);
+    if (box.isEmpty()) { u.uFxMode.value = 0; return; }
+    const ws = worldScale || 1;
+    const S = Math.max(box.max.x - box.min.x, box.max.y - box.min.y, box.max.z - box.min.z, 0.5 * ws);
+    box.getCenter(_efC);
+    u.uFxMode.value = P.mode;
+    u.uFxTime.value = fxState.t;
+    u.uFxC.value.copy(_efC);
+    u.uFxB.value.set(box.min.y, box.max.y, S, 0);
+    u.uFxDir.value.copy(fxState.dirW);
+    if (vr) { camera.updateMatrixWorld(); u.uFxEye.value.set(...new THREE.Vector3().setFromMatrixPosition(camera.matrixWorld).toArray(), 1); u.uFxNear.value.set(1 * ws, 3 * ws); }
+    else u.uFxEye.value.w = 0;
+    const t = fxState.t;
+    if (p === 'sway' || p === 'wave' || p === 'breathe') {
+      u.uFxAmp.value = P.amp * S * g.amp;
+      u.uFxFreq.value = 1 / Math.max(1e-6, (P.len || 0.2) * S / g.detail);
+      u.uFxPhase.value = 2 * Math.PI * t / P.period;
+    } else if (p === 'twist') {
+      u.uFxAmp.value = THREE.MathUtils.degToRad(P.angle) * g.amp;
+      u.uFxPhase.value = 2 * Math.PI * t / P.period;
+    } else if (p === 'ring' || p === 'plane') {
+      // 1回ごとに: 前が travel 秒で端まで進み、後ろのかすかな光は 次の回の前に消える
+      const tt = t % P.interval, f = tt / P.travel;
+      u.uFxScanW.value = P.width * S / g.detail;
+      u.uFxAmp.value = P.lift * S * g.amp;
+      u.uFxPhase.value = 0.35 * (1 - THREE.MathUtils.smoothstep(tt / P.interval, 0.8, 1));
+      if (p === 'ring') {
+        if (!fxState.ringW) fxRingDefault();
+        clipWToWorld(fxState.ringW.x, fxState.ringW.y, fxState.ringW.z, _efV);
+        u.uFxScan.value.set(_efV.x, _efV.y, _efV.z, f * S);
+      } else {
+        u.uFxScan.value.set(0, 0, 0, box.min.y + f * (box.max.y - box.min.y));
+      }
+    } else if (p === 'cut') {
+      u.uFxAmp.value = P.amp * S * g.amp;
+      u.uFxFreq.value = 1 / Math.max(1e-6, P.len * S / g.detail);
+      fxCutTick(g, S);
+      if (fxState.demo) fxRecDemoSlice(true);
+    }
+    return;
+  }
+  // 粒子
+  u.uFxMode.value = 9;
+  if (!fxPart.obj) {
+    const r = fxPartStart(p, { demo: fxState.demo });
+    if (r === false) { fxStop(); return; }
+    if (!r) { u.uFxMode.value = 0; return; } // 待っている間は元の点群を見せる
+  }
+  fxPart.obj.visible = true;
+  const pu = fxPartUniforms;
+  if (run) pu.uPTime.value += dt * mul;
+  if (vr) { const e = fxCamW().eye; pu.uPEye.value.set(e.x, e.y, e.z, 1); pu.uPNear.value.set(1, 3); } else pu.uPEye.value.w = 0;
+  const cyc = fxCycle(p);
+  let s = cyc[fxState.seg % cyc.length];
+  if (P.kind !== 'part' && s.k === 'change' && fxState.segT === 0) {
+    // 相手を用意できるまで待つ(読み込み中)
+    if (!fxMorphPrepare()) { pu.uPSeg.value.set(1, 1, 0, 0); pu.uPT.value = 0; return; }
+  }
+  if (run) fxState.segT += dt * mul;
+  while (fxState.segT >= s.T) {
+    fxState.segT -= s.T;
+    if (P.kind !== 'part' && s.k === 'hold') fxMorphSwap();
+    fxState.seg = (fxState.seg + 1) % cyc.length;
+    s = cyc[fxState.seg];
+    if (P.kind !== 'part' && s.k === 'change') { if (!fxMorphPrepare()) { fxState.segT = 0; pu.uPSeg.value.set(1, 1, 0, 0); return; } }
+  }
+  pu.uPT.value = fxState.segT;
+  const tau = s.tau || 1;
+  if (s.k === 'out' || s.k === 'change') pu.uPSeg.value.set(s.T, Math.min(tau, s.T), 1, 0);
+  else if (s.k === 'back') pu.uPSeg.value.set(s.T, Math.min(tau, s.T), -1, 0);
+  else pu.uPSeg.value.set(s.T, 1, 0, s.k === 'hold1' || s.k === 'hold' ? 1 : 0);
+  pu.uPFront.value.set(s.rand ? 1 : 0, s.rev ? 1 : 0);
+  // 1階ずつ: 1粒の動く時間を短くして、階ごとに分かれて見えるように
+  if (P.kind === 'part' && fxFront(p) === 'floors' && clipState.floors && clipState.floors.ok && clipState.floors.floors.length >= 2 && (s.k === 'out' || s.k === 'back') && !s.rand) {
+    pu.uPSeg.value.y = Math.min(pu.uPSeg.value.y, s.T / (clipState.floors.floors.length + 0.5));
+  }
+}
+// 見本の「切る時に舞う」: 水平の断面を自動で上から下へ切り、最後にやめる(終わったら元の断面に戻す)
+const fxDemoSlice = { saved: null, step: -1 };
+function fxRecDemoSlice(on) {
+  if (!on) {
+    if (fxDemoSlice.saved) {
+      const b = fxDemoSlice.saved;
+      fxDemoSlice.saved = null; fxDemoSlice.step = -1;
+      sliceSusp = null;
+      if (b.on) { Object.assign(sliceState, b); sliceState.on = true; sliceApply(); sliceApplyMeshClipping(true); }
+      else if (sliceState.on) sliceSetOn(false);
+      sliceSyncUi(); updateSlicePanel();
+    }
+    return;
+  }
+  if (!fxDemoSlice.saved) {
+    fxDemoSlice.saved = { on: sliceState.on, dir: sliceState.dir, mode: sliceState.mode, flip: sliceState.flip, pos: sliceState.pos, viewYaw: sliceState.viewYaw, viewPitch: sliceState.viewPitch, thick: sliceState.thick };
+    fxDemoSlice.step = -1;
+  }
+  const steps = [0.9, 0.7, 0.5, 0.35];
+  const k = Math.floor(fxState.demoT / 1.6);
+  if (k === fxDemoSlice.step) return;
+  fxDemoSlice.step = k;
+  if (k < steps.length) {
+    sliceSusp = null;
+    sliceState.dir = 'h'; sliceState.mode = 'cut'; sliceState.flip = false; sliceState.auto = false;
+    if (!sliceState.on) { sliceState.on = true; sliceApplyMeshClipping(true); }
+    const r = sliceRange();
+    sliceState.pos = r.min + (r.max - r.min) * steps[k];
+    sliceApply(); sliceSyncUi(); updateSlicePanel();
+  } else if (sliceState.on) { sliceState.on = false; sliceApply(); sliceApplyMeshClipping(true); sliceSyncUi(); updateSlicePanel(); }
+}
+function fxRingDefault() {
+  const box = modelWorldBoxRaw(new THREE.Box3());
+  if (renderer.xr.isPresenting) {
+    const { eye, fwd } = fxCamW();
+    const c = box.isEmpty() ? eye.clone().addScaledVector(fwd, 5) : clipWorldToW(box.getCenter(new THREE.Vector3()));
+    fxState.ringW = eye.clone().addScaledVector(fwd, eye.distanceTo(c));
+    return;
+  }
+  const b = modelWorldBox(new THREE.Box3());
+  if (b.isEmpty()) { fxState.ringW = new THREE.Vector3(); return; }
+  const c = b.getCenter(new THREE.Vector3()); c.y = b.min.y;
+  fxState.ringW = clipWorldToW(c);
+}
+// スキャン波(輪)を再生している時: 点群を押すと、そこから輪が広がる
+window.__fxTap = (cx, cy) => {
+  if (fxState.status !== 'play' || fxState.pattern !== 'ring') return false;
+  const hit = pickAt(cx, cy);
+  if (!hit) return false;
+  fxState.ringW = clipWorldToW(hit.point);
+  fxState.t = Math.floor(fxState.t / FX_PATTERNS.ring.interval) * FX_PATTERNS.ring.interval;
+  return true;
+};
+
+// ── 再生・止める・種類 ──
+function fxPlay() {
+  if (fxState.status === 'play') return;
+  if (fxState.status === 'idle') { fxState.t = 0; fxState.status2 = ''; const { right } = fxCamW(); fxState.dirW.copy(right); fxState.ringW = null; fxCutReset(); fxState.waitAt = performance.now(); fxState.retryAt = 0; }
+  if (fxState.pausedBy === 'measure' && measureState.tool) { showToast('演出: 計測を使っている間は止まっています(計測の種類を外すと続きから)'); return; }
+  if (!clipPointObjects(true).length && localInstances.size) showToast('演出: 点群がありません(演出は点群に付きます。3Dモデルは動きません)', 3500);
+  fxState.status = 'play'; fxState.pausedBy = null;
+  fxSyncUi();
+}
+function fxPause(by = 'user') {
+  if (fxState.status !== 'play') return;
+  fxState.status = 'pause'; fxState.pausedBy = by;
+  fxSyncUi();
+}
+function fxStop() {
+  if (fxState.demo) fxRecDemoSlice(false);
+  fxState.status = 'idle'; fxState.pausedBy = null; fxState.demo = false; fxState.waiting = '';
+  fxPartFree();
+  fxPart.snap = null;
+  fxMorph.base = null;
+  fxCutReset();
+  const u = cubeUniforms; u.uFxMode.value = 0;
+  fxSyncUi();
+}
+// 種類を選ぶ(再生中ならそのまま新しい種類で続ける)
+function fxSetPattern(p, { demo = false } = {}) {
+  if (!FX_PATTERNS[p]) return;
+  const wasPart = fxPart.obj && fxIsPart(fxState.pattern);
+  if (!demo && fxState.demo) { fxRecDemoSlice(false); fxState.demo = false; }
+  fxState.pattern = p;
+  if (!demo) fxSavePrefs();
+  fxState.t = 0; fxState.status2 = ''; fxState.waiting = '';
+  fxState.ringW = null;
+  fxCutReset();
+  if (wasPart || fxPart.obj) fxPartFree();
+  { const { right } = fxCamW(); fxState.dirW.copy(right); }
+  fxState.demoMul = demo && fxIsPart(p) ? Math.max(1, fxCycleLen(p) / FX_DEMO_SEC) : 1;
+  fxSyncUi();
+}
+function fxDemoStart() {
+  fxState.demo = true; fxState.demoIdx = 0; fxState.demoT = 0;
+  fxSetPattern(FX_DEMO[0], { demo: true });
+  fxState.demo = true;
+  if (fxState.status !== 'play') { fxState.status = 'idle'; fxPlay(); }
+  fxSyncUi();
+}
+function fxDemoNext() {
+  if (FX_DEMO[fxState.demoIdx] === 'cut') fxRecDemoSlice(false);
+  fxState.demoIdx = (fxState.demoIdx + 1) % FX_DEMO.length;
+  fxState.demoT = 0;
+  fxSetPattern(FX_DEMO[fxState.demoIdx], { demo: true });
+  fxState.demo = true;
+  fxSyncUi();
+}
+// 次の種類(VR の 左グリップ + 左スティックの押し込み)
+function fxNext() {
+  if (fxState.demo) { fxDemoNext(); return; }
+  const i = FX_DEMO.indexOf(fxState.pattern);
+  fxSetPattern(FX_DEMO[(i + 1) % FX_DEMO.length]);
+  if (fxState.status !== 'play') fxPlay();
+}
+// 計測を使っている間は止めて元の形を見せる
+window.__fxMeasure = (using) => {
+  if (using && fxState.status === 'play') { fxPause('measure'); showToast('演出: 計測の間は止めて、元の形にしています(計測の種類を外すと続きから)', 3000); }
+  else if (!using && fxState.status === 'pause' && fxState.pausedBy === 'measure') { fxState.status = 'play'; fxState.pausedBy = null; fxSyncUi(); }
+};
+// データを切り替える時
+function fxReset() {
+  fxStop();
+  // 変形の相手は今のデータの北に合わせて置いてあるので、読み直す
+  fxTargets.cache.clear();
+}
+// ★・共有リンク: 演出の種類と設定
+function fxCaptureState() {
+  if (fxState.status === 'idle') return null;
+  const p = fxState.pattern, o = { p, g: fxGain(p) };
+  if (FX_PATTERNS[p].kind === 'part') o.f = fxFront(p);
+  if (p === 'text') o.text = Object.assign({}, fxState.text);
+  if (p === 'morph') o.morph = { targets: fxState.morph.targets, align: fxState.morph.align };
+  if (fxState.demo) o.demo = true;
+  return o;
+}
+function fxApplyCaptured(o) {
+  if (!o) { if (fxState.status !== 'idle') fxStop(); return; }
+  if (!FX_PATTERNS[o.p]) return;
+  if (o.g && typeof o.g === 'object') {
+    const cl = (v) => (Number.isFinite(v) ? Math.max(FX_GAIN_MIN, Math.min(FX_GAIN_MAX, v)) : 1);
+    fxState.gains[o.p] = { amp: cl(o.g.amp), speed: cl(o.g.speed), detail: cl(o.g.detail) };
+  }
+  if (o.f) fxState.fronts[o.p] = o.f;
+  if (o.text && typeof o.text.str === 'string') Object.assign(fxState.text, { str: o.text.str.slice(0, 90), font: o.text.font === 'mincho' ? 'mincho' : 'gothic', color: ['orig', 'one', 'height'].includes(o.text.color) ? o.text.color : 'orig' });
+  if (o.morph) fxState.morph = { targets: Array.isArray(o.morph.targets) ? o.morph.targets.map(String) : null, align: o.morph.align === 'real' ? 'real' : 'fit' };
+  fxStop();
+  if (o.demo) { fxDemoStart(); return; }
+  fxSetPattern(o.p);
+  fxPlay();
+}
+// すべて初期値に戻す
+function resetFxToDefaults() {
+  if (recState.on) recStop();
+  fxStop();
+  fxState.pattern = 'sway'; fxState.gains = {}; fxState.fronts = {};
+  fxState.text = { str: '', font: 'gothic', color: 'orig' };
+  fxState.morph = { targets: null, align: 'fit' };
+  fxState.recLen = 30;
+  fxSavePrefs();
+  fxSyncUi();
+}
+
+// ═══════════════ 動画で保存 ═══════════════
+// 画面の 3D の絵だけを録画する(ボタン・パネルは映らない)。データ名・日時・断面・切り抜き・演出の様子を左上、出典を左下に焼き込む
+const recState = { on: false, rec: null, stream: null, canvas: null, ctx: null, chunks: [], t0: 0, limit: 30, mime: '', notes: [], credits: [], labels: [], labelsAt: 0, scale: 1, uiAt: 0 };
+function recPickMime() {
+  if (typeof MediaRecorder === 'undefined') return null;
+  for (const m of ['video/webm;codecs=vp9', 'video/webm;codecs=vp8', 'video/webm', 'video/mp4;codecs=avc1.42E01E', 'video/mp4']) {
+    try { if (MediaRecorder.isTypeSupported(m)) return m; } catch { /* 調べられない環境 */ }
+  }
+  return '';
+}
+function recStart() {
+  if (recState.on) return;
+  if (renderer.xr.isPresenting) { showToast('VR 中は録画できません'); return; }
+  const mime = recPickMime();
+  const c0 = document.createElement('canvas');
+  if (mime === null || typeof c0.captureStream !== 'function') { showToast('この端末(ブラウザ)では動画を保存できません'); return; }
+  const src = renderer.domElement;
+  let w = src.width, h = src.height;
+  const k = Math.min(1, 1920 / Math.max(w, h));
+  w = Math.max(2, Math.round(w * k / 2) * 2); h = Math.max(2, Math.round(h * k / 2) * 2);
+  c0.width = w; c0.height = h;
+  const ctx = c0.getContext('2d');
+  const stream = c0.captureStream(30);
+  let rec;
+  try { rec = new MediaRecorder(stream, Object.assign(mime ? { mimeType: mime } : {}, { videoBitsPerSecond: Math.max(4e6, Math.min(16e6, w * h * 30 * 0.12)) })); }
+  catch (e) { showToast(`録画を始められませんでした(${e.message})`); return; }
+  Object.assign(recState, { on: true, rec, stream, canvas: c0, ctx, chunks: [], t0: performance.now(), limit: fxState.recLen, mime: rec.mimeType || mime || 'video/webm',
+    scale: w / window.innerWidth, labels: [], labelsAt: 0 });
+  const notes = exportNoteLines();
+  if (fxState.status !== 'idle') notes.push(`演出: ${fxState.demo ? '見本を順に' : FX_PATTERNS[fxState.pattern].label}`);
+  recState.notes = notes;
+  recState.credits = exportCreditLines();
+  rec.ondataavailable = (e) => { if (e.data && e.data.size) recState.chunks.push(e.data); };
+  rec.onstop = async () => {
+    const type = recState.mime.split(';')[0] || 'video/webm';
+    const ext = type.includes('mp4') ? 'mp4' : 'webm';
+    let blob = new Blob(recState.chunks, { type });
+    recState.chunks = [];
+    if (!blob.size) { showToast('動画を保存できませんでした'); return; }
+    if (ext === 'webm') blob = await recWebmDuration(blob, (recState.t1 || performance.now()) - recState.t0);
+    downloadBlob(`演出_${fileLabel()}_${fileStamp()}.${ext}`, blob);
+    showToast(`動画を保存しました(${ext.toUpperCase()}・${(blob.size / 1e6).toFixed(1)} MB)`, 3000);
+  };
+  rec.start(1000);
+  recSyncUi();
+  showToast(`録画を始めました(${recState.limit} 秒まで。もう一度押すと止めて保存${isTouchDevice ? '' : '。V キーでも'})`, 3000);
+}
+// ブラウザが録画した WebM には長さが入っていない(再生位置を動かせない再生ソフトがある)ので、先頭の情報(Info)に長さを足す
+async function recWebmDuration(blob, ms) {
+  try {
+    const head = new Uint8Array(await blob.slice(0, Math.min(blob.size, 65536)).arrayBuffer());
+    const idAt = (p) => { const b = head[p]; const len = b & 0x80 ? 1 : b & 0x40 ? 2 : b & 0x20 ? 3 : b & 0x10 ? 4 : 0; if (!len || p + len > head.length) return null; let v = 0; for (let i = 0; i < len; i++) v = v * 256 + head[p + i]; return { len, v }; };
+    const sizeAt = (p) => {
+      const b = head[p]; let len = 1, m = 0x80;
+      while (len <= 8 && !(b & m)) { len++; m >>= 1; }
+      if (len > 8 || p + len > head.length) return null;
+      let v = b & (m - 1), all = v === m - 1;
+      for (let i = 1; i < len; i++) { v = v * 256 + head[p + i]; if (head[p + i] !== 0xff) all = false; }
+      return { len, v, unknown: all };
+    };
+    let p = 0, id = idAt(p), sz;
+    if (!id || id.v !== 0x1A45DFA3) return blob;
+    sz = sizeAt(p + id.len); p += id.len + sz.len + sz.v;
+    id = idAt(p);
+    if (!id || id.v !== 0x18538067) return blob;
+    sz = sizeAt(p + id.len); p += id.len + sz.len;
+    while (p < head.length - 8) {
+      id = idAt(p); if (!id) return blob;
+      sz = sizeAt(p + id.len); if (!sz || sz.unknown) return blob;
+      const start = p + id.len + sz.len, end = start + sz.v;
+      if (id.v === 0x114D9B74 || id.v === 0x1F43B675) return blob; // 目次(位置が変わる)・映像の本体に来たら何もしない
+      if (id.v === 0x1549A966) {
+        if (end > head.length) return blob;
+        let scale = 1e6;
+        for (let q = start; q < end;) {
+          const i2 = idAt(q), s2 = i2 && sizeAt(q + i2.len);
+          if (!i2 || !s2) return blob;
+          if (i2.v === 0x4489) return blob; // もう入っている
+          if (i2.v === 0x2AD7B1) { let v = 0; for (let k = 0; k < s2.v; k++) v = v * 256 + head[q + i2.len + s2.len + k]; if (v > 0) scale = v; }
+          q += i2.len + s2.len + s2.v;
+        }
+        const dur = new Uint8Array(11);
+        dur[0] = 0x44; dur[1] = 0x89; dur[2] = 0x88;
+        new DataView(dur.buffer).setFloat64(3, ms * 1e6 / scale);
+        const ns = new Uint8Array(8); ns[0] = 0x01;
+        let v = sz.v + 11; for (let k = 7; k >= 1; k--) { ns[k] = v & 0xff; v = Math.floor(v / 256); }
+        return new Blob([blob.slice(0, p + id.len), ns, blob.slice(start, end), dur, blob.slice(end)], { type: blob.type });
+      }
+      p = end;
+    }
+  } catch { /* 長さを足せなくても、そのまま保存する */ }
+  return blob;
+}
+function recStop() {
+  if (!recState.on) return;
+  recState.on = false;
+  recState.t1 = performance.now();
+  try { recState.rec.stop(); } catch { /* 止まっている */ }
+  try { recState.stream.getTracks().forEach(t => t.stop()); } catch { /* 止まっている */ }
+  recSyncUi();
+}
+// 毎フレーム(描いた直後): 録画用の絵に写して焼き込む
+function recFrame() {
+  if (!recState.on) return;
+  const { ctx, canvas } = recState;
+  const w = canvas.width, h = canvas.height, s = w / window.innerWidth;
+  ctx.drawImage(renderer.domElement, 0, 0, w, h);
+  const now = performance.now();
+  if (now - recState.labelsAt > 120) { recState.labels = collectOverlayLabels(); recState.labelsAt = now; }
+  drawOverlayLabels(ctx, recState.labels, s);
+  drawNoteBlock(ctx, recState.notes, 16 * s, 14 * s, s);
+  drawCreditBlock(ctx, recState.credits, w, h, s);
+  if (now - recState.t0 > recState.limit * 1000) recStop();
+  else if (now - recState.uiAt > 250) { recState.uiAt = now; recSyncUi(); }
+}
+function recSyncUi() {
+  const sec = recState.on ? Math.floor((performance.now() - recState.t0) / 1000) : 0;
+  const lab = recState.on ? `■ 止めて保存(${sec} / ${recState.limit} 秒)` : '● 動画で保存';
+  for (const id of ['fx-rec', 'bm-rec']) { const b = document.getElementById(id); if (b) { setTextIf(b, id === 'bm-rec' ? (recState.on ? `■ 止める ${sec}秒` : '動画で保存') : lab); setAttrIf(b, 'aria-pressed', recState.on ? 'true' : 'false'); } }
+  const chip = document.getElementById('rec-chip');
+  if (chip) { setHiddenIf(chip, !recState.on); if (recState.on) setTextIf(chip.querySelector('.rec-t'), `録画中 ${sec} / ${recState.limit} 秒`); }
+}
+document.getElementById('bm-rec')?.addEventListener('click', () => { if (recState.on) recStop(); else recStart(); });
+document.getElementById('rec-chip')?.addEventListener('click', recStop);
+window.addEventListener('keydown', (e) => {
+  if (e.code !== 'KeyV' || e.repeat || e.altKey || e.ctrlKey || e.metaKey || isTypingTarget(e.target) || gate.active) return;
+  e.preventDefault();
+  if (recState.on) recStop(); else recStart();
+});
+renderer.xr.addEventListener('sessionstart', () => { if (recState.on) recStop(); });
+// ═══ 演出パネル ═══
+const FX_SEC_DEF = { kind: true, tune: true, morph: true, text: true, rec: true };
+const fxSecStore = {
+  get: (k) => { const key = `fx.${k}`; return key in _psecSaved ? !!_psecSaved[key] : (FX_SEC_DEF[k] ?? true); },
+  set: (k, v) => psecStore.set(`fx.${k}`, v),
+};
+// 倍率(1/4〜4) ⇔ スライダー(0〜1000、真ん中が ×1)
+const fxGainToSl = (v) => String(Math.round((Math.log(v) / Math.log(4) + 1) * 500));
+const fxSlToGain = (s) => Math.round(Math.pow(4, Number(s) / 500 - 1) * 100) / 100;
+function fxStatusText() {
+  const P = FX_PATTERNS[fxState.pattern];
+  if (fxState.status === 'idle') return `止まっています。種類を選んで ▶ 再生(${fxState.demo ? '見本' : P.label})`;
+  if (fxState.status === 'pause') return fxState.pausedBy === 'measure' ? '計測の間は止めて、元の形にしています' : `一時停止中: ${P.label}`;
+  let s = `${fxState.demo ? `見本 ${fxState.demoIdx + 1}/${FX_DEMO.length}: ` : ''}${P.label}`;
+  if (fxState.waiting) s += ` · 「${fxState.waiting}」を読み込んでいます…`;
+  else if (P.kind === 'morph' || P.kind === 'text') { if (fxMorph.label) s += ` · ${fxMorph.label}`; }
+  if (P.kind === 'morph' && fxMorph.skipped.length) s += ` · 読み込めずに飛ばした: ${fxMorph.skipped.join('・')}`;
+  if (fxState.status2) s += ` · ${fxState.status2}`;
+  return s;
+}
+function fxSyncUi() {
+  const $ = (id) => document.getElementById(id);
+  const panel = $('fx-panel'), rail = $('fx-btn');
+  if (rail) {
+    rail.classList.toggle('on', fxState.status !== 'idle');
+    setAttrIf(rail, 'aria-pressed', panel && !panel.hidden ? 'true' : 'false');
+  }
+  if (!panel) return;
+  const p = fxState.pattern, P = FX_PATTERNS[p], g = fxGain(p);
+  const play = $('fx-play');
+  setTextIf(play, fxState.status === 'play' ? '❚❚ 一時停止' : '▶ 再生');
+  setAttrIf(play, 'aria-pressed', fxState.status === 'play' ? 'true' : 'false');
+  setDisabledIf($('fx-stop'), fxState.status === 'idle');
+  setAttrIf($('fx-demo'), 'aria-pressed', fxState.demo ? 'true' : 'false');
+  setTextIf($('fx-demo'), fxState.demo ? '見本をやめる' : '見本を順に再生');
+  const stEl = $('fx-status');
+  setTextIf(stEl, fxStatusText());
+  stEl.classList.toggle('play', fxState.status === 'play');
+  stEl.classList.toggle('pause', fxState.status === 'pause');
+  panel.querySelectorAll('[data-fx-pat]').forEach(b => setAttrIf(b, 'aria-pressed', b.dataset.fxPat === p ? 'true' : 'false'));
+  setTextIf($('fx-desc'), `${P.label}: ${P.desc}`);
+  for (const k of ['amp', 'speed', 'detail']) {
+    const sl = panel.querySelector(`[data-fx-gain="${k}"]`);
+    if (sl && document.activeElement !== sl) { const v = fxGainToSl(g[k]); if (sl.value !== v) sl.value = v; }
+    setTextIf(panel.querySelector(`[data-fx-gval="${k}"]`), `×${g[k] < 1 ? g[k].toFixed(2) : g[k].toFixed(1)}`);
+  }
+  // 前線(散る)
+  const fr = $('fx-front-row');
+  setHiddenIf(fr, P.kind !== 'part');
+  if (P.kind === 'part') {
+    const cur = fxFront(p);
+    panel.querySelectorAll('[data-fx-front]').forEach(b => {
+      setHiddenIf(b, !P.fronts.includes(b.dataset.fxFront));
+      setAttrIf(b, 'aria-pressed', b.dataset.fxFront === cur ? 'true' : 'false');
+    });
+  }
+  // 変形の相手・文字
+  setHiddenIf(panel.querySelector('.psec[data-sec="morph"]'), p !== 'morph');
+  setHiddenIf(panel.querySelector('.psec[data-sec="text"]'), p !== 'text');
+  if (p === 'morph') fxRenderMorphList();
+  panel.querySelectorAll('[data-fx-align]').forEach(b => setAttrIf(b, 'aria-pressed', b.dataset.fxAlign === fxState.morph.align ? 'true' : 'false'));
+  const ta = $('fx-text');
+  if (ta && document.activeElement !== ta && ta.value !== fxState.text.str) ta.value = fxState.text.str;
+  if (ta) { const id = bmCurId(); ta.placeholder = id ? datasetLabel(id) : '文字'; }
+  panel.querySelectorAll('[data-fx-font]').forEach(b => setAttrIf(b, 'aria-pressed', b.dataset.fxFont === fxState.text.font ? 'true' : 'false'));
+  panel.querySelectorAll('[data-fx-tcolor]').forEach(b => setAttrIf(b, 'aria-pressed', b.dataset.fxTcolor === fxState.text.color ? 'true' : 'false'));
+  // 動画
+  const rl = $('fx-rec-len');
+  if (rl && document.activeElement !== rl && rl.value !== String(fxState.recLen)) rl.value = String(fxState.recLen);
+  setTextIf($('fx-rec-len-val'), `${fxState.recLen} 秒`);
+  recSyncUi();
+  // 見出しの値
+  setTextIf($('fx-sum-kind'), fxState.demo ? '見本を順に' : P.label);
+  setTextIf($('fx-sum-tune'), `強さ ×${g.amp} · 速さ ×${g.speed} · 細かさ ×${g.detail}`);
+  setTextIf($('fx-sum-morph'), `${fxMorphTargets().length}件 · ${fxState.morph.align === 'real' ? '本来の大きさ' : '大きさをそろえる'}`);
+  setTextIf($('fx-sum-text'), fxState.text.str.trim() ? fxState.text.str.replace(/\n/g, ' ').slice(0, 14) : '(データの名前)');
+  setTextIf($('fx-sum-rec'), recState.on ? '録画中' : `${fxState.recLen} 秒まで`);
+  psecSync(panel, fxSecStore);
+}
+let _fxMorphSig = '';
+function fxRenderMorphList() {
+  const box = document.getElementById('fx-morph-list');
+  if (!box) return;
+  const cand = fxMorphCandidates();
+  const sel = fxState.morph.targets;
+  const sig = JSON.stringify([cand.map(c => c.key), sel]);
+  if (sig === _fxMorphSig) return;
+  _fxMorphSig = sig;
+  box.innerHTML = cand.length ? cand.map(c => `<label class="fx-mt"><input type="checkbox" data-fx-mt="${escapeHtml(c.key)}" ${!sel || sel.includes(c.key) ? 'checked' : ''}> <span>${escapeHtml(c.label)}</span></label>`).join('')
+    : '<div class="m-empty">ほかのデータがありません(データの一覧に足すと、変形の相手にできます)</div>';
+}
+let _fxUiAt = 0;
+function fxSyncLive() {
+  const now = performance.now();
+  if (now - _fxUiAt < 300) return;
+  _fxUiAt = now;
+  const panel = document.getElementById('fx-panel');
+  if (panel && !panel.hidden) setTextIf(document.getElementById('fx-status'), fxStatusText());
+  recSyncUi();
+}
+(function setupFxPanel() {
+  const $ = (id) => document.getElementById(id);
+  const panel = $('fx-panel'), rail = $('fx-btn');
+  if (!panel || !rail) return;
+  // 種類のボタン(まとまりごと)
+  $('fx-kinds').innerHTML = FX_GROUPS.map(([name, list]) => `<div class="fx-grp"><span class="cut-k">${name}</span><div class="cut-seg">` +
+    list.map(k => `<button type="button" class="cut-b" data-fx-pat="${k}" aria-pressed="false" title="${escapeHtml(FX_PATTERNS[k].desc)}">${FX_PATTERNS[k].label}</button>`).join('') + '</div></div>').join('');
+  rail.addEventListener('click', () => {
+    const open = panel.hidden;
+    panel.hidden = !open;
+    fxSyncUi();
+    if (open && fxState.status === 'idle') showToast('演出: 種類を選んで ▶ 再生。「見本を順に再生」で全部を順に見られます。パネルを閉じても続きます', 3500);
+  });
+  $('fx-close').addEventListener('click', () => { panel.hidden = true; fxSyncUi(); });
+  psecSetup(panel, fxSecStore);
+  $('fx-play').addEventListener('click', () => { if (fxState.status === 'play') fxPause('user'); else fxPlay(); });
+  $('fx-stop').addEventListener('click', fxStop);
+  $('fx-demo').addEventListener('click', () => { if (fxState.demo) { fxRecDemoSlice(false); fxState.demo = false; fxSetPattern(fxState.pattern); } else fxDemoStart(); });
+  panel.addEventListener('click', (e) => {
+    const pb = e.target.closest('[data-fx-pat]');
+    if (pb) { fxSetPattern(pb.dataset.fxPat); if (fxState.status !== 'play') fxPlay(); return; }
+    const fb = e.target.closest('[data-fx-front]');
+    if (fb) { fxState.fronts[fxState.pattern] = fb.dataset.fxFront; fxSavePrefs(); if (fxPart.obj) fxPartFree(); fxState.status2 = ''; fxSyncUi(); return; }
+    const ab = e.target.closest('[data-fx-align]');
+    if (ab) { fxState.morph.align = ab.dataset.fxAlign === 'real' ? 'real' : 'fit'; fxSavePrefs(); if (fxState.pattern === 'morph' && fxPart.obj) { fxPartFree(); } fxSyncUi(); return; }
+    const fo = e.target.closest('[data-fx-font]');
+    if (fo) { fxState.text.font = fo.dataset.fxFont === 'mincho' ? 'mincho' : 'gothic'; fxSavePrefs(); if (fxState.pattern === 'text' && fxPart.obj) fxPartFree(); fxSyncUi(); return; }
+    const tc = e.target.closest('[data-fx-tcolor]');
+    if (tc) { fxState.text.color = tc.dataset.fxTcolor; fxSavePrefs(); if (fxState.pattern === 'text' && fxPart.obj) fxPartFree(); fxSyncUi(); return; }
+  });
+  panel.addEventListener('input', (e) => {
+    const k = e.target.dataset && e.target.dataset.fxGain;
+    if (k) {
+      const g = fxGain();
+      g[k] = Math.max(FX_GAIN_MIN, Math.min(FX_GAIN_MAX, fxSlToGain(e.target.value)));
+      fxState.gains[fxState.pattern] = g;
+      fxSavePrefs();
+      // 粒子の強さ・細かさは今の粒子に反映
+      if (fxPart.obj && fxPart.snap && fxIsPart()) {
+        const P = FX_PATTERNS[fxState.pattern], S = fxPart.snap.box.S;
+        fxPartUniforms.uPDist.value = (P.dist || 0.15) * S * g.amp;
+        fxPartUniforms.uPFreq.value = 1 / Math.max(1e-3, (P.len || 1 / 6) * S / g.detail);
+      }
+      fxSyncUi();
+    }
+    if (e.target.id === 'fx-rec-len') { fxState.recLen = Math.max(10, Math.min(120, Math.round(Number(e.target.value) / 5) * 5)); fxSavePrefs(); fxSyncUi(); }
+  });
+  panel.addEventListener('change', (e) => {
+    const mt = e.target.dataset && e.target.dataset.fxMt;
+    if (mt != null) {
+      const keys = [...panel.querySelectorAll('[data-fx-mt]')].filter(c => c.checked).map(c => c.dataset.fxMt);
+      const all = fxMorphCandidates().map(c => c.key);
+      fxState.morph.targets = keys.length === all.length ? null : keys;
+      fxSavePrefs();
+      if (fxState.pattern === 'morph' && fxPart.obj) fxPartFree();
+      fxSyncUi();
+    }
+  });
+  $('fx-gain-reset').addEventListener('click', () => { delete fxState.gains[fxState.pattern]; delete fxState.fronts[fxState.pattern]; fxSavePrefs(); if (fxPart.obj) fxPartFree(); fxSyncUi(); });
+  const ta = $('fx-text');
+  ta.addEventListener('input', () => {
+    // 3 行・1 行 30 文字まで
+    const lines = ta.value.replace(/\r/g, '').split('\n').slice(0, 3).map(l => l.slice(0, 30));
+    const v = lines.join('\n');
+    if (v !== ta.value) ta.value = v;
+    fxState.text.str = v;
+    fxSavePrefs();
+    setTextIf($('fx-sum-text'), v.trim() ? v.replace(/\n/g, ' ').slice(0, 14) : '(データの名前)');
+  });
+  ta.addEventListener('change', () => { if (fxState.pattern === 'text' && fxPart.obj) fxPartFree(); });
+  $('fx-rec').addEventListener('click', () => { if (recState.on) recStop(); else recStart(); });
+  fxSyncUi();
+})();
+// VR: 左スティックの押し込みで 再生 / 一時停止、左グリップを握りながら押し込むと次の種類
+let _fxVrBtn = false;
+function fxVrButtons(session) {
+  let pressed = false, squeeze = false, src = null;
+  for (const s of session.inputSources) {
+    if (s.handedness !== 'left' || !s.gamepad) continue;
+    const b = s.gamepad.buttons[3], q = s.gamepad.buttons[1];
+    if (b && b.pressed) { pressed = true; src = s; }
+    if (q && (q.pressed || q.value > 0.5)) squeeze = true;
+  }
+  if (pressed && !_fxVrBtn) {
+    if (squeeze) fxNext();
+    else if (fxState.status === 'play') fxPause('user'); else fxPlay();
+    vrPulse(src, 0.4, 50);
+  }
+  _fxVrBtn = pressed;
+}
+
+testHooks.fx = { state: fxState, part: fxPart, morph: fxMorph, targets: fxTargets, play: fxPlay, pause: fxPause, stop: fxStop, setPattern: fxSetPattern, demo: fxDemoStart, next: fxNext,
+  cut: fxCut, uniforms: () => ({ mode: cubeUniforms.uFxMode.value, cut: cubeUniforms.uFxCut.value.toArray(), cutK: cubeUniforms.uFxCutK.value.toArray(), seg: fxPartUniforms.uPSeg.value.toArray(), pt: fxPartUniforms.uPT.value }),
+  textShape: fxTextShape, capture: fxCaptureState, apply: fxApplyCaptured, rec: recState, recStart, recStop, loadDataset: fxLoadDataset, bmGo, bmCapture, vrButtons: fxVrButtons };
+
 let _renderPausedForChooser = false;
 testHooks.renderPaused = () => _renderPausedForChooser;
 renderer.setAnimationLoop(() => {
@@ -20321,7 +22126,7 @@ renderer.setAnimationLoop(() => {
   }
   if (_renderPausedForChooser) { _renderPausedForChooser = false; levelAutoReset(); }
   const dt = Math.min(clock.getDelta(), 0.1);
-  if (renderer.xr.isPresenting) autoVrButtons(); // VR: 右スティックの押し込みで自動の再生 / 一時停止
+  if (renderer.xr.isPresenting) autoVrButtons(); // VR: 右スティックの押し込みで遊覧の再生 / 一時停止
 
   // 初期位置リセットアニメ中: dolly を補間で更新し、通常の移動入力は抑制する
   const resetting = navAnimActive() || resetAnim !== null;
@@ -20333,7 +22138,7 @@ renderer.setAnimationLoop(() => {
     orbitActive = window.__tickAnnotateOrbit(dt);
   }
 
-  // 自動の視点移動: その地点へ移動・初期位置・真上・読み込み画面などの間は一時停止
+  // 遊覧: その地点へ移動・初期位置・真上・読み込み画面などの間は一時停止
   if (autoState.status === 'play' && (resetting || orbitActive || topdownState.active || gate.active)) autoPause('blocked');
 
   if (resetting) {
@@ -20349,7 +22154,7 @@ renderer.setAnimationLoop(() => {
     targetVel.set(0, 0, 0);
     targetYawVel = 0;
   } else if (autoState.status === 'play') {
-    // 自動の視点移動(操作すると一時停止して、次のフレームから通常の操作に戻る)
+    // 遊覧(操作すると一時停止して、次のフレームから通常の操作に戻る)
     autoFrame(dt);
   } else if (topdownState.active) {
     // 真俯瞰モード中: WASD/ジョイスティックで中心を地図スクロール、←→/スワイプで向き回転。
@@ -20428,7 +22233,7 @@ renderer.setAnimationLoop(() => {
   }
 
   // オービット制御中は applyOrbitPose が設定した quaternion(lookAt)をそのまま保持。
-  // それ以外は従来通り水平強制(pitch/roll=0)。
+  // それ以外は水平に保つ(pitch/roll=0)。
   if (!orbitActive) {
     dolly.rotation.x = 0;
     dolly.rotation.z = 0;
@@ -20451,7 +22256,7 @@ renderer.setAnimationLoop(() => {
 
   // ホイール・ピンチの移動の残りを滑らかに消化 / 周りまでの距離(移動の速さ)を平滑化
   if (!topdownState.active && !gate.active) { tickWheelMove(dt); tickNearDistance(dt); }
-  autoAfterFrame(dt); // 自動: 操作の記録・経路の線・状態の表示
+  autoAfterFrame(dt); // 遊覧: 操作の記録・経路の線・状態の表示
 
   // dollyを動かしたあと、シーン全体のワールド行列を更新
   scene.updateMatrixWorld(true);
@@ -20553,6 +22358,8 @@ renderer.setAnimationLoop(() => {
   // 断面(自動の往復・枠)・色分け(高さの範囲)・水平ボタン・外形の枠と格子
   sliceTick(dt);
   clipTick(dt);
+  fxTick(dt);
+  fxSyncLive();
   lookTick();
   levelTick();
   structTick(topdownState.active ? orthoCamera : camera);
@@ -20586,6 +22393,8 @@ renderer.setAnimationLoop(() => {
     renderScene(camera);
   }
 
+  // 動画で保存: 描いた直後の絵を写す
+  recFrame();
   // 性能モニタ(描画直後に renderer.info を読む)
   perfTick();
   // 表示レベルの自動調整・速さの表示

@@ -1830,6 +1830,7 @@
     body:not(.touch) #controls { max-height: calc(100vh - 80px - var(--ctl-gap, 16px)); }
     #credit-info .credit-info-body h4 { margin: 0 0 4px; font-size: 13px; color: #00c8ff; }
     #credit-info .credit-info-body .ci-sec { margin-bottom: 12px; }
+    #credit-info .credit-info-body .ci-note { font-size: 10px; line-height: 1.45; opacity: 0.75; }
 
     /* 描く点の上限・読み込む細かさの値 */
     #budget-now { margin-left: 8px; }
@@ -2445,6 +2446,14 @@
     .fx-grp .cut-k { padding-top: 6px; }
     .fx-morph-list { display: flex; flex-direction: column; gap: 3px; max-height: 160px; overflow-y: auto; }
     .fx-mt { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #dcebf2; cursor: pointer; }
+    .fx-mt-row { display: flex; flex-direction: column; gap: 3px; padding: 3px 0; border-bottom: 1px solid rgba(255,169,77,0.15); }
+    .fx-mt-text { display: flex; align-items: flex-start; gap: 4px; padding-left: 20px; }
+    .fx-mt-text textarea { flex: 1; min-width: 0; resize: none; padding: 3px 5px; background: #0b1016; color: #fff; border: 1px solid rgba(255,169,77,0.45); border-radius: 3px; font: 12px sans-serif; }
+    #fx-panel .fx-mt-text .cut-b { flex: 0 0 auto; padding: 3px 9px; }
+    .fx-wait-b { display: flex; flex-direction: column; gap: 4px; flex: 1 1 auto; min-width: 0; }
+    #fx-panel #fx-text-for { flex: 1 1 auto; }
+    #fx-panel #fx-text-title { flex: 0 0 auto; }
+    #fx-panel .fx-morph-list { max-height: 220px; }
     .fx-mt input { margin: 0; accent-color: #ffa94d; }
     .fx-text { width: 100%; box-sizing: border-box; resize: vertical; min-height: 56px; padding: 5px 6px; background: #0b1016; color: #fff; border: 1px solid rgba(255,169,77,0.6); border-radius: 3px; font: 13px sans-serif; }
     #tool-rail #fx-btn.on { border-color: #ffa94d; color: #ffa94d; box-shadow: inset 0 0 0 1px rgba(255,169,77,0.5); }
@@ -3181,7 +3190,11 @@
         Built with
         <a href="https://threejs.org/" target="_blank" rel="noopener">three.js</a>,
         <a href="https://github.com/NASA-AMMOS/3DTilesRendererJS" target="_blank" rel="noopener">3D Tiles Renderer</a>,
-        <a href="https://google.github.io/draco/" target="_blank" rel="noopener">Draco</a>
+        <a href="https://google.github.io/draco/" target="_blank" rel="noopener">Draco</a>,
+        <a href="https://github.com/hobuinc/laz-perf" target="_blank" rel="noopener">laz-perf</a>,
+        <a href="https://github.com/MIERUNE/japan-geoid" target="_blank" rel="noopener">japan-geoid</a>,
+        <a href="https://github.com/immersive-web/webxr-input-profiles" target="_blank" rel="noopener">WebXR Input Profiles</a>,
+        <a href="https://github.com/stegu/webgl-noise" target="_blank" rel="noopener">webgl-noise</a>
       </div>
       <p>
         <b>three.js</b> (MIT License)<br>
@@ -3196,6 +3209,30 @@
       <p>
         <b>Draco</b> (Apache License 2.0)<br>
         © Google Inc. <a href="https://github.com/google/draco/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a>
+      </p>
+      <p>
+        <b>laz-perf</b> (Apache License 2.0) — LAZ ファイルの読み込み(取り込む時だけ)<br>
+        <a href="https://github.com/hobuinc/laz-perf" target="_blank" rel="noopener">github.com/hobuinc/laz-perf</a>
+      </p>
+      <p>
+        <b>japan-geoid</b> (MIT License) — ジオイド高の計算(端末の3Dデータの位置合わせの時だけ)<br>
+        Copyright (c) 2023 Taku Fukada / Copyright (c) 2023 MIERUNE Inc. <a href="https://github.com/MIERUNE/japan-geoid" target="_blank" rel="noopener">github.com/MIERUNE/japan-geoid</a><br>
+        同梱のジオイドデータは、国土地理院の「日本のジオイド2011」v.2.2 を元にしたものです(測量法に基づく国土地理院長承認(使用)R 5JHs 560)。このライブラリは国土地理院が提供するものではありません。
+      </p>
+      <p>
+        <b>WebXR Input Profiles</b>(VR のコントローラーの3Dモデル。MIT License)<br>
+        Copyright (c) 2019 Amazon. <a href="https://github.com/immersive-web/webxr-input-profiles" target="_blank" rel="noopener">github.com/immersive-web/webxr-input-profiles</a><br>
+        モデルに写っている機器の商標は、それぞれの持ち主のものです。
+      </p>
+      <p>
+        <b>webgl-noise</b>(演出のノイズの元。MIT License)<br>
+        Copyright (C) 2011 Ashima Arts / Copyright (C) 2011-2016 Stefan Gustavson. <a href="https://github.com/stegu/webgl-noise/blob/master/LICENSE" target="_blank" rel="noopener">LICENSE</a>
+      </p>
+      <p class="ci-note">
+        Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+        The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+        THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+        (MIT License の本文。three.js・japan-geoid・WebXR Input Profiles・webgl-noise に共通)
       </p>
     </div>
   </div>
@@ -3542,8 +3579,9 @@
   <div class="auto-status" id="fx-status">止まっています</div>
   <div id="info-fx-panel" class="ctrl-info-body tool-info" hidden>
     点群に動きを付けます。パネルを × で閉じても続きます(右の列の「演出」が光ります)。設定はこの端末に保存されます。<br>
-    <b>▶ 再生 / ❚❚ 一時停止 / ■ 止める</b>: 動かす・その場で止める・やめて元の形に戻す。<b>見本を順に再生</b>: 「モデルを順に」以外の 12 種類を 8 秒ずつ順に見せます(遊覧と一緒にも動かせます)。<br>
-    <b>うねる・光る・切る時に舞う</b>は、今の点群をそのまま動かします。<b>散る・変形</b>は、演出の間だけ、今見えている点から取り出した粒子(PC 60万・スマホ 20万・VR 15万点まで)に置き換えるので、普段より少し粗く見えます。<br>
+    <b>▶ 再生 / ❚❚ 一時停止 / ■ 止める</b>: 動かす・その場で止める・やめて元の形に戻す。<b>見本を順に再生</b>: 「モデルを順に」「モデルと文字を順に」以外の 12 種類を 8 秒ずつ順に見せます(遊覧と一緒にも動かせます)。<br>
+    <b>うねる・光る・切る時に舞う</b>は、今の点群をそのまま動かします。<b>散る・変形</b>は、動いている間だけ、今見えている点から取り出した粒子(PC 60万・スマホ 20万・VR 15万点まで)に置き換えるので、普段より少し粗く見えます。
+    「元の点群で待つ」(調整)がオンなら、元の形の間は元の点群のまま見せ、動き出す前に点を間引いてから粒子に替え、戻り終えたら点を戻します。<br>
     計測を使っている間は止めて元の形にします(計測の種類を外すと続きから)。ダブルクリックの移動・回す中心は、見えている位置で拾います。<br>
     断面・切抜で見えていない点は、演出にも出ません。★(視点のブックマーク)と共有リンクには演出も記録され、開くと始まります。<br>
     VR 中は、左スティックの押し込みで 再生 / 一時停止、左グリップを握りながら押し込むと次の種類。目のすぐ近くは動きを弱めます。
@@ -3555,7 +3593,7 @@
       <b>散る</b>: 舞い散る(渦を巻いて散り、戻る) / 風に流れる(始めた時の画面の左から右へ) / 崩れる(落ちて地面に積もり、組み直る) / 組み上がる(周りから舞い上がって集まる)。
       どれも「前線」(下から・上から・中心から・手前から・1階ずつ など)が通った所から順に動きます。<br>
       <b>光る</b>: スキャン波(輪)は押した所(初めはモデルの中心の地面)から光の輪が広がり、点群を押すとそこから広がります。スキャン波(面)は光る水平の面が下から上へ走ります。<br>
-      <b>変形</b>: モデルを順に(データの一覧のほかのデータの形へ順に変わり、戻る) / 文字に(入れた文字に変わり、戻る)。<br>
+      <b>変形</b>: モデルを順に(データの一覧のほかのデータの形へ順に変わり、戻る) / 文字に(モデルごとに指定した文字に変わり、戻る) / モデルと文字を順に(モデル→その文字→次のモデル→その文字… と順に変わり、今のモデルに戻る)。<br>
       <b>連動</b>: 切る時に舞う(断面・切抜を切った時・動かした時に、消える点が舞い散り、戻る点が集まってくる)。
     </div>
     <div class="psec-b">
@@ -3568,7 +3606,9 @@
     <div id="info-fx-tune" class="ctrl-info-body tool-info" hidden>
       種類ごとに、強さ(動く量)・速さ・細かさ(波や渦の細かさ)を 1/4〜4倍 に変えられます(真ん中が ×1)。量はモデルの大きさ(切り抜いている時は切り抜いた範囲)に合わせて決まります。<br>
       <b>前線</b>(散るの4種類): 動き出す順番。1階ずつ は、切抜パネルの「階を見つける」で階を見つけてある時に使えます。<br>
-      <b>この種類の初期値に戻す</b>: 強さ・速さ・細かさ・前線を初期値に戻します。
+      <b>元の点群で待つ</b>(散る・変形。初めはオン): 元の形で止まっている間は元の点群のまま見せ、動き出す直前に点を間引いてから動き出します(戻り終えたら、同じように点を戻します)。
+      間引き方は <b>前線の順</b>(これから動き出す所から先に消える。変形は下から) と <b>全体を一斉に</b>(モデル全体で同じように、点が少しずつ消える)。オフなら、動いていない間も粒子のままです。<br>
+      <b>この種類の初期値に戻す</b>: 強さ・速さ・細かさ・前線を初期値に戻します(文字に・モデルと文字を順に では、今のモデルの文字もタイトルに戻します)。
     </div>
     <div class="psec-b">
       <div class="cut-row sl-row"><div class="sl-head"><span class="cut-k">強さ</span><span class="cut-val" data-fx-gval="amp">×1</span></div><div class="sl-line"><input type="range" min="0" max="1000" step="1" value="500" data-fx-gain="amp" aria-label="強さ"></div><div class="sl-ends"><span>弱く</span><span>強く</span></div></div>
@@ -3585,6 +3625,15 @@
           <button type="button" class="cut-b" data-fx-front="random">ばらばら</button>
         </div>
       </div>
+      <div class="cut-row" id="fx-wait-row" hidden><span class="cut-k">待つ</span>
+        <div class="fx-wait-b">
+          <button type="button" class="cut-b" id="fx-wait" aria-pressed="true" title="元の形の間は元の点群のまま見せ、動き出す前に間引く">元の点群で待つ</button>
+          <div class="cut-seg" role="group" aria-label="間引き方">
+            <button type="button" class="cut-b" data-fx-thin="front" aria-pressed="true" title="これから動き出す所から先に消える">前線の順</button>
+            <button type="button" class="cut-b" data-fx-thin="all" aria-pressed="false" title="モデル全体で同じように、点が少しずつ消える">全体を一斉に</button>
+          </div>
+        </div>
+      </div>
       <div class="cut-row"><span class="cut-k"></span><button type="button" class="cut-b" id="fx-gain-reset">この種類の初期値に戻す</button></div>
     </div>
   </section>
@@ -3592,6 +3641,7 @@
     <div class="psec-top"><button type="button" class="psec-h" aria-expanded="true">変形の相手<span class="psec-v" id="fx-sum-morph"></span></button><button type="button" class="ctrl-info psec-i" aria-expanded="false" aria-controls="info-fx-morph" aria-label="変形の相手の説明">ⓘ</button></div>
     <div id="info-fx-morph" class="ctrl-info-body tool-info" hidden>
       チェックを入れたデータへ、一覧の順に変わり、最後に今のデータへ戻ります(1つにつき 変わる 4 秒 + 見せる 3 秒)。相手は粗い段階だけを読み込みます(保存してあれば通信しません)。
+      「モデルと文字を順に」では、それぞれの相手の文字もここで指定できます(この端末にモデルごとに覚えます。空ならタイトル。↺ でタイトルに戻す)。
       端末の3Dデータは、取り込んだ点群(LAS・LAZ・PLY・XYZ・PCD)が使えます。<br>
       <b>大きさをそろえる</b>: 今のモデルの場所に、中心・地面・北をそろえ、いちばん長い辺を今のモデルに合わせます(状態に倍率を出します)。<b>本来の大きさ</b>: 大きさは変えません。
     </div>
@@ -3608,11 +3658,13 @@
   <section class="psec" data-sec="text" hidden>
     <div class="psec-top"><button type="button" class="psec-h" aria-expanded="true">文字<span class="psec-v" id="fx-sum-text"></span></button><button type="button" class="ctrl-info psec-i" aria-expanded="false" aria-controls="info-fx-text" aria-label="文字の説明">ⓘ</button></div>
     <div id="info-fx-text" class="ctrl-info-body tool-info" hidden>
-      3行・1行 30 文字まで。空のままならデータの名前になります。文字はモデルの中ほどの高さに立てて、始めた時に見ている人の方へ向けます(VR は目の前 4 m)。字形は端末のフォントで変わります。<br>
+      今開いているモデルの文字です。モデルごとにこの端末に覚えます(3行・1行 30 文字まで)。空にするとタイトルが入ります。<b>タイトルに戻す</b> でタイトルに戻し、「すべて初期値に戻す」ではすべてのモデルの文字がタイトルに戻ります。
+      書体と色は、すべてのモデルで共通です。文字は今の形の中ほどの高さに、形の幅の 8 割で立てて、始めた時に見ている人の方へ向けます(VR は目の前 4 m)。字形は端末のフォントで変わります。<br>
       <b>色</b>: 元の点の色(建物の色のまま文字になる) / 1色 / 高さの色。文字に使い切れない粒子は、文字のまわりを粉のように漂います。
     </div>
     <div class="psec-b">
-      <textarea id="fx-text" class="fx-text" rows="3" maxlength="92" aria-label="変形する文字"></textarea>
+      <div class="cut-row"><span class="cut-hint" id="fx-text-for">今のモデルの文字</span><button type="button" class="cut-b" id="fx-text-title" title="この文字をタイトルに戻す">タイトルに戻す</button></div>
+      <textarea id="fx-text" class="fx-text" rows="3" maxlength="92" aria-label="今のモデルの文字"></textarea>
       <div class="cut-row"><span class="cut-k">書体</span>
         <div class="cut-seg" role="group" aria-label="書体">
           <button type="button" class="cut-b" data-fx-font="gothic" aria-pressed="true">ゴシック</button>
@@ -4496,6 +4548,17 @@ function heightRampFixed(pos, n, col, mn, mx) {
 </script>
 
 <script type="module">
+// ── このページが使う他者のソフトウェア・データとライセンス(画面では、左下のクレジットの ⓘ「クレジットとライセンス」に同じ内容) ──
+//   three.js 0.183.0 ............ MIT License. Copyright © 2010-2026 three.js authors(CDN から読み込む)
+//   3D Tiles Renderer 0.4.21 .... Apache License 2.0. Copyright 2020 California Institute of Technology(CDN から読み込む)
+//   Draco デコーダ 1.5.6 ......... Apache License 2.0. © Google Inc.(CDN から読み込む)
+//   laz-perf 0.0.7 ............... Apache License 2.0(LAZ の読み込み。必要な時だけ CDN から読み込む)
+//   japan-geoid 0.4.2 ............ MIT License. Copyright (c) 2023 Taku Fukada, Copyright (c) 2023 MIERUNE Inc.(ジオイド高。必要な時だけ CDN から読み込む)
+//                                  同梱のジオイドデータは国土地理院「日本のジオイド2011」v.2.2 を元にしたもの(測量法に基づく国土地理院長承認(使用)R 5JHs 560)
+//   WebXR Input Profiles assets .. MIT License. Copyright (c) 2019 Amazon(VR のコントローラーの3Dモデル。XRControllerModelFactory が CDN から読み込む)
+//   webgl-noise .................. MIT License. Copyright (C) 2011 Ashima Arts, Copyright (C) 2011-2016 Stefan Gustavson
+//                                  (演出のシンプレックス・ノイズ FX_NOISE_GLSL はこれを元にしている。許諾の文はその場所に)
+//   データ: 3D Tiles は産業技術総合研究所 (AIST)、地図は国土地理院の地理院タイル(表示中は出典を常に出す)
 import * as THREE from 'three';
 import { VRButton } from 'three/examples/jsm/webxr/VRButton.js';
 import { XRControllerModelFactory } from 'three/examples/jsm/webxr/XRControllerModelFactory.js';
@@ -6625,6 +6688,28 @@ const CLIP_GLSL = /* glsl */`
 `;
 
 // ── 演出のノイズ(GLSL): シンプレックス・ノイズ(3次元。勾配つき)と、2つのノイズの勾配の外積で作る渦(カールノイズ。湧き出しが無い流れ) ──
+// シンプレックス・ノイズ(fxMod289・fxPermute・fxInvSqrt・fxNoise)は webgl-noise(https://github.com/stegu/webgl-noise)の
+// 勾配つき 3 次元シンプレックス・ノイズを元に、名前を変えて使っている。そのライセンス:
+//   Copyright (C) 2011 by Ashima Arts (Simplex noise)
+//   Copyright (C) 2011-2016 by Stefan Gustavson (Classic noise and others)
+//
+//   Permission is hereby granted, free of charge, to any person obtaining a copy
+//   of this software and associated documentation files (the "Software"), to deal
+//   in the Software without restriction, including without limitation the rights
+//   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+//   copies of the Software, and to permit persons to whom the Software is
+//   furnished to do so, subject to the following conditions:
+//
+//   The above copyright notice and this permission notice shall be included in
+//   all copies or substantial portions of the Software.
+//
+//   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+//   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+//   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+//   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+//   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+//   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+//   THE SOFTWARE.
 const FX_NOISE_GLSL = /* glsl */`
   vec3 fxMod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
   vec4 fxMod289(vec4 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
@@ -6687,7 +6772,7 @@ const FX_NOISE_GLSL = /* glsl */`
 `;
 // ── 演出(今の点群をそのまま動かすもの): うねる・光る・切る時に舞う ──
 const FX_LIVE_GLSL = /* glsl */`
-  uniform float uFxMode;   // 0=なし / 1=ゆらぎ / 2=波 / 3=呼吸 / 4=ねじれ / 5=スキャン波(輪) / 6=スキャン波(面) / 7=切る時に舞う / 9=粒子に置き換え中(描かない)
+  uniform float uFxMode;   // 0=なし / 1=ゆらぎ / 2=波 / 3=呼吸 / 4=ねじれ / 5=スキャン波(輪) / 6=スキャン波(面) / 7=切る時に舞う / 8=粒子と入れ替え中(間引く・戻す) / 9=粒子に置き換え中(描かない)
   uniform float uFxTime;   // 経過時間(秒。速さを掛けたもの)
   uniform float uFxPhase;  // 周期の進み(ラジアン)。スキャン波では後ろのかすかな光の強さ
   uniform float uFxAmp;    // 強さ(ワールド m。ねじれはラジアン)
@@ -6701,7 +6786,26 @@ const FX_LIVE_GLSL = /* glsl */`
   uniform vec2  uFxNear;   // 動かさない距離・弱め終わる距離(ワールド)
   uniform vec4  uFxCut;    // 切る時に舞う: x=断面の進み(0〜1。1 は終わり) y=断面の幅 z=切り抜きの進み w=切り抜きの幅(ワールド)
   uniform vec4  uFxCutK;   // x=断面の向き(1=隠れる 0=隠れるだけ -1=現れる) y=切り抜きの向き z=やめた直後の断面の見せ方 w=やめた直後の切り抜きの残す側
+  uniform vec4  uFxTh;     // 粒子と入れ替え中: x=進み(0〜1) y=1 間引く / -1 戻す z=0 全体を一斉に(どこも同じように減る) / 1 前線の順 / 2 前線の逆順 w=ぼかし幅
+  uniform vec4  uFxFa;     // 前線の式: xyz=向き(中心からの距離の時は中心。ワールド)
+  uniform vec4  uFxFb;     // 前線の式: x=足す値 y=0 向き / 1 中心からの距離 / 2 ばらばら z=掛ける値
   ${FX_NOISE_GLSL}
+  // 粒子と入れ替え中の大きさの倍率(0 で消える)。順番の値 f(0〜1)が進みに追い越された点から 小さくなって消える(戻す時は現れる)。
+  // 全体を一斉に: f は点ごとの乱数(どこも同じように減る) / 前線の順: f は前線の式(+ 少しの乱数)
+  float fxThinVis(vec3 p, float h) {
+    float prog = uFxTh.x;
+    float f;
+    if (uFxTh.z < 0.5 || uFxFb.y > 1.5) f = h;
+    else if (uFxFb.y < 0.5) f = dot(p, uFxFa.xyz) * uFxFb.z + uFxFb.x;
+    else if (uFxFb.y < 1.5) { vec3 d = p - uFxFa.xyz; d.y *= 0.6; f = length(d) * uFxFb.z + uFxFb.x; }
+    if (uFxTh.z > 0.5 && uFxFb.y < 1.5) {
+      f = clamp(f, 0.0, 1.0);
+      if (uFxTh.z > 1.5) f = 1.0 - f;
+      f = f * 0.85 + h * 0.15; // 粒子が動き出す順番と同じく、少しばらつかせる
+    }
+    float a = clamp((prog * (1.0 + uFxTh.w) - f) / uFxTh.w, 0.0, 1.0);
+    return uFxTh.y > 0.0 ? 1.0 - a : a;
+  }
   // 描く位置をずらす(fly: 切る時に舞う の舞い上がりの量 0〜1)。スキャン波は通った所の色を変える
   vec3 fxDisplace(vec3 p, float fly) {
     float att = uFxEye.w > 0.5 ? smoothstep(uFxNear.x, uFxNear.y, distance(p, uFxEye.xyz)) : 1.0;
@@ -6865,8 +6969,9 @@ const CUBE_VERT = /* glsl */`
         float t = clamp((worldPos.y - uHeightRange.x) / max(1e-6, uHeightRange.y - uHeightRange.x), 0.0, 1.0);
         vColor = heightRamp(t);
       }
-      // 演出: 描く位置をずらす(切り抜き・断面・色分けは元の位置で決める)
-      if (uFxMode > 0.5) worldPos.xyz = fxDisplace(worldPos.xyz, fly);
+      // 演出: 描く位置をずらす(切り抜き・断面・色分けは元の位置で決める)。粒子と入れ替え中は、間引く・戻す
+      if (uFxMode > 7.5) sizeK = min(sizeK, fxThinVis(worldPos.xyz, hash13(position)));
+      else if (uFxMode > 0.5) worldPos.xyz = fxDisplace(worldPos.xyz, fly);
       mvPos = viewMatrix * worldPos;
     } else {
       mvPos = modelViewMatrix * vec4(position, 1.0);
@@ -6967,7 +7072,7 @@ const cubeUniforms = {
   uClipPoly:    { value: Array.from({ length: CLIP_POLY_MAX }, () => new THREE.Vector2()) },
   uClipPolyN:   { value: 0 },
   uClipEdgeW:   { value: 0 },
-  // 演出(fxApplyLive が毎フレーム設定)
+  // 演出(fxTick が毎フレーム設定)
   uFxMode:  { value: 0 },
   uFxTime:  { value: 0 },
   uFxPhase: { value: 0 },
@@ -6982,6 +7087,9 @@ const cubeUniforms = {
   uFxNear:  { value: new THREE.Vector2(1, 3) },
   uFxCut:   { value: new THREE.Vector4(1, 0, 1, 0) },
   uFxCutK:  { value: new THREE.Vector4(0, 0, 0, 0) },
+  uFxTh:    { value: new THREE.Vector4(0, 1, 0, 0.25) },
+  uFxFa:    { value: new THREE.Vector4(0, 1, 0, 0) },
+  uFxFb:    { value: new THREE.Vector4(0, 0, 1, 0) },
 
   uShape:   { value: 0.0 },   // 点の形(0=立方体 / 1=丸)
 };
@@ -12873,15 +12981,17 @@ function showToast(text, ms = 2200) {
     <dt>操作すると</dt><dd>${touch ? 'なぞる・ピンチ' : 'ドラッグ・ホイール・キー'}で一時停止。▶ 再生で今の視点から滑らかに経路へ戻って続きを動く</dd></dl>`;
   const fxHtml = (touch) => `
     <h3>演出(動きを付ける)</h3>
-    <dl><dt>演出ボタン</dt><dd>パネルを開く。種類を選ぶと動き出す。❚❚ 一時停止 / ■ 止める(元の形に戻る)。パネルを閉じても続く。「見本を順に再生」で 12 種類を 8 秒ずつ</dd>
+    <dl><dt>演出ボタン</dt><dd>パネルを開く。種類を選ぶと動き出す。❚❚ 一時停止 / ■ 止める(元の形に戻る)。パネルを閉じても続く。「見本を順に再生」で 12 種類を 8 秒ずつ(モデルを順に・モデルと文字を順に は除く)</dd>
     <dt>うねる</dt><dd>ゆらぎ / 波(一方向へ進む) / 呼吸(膨らんで縮む) / ねじれ(上ほど回る)</dd>
     <dt>散る</dt><dd>舞い散る / 風に流れる(画面の左から右へ) / 崩れる(落ちて積もり、組み直る) / 組み上がる。「前線」(下から・上から・中心から・手前から・1階ずつ など)が通った所から順に動く</dd>
     <dt>光る</dt><dd>スキャン波(輪): 点群を${touch ? 'タップ' : 'クリック'}した所から光の輪が広がる / スキャン波(面): 光る水平の面が下から上へ</dd>
-    <dt>変形</dt><dd>モデルを順に(データの一覧のほかのデータの形へ順に変わり、戻る。大きさをそろえる / 本来の大きさ) / 文字に(入れた文字に変わり、戻る。3行まで・ゴシック / 明朝・色)</dd>
+    <dt>変形</dt><dd>モデルを順に(データの一覧のほかのデータの形へ順に変わり、戻る。大きさをそろえる / 本来の大きさ) / 文字に(モデルごとに指定した文字に変わり、戻る。3行まで・ゴシック / 明朝・色) / モデルと文字を順に(モデル→その文字→次のモデル→その文字…)</dd>
+    <dt>文字</dt><dd>モデルごとにこの端末に覚える。空ならタイトル。「タイトルに戻す」、相手の一覧の ↺ でタイトルに。「すべて初期値に戻す」ではすべてのモデルの文字がタイトルに戻る</dd>
+    <dt>元の点群で待つ</dt><dd>散る・変形で、元の形の間は元の点群のまま見せ、動き出す前に点を間引く(前線の順 / 全体を一斉に)。戻り終えたら点を戻す。調整の欄で オン / オフ</dd>
     <dt>切る時に舞う</dt><dd>断面・切抜を切った時・動かした時に、消える点が舞い散り、戻る点が集まってくる</dd>
     <dt>調整</dt><dd>種類ごとに 強さ・速さ・細かさ(1/4〜4倍)。量はモデル(切り抜いている時は その範囲)の大きさに合わせる</dd>
     <dt>動画で保存</dt><dd>画面の 3D の絵を録画して保存(10〜120 秒。WebM か MP4。出典・データ名などを焼き込む)。演出のパネル・★ の中${touch ? '' : '・V キー'}から。録画中は上に「● 録画中」が出て、押すと止めて保存</dd>
-    <dt>ほかの機能と</dt><dd>散る・変形は、演出の間だけ今見えている点から取り出した粒子(断面・切抜で見えていない点は除く)に置き換えるので、少し粗く見える。計測を使う間は止めて元の形に。★ と共有リンクには演出も記録される</dd></dl>`;
+    <dt>ほかの機能と</dt><dd>散る・変形は、動いている間だけ今見えている点から取り出した粒子(断面・切抜で見えていない点は除く)に置き換えるので、少し粗く見える。計測を使う間は止めて元の形に。★ と共有リンクには演出も記録される</dd></dl>`;
   const pcHtml = `
     <h3>回す(最初はこちら)</h3>
     <dl><dt>左ドラッグ</dt><dd>つかんだ所を中心にモデルを回す</dd>
@@ -20175,6 +20285,7 @@ function toolsOnDatasetReady(id) {
   try { clipOnDatasetReady(id); } catch (e) { console.warn(e); }
   try { measureRestore(id); } catch (e) { console.warn(e); }
   try { shareOnDatasetReady(id); } catch (e) { console.warn(e); }
+  try { fxSyncUi(); } catch (e) { console.warn(e); } // 演出: 文字の欄をこのモデルの文字に
 }
 
 // ═══════════════ 計測の結果をデータごとに端末に保存・CSV で書き出す ═══════════════
@@ -20739,16 +20850,24 @@ const FX_PATTERNS = {
   ring:     { label: 'スキャン波(輪)', kind: 'live', mode: 5, travel: 3, interval: 4, width: 0.035, lift: 0.004, desc: '押した所から光の輪が広がる' },
   plane:    { label: 'スキャン波(面)', kind: 'live', mode: 6, travel: 4, interval: 5, width: 0.025, lift: 0.004, desc: '光る水平の面が下から上へ' },
   morph:    { label: 'モデルを順に', kind: 'morph', change: 4, hold: 3, dist: 0.15, len: 1 / 5, desc: 'ほかのデータの形へ順に変わる' },
-  text:     { label: '文字に', kind: 'text', change: 4, hold: 3, dist: 0.15, len: 1 / 5, desc: '指定した文字に変わり、戻る' },
+  text:     { label: '文字に', kind: 'text', change: 4, hold: 3, dist: 0.15, len: 1 / 5, desc: 'モデルごとに指定した文字に変わり、戻る' },
+  mtext:    { label: 'モデルと文字を順に', kind: 'mtext', change: 4, hold: 3, dist: 0.15, len: 1 / 5, desc: 'モデル→その文字→次のモデル→その文字… と順に変わる' },
   cut:      { label: '切る時に舞う', kind: 'live', mode: 7, dur: 0.8, amp: 0.05, len: 0.15, desc: '断面・切抜で消える点が舞い散り、戻る点が集まる' },
 };
 const FX_GROUPS = [['うねる', ['sway', 'wave', 'breathe', 'twist']], ['散る', ['scatter', 'wind', 'collapse', 'build']], ['光る', ['ring', 'plane']],
-  ['変形', ['morph', 'text']], ['連動', ['cut']]];
+  ['変形', ['morph', 'text', 'mtext']], ['連動', ['cut']]];
 const FX_DEMO = ['sway', 'wave', 'breathe', 'twist', 'scatter', 'wind', 'collapse', 'build', 'ring', 'plane', 'text', 'cut'];
 const FX_DEMO_SEC = 8;
 const FX_FRONT_LABEL = { bottom: '下から', top: '上から', center: '中心から', near: '手前から', floors: '1階ずつ', wind: '風上から', random: 'ばらばら' };
 const FX_GAIN_MIN = 0.25, FX_GAIN_MAX = 4;
 const _fxSaved = savedSettings.fx || {};
+// 文字: 3 行・1 行 30 文字まで
+function fxCleanText(v) { return String(v ?? '').replace(/\r/g, '').split('\n').slice(0, 3).map(l => l.slice(0, 30)).join('\n'); }
+function fxCleanTexts(o) {
+  const out = {};
+  if (o && typeof o === 'object') for (const [k, v] of Object.entries(o)) if (typeof v === 'string' && v.trim()) out[String(k)] = fxCleanText(v);
+  return out;
+}
 const fxGainDef = () => ({ amp: 1, speed: 1, detail: 1 });
 const fxState = {
   pattern: FX_PATTERNS[_fxSaved.pattern] ? _fxSaved.pattern : 'sway',
@@ -20760,8 +20879,13 @@ const fxState = {
   demo: false, demoIdx: 0, demoT: 0, demoMul: 1,
   gains: Object.assign({}, _fxSaved.gains || {}),
   fronts: Object.assign({}, _fxSaved.fronts || {}),
-  text: { str: typeof _fxSaved.text?.str === 'string' ? _fxSaved.text.str : '', font: _fxSaved.text?.font === 'mincho' ? 'mincho' : 'gothic',
+  // 文字の書体・色(すべてのモデルで共通)。文字そのものはモデルごと(texts)
+  text: { font: _fxSaved.text?.font === 'mincho' ? 'mincho' : 'gothic',
           color: ['orig', 'one', 'height'].includes(_fxSaved.text?.color) ? _fxSaved.text.color : 'orig' },
+  texts: fxCleanTexts(_fxSaved.texts),   // モデルごとの文字 { データの id: 文字 }。無いモデルはタイトル
+  // 元の点群で待つ(散る・変形): 元の形の間は元の点群を出し、動き出す前に間引く。kind: 'front'=前線の順 / 'all'=全体を一斉に
+  wait: { on: _fxSaved.wait?.on !== false, kind: _fxSaved.wait?.kind === 'all' ? 'all' : 'front' },
+  pre: 0,                    // 始める前に元の点群を見せる残りの時間(秒)
   morph: { targets: Array.isArray(_fxSaved.morph?.targets) ? _fxSaved.morph.targets.map(String) : null, align: _fxSaved.morph?.align === 'real' ? 'real' : 'fit' },
   recLen: Number.isFinite(_fxSaved.recLen) ? Math.max(10, Math.min(120, _fxSaved.recLen)) : 30,
   ringW: null,               // スキャン波(輪)の中心(W系)
@@ -20769,12 +20893,38 @@ const fxState = {
   status2: '',               // パネルに出す状態の補足
 };
 function fxSavePrefs() {
-  saveSetting('fx', { pattern: fxState.pattern, gains: fxState.gains, fronts: fxState.fronts, text: fxState.text,
-    morph: fxState.morph, recLen: fxState.recLen });
+  saveSetting('fx', { pattern: fxState.pattern, gains: fxState.gains, fronts: fxState.fronts, text: fxState.text, texts: fxState.texts,
+    wait: fxState.wait, morph: fxState.morph, recLen: fxState.recLen });
 }
 function fxGain(p = fxState.pattern) { return Object.assign(fxGainDef(), fxState.gains[p] || {}); }
 function fxFront(p = fxState.pattern) { const P = FX_PATTERNS[p]; const f = fxState.fronts[p]; return P.fronts && P.fronts.includes(f) ? f : P.front; }
 const fxIsPart = (p = fxState.pattern) => FX_PATTERNS[p].kind !== 'live';
+const fxIsMorph = (p = fxState.pattern) => ['morph', 'text', 'mtext'].includes(FX_PATTERNS[p].kind);
+// ── モデルごとの文字 ──
+// モデル(データ)の id: Web のデータセットの id か、端末の3Dデータの id
+const fxKeyId = (key) => (key === 'cur' ? String(bmCurId() ?? '') : key.startsWith('ds:') ? key.slice(3) : key.startsWith('local:') ? key.slice(6) : key.startsWith('txt:') ? key.slice(4) : key);
+function fxModelTitle(id) {
+  if (id == null || id === '') return '3D';
+  const it = localItems.get(String(id));
+  if (it) return it.name || '端末の3Dデータ';
+  return datasetLabel(id) || String(id);
+}
+// そのモデルの文字(指定していなければタイトル)
+function fxTextFor(id) { const v = fxState.texts[String(id)]; return v && v.trim() ? v : fxModelTitle(id); }
+// 文字を覚える(空・タイトルと同じなら、覚えずにタイトルを使う)
+function fxSetText(id, v) {
+  id = String(id);
+  v = fxCleanText(v);
+  if (!v.trim() || v === fxModelTitle(id)) delete fxState.texts[id];
+  else fxState.texts[id] = v;
+  fxSavePrefs();
+}
+// ── 元の点群で待つ ──
+const FX_WAIT_D = 1;        // 間引く・戻すのにかける時間(秒。速さを掛ける)
+const FX_WAIT_EXTRA = 1.5;  // 元の形で止まる区間に足す時間(秒。元の点群を見せる)
+const FX_WAIT_PRE = 0.8;    // 始める前に元の点群を見せる時間(秒)
+const fxWaitOn = (p = fxState.pattern) => fxState.wait.on && fxIsPart(p);
+const fxWaitD = (T) => Math.min(FX_WAIT_D, T / 3);
 // 端末に合わせた粒子の数・流す回数(表示レベルが低い時は減らす)
 function fxBudget() {
   let n = renderer.xr.isPresenting ? 150000 : isTouchDevice ? 200000 : 600000;
@@ -21047,7 +21197,15 @@ function fxComputeFront(front, pos, n, box, meta) {
   }
   const sp = Math.max(1e-6, mx - mn);
   for (let i = 0; i < n; i++) { meta[i * 2] = Math.max(0, Math.min(1, (vals[i] - mn) / sp)); meta[i * 2 + 1] = Math.random(); }
-  return kind;
+  // 元の点群を同じ順番で間引くための式(W系): 向き lin なら dot(W, axis) + off、中心からの距離 rad なら |(W − c)・(1, 0.6, 1)|
+  let lin = null, rad = null, lmn = mn, lmx = mx;
+  if (kind === 'top') lin = { axis: [0, -1, 0], off: 0 };
+  else if (kind === 'center') rad = { c: box.C.clone() };
+  else if (kind === 'near') lin = { axis: [fwd.x, fwd.y, fwd.z], off: -(eye.x * fwd.x + eye.y * fwd.y + eye.z * fwd.z) };
+  else if (kind === 'wind') lin = { axis: [fxState.dirW.x, 0, fxState.dirW.z], off: 0 };
+  else if (kind === 'floors') { lin = { axis: [0, 1, 0], off: 0 }; lmn = box.min.y; lmx = box.max.y; } // 1階ずつ は高さの順で近づける
+  else if (kind !== 'random') lin = { axis: [0, 1, 0], off: 0 };
+  return { kind, lin, rad, mn: lmn, mx: lmx };
 }
 // ── 対応づけ: 両方の点を それぞれの箱の中の Z 曲線(モートン順)で並べ、同じ順番どうしをつなぐ(近い所どうしが移る) ──
 function fxMorton(x) { x &= 0x3ff; x = (x | (x << 16)) & 0x030000FF; x = (x | (x << 8)) & 0x0300F00F; x = (x | (x << 4)) & 0x030C30C3; x = (x | (x << 2)) & 0x09249249; return x >>> 0; }
@@ -21210,6 +21368,7 @@ async function fxLoadLocal(item, want) {
   return fxCloudNormalize(pos, col, n, item.name || '端末の3Dデータ');
 }
 function fxTargetLabel(key) {
+  if (key.startsWith('txt:')) return `文字「${fxTextFor(key.slice(4)).replace(/\n/g, ' ').slice(0, 20)}」`;
   if (key.startsWith('ds:')) return datasetLabel(key.slice(3));
   if (key.startsWith('local:')) { const it = localItems.get(key.slice(6)); return it ? it.name : '端末の3Dデータ'; }
   return key;
@@ -21265,12 +21424,11 @@ function fxTextShape(str, font) {
   return { pix: Int32Array.from(pix), W, H, wText: wmax, thick: px * 0.15 };
 }
 // 文字の点を W系に置く。letters 点は文字、残りは文字のまわりを漂う粒子
-function fxTextTarget(n) {
-  const id = bmCurId();
-  const str = fxState.text.str.trim() || (id ? datasetLabel(id) : '3D');
-  const sh = fxTextShape(str.slice(0, 90), fxState.text.font);
+// ref: 文字を置く基準の形の箱(中心に立て、見る向きに直角な幅の 80% にする)
+function fxTextTarget(n, str, ref) {
+  str = String(str || '').trim() || '3D';
+  const sh = fxTextShape(str.slice(0, 92), fxState.text.font);
   if (!sh) return null;
-  const box = fxPart.snap.box;
   const { eye, fwd, right } = fxCamW();
   const f2 = new THREE.Vector3(fwd.x, 0, fwd.z);
   if (f2.lengthSq() < 1e-8) f2.set(-right.z, 0, right.x);
@@ -21280,11 +21438,10 @@ function fxTextTarget(n) {
   if (renderer.xr.isPresenting) {
     center = eye.clone().addScaledVector(f2, 4); width = 3.2;
   } else {
-    center = box.C.clone();
-    // モデルの幅(見る向きに直角な広がり)の 80%
+    center = ref.C.clone();
+    // 形の幅(見る向きに直角な広がり)の 80%
     let mn = Infinity, mx = -Infinity;
-    const p = fxPart.snap.pos;
-    for (let i = 0; i < fxPart.snap.n; i += 7) { const v = p[i * 3] * R.x + p[i * 3 + 2] * R.z; if (v < mn) mn = v; if (v > mx) mx = v; }
+    for (const x of [ref.min.x, ref.max.x]) for (const z of [ref.min.z, ref.max.z]) { const v = x * R.x + z * R.z; if (v < mn) mn = v; if (v > mx) mx = v; }
     width = Math.max(1, (mx - mn) * 0.8);
   }
   const k = width / sh.wText;
@@ -21328,28 +21485,16 @@ function fxTilesBusy() {
   const q = (pq) => (pq?.items?.length ?? 0) + (pq?.currJobs ?? 0);
   return allTileRenderers().some(t => q(t.downloadQueue) + q(t.parseQueue) > 0);
 }
-function fxPartStart(p, { demo = false } = {}) {
-  const { n: N, steps } = fxBudget();
-  const now = performance.now();
-  // 開いた直後(共有リンク・★など)は、点が読み込まれるのを少し待つ
-  const early = now - (fxState.waitAt || 0) < 15000;
-  if (early && now < (fxState.retryAt || 0)) return null;
-  const snap = fxTakeSnapshot(N);
-  if (!snap || (early && snap.n < Math.min(N, 50000) && fxTilesBusy())) {
-    if (early) { fxState.retryAt = now + 500; fxState.status2 = '点が読み込まれるのを待っています…'; return null; }
-    if (!snap) { showToast('演出: 見えている点がありません'); return false; }
-  }
-  fxState.status2 = '';
+// 取り出した点で粒子を作り直す(区間の進みはそのまま)
+function fxPartFill(p, snap, steps) {
   const n = snap.n;
   fxPartAlloc(n);
   fxPart.posA.set(snap.pos); fxPart.colA.set(snap.col);
   fxPart.posB.set(snap.pos); fxPart.colB.set(snap.col);
   fxPart.dust.fill(0);
   const P = FX_PATTERNS[p], g = fxGain(p), box = snap.box;
-  const { right } = fxCamW();
-  fxState.dirW.copy(right);
-  const used = fxComputeFront(P.kind === 'part' ? fxFront(p) : 'bottom', snap.pos, n, box, fxPart.meta);
-  if (P.kind === 'part' && fxFront(p) === 'floors' && used !== 'floors') fxState.status2 = '階を見つけていないので「下から」組み上がります(切抜パネルの「階を見つける」で1階ずつに)';
+  fxPart.front = fxComputeFront(P.kind === 'part' ? fxFront(p) : 'bottom', snap.pos, n, box, fxPart.meta);
+  if (P.kind === 'part' && fxFront(p) === 'floors' && fxPart.front.kind !== 'floors') fxState.status2 = '階を見つけていないので「下から」組み上がります(切抜パネルの「階を見つける」で1階ずつに)';
   fxPartDirty('position', 'color', 'aPosB', 'aColB', 'aMeta', 'aDust');
   const u = fxPartUniforms;
   u.uPMode.value = P.kind === 'part' ? P.pmode : 5;
@@ -21358,59 +21503,115 @@ function fxPartStart(p, { demo = false } = {}) {
   u.uPDist.value = (P.dist || 0.15) * box.S * g.amp;
   u.uPFreq.value = 1 / Math.max(1e-3, (P.len || 1 / 6) * box.S / g.detail);
   u.uPWind.value.copy(fxState.dirW);
-  u.uPSteps.value = steps;
-  u.uPTime.value = 0;
+  if (steps) u.uPSteps.value = steps;
+}
+// 元の点群を見せている間に、断面・切り抜き・データが変わっていたら、粒子を取り出し直す(散るだけ)
+function fxPartRefill(p) {
+  if (!fxPart.snap || fxPart.snap.key === fxSnapKey() || FX_PATTERNS[p].kind !== 'part') return;
+  const snap = fxTakeSnapshot(fxBudget().n);
+  if (snap) fxPartFill(p, snap, 0);
+}
+function fxPartStart(p, { demo = false } = {}) {
+  const { n: N, steps } = fxBudget();
+  const now = performance.now();
+  // 開いた直後(共有リンク・★など)は、点が読み込まれるのを少し待つ
+  const early = now - (fxState.waitAt || 0) < 15000;
+  if (early && now < (fxState.retryAt || 0)) return null;
+  const snap = fxTakeSnapshot(N);
+  if (!snap || (early && snap.n < Math.min(N, 50000) && fxTilesBusy())) {
+    if (early && fxTilesBusy()) { fxState.retryAt = now + 500; fxState.status2 = '点が読み込まれるのを待っています…'; return null; }
+    if (!snap) { showToast('演出: 見えている点がありません(演出は点群に付きます)'); return false; }
+  }
+  fxState.status2 = '';
+  const n = snap.n;
+  const P = FX_PATTERNS[p];
+  const { right } = fxCamW();
+  fxState.dirW.copy(right);
+  fxPartFill(p, snap, steps);
+  fxPartUniforms.uPTime.value = 0;
   fxState.seg = 0;
   fxState.segT = 0;
+  fxState.thin = false;
+  // 元の点群で待つ: 始める前に元の点群を見せてから間引く
+  fxState.pre = fxWaitOn(p) ? FX_WAIT_PRE + FX_WAIT_D : 0;
   if (P.kind === 'part') {
     // 組み上がる: 一人で再生する時は、散った所から始める(見本は元の形から)
-    if (P.start && !demo) { let t = P.start; for (let i = 0; i < P.cycle.length; i++) { if (t < P.cycle[i].T) { fxState.seg = i; fxState.segT = t; break; } t -= P.cycle[i].T; } }
+    if (P.start && !demo) { fxState.pre = 0; let t = P.start; for (let i = 0; i < P.cycle.length; i++) { if (t < P.cycle[i].T) { fxState.seg = i; fxState.segT = t; break; } t -= P.cycle[i].T; } }
   } else {
-    fxMorph.list = P.kind === 'text' ? ['cur', 'text'] : ['cur', ...fxMorphTargets().map(c => c.key)];
+    // 順番: 文字に = 今のモデル→その文字 / モデルを順に = 今のモデル→相手… / モデルと文字を順に = 今のモデル→その文字→相手→その文字…
+    const cur = String(bmCurId() ?? '');
+    const targets = P.kind === 'text' ? [] : fxMorphTargets().map(c => c.key);
+    fxMorph.list = P.kind === 'morph' ? ['cur', ...targets] : ['cur', `txt:${cur}`, ...targets.flatMap(k => P.kind === 'mtext' ? [k, `txt:${fxKeyId(k)}`] : [k])];
     fxMorph.idx = 0;
     fxMorph.ready = false;
     fxMorph.skipped = []; fxMorph.err = ''; fxMorph.label = '';
     fxMorph.prepared = -1;
     fxMorph.base = { pos: snap.pos, col: snap.col, n };
     if (P.kind === 'morph' && fxMorph.list.length < 2) { showToast('モデルを順に: 変形の相手がありません(データの一覧に、ほかのデータが要ります)', 3500); return false; }
+    for (const k of fxMorph.list.slice(1, 3)) if (k.startsWith('ds:') || k.startsWith('local:')) fxMorphLoad(k);
   }
   return true;
 }
 // 変形: 次の相手を posB に用意する(用意できたら true)
 const fxMorph = { list: [], idx: 0, ready: false, prepared: -1, base: null, err: '', skipped: [] };
+// 相手の読み込みを始める(読めなかった相手は、その文字と一緒に順番から外す)
+function fxMorphLoad(key) {
+  if (fxTargets.cache.has(key) || fxTargets.loading.has(key)) return;
+  fxTargetGet(key, fxPart.n || fxBudget().n).catch(e => fxMorphDrop(key, e));
+}
+function fxMorphDrop(key, e) {
+  const L = fxMorph.list;
+  if (!L.includes(key)) return;
+  fxMorph.err = `${fxTargetLabel(key)}: ${e && e.message ? e.message : '読み込めませんでした'}`;
+  fxMorph.skipped.push(fxTargetLabel(key));
+  for (const k of [key, `txt:${fxKeyId(key)}`]) {
+    const i = L.indexOf(k);
+    if (i <= 0) continue;
+    L.splice(i, 1);
+    if (i <= fxMorph.idx) fxMorph.idx--;
+  }
+  fxMorph.idx = Math.max(0, fxMorph.idx) % Math.max(1, L.length);
+  fxMorph.prepared = -1;
+  fxState.waiting = '';
+  if (L.length < 2) { showToast(`${FX_PATTERNS[fxState.pattern].label}: 相手を読み込めませんでした(${fxMorph.err})`, 4000); fxStop(); }
+}
+// その相手に変われるか(読み込み済みか)。まだなら読み込みを始める
+function fxMorphKeyReady(key) {
+  if (!key || key === 'cur' || key.startsWith('txt:') || fxTargets.cache.has(key)) return true;
+  fxMorphLoad(key);
+  return false;
+}
+// 今の形(posA)の大きさ: 文字をその形に合わせて置く
+function fxShapeBox(pos, n) {
+  const min = new THREE.Vector3(Infinity, Infinity, Infinity), max = new THREE.Vector3(-Infinity, -Infinity, -Infinity), v = new THREE.Vector3();
+  const st = Math.max(1, Math.floor(n / 20000));
+  for (let i = 0; i < n; i += st) { v.set(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]); min.min(v); max.max(v); }
+  return { min, max, C: min.clone().add(max).multiplyScalar(0.5) };
+}
 function fxMorphPrepare() {
   const n = fxPart.n, P = FX_PATTERNS[fxState.pattern];
   const next = fxMorph.list[(fxMorph.idx + 1) % fxMorph.list.length];
   if (fxMorph.prepared === fxMorph.idx) return true;
   const box = fxPart.snap.box;
   if (next === 'cur') {
-    // 元のモデルへ: 文字からは それぞれの粒子が元の位置へ戻る。ほかのモデルからは近い所どうしで
+    // 元のモデルへ: 文字に では それぞれの粒子が元の位置へ戻る。ほかの形からは近い所どうしで
     if (P.kind === 'text') { fxPart.posB.set(fxMorph.base.pos); fxPart.colB.set(fxMorph.base.col); for (let i = 0; i < n; i++) fxPart.dust[i * 2 + 1] = 0; }
     else fxMatchInto(fxMorph.base.pos, fxMorph.base.col, fxMorph.base.n, n);
-    fxMorph.label = fxTargetLabel(`ds:${bmCurId()}`);
-  } else if (next === 'text') {
-    const t = fxTextTarget(n);
+    fxMorph.label = fxModelTitle(bmCurId());
+  } else if (next.startsWith('txt:')) {
+    // そのモデルの文字へ(今の形の場所・幅に合わせて立てる)
+    const str = fxTextFor(next.slice(4));
+    const t = fxTextTarget(n, str, fxShapeBox(fxPart.posA, n));
     if (!t) { fxMorph.err = '文字を点にできませんでした'; return false; }
-    // 文字の色を「元の点の色」にする時は、粒子は自分の色のまま
     fxMatchInto(t.pos, t.col, t.n, n, t.dust);
+    // 文字の色を「元の点の色」にする時は、粒子は自分の色のまま
     if (t.colorOrig) fxPart.colB.set(fxPart.colA.subarray(0, n * 3));
     fxMorph.label = t.label;
   } else {
-    const want = n;
     const c = fxTargets.cache.get(next);
     if (!c) {
       fxState.waiting = fxTargetLabel(next);
-      if (fxTargets.loading.has(next)) return false; // 読み込み中
-      fxTargetGet(next, want).catch(e => {
-        const i = fxMorph.list.indexOf(next);
-        if (i < 0) return;
-        fxMorph.err = `${fxTargetLabel(next)}: ${e.message}`;
-        // 読めない相手は飛ばす
-        fxMorph.list.splice(i, 1);
-        fxMorph.skipped.push(fxTargetLabel(next));
-        fxState.waiting = '';
-        if (fxMorph.list.length < 2) { showToast(`モデルを順に: 相手を読み込めませんでした(${fxMorph.err})`, 4000); fxStop(); }
-      });
+      fxMorphLoad(next);
       return false;
     }
     fxState.waiting = '';
@@ -21425,7 +21626,6 @@ function fxMorphPrepare() {
     fxMorph.scale = scale;
     fxMorph.label = `${c.label}${fxState.morph.align === 'real' ? '(本来の大きさ)' : `(大きさ ×${scale < 0.1 ? scale.toFixed(3) : scale.toFixed(2)})`}`;
   }
-  // 文字のまわりの粒子(今の側): A の側の印は posA と一緒に入れ替える
   fxPartDirty('aPosB', 'aColB', 'aDust');
   fxMorph.prepared = fxMorph.idx;
   return true;
@@ -21438,17 +21638,31 @@ function fxMorphSwap() {
   for (let i = 0; i < n; i++) fxPart.dust[i * 2] = fxPart.dust[i * 2 + 1];
   fxPartDirty('position', 'color', 'aDust');
   fxMorph.idx = (fxMorph.idx + 1) % fxMorph.list.length;
-  // 次の次の相手を先に読み込んでおく
-  const nn = fxMorph.list[(fxMorph.idx + 1) % fxMorph.list.length];
-  if (nn && nn.startsWith && (nn.startsWith('ds:') || nn.startsWith('local:'))) fxTargetGet(nn, n).catch(() => {});
+  // 次と その次の相手を先に読み込んでおく
+  const L = fxMorph.list;
+  for (const d of [1, 2]) { const k = L[(fxMorph.idx + d) % L.length]; if (k && (k.startsWith('ds:') || k.startsWith('local:'))) fxMorphLoad(k); }
 }
+// 変形で、元のモデルの形で止まっている区間か(この区間の後で次へ変わる)
+function fxMorphHoldCur() { const L = fxMorph.list; return L.length > 1 && L[(fxMorph.idx + 1) % L.length] === 'cur'; }
 // 区間の並び(粒子の演出)
 function fxCycle(p) {
   const P = FX_PATTERNS[p];
   if (P.kind === 'part') return P.cycle;
   return [{ k: 'change', T: P.change, tau: Math.min(2.6, P.change * 0.65) }, { k: 'hold', T: P.hold }];
 }
-const fxCycleLen = (p) => fxCycle(p).reduce((a, s) => a + s.T, 0) * (FX_PATTERNS[p].kind === 'text' ? 2 : 1);
+// 区間の長さ(元の点群で待つ時は、元の形で止まる区間を長くする)
+function fxSegLen(s, p = fxState.pattern) {
+  if (!fxWaitOn(p)) return s.T;
+  if (s.k === 'hold0' || (s.k === 'hold' && fxMorphHoldCur())) return s.T + FX_WAIT_EXTRA;
+  return s.T;
+}
+// 1回りの長さ(見本で 8 秒に収めるのに使う。文字に は 文字へ・戻る の2回)
+function fxCycleLen(p) {
+  const P = FX_PATTERNS[p], w = fxWaitOn(p);
+  const pre = w ? FX_WAIT_PRE + FX_WAIT_D : 0;
+  if (P.kind === 'part') return P.cycle.reduce((a, s) => a + s.T + (w && s.k === 'hold0' ? FX_WAIT_EXTRA : 0), 0) + pre;
+  return (P.change + P.hold) * 2 + (w ? FX_WAIT_EXTRA : 0) + pre;
+}
 
 // ── 断面・切り抜きが変わった時(切る時に舞う) ──
 const fxCut = { s: { prev: null, t0: -1, band: 0, kind: 0, ghost: 0, plane: null }, c: { prev: null, t0: -1, band: 0, kind: 0, ghost: 0 } };
@@ -21592,39 +21806,101 @@ function fxTick(dt) {
     return;
   }
   // 粒子
-  u.uFxMode.value = 9;
   if (!fxPart.obj) {
     const r = fxPartStart(p, { demo: fxState.demo });
     if (r === false) { fxStop(); return; }
     if (!r) { u.uFxMode.value = 0; return; } // 待っている間は元の点群を見せる
   }
-  fxPart.obj.visible = true;
   const pu = fxPartUniforms;
+  const morph = P.kind !== 'part';
   if (run) pu.uPTime.value += dt * mul;
   if (vr) { const e = fxCamW().eye; pu.uPEye.value.set(e.x, e.y, e.z, 1); pu.uPNear.value.set(1, 3); } else pu.uPEye.value.w = 0;
   const cyc = fxCycle(p);
+  if (!fxWaitOn(p)) fxState.pre = 0;
+  // 始める前(元の点群で待つ): 元の点群を見せてから間引く。変形の相手を読み込み中は、間引く手前で待つ
+  if (fxState.pre > 0) {
+    let pre = fxState.pre - (run ? dt * mul : 0);
+    if (morph && pre <= FX_WAIT_D) {
+      const k1 = fxMorph.list[1];
+      if (!fxMorphKeyReady(k1)) { pre = FX_WAIT_D + 1e-3; fxState.waiting = fxTargetLabel(k1); } else if (fxState.waiting) fxState.waiting = '';
+    }
+    fxState.pre = Math.max(0, pre);
+    if (fxState.pre > 0) {
+      pu.uPSeg.value.set(1, 1, 0, 0); pu.uPT.value = 0;
+      if (fxState.pre > FX_WAIT_D) fxWaitApply(null);
+      else { if (!fxState.thin) { fxState.thin = true; fxPartRefill(p); } fxWaitApply({ prog: 1 - fxState.pre / FX_WAIT_D, dir: 1, order: cyc[fxState.seg].rand ? 'rand' : 'front' }); }
+      return;
+    }
+  }
   let s = cyc[fxState.seg % cyc.length];
-  if (P.kind !== 'part' && s.k === 'change' && fxState.segT === 0) {
+  if (morph && s.k === 'change' && fxState.segT === 0) {
     // 相手を用意できるまで待つ(読み込み中)
-    if (!fxMorphPrepare()) { pu.uPSeg.value.set(1, 1, 0, 0); pu.uPT.value = 0; return; }
+    if (!fxMorphPrepare()) { pu.uPSeg.value.set(1, 1, 0, 0); pu.uPT.value = 0; fxWaitApply('part'); return; }
   }
   if (run) fxState.segT += dt * mul;
-  while (fxState.segT >= s.T) {
-    fxState.segT -= s.T;
-    if (P.kind !== 'part' && s.k === 'hold') fxMorphSwap();
+  let T = fxSegLen(s, p);
+  // 元の点群で待つ: 元のモデルの形で止まっている間に次の相手を読み込む(読み込めるまで間引かずに待つ)
+  if (morph && fxWaitOn(p) && s.k === 'hold' && fxMorphHoldCur()) {
+    const nk = fxMorph.list[(fxMorph.idx + 2) % fxMorph.list.length];
+    const D = fxWaitD(T);
+    if (!fxMorphKeyReady(nk)) { if (fxState.segT > T - D) fxState.segT = T - D - 1e-3; fxState.waiting = fxTargetLabel(nk); }
+    else if (fxState.waiting) fxState.waiting = '';
+  }
+  while (fxState.segT >= T) {
+    fxState.segT -= T;
+    if (morph && s.k === 'hold') fxMorphSwap();
     fxState.seg = (fxState.seg + 1) % cyc.length;
     s = cyc[fxState.seg];
-    if (P.kind !== 'part' && s.k === 'change') { if (!fxMorphPrepare()) { fxState.segT = 0; pu.uPSeg.value.set(1, 1, 0, 0); return; } }
+    T = fxSegLen(s, p);
+    if (morph && s.k === 'change') { if (!fxMorphPrepare()) { fxState.segT = 0; pu.uPSeg.value.set(1, 1, 0, 0); fxWaitApply('part'); return; } }
   }
   pu.uPT.value = fxState.segT;
   const tau = s.tau || 1;
-  if (s.k === 'out' || s.k === 'change') pu.uPSeg.value.set(s.T, Math.min(tau, s.T), 1, 0);
-  else if (s.k === 'back') pu.uPSeg.value.set(s.T, Math.min(tau, s.T), -1, 0);
-  else pu.uPSeg.value.set(s.T, 1, 0, s.k === 'hold1' || s.k === 'hold' ? 1 : 0);
+  if (s.k === 'out' || s.k === 'change') pu.uPSeg.value.set(T, Math.min(tau, T), 1, 0);
+  else if (s.k === 'back') pu.uPSeg.value.set(T, Math.min(tau, T), -1, 0);
+  else pu.uPSeg.value.set(T, 1, 0, s.k === 'hold1' || s.k === 'hold' ? 1 : 0);
   pu.uPFront.value.set(s.rand ? 1 : 0, s.rev ? 1 : 0);
   // 1階ずつ: 1粒の動く時間を短くして、階ごとに分かれて見えるように
   if (P.kind === 'part' && fxFront(p) === 'floors' && clipState.floors && clipState.floors.ok && clipState.floors.floors.length >= 2 && (s.k === 'out' || s.k === 'back') && !s.rand) {
-    pu.uPSeg.value.y = Math.min(pu.uPSeg.value.y, s.T / (clipState.floors.floors.length + 0.5));
+    pu.uPSeg.value.y = Math.min(pu.uPSeg.value.y, T / (clipState.floors.floors.length + 0.5));
+  }
+  // 元の点群で待つ: 元の形で止まっている区間は、初めに点を戻し(元の点群へ)、終わりに間引く(粒子へ)
+  let wst = 'part';
+  if (fxWaitOn(p) && (s.k === 'hold0' || (morph && s.k === 'hold' && fxMorphHoldCur()))) {
+    const D = fxWaitD(T), t = fxState.segT;
+    const prev = cyc[(fxState.seg + cyc.length - 1) % cyc.length], next = cyc[(fxState.seg + 1) % cyc.length];
+    if (t < D) wst = { prog: t / D, dir: -1, order: prev.rev ? 'rev' : 'front' };
+    else if (t > T - D) wst = { prog: (t - (T - D)) / D, dir: 1, order: next.rand ? 'rand' : 'front' };
+    else wst = null;
+  }
+  // 間引き始める時: 元の点群を見せている間に断面・切り抜きが変わっていたら、粒子を取り出し直す
+  const thinning = wst && wst !== 'part' && wst.dir > 0;
+  if (thinning && !fxState.thin) fxPartRefill(p);
+  fxState.thin = !!thinning;
+  fxWaitApply(wst);
+}
+// 元の点群と粒子の出し方: null = 元の点群だけ / 'part' = 粒子だけ / { prog, dir, order } = 元の点群を間引く(dir 1)・戻す(dir -1)
+function fxWaitApply(st) {
+  const u = cubeUniforms;
+  if (st === null) { u.uFxMode.value = 0; fxPart.obj.visible = false; return; }
+  fxPart.obj.visible = true;
+  if (st === 'part') { u.uFxMode.value = 9; return; }
+  u.uFxMode.value = 8;
+  const all = fxState.wait.kind === 'all';
+  u.uFxTh.value.set(Math.max(0, Math.min(1, st.prog)), st.dir, all ? 0 : st.order === 'rev' ? 2 : 1, all ? 0.1 : 0.25);
+  if (all) return;
+  // 前線の式を ワールド座標の式に直す(W = (ワールド − 原点) / 縮尺)
+  const fr = fxPart.front, ws = worldScale || 1, O = datasetFrame.position;
+  if (st.order === 'rand' || !fr || (!fr.lin && !fr.rad)) { u.uFxFb.value.set(0, 2, 0, 0); return; }
+  const sp = Math.max(1e-6, fr.mx - fr.mn), A = 1 / (ws * sp);
+  if (fr.lin) {
+    const a = fr.lin.axis, dO = O.x * a[0] + O.y * a[1] + O.z * a[2];
+    u.uFxFa.value.set(a[0], a[1], a[2], 0);
+    u.uFxFb.value.set((-dO / ws + fr.lin.off - fr.mn) / sp, 0, A, 0);
+  } else {
+    const c = fr.rad.c;
+    u.uFxFa.value.set(O.x + ws * c.x, O.y + ws * c.y, O.z + ws * c.z, 0);
+    u.uFxFb.value.set(-fr.mn / sp, 1, A, 0);
   }
 }
 // 見本の「切る時に舞う」: 水平の断面を自動で上から下へ切り、最後にやめる(終わったら元の断面に戻す)
@@ -21701,6 +21977,7 @@ function fxStop() {
   fxPartFree();
   fxPart.snap = null;
   fxMorph.base = null;
+  fxState.pre = 0; fxState.thin = false;
   fxCutReset();
   const u = cubeUniforms; u.uFxMode.value = 0;
   fxSyncUi();
@@ -21758,8 +22035,17 @@ function fxCaptureState() {
   if (fxState.status === 'idle') return null;
   const p = fxState.pattern, o = { p, g: fxGain(p) };
   if (FX_PATTERNS[p].kind === 'part') o.f = fxFront(p);
-  if (p === 'text') o.text = Object.assign({}, fxState.text);
-  if (p === 'morph') o.morph = { targets: fxState.morph.targets, align: fxState.morph.align };
+  if (fxIsPart(p)) o.w = Object.assign({}, fxState.wait);
+  if (p === 'text' || p === 'mtext') {
+    o.text = Object.assign({}, fxState.text);
+    // 指定してある文字(今のモデルと、モデルと文字を順に の相手)
+    const ids = [String(bmCurId() ?? '')];
+    if (p === 'mtext') for (const c of fxMorphTargets()) ids.push(fxKeyId(c.key));
+    const t = {};
+    for (const id of ids) if (fxState.texts[id]) t[id] = fxState.texts[id];
+    if (Object.keys(t).length) o.texts = t;
+  }
+  if (p === 'morph' || p === 'mtext') o.morph = { targets: fxState.morph.targets, align: fxState.morph.align };
   if (fxState.demo) o.demo = true;
   return o;
 }
@@ -21771,7 +22057,13 @@ function fxApplyCaptured(o) {
     fxState.gains[o.p] = { amp: cl(o.g.amp), speed: cl(o.g.speed), detail: cl(o.g.detail) };
   }
   if (o.f) fxState.fronts[o.p] = o.f;
-  if (o.text && typeof o.text.str === 'string') Object.assign(fxState.text, { str: o.text.str.slice(0, 90), font: o.text.font === 'mincho' ? 'mincho' : 'gothic', color: ['orig', 'one', 'height'].includes(o.text.color) ? o.text.color : 'orig' });
+  if (o.w && typeof o.w === 'object') fxState.wait = { on: o.w.on !== false, kind: o.w.kind === 'all' ? 'all' : 'front' };
+  if (o.text && typeof o.text === 'object') {
+    Object.assign(fxState.text, { font: o.text.font === 'mincho' ? 'mincho' : 'gothic', color: ['orig', 'one', 'height'].includes(o.text.color) ? o.text.color : 'orig' });
+    // 文字そのものだけを持つ記録は、今のモデルの文字にする
+    if (typeof o.text.str === 'string' && o.text.str.trim() && !o.texts) fxState.texts[String(bmCurId() ?? '')] = fxCleanText(o.text.str);
+  }
+  if (o.texts && typeof o.texts === 'object') Object.assign(fxState.texts, fxCleanTexts(o.texts));
   if (o.morph) fxState.morph = { targets: Array.isArray(o.morph.targets) ? o.morph.targets.map(String) : null, align: o.morph.align === 'real' ? 'real' : 'fit' };
   fxStop();
   if (o.demo) { fxDemoStart(); return; }
@@ -21783,10 +22075,15 @@ function resetFxToDefaults() {
   if (recState.on) recStop();
   fxStop();
   fxState.pattern = 'sway'; fxState.gains = {}; fxState.fronts = {};
-  fxState.text = { str: '', font: 'gothic', color: 'orig' };
+  fxState.text = { font: 'gothic', color: 'orig' };
+  fxState.texts = {};
+  fxState.wait = { on: true, kind: 'front' };
   fxState.morph = { targets: null, align: 'fit' };
   fxState.recLen = 30;
   fxSavePrefs();
+  _fxMorphSig = '';
+  const ta = document.getElementById('fx-text');
+  if (ta) ta.value = fxModelTitle(bmCurId());
   fxSyncUi();
 }
 
@@ -21935,8 +22232,8 @@ function fxStatusText() {
   if (fxState.status === 'pause') return fxState.pausedBy === 'measure' ? '計測の間は止めて、元の形にしています' : `一時停止中: ${P.label}`;
   let s = `${fxState.demo ? `見本 ${fxState.demoIdx + 1}/${FX_DEMO.length}: ` : ''}${P.label}`;
   if (fxState.waiting) s += ` · 「${fxState.waiting}」を読み込んでいます…`;
-  else if (P.kind === 'morph' || P.kind === 'text') { if (fxMorph.label) s += ` · ${fxMorph.label}`; }
-  if (P.kind === 'morph' && fxMorph.skipped.length) s += ` · 読み込めずに飛ばした: ${fxMorph.skipped.join('・')}`;
+  else if (fxIsMorph()) { if (fxMorph.label) s += ` · ${fxMorph.label}`; }
+  if ((P.kind === 'morph' || P.kind === 'mtext') && fxMorph.skipped.length) s += ` · 読み込めずに飛ばした: ${fxMorph.skipped.join('・')}`;
   if (fxState.status2) s += ` · ${fxState.status2}`;
   return s;
 }
@@ -21976,14 +22273,25 @@ function fxSyncUi() {
       setAttrIf(b, 'aria-pressed', b.dataset.fxFront === cur ? 'true' : 'false');
     });
   }
+  // 元の点群で待つ(散る・変形)
+  setHiddenIf($('fx-wait-row'), !fxIsPart(p));
+  setAttrIf($('fx-wait'), 'aria-pressed', fxState.wait.on ? 'true' : 'false');
+  panel.querySelectorAll('[data-fx-thin]').forEach(b => {
+    setAttrIf(b, 'aria-pressed', b.dataset.fxThin === fxState.wait.kind ? 'true' : 'false');
+    setDisabledIf(b, !fxState.wait.on);
+  });
   // 変形の相手・文字
-  setHiddenIf(panel.querySelector('.psec[data-sec="morph"]'), p !== 'morph');
-  setHiddenIf(panel.querySelector('.psec[data-sec="text"]'), p !== 'text');
-  if (p === 'morph') fxRenderMorphList();
+  const useList = p === 'morph' || p === 'mtext', useText = p === 'text' || p === 'mtext';
+  setHiddenIf(panel.querySelector('.psec[data-sec="morph"]'), !useList);
+  setHiddenIf(panel.querySelector('.psec[data-sec="text"]'), !useText);
+  if (useList) fxRenderMorphList();
   panel.querySelectorAll('[data-fx-align]').forEach(b => setAttrIf(b, 'aria-pressed', b.dataset.fxAlign === fxState.morph.align ? 'true' : 'false'));
-  const ta = $('fx-text');
-  if (ta && document.activeElement !== ta && ta.value !== fxState.text.str) ta.value = fxState.text.str;
-  if (ta) { const id = bmCurId(); ta.placeholder = id ? datasetLabel(id) : '文字'; }
+  const ta = $('fx-text'), curId = String(bmCurId() ?? '');
+  // 入力中でなければ(または別のモデルに切り替わったら)、このモデルの文字を出す
+  if (ta && (document.activeElement !== ta || ta.dataset.model !== curId)) { const v = fxTextFor(curId); if (ta.value !== v) ta.value = v; ta.dataset.model = curId; }
+  if (ta) ta.placeholder = fxModelTitle(curId);
+  setTextIf($('fx-text-for'), `「${fxModelTitle(curId)}」の文字`);
+  setDisabledIf($('fx-text-title'), !fxState.texts[curId]);
   panel.querySelectorAll('[data-fx-font]').forEach(b => setAttrIf(b, 'aria-pressed', b.dataset.fxFont === fxState.text.font ? 'true' : 'false'));
   panel.querySelectorAll('[data-fx-tcolor]').forEach(b => setAttrIf(b, 'aria-pressed', b.dataset.fxTcolor === fxState.text.color ? 'true' : 'false'));
   // 動画
@@ -21993,22 +22301,31 @@ function fxSyncUi() {
   recSyncUi();
   // 見出しの値
   setTextIf($('fx-sum-kind'), fxState.demo ? '見本を順に' : P.label);
-  setTextIf($('fx-sum-tune'), `強さ ×${g.amp} · 速さ ×${g.speed} · 細かさ ×${g.detail}`);
+  setTextIf($('fx-sum-tune'), `強さ ×${g.amp} · 速さ ×${g.speed} · 細かさ ×${g.detail}${fxIsPart(p) && fxState.wait.on ? ' · 元の点群で待つ' : ''}`);
   setTextIf($('fx-sum-morph'), `${fxMorphTargets().length}件 · ${fxState.morph.align === 'real' ? '本来の大きさ' : '大きさをそろえる'}`);
-  setTextIf($('fx-sum-text'), fxState.text.str.trim() ? fxState.text.str.replace(/\n/g, ' ').slice(0, 14) : '(データの名前)');
+  setTextIf($('fx-sum-text'), fxTextFor(curId).replace(/\n/g, ' ').slice(0, 14));
   setTextIf($('fx-sum-rec'), recState.on ? '録画中' : `${fxState.recLen} 秒まで`);
   psecSync(panel, fxSecStore);
 }
 let _fxMorphSig = '';
+// 文字の設定が変わった: 文字を使う演出は始めからやり直す(新しい文字で)
+function fxRestartText() { if ((fxState.pattern === 'text' || fxState.pattern === 'mtext') && fxPart.obj) fxPartFree(); }
 function fxRenderMorphList() {
   const box = document.getElementById('fx-morph-list');
   if (!box) return;
   const cand = fxMorphCandidates();
   const sel = fxState.morph.targets;
-  const sig = JSON.stringify([cand.map(c => c.key), sel]);
+  const withText = fxState.pattern === 'mtext';
+  const sig = JSON.stringify([cand.map(c => c.key), sel, withText]);
   if (sig === _fxMorphSig) return;
   _fxMorphSig = sig;
-  box.innerHTML = cand.length ? cand.map(c => `<label class="fx-mt"><input type="checkbox" data-fx-mt="${escapeHtml(c.key)}" ${!sel || sel.includes(c.key) ? 'checked' : ''}> <span>${escapeHtml(c.label)}</span></label>`).join('')
+  const lines = (v) => Math.min(3, String(v).split('\n').length);
+  box.innerHTML = cand.length ? cand.map(c => {
+    const id = fxKeyId(c.key), v = fxTextFor(id);
+    return `<div class="fx-mt-row"><label class="fx-mt"><input type="checkbox" data-fx-mt="${escapeHtml(c.key)}" ${!sel || sel.includes(c.key) ? 'checked' : ''}> <span>${escapeHtml(c.label)}</span></label>` +
+      (withText ? `<div class="fx-mt-text"><textarea rows="${lines(v)}" maxlength="92" data-fx-mtext="${escapeHtml(id)}" placeholder="${escapeHtml(fxModelTitle(id))}" aria-label="${escapeHtml(c.label)} の文字">${escapeHtml(v)}</textarea>` +
+        `<button type="button" class="cut-b fx-mt-title" data-fx-mtitle="${escapeHtml(id)}" title="タイトルに戻す" aria-label="${escapeHtml(c.label)} の文字をタイトルに戻す">↺</button></div>` : '') + '</div>';
+  }).join('')
     : '<div class="m-empty">ほかのデータがありません(データの一覧に足すと、変形の相手にできます)</div>';
 }
 let _fxUiAt = 0;
@@ -22044,12 +22361,24 @@ function fxSyncLive() {
     const fb = e.target.closest('[data-fx-front]');
     if (fb) { fxState.fronts[fxState.pattern] = fb.dataset.fxFront; fxSavePrefs(); if (fxPart.obj) fxPartFree(); fxState.status2 = ''; fxSyncUi(); return; }
     const ab = e.target.closest('[data-fx-align]');
-    if (ab) { fxState.morph.align = ab.dataset.fxAlign === 'real' ? 'real' : 'fit'; fxSavePrefs(); if (fxState.pattern === 'morph' && fxPart.obj) { fxPartFree(); } fxSyncUi(); return; }
+    if (ab) { fxState.morph.align = ab.dataset.fxAlign === 'real' ? 'real' : 'fit'; fxSavePrefs(); if ((fxState.pattern === 'morph' || fxState.pattern === 'mtext') && fxPart.obj) fxPartFree(); fxSyncUi(); return; }
     const fo = e.target.closest('[data-fx-font]');
-    if (fo) { fxState.text.font = fo.dataset.fxFont === 'mincho' ? 'mincho' : 'gothic'; fxSavePrefs(); if (fxState.pattern === 'text' && fxPart.obj) fxPartFree(); fxSyncUi(); return; }
+    if (fo) { fxState.text.font = fo.dataset.fxFont === 'mincho' ? 'mincho' : 'gothic'; fxSavePrefs(); fxRestartText(); fxSyncUi(); return; }
     const tc = e.target.closest('[data-fx-tcolor]');
-    if (tc) { fxState.text.color = tc.dataset.fxTcolor; fxSavePrefs(); if (fxState.pattern === 'text' && fxPart.obj) fxPartFree(); fxSyncUi(); return; }
+    if (tc) { fxState.text.color = tc.dataset.fxTcolor; fxSavePrefs(); fxRestartText(); fxSyncUi(); return; }
+    const th = e.target.closest('[data-fx-thin]');
+    if (th) { fxState.wait.kind = th.dataset.fxThin === 'all' ? 'all' : 'front'; fxSavePrefs(); fxSyncUi(); return; }
+    const mtt = e.target.closest('[data-fx-mtitle]');
+    if (mtt) {
+      const id = mtt.dataset.fxMtitle;
+      fxSetText(id, '');
+      const t = panel.querySelector(`[data-fx-mtext="${CSS.escape(id)}"]`);
+      if (t) { t.value = fxModelTitle(id); t.rows = Math.min(3, t.value.split('\n').length); }
+      return;
+    }
   });
+  // 元の点群で待つ
+  $('fx-wait').addEventListener('click', () => { fxState.wait.on = !fxState.wait.on; fxSavePrefs(); fxSyncUi(); });
   panel.addEventListener('input', (e) => {
     const k = e.target.dataset && e.target.dataset.fxGain;
     if (k) {
@@ -22066,30 +22395,54 @@ function fxSyncLive() {
       fxSyncUi();
     }
     if (e.target.id === 'fx-rec-len') { fxState.recLen = Math.max(10, Math.min(120, Math.round(Number(e.target.value) / 5) * 5)); fxSavePrefs(); fxSyncUi(); }
+    // 相手の文字(モデルと文字を順に)
+    const mid = e.target.dataset && e.target.dataset.fxMtext;
+    if (mid != null) {
+      const v = fxCleanText(e.target.value);
+      if (v !== e.target.value) e.target.value = v;
+      e.target.rows = Math.min(3, v.split('\n').length);
+      fxSetText(mid, v);
+    }
   });
   panel.addEventListener('change', (e) => {
+    // 空にした時はタイトルを入れる
+    const mid = e.target.dataset && e.target.dataset.fxMtext;
+    if (mid != null && !e.target.value.trim()) { e.target.value = fxModelTitle(mid); e.target.rows = 1; }
     const mt = e.target.dataset && e.target.dataset.fxMt;
     if (mt != null) {
       const keys = [...panel.querySelectorAll('[data-fx-mt]')].filter(c => c.checked).map(c => c.dataset.fxMt);
       const all = fxMorphCandidates().map(c => c.key);
       fxState.morph.targets = keys.length === all.length ? null : keys;
       fxSavePrefs();
-      if (fxState.pattern === 'morph' && fxPart.obj) fxPartFree();
+      if ((fxState.pattern === 'morph' || fxState.pattern === 'mtext') && fxPart.obj) fxPartFree();
       fxSyncUi();
     }
   });
-  $('fx-gain-reset').addEventListener('click', () => { delete fxState.gains[fxState.pattern]; delete fxState.fronts[fxState.pattern]; fxSavePrefs(); if (fxPart.obj) fxPartFree(); fxSyncUi(); });
+  // この種類の初期値に戻す(文字に・モデルと文字を順に では、今のモデルの文字もタイトルに戻す)
+  $('fx-gain-reset').addEventListener('click', () => {
+    delete fxState.gains[fxState.pattern]; delete fxState.fronts[fxState.pattern];
+    if (fxState.pattern === 'text' || fxState.pattern === 'mtext') fxSetText(bmCurId() ?? '', '');
+    fxSavePrefs(); if (fxPart.obj) fxPartFree(); fxSyncUi();
+  });
+  // 今のモデルの文字(モデルごとに覚える。空ならタイトル)
   const ta = $('fx-text');
   ta.addEventListener('input', () => {
-    // 3 行・1 行 30 文字まで
-    const lines = ta.value.replace(/\r/g, '').split('\n').slice(0, 3).map(l => l.slice(0, 30));
-    const v = lines.join('\n');
+    const v = fxCleanText(ta.value);
     if (v !== ta.value) ta.value = v;
-    fxState.text.str = v;
-    fxSavePrefs();
-    setTextIf($('fx-sum-text'), v.trim() ? v.replace(/\n/g, ' ').slice(0, 14) : '(データの名前)');
+    fxSetText(bmCurId() ?? '', v);
+    setTextIf($('fx-sum-text'), fxTextFor(bmCurId() ?? '').replace(/\n/g, ' ').slice(0, 14));
+    setDisabledIf($('fx-text-title'), !fxState.texts[String(bmCurId() ?? '')]);
   });
-  ta.addEventListener('change', () => { if (fxState.pattern === 'text' && fxPart.obj) fxPartFree(); });
+  ta.addEventListener('change', () => {
+    if (!ta.value.trim()) ta.value = fxModelTitle(bmCurId());
+    fxRestartText();
+  });
+  $('fx-text-title').addEventListener('click', () => {
+    fxSetText(bmCurId() ?? '', '');
+    ta.value = fxModelTitle(bmCurId());
+    fxRestartText();
+    fxSyncUi();
+  });
   $('fx-rec').addEventListener('click', () => { if (recState.on) recStop(); else recStart(); });
   fxSyncUi();
 })();

@@ -2045,7 +2045,7 @@
     /* タブレット(横幅のある画面): PC と同じく左に寄せる(位置・高さは JS) */
     body.touch.tablet #tool-panels { right: auto; width: 300px; }
     body.touch.tablet #work-panels { right: auto; }
-    /* 断面パネル */
+    /* 切るパネル */
     #cut-panel {
       display: flex; flex-direction: column; gap: 6px;
       padding: 8px 10px; background: rgba(0,0,0,0.86); border: 1px solid rgba(255,210,74,0.5); border-radius: 6px;
@@ -2205,7 +2205,7 @@
   
     .ch-line.ch-ovs { color: #ffd24a; }
   
-    /* タブレット: PC と同じく左下(クレジットの上)、幅は計測・断面のパネルと同じ */
+    /* タブレット: PC と同じく左下(クレジットの上)、幅は計測・切るのパネルと同じ */
     body.touch.tablet #topdown-bar, body.touch.touch-wide.tablet #topdown-bar { left: 16px; right: auto; width: 300px; max-width: none; margin: 0; }
   
     /* 遊覧の経路の位置 */
@@ -2280,12 +2280,12 @@
     .fx-sub input[type="range"] { display: block; width: 100%; margin: 2px 0 0; accent-color: #00c8ff; box-sizing: border-box; }
     .fx-sub-ends { display: flex; justify-content: space-between; font-size: 10px; color: rgba(200,221,232,0.55); }
   
-    /* 右の列: 押せない時は薄く(真上・正対の間の「断面」、断面の向きで使えない「真上」「正対」) */
+    /* 右の列: 押せない時は薄く(「歩く」の時だけ押せる速さ・上下など) */
     #tool-rail .tr-btn:disabled { opacity: 0.28; cursor: default; }
   
     /* ── ボタンの文字の太さ(役割でそろえる) ──
        太字: 右の列・画面上のボタン(切り替え)と、主な操作(.btn-main・再生/止める・開く・体験を開始・切っている/いない)。
-       普通: 選ぶボタン(向き・色分け・速さ・計測の種類など)・オン / オフ・その他の操作。断面パネルと真上・正対のバーの向きのボタンも普通 */
+       普通: 選ぶボタン(向き・色分け・速さ・計測の種類など)・オン / オフ・その他の操作。切るパネルと真上・正対のバーの向きのボタンも普通 */
     .dbg-btn, .tdb-btn, #topdown-bar .tdb-btn, #export-scale, .m-tool, .cut-b, .cut-b.nudge,
     #annotation-toggle, #topdown-toggle, #gsi-toggle, #gsi-solid-toggle, #model-toggle, #td-gsi-solid-toggle,
     #struct-box-toggle, #struct-grid-toggle { font-weight: normal; }
@@ -2394,23 +2394,20 @@
     .ch-level-row.sl-line { gap: 4px; }
     .ch-ends { margin-top: 2px; }
 
-    /* ══ 切り抜き ══ */
-    #clip-panel {
-      display: flex; flex-direction: column; gap: 6px;
-      padding: 8px 10px; background: rgba(0,0,0,0.86); border: 1px solid rgba(199,155,255,0.55); border-radius: 6px;
-      color: #dcebf2; font: 12px sans-serif; backdrop-filter: blur(8px);
-      --acc: #c79bff; --psec-line: rgba(199,155,255,0.25);
-    }
-    #clip-panel[hidden] { display: none; }
-    #clip-panel .m-title { color: #c79bff; }
-    #clip-panel .cut-on { color: #c79bff; border-color: rgba(199,155,255,0.6); }
-    #clip-panel .cut-on[aria-pressed="true"] { background: rgba(199,155,255,0.3); color: #fff; }
+    /* ══ 切るパネル: 範囲(切り抜き)は紫・切り口(断面)と共通の項目は黄 ══ */
+    .knife-part { display: flex; flex-direction: column; gap: 6px; padding-top: 6px; border-top: 1px solid var(--psec-line); }
+    .knife-ph { display: flex; align-items: center; gap: 6px; }
+    .knife-pt { font-weight: bold; color: var(--acc); letter-spacing: 0.05em; }
+    .knife-ph .cut-on { margin-left: auto; }
+    #knife-common { display: flex; flex-direction: column; gap: 6px; padding-top: 6px; border-top: 1px solid var(--psec-line); }
+    #knife-clip { --acc: #c79bff; --psec-line: rgba(199,155,255,0.25); }
+    #knife-clip .cut-on { color: #c79bff; border-color: rgba(199,155,255,0.6); }
+    #knife-clip .cut-on[aria-pressed="true"] { background: rgba(199,155,255,0.3); color: #fff; }
+    #knife-clip .psec-h { color: #c79bff; }
     #clip-body { display: flex; flex-direction: column; gap: 6px; }
     #clip-body.off .psec[data-sec="range"] .cut-row, #clip-body.off .psec[data-sec="bounds"] .cut-row { opacity: 0.45; }
-    #clip-panel input[type="range"] { accent-color: #c79bff; }
-    #clip-panel .sl-b { color: var(--acc); border-color: color-mix(in srgb, var(--acc) 45%, transparent); background: color-mix(in srgb, var(--acc) 8%, transparent); }
-    #clip-panel .sl-b.held { background: color-mix(in srgb, var(--acc) 35%, transparent); color: #fff; }
-    #clip-panel .cut-row.sl-row[hidden] { display: none; }
+    #knife-clip input[type="range"] { accent-color: #c79bff; }
+    #cut-panel .cut-row.sl-row[hidden] { display: none; }
     .clip-bounds { line-height: 1.55; color: #cde; }
     .clip-floors { display: flex; flex-direction: column; gap: 4px; }
     .clip-fl-ck { margin: 0 4px 0 0; accent-color: #c08cff; flex: 0 0 auto; }
@@ -2422,9 +2419,8 @@
     .clip-fl .cut-b { flex: 0 0 auto; }
     .clip-fl.band { padding-left: 10px; border-top-style: dotted; }
     .clip-fl.band .clip-fl-name { color: #d9c6ff; }
-    #tool-rail #clip-btn.on { border-color: #c79bff; color: #c79bff; box-shadow: inset 0 0 0 1px rgba(199,155,255,0.5); }
-    #tool-rail #clip-btn.on[aria-pressed="true"] { background: rgba(199,155,255,0.25); color: #fff; }
-    #tool-rail #clip-btn[aria-pressed="true"]:not(.on) { background: rgba(0,200,255,0.3); color: #fff; }
+    #tool-rail #cut-btn.on.on-clip { border-color: #c79bff; color: #c79bff; box-shadow: inset 0 0 0 1px rgba(199,155,255,0.5); }
+    #tool-rail #cut-btn.on.on-clip[aria-pressed="true"] { background: rgba(199,155,255,0.25); color: #fff; }
     body.clip-drawing canvas { cursor: crosshair; }
     /* ★: 共有リンク・画像で保存 */
     .bm-acts { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin: 0 0 8px; }
@@ -2739,7 +2735,7 @@
         <b>歩く</b>: 一人称で歩き回ります。建物の中や街並みを見るのに向いています。<br>
         <b>回す</b>: つかんだ所を中心に、模型を手に取って回すようにモデルを回して見ます。全体を見るのに向いています(最初はこちら)。<br>
         <b>真上</b>: 真上から見下ろした地図のような表示(真俯瞰図)。切り替えるとモデル全体が入るように表示します。表示範囲・全体・断面の高さ・画像保存などは画面下のバーで操作します。VR 中は使えません。<br>
-        <b>正対</b>: 今向いている方角を、真横から遠近なしで見る図(立面図)。下のバーの「断面の位置」で、その向きの縦の面で切れます(断面パネルで東西の面・南北の面・今の方角を切っている時は、その断面のまま)。2本指のひねり(PC は右ドラッグ・← →)で向きが回ります。VR 中は使えません。<br>
+        <b>正対</b>: 今向いている方角を、真横から遠近なしで見る図(立面図)。下のバーの「断面の位置」で、その向きの縦の面で切れます(切るパネルの切り口で東西の面・南北の面・今の方角を切っている時は、その断面のまま)。2本指のひねり(PC は右ドラッグ・← →)で向きが回ります。VR 中は使えません。<br>
         断面を切っている時は、真上は水平の断面の時だけ、正対は東西の面・南北の面・今の方角の断面の時だけ選べます。<br>
         <b>移動の速さ</b>(歩く): 右端の列の速さのボタンで 遅く→ふつう→速く を切り替えます。ふつうは、モデル全体を囲む箱の対角線を 20 秒で横切る速さです(大きいモデルは速く、小さいモデルはゆっくり)。<br>
         <b>▲ ▼</b>(歩く): 速さのボタンの下。「歩く」の時だけ押せます。押している間、上昇・下降します。<br>
@@ -2917,29 +2913,29 @@
       真上から遠近なしで見下ろした図(真俯瞰図)です。地図のように、どこでも同じ縮尺で見られます(縮尺はバーの右上の線)。<br>
       <b>表示範囲</b>: 画面の短い辺に入る長さ(m)。スライダーか数字で。<b>全体</b>: モデル全体が入るように戻します。<br>
       <b>北を上に</b>: 北を画面の上に(OFF: 真上にした時に向いていた方向が上)。左の方位磁針を押しても切り替わります。<br>
-      <b>断面の高さ</b>: スライダーを右の端(一番上)から左へ動かすと、その高さより下だけを表示します(断面パネルと同じ断面。PC は切っている時 ↑↓ キーでも)。
-      右の端に戻すと切りません。断面パネルで水平に切っている時は、その断面のまま始まります。ここで切った断面は、「回す」「歩く」に戻っても残ります。<br>
+      <b>断面の高さ</b>: スライダーを右の端(一番上)から左へ動かすと、その高さより下だけを表示します(切るパネルの切り口と同じ断面。PC は切っている時 ↑↓ キーでも)。
+      右の端に戻すと切りません。水平に切っている時は、その断面のまま始まり、ここで動かした高さは「回す」「歩く」に戻っても残ります。
+      それ以外(切っていない時・ほかの向きの時)は切らない状態から始まり、閉じると入る前の断面に戻ります(ここで切った断面は消えます)。<br>
       <b>地図: 平面 / 立体</b>: 地図を重ねている時の起伏の有無。<br>
       <b>2倍 / 4倍・画像保存</b>: 今の図を PNG 画像で保存します。2倍・4倍は画像の精細さで、画面の縦横それぞれ2倍・4倍の画素数で描きます
       (例: 1280×720 の画面なら 4倍で 5120×2880)。4倍は細部まで拡大して見られますが、保存に時間とメモリがかかります。縮尺・方位・出典も入ります。<br>
-      <b>連続保存</b>: 断面を「m おき」の間隔で端から端まで動かしながら、画像をまとめて1つの ZIP で保存します(各階の平面図・断面図をまとめて作る時に)。断面の見せ方(片側を消す / 薄く切る)は断面パネルのまま。精細さは 2倍まで(4倍を選んでいても 2倍)で、200 枚までです。切り抜いている時は、切り抜いた範囲の端から端までです。<br>
+      <b>連続保存</b>: 断面を「m おき」の間隔で端から端まで動かしながら、画像をまとめて1つの ZIP で保存します(各階の平面図・断面図をまとめて作る時に)。断面の切り方(片側を消す / 薄く切る)は切るパネルのまま。精細さは 2倍まで(4倍を選んでいても 2倍)で、200 枚までです。切り抜いている時は、切り抜いた範囲の端から端までです。<br>
       計測もできます。× か「回す」「歩く」で元の視点に戻ります。VR 中は使えません。<br>
-      真上・正対の間は、右の列の「断面」は押せません(断面はこのバーのスライダーで)。断面を切っている時、「真上」は水平の断面の時だけ、
-      「正対」は東西の面・南北の面・今の方角の断面の時だけ押せます。
+      真上・正対の間も、右の列の「切る」でパネルを開けます(範囲・階・見せ方・点の書き出し。真上で多角形も描けます)。切り口の項目は押せません(断面はこのバーのスライダーで)。
     </div>
     <div data-td-info="face" hidden>
       真横から遠近なしで見た図(立面図)です。初めは今向いている方角を見ます。<br>
       <b>方位磁針</b>: 見ている方角(上が見ている向き)。押すと裏側から見ます(片側を消す断面の時は、反対側の半分の切り口)。<br>
       <b>表示範囲・全体</b>: 真俯瞰図と同じです(縮尺はバーの右上の線)。<br>
       <b>東西の面 / 南北の面 / 今の方角</b>: 見る向きを選び直します(東西の面 = 東西に伸びる面を正面から)。2本指をひねる(PC は右ドラッグ・← →)と、画面の中央を中心に向きが回ります。<br>
-      <b>断面の位置</b>: スライダーを右の端(一番手前)から左へ動かすと、見ている向きの縦の面でその位置より手前を消して切り口を見ます(断面パネルと同じ断面。PC は切っている時 ↑↓ キーでも)。
-      右の端に戻すと切りません。断面パネルで東西の面・南北の面・今の方角を切っている時は、その断面のまま始まります。ここで切った断面は、「回す」「歩く」に戻っても残ります。<br>
+      <b>断面の位置</b>: スライダーを右の端(一番手前)から左へ動かすと、見ている向きの縦の面でその位置より手前を消して切り口を見ます(切るパネルの切り口と同じ断面。PC は切っている時 ↑↓ キーでも)。
+      右の端に戻すと切りません。東西の面・南北の面・今の方角を切っている時は、その断面のまま始まり、ここで動かした位置は「回す」「歩く」に戻っても残ります。
+      それ以外(切っていない時・水平などの時)は切らない状態から始まり、閉じると入る前の断面に戻ります(ここで切った断面は消えます)。<br>
       <b>2倍 / 4倍・画像保存</b>: 今の図を PNG 画像で保存します。2倍・4倍は画像の精細さで、画面の縦横それぞれ2倍・4倍の画素数で描きます
       (例: 1280×720 の画面なら 4倍で 5120×2880)。4倍は細部まで拡大して見られますが、保存に時間とメモリがかかります。縮尺・方位・出典も入ります。<br>
-      <b>連続保存</b>: 断面を「m おき」の間隔で端から端まで動かしながら、画像をまとめて1つの ZIP で保存します(各階の平面図・断面図をまとめて作る時に)。断面の見せ方(片側を消す / 薄く切る)は断面パネルのまま。精細さは 2倍まで(4倍を選んでいても 2倍)で、200 枚までです。切り抜いている時は、切り抜いた範囲の端から端までです。<br>
-      計測もできます。× か「回す」「歩く」で元の視点に戻ります。断面が無い時は「真上」で真俯瞰図に切り替わります。<br>
-      真上・正対の間は、右の列の「断面」は押せません(断面はこのバーのスライダーで)。断面を切っている時、「真上」は水平の断面の時だけ、
-      「正対」は東西の面・南北の面・今の方角の断面の時だけ押せます。
+      <b>連続保存</b>: 断面を「m おき」の間隔で端から端まで動かしながら、画像をまとめて1つの ZIP で保存します(各階の平面図・断面図をまとめて作る時に)。断面の切り方(片側を消す / 薄く切る)は切るパネルのまま。精細さは 2倍まで(4倍を選んでいても 2倍)で、200 枚までです。切り抜いている時は、切り抜いた範囲の端から端までです。<br>
+      計測もできます。× か「回す」「歩く」で元の視点に戻ります。「真上」で真俯瞰図に切り替わります。<br>
+      真上・正対の間も、右の列の「切る」でパネルを開けます(範囲・階・見せ方・点の書き出し)。切り口の項目は押せません(断面はこのバーのスライダーで)。
     </div>
   </div>
   <div class="tdb-body">
@@ -3263,7 +3259,7 @@
 <!-- 左側をなぞると出るスティックの案内(歩くモード・スマホ/タブレットのみ) -->
 <div id="stick-hint" class="touch-ui" aria-hidden="true"><div class="sh-ring"></div><span>左側をなぞって移動</span></div>
 
-<!-- 右端の縦列(PC・スマホ共通): ⚙ 設定・回す/歩く/真上/正対・計測・切抜・断面・遊覧・演出・操作ガイド・移動の速さ・(歩くの時)上へ/下へ -->
+<!-- 右端の縦列(PC・スマホ共通): ⚙ 設定・回す/歩く/真上/正対・計測・切る・遊覧・演出・操作ガイド・移動の速さ・(歩くの時)上へ/下へ -->
 <div id="tool-rail" role="toolbar" aria-label="操作">
   <button type="button" class="tr-btn" id="panel-toggle" aria-pressed="false" title="設定(表示レベル・点のサイズなど)を開く・閉じる" aria-label="設定">⚙</button>
   <button type="button" class="tr-btn" data-nav-mode="orbit" aria-pressed="true" title="回す(触った所を中心にモデルを回す)">回す</button>
@@ -3271,8 +3267,7 @@
   <button type="button" class="tr-btn" data-nav-mode="top" aria-pressed="false" title="真上(真上から見下ろす真俯瞰図)">真上</button>
   <button type="button" class="tr-btn" data-nav-mode="face" aria-pressed="false" title="正対(真横から遠近なしで見る。断面も切れる)">正対</button>
   <button type="button" class="tr-btn" id="measure-toggle" aria-pressed="false" title="計測(座標・距離・水平・高さ・勾配・面積・角度)">計測</button>
-  <button type="button" class="tr-btn" id="clip-btn" aria-pressed="false" title="切抜(箱・楕円・多角形の柱で切り抜いて、中や外を見る)">切抜</button>
-  <button type="button" class="tr-btn" id="cut-btn" aria-pressed="false" title="断面(モデルを面で切って中を見る)">断面</button>
+  <button type="button" class="tr-btn" id="cut-btn" aria-pressed="false" title="切る(範囲で切り抜く・切り口(断面)で中を見る)">切る</button>
   <button type="button" class="tr-btn" id="auto-btn" aria-pressed="false" title="遊覧(決まった経路で視点を自動で動かす)">遊覧</button>
   <button type="button" class="tr-btn" id="fx-btn" aria-pressed="false" title="演出(うねる・散る・光る・変形などの動きを付ける)">演出</button>
   <button type="button" class="tr-btn" data-open-help title="操作ガイド(? キー)">?</button>
@@ -3282,12 +3277,12 @@
 </div>
 <!-- 道具のパネル(計測・切り抜き・断面・遊覧・演出)を縦に並べる入れ物 -->
 <div id="tool-panels"></div>
-<!-- 断面パネル -->
-<div id="cut-panel" hidden role="region" aria-label="断面">
+<!-- 切るパネル(範囲 = 切り抜き・切り口 = 断面・共通の見せ方・点の書き出し) -->
+<div id="cut-panel" hidden role="region" aria-label="切る">
   <div class="tp-head">
   <div class="m-top">
-    <span class="m-title">断面</span>
-    <button type="button" class="m-x" id="cut-close" aria-label="断面のパネルを閉じる(断面は残る)" title="パネルを閉じる(断面は残る)">×</button>
+    <span class="m-title">切る</span>
+    <button type="button" class="m-x" id="cut-close" aria-label="切るパネルを閉じる(切り抜き・断面は残る)" title="パネルを閉じる(切り抜き・断面は残る)">×</button>
   </div>
   <div class="psec-tools" role="group" aria-label="まとめて開く・閉じる">
     <button type="button" class="psec-all" data-psec-all aria-pressed="false" title="下の項目をまとめて開く・たたむ">▼ すべて開く</button>
@@ -3295,145 +3290,31 @@
   </div>
   </div>
   <div class="tp-sub">
-    <button type="button" class="ctrl-info m-info" aria-expanded="false" aria-controls="info-cut" aria-label="断面の説明">ⓘ</button>
-    <button type="button" class="cut-on" id="cut-on" aria-pressed="false" title="断面で切る・切らない">切っていない</button>
+    <button type="button" class="ctrl-info m-info" aria-expanded="false" aria-controls="info-knife" aria-label="切るパネルの説明">ⓘ</button>
+    <span class="cut-hint">範囲で残す所を決め、切り口で中を見ます</span>
   </div>
-  <div id="info-cut" class="ctrl-info-body tool-info" hidden>
-    モデルを1枚の面で切って、中や切り口を見ます。パネルを × で閉じても断面は残ります(右の列の「断面」が光ります)。<br>
-    <b>切っている / 切っていない</b>: 断面の ON / OFF。初めは切っていません(パネルを開いても変わりません)。<br>
-    <b>▼ すべて開く / ⓘ すべて開く</b>: 下の項目(向き・位置・見せ方)と説明を、まとめて開く・閉じる。<br>
+  <div id="info-knife" class="ctrl-info-body tool-info" hidden>
+    モデルを切って、中や切り口を見ます。<b>範囲(切り抜き)</b> = 箱・楕円(円)・多角形の柱で、残す所を決めます。<b>切り口(断面)</b> = 残った所を1枚の面で切って、中を見ます。
+    どちらか一方だけでも、両方一緒にも使えます(両方の時は、切り抜いた範囲の中で断面を切ります)。<br>
+    パネルを × で閉じても、切り抜き・断面は残ります(右の列の「切る」が光ります)。<b>見せ方</b>(外枠・切り口を強調・切る時に舞う)は両方に効きます。<br>
+    <b>▼ すべて開く / ⓘ すべて開く</b>: 下の項目と説明を、まとめて開く・閉じる(開閉はこの端末に残ります)。<br>
     <b>真上・正対</b>: 右の列の「真上」「正対」で、遠近なしの図にします(いつでも押せます)。水平に切っている時は真上に、東西の面・南北の面・今の方角を切っている時は正対に、断面を引き継ぎます。
-    それ以外の断面は、その間だけ切らずに始め(下のバーで切れます)、閉じると入る前の断面に戻します(その間にバーで切った断面は消えます)。<br>
-    ★(視点のブックマーク)には断面も記録されます。<br>
-    切り抜いている間は、位置のスライダー・自動で往復・外枠が、切り抜いて残った範囲(境界)の端から端になります。
+    それ以外の断面は、その間だけ切らずに始め(下のバーで切れます)、閉じると入る前の断面に戻します(その間にバーで切った断面は消えます)。
+    真上・正対の間は、切り口の項目は押せません(切るのは下のバーで)。範囲・階・見せ方・点の書き出しは使えます(真上で多角形を描くなど)。<br>
+    ★(視点のブックマーク)と共有リンクには、切り抜き・断面も記録されます。
   </div>
-  <div id="cut-body">
-    <section class="psec" data-sec="dir">
-      <div class="psec-top"><button type="button" class="psec-h" aria-expanded="true">向き<span class="psec-v" id="cut-sum-dir"></span></button><button type="button" class="ctrl-info psec-i" aria-expanded="false" aria-controls="info-cut-dir" aria-label="向きの説明">ⓘ</button></div>
-      <div id="info-cut-dir" class="ctrl-info-body tool-info" hidden>
-        <b>水平 / 縦 / 視線</b>: 面の向きの大きな分け方。縦・視線は、その下で細かい向きを選びます(押した時は前回の向きで始めます。初めは 今の方角・今の視線)。<br>
-        <b>水平</b>: 水平に切る(上下に動かす)。<b>縦</b>: 東西の面 / 南北の面(東西・南北に伸びる縦の面) / 今の方角(向いている方角の縦の面)。<br>
-        <b>視線</b>: 今の視線(視線に直角な面。見下ろしていれば面も傾く) / 視線に追従。
-        今の方角・今の視線は、選んだ時の向きのままです(「合わせ直す」で取り直し)。<br>
-        <b>視線に追従</b>: カメラの「前方」の距離に視線に直角な面を置き、見回したり動いたりすると付いていきます(遊覧でも)。
-        手前を消すので、目線の先に切り口、その奥に点群が見えます。「形」で 球 にすると、自分(目)を中心にした球で切ります
-        (片側を消す = 球の内側を消す、反転 = 外側を消す、薄く切る = 球の表面の厚さだけ残す)。
-      </div>
-      <div class="psec-b">
-        <div class="cut-row cut-keep">
-          <div class="cut-seg" role="group" aria-label="断面の向き">
-            <button type="button" class="cut-b" data-cut-dir="h" aria-pressed="true" title="水平に切る(上下に動かす)">水平</button>
-            <button type="button" class="cut-b" data-cut-grp="v" aria-pressed="false" title="縦の面で切る(東西の面・南北の面・今の方角。前回の縦の向きで始める)">縦</button>
-            <button type="button" class="cut-b" data-cut-grp="g" aria-pressed="false" title="視線に合わせた面で切る(今の視線・視線に追従。前回の向きで始める)">視線</button>
-          </div>
-        </div>
-        <div class="cut-row cut-sub cut-keep" id="cut-dir-v" hidden>
-          <div class="cut-seg" role="group" aria-label="縦の面の向き">
-            <button type="button" class="cut-b" data-cut-dir="ew" aria-pressed="false" title="東西に伸びる縦の面(南北に動かす)">東西の面</button>
-            <button type="button" class="cut-b" data-cut-dir="ns" aria-pressed="false" title="南北に伸びる縦の面(東西に動かす)">南北の面</button>
-            <button type="button" class="cut-b" data-cut-dir="view" aria-pressed="false" title="向いている方角の縦の面(水平に前後に動かす)">今の方角</button>
-          </div>
-        </div>
-        <div class="cut-row cut-sub cut-keep" id="cut-dir-g" hidden>
-          <div class="cut-seg" role="group" aria-label="視線に合わせた面">
-            <button type="button" class="cut-b" data-cut-dir="gaze" aria-pressed="false" title="視線に直角な面(傾きも合わせ、視線の方向に前後に動かす)">今の視線</button>
-            <button type="button" class="cut-b" data-cut-dir="travel" aria-pressed="false" title="視線に直角な面をカメラの前方に置き、見回したり動いたりすると付いていく(遊覧でも手で動かしても)">視線に追従</button>
-          </div>
-        </div>
-        <div class="cut-row cut-sub" id="cut-reaim-row" hidden><button type="button" class="cut-b" id="cut-reaim">今の方角に合わせ直す</button></div>
-      </div>
-    </section>
-    <section class="psec" data-sec="pos">
-      <div class="psec-top"><button type="button" class="psec-h" aria-expanded="true">位置<span class="psec-v" id="cut-sum-pos"></span></button><button type="button" class="ctrl-info psec-i" aria-expanded="false" aria-controls="info-cut-pos" aria-label="位置の説明">ⓘ</button></div>
-      <div id="info-cut-pos" class="ctrl-info-body tool-info" hidden>
-        <b>スライダー</b>: 面を動かします(名前は動かす向き。水平なら高さ)。<b>−/＋</b>(スライダーの右): 少しずつ動かします(長押しで続けて)。<br>
-        <b>▶ 自動で往復・速さ</b>: 面をモデルの端から端まで往復させます。速さは片道にかける秒数で、右ほど速くなります(60〜3 秒。初期 15 秒)。<br>
-        <b>前方(半径)・形</b>(視線に追従の時): カメラから面までの距離(球の時は半径。初期 0.5 m)と、断面の形。
-        縦の面 = 見ている方角に直角な縦の面 / 傾く面 = 視線に直角な面(見上げ・見下ろしで傾く) / 球 = 自分(目)を中心にした球。
-        「前方」の目盛りはモデルの大きさに合わせ、近い所は細かく(大きさ 166 m なら 10 m まで 1 m 刻み)、遠い所は粗くなります。
-      </div>
-      <div class="psec-b">
-        <div class="cut-row sl-row" id="cut-pos-row"><div class="sl-head"><span class="cut-k" id="cut-pos-lab">高さ</span><span class="cut-val" id="cut-pos-val">-</span></div>
-          <div class="sl-line"><input id="cut-pos" type="range" min="0" max="1000" step="1" value="500" aria-label="断面の位置"><span class="sl-step"><button type="button" class="sl-b nudge" data-cut-nudge="-1" aria-label="断面を戻す" title="戻す(長押しで続けて)">−</button><button type="button" class="sl-b nudge" data-cut-nudge="1" aria-label="断面を進める" title="進める(長押しで続けて)">＋</button></span></div>
-        </div>
-        <div class="cut-row" id="cut-nudge-row"><span class="cut-hint" id="cut-step">−/＋ 1回 0.1 m · 長押しで続けて</span></div>
-        <div class="cut-row" id="cut-auto-row"><span class="cut-k">自動</span>
-          <button type="button" class="cut-b" id="cut-auto" aria-pressed="false" title="モデルの端から端を往復する(もう一度押すと止める)">▶ 自動で往復</button>
-        </div>
-        <div class="cut-row sl-row" id="cut-speed-row"><div class="sl-head"><span class="cut-k">速さ</span><span class="cut-val" id="cut-speed-val">片道 15 秒</span></div>
-          <div class="sl-line"><input id="cut-speed" type="range" min="0" max="12" step="1" value="5" aria-label="往復の速さ(片道の秒数。右ほど速い)"></div>
-          <div class="sl-ends"><span>遅く</span><span>速く</span></div>
-        </div>
-        <div class="cut-row cut-sub" id="cut-travel-note" hidden><span class="cut-hint" id="cut-travel-val"></span></div>
-        <div class="cut-row sl-row" id="cut-ahead-row" hidden><div class="sl-head"><span class="cut-k" id="cut-ahead-lab">前方</span><span class="cut-val" id="cut-ahead-val">10 m</span></div><div class="sl-line"><input id="cut-ahead" type="range" min="0" max="40" step="1" value="10" aria-label="カメラから断面までの距離(m)"></div></div>
-        <div class="cut-row" id="cut-tilt-row" hidden><span class="cut-k">形</span>
-          <div class="cut-seg" role="group" aria-label="視線に追従する断面の形">
-            <button type="button" class="cut-b" data-cut-shape="flat" aria-pressed="true" title="見ている方角に直角な縦の面(見上げ・見下ろしでは傾かない)">縦の面</button>
-            <button type="button" class="cut-b" data-cut-shape="tilt" aria-pressed="false" title="視線に直角な面(見上げ・見下ろしで面も傾く)">傾く面</button>
-            <button type="button" class="cut-b" data-cut-shape="sphere" aria-pressed="false" title="自分(目)を中心にした球(半径は「半径」の距離)">球</button>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="psec" data-sec="show">
-      <div class="psec-top"><button type="button" class="psec-h" aria-expanded="true">見せ方<span class="psec-v" id="cut-sum-show"></span></button><button type="button" class="ctrl-info psec-i" aria-expanded="false" aria-controls="info-cut-show" aria-label="見せ方の説明">ⓘ</button></div>
-      <div id="info-cut-show" class="ctrl-info-body tool-info" hidden>
-        <b>切り方</b>: 片側を消す(「反転」で消す側を入れ替え) / 薄く切る(「厚さ」の分だけ残す)。<br>
-        <b>表示・舞う</b>(切抜と共通。どちらのパネルで変えても同じ): 外枠を表示 = 断面の外枠を白い線で・切抜の範囲を紫の線で(初めはオフ)。
-        切り口を強調 = 境界のすぐ近くの点を白に(色分けが白色の時は水色)。
-        切る時に舞う = 切った時・動かした時に、消える点が舞い散り、戻る点が集まってきます(演出の再生中も。初めはオフ)。オンの時は 強さ・速さ を変えられます。
-        試す = 水平の断面で上から下へ切って見せ、終わったら元の断面に戻します(舞うがオフでも、試す間だけ舞います。真上・正対の間は押せません)。
-      </div>
-      <div class="psec-b">
-        <div class="cut-row cut-keep"><span class="cut-k">切り方</span>
-          <div class="cut-seg" role="group" aria-label="断面の見せ方">
-            <button type="button" class="cut-b" data-cut-mode="cut" aria-pressed="true" title="面の片側を消す">片側を消す</button>
-            <button type="button" class="cut-b" data-cut-mode="slab" aria-pressed="false" title="面の前後の厚さだけ残す">薄く切る</button>
-          </div>
-          <button type="button" class="cut-b" id="cut-flip" title="消す側を入れ替える">反転</button>
-        </div>
-        <div class="cut-row sl-row" id="cut-thick-row" hidden><div class="sl-head"><span class="cut-k">厚さ</span><span class="cut-val" id="cut-thick-val">0.50 m</span></div><div class="sl-line"><input id="cut-thick" type="range" min="0" max="1000" step="1" value="500" aria-label="薄く切る厚さ"></div></div>
-        <div class="cut-row look-free"><span class="cut-k">表示</span>
-          <button type="button" class="cut-b" id="cut-frame" aria-pressed="false" title="外枠(断面は白い線・切抜は紫の線)を表示する・しない(切抜と共通)">外枠を表示</button>
-          <button type="button" class="cut-b" id="cut-edge" aria-pressed="true" title="断面・切抜の境界のすぐ近くの点を白にする(色分けが白色の時は水色。切抜と共通)">切り口を強調</button>
-        </div>
-        <div class="cut-row look-free"><span class="cut-k">舞う</span>
-          <button type="button" class="cut-b" data-look-fly aria-pressed="false" title="切った時・動かした時に、消える点が舞い散り、戻る点が集まってくる(断面・切抜の両方。演出の再生中も)">切る時に舞う</button>
-          <button type="button" class="cut-b" data-look-try aria-pressed="false" title="水平の断面で上から下へ切って見せ、終わったら元の断面に戻す(舞うがオフでも、試す間だけ舞う)">試す</button>
-        </div>
-        <div class="look-free" data-look-gains hidden>
-          <div class="cut-row sl-row look-free"><div class="sl-head"><span class="cut-k">強さ</span><span class="cut-val" data-look-gval="amp">×1</span></div><div class="sl-line"><input type="range" min="0" max="1000" step="1" value="500" data-look-gain="amp" aria-label="舞う強さ"></div><div class="sl-ends"><span>弱く</span><span>強く</span></div></div>
-          <div class="cut-row sl-row look-free"><div class="sl-head"><span class="cut-k">速さ</span><span class="cut-val" data-look-gval="speed">×1</span></div><div class="sl-line"><input type="range" min="0" max="1000" step="1" value="500" data-look-gain="speed" aria-label="舞う速さ"></div><div class="sl-ends"><span>遅く</span><span>速く</span></div></div>
-        </div>
-      </div>
-    </section>
-  </div>
-</div>
-
-<!-- 切り抜きパネル(箱・楕円・多角形の柱で切り抜く。境界の取り直し・階・点の書き出し) -->
-<div id="clip-panel" hidden role="region" aria-label="切り抜き">
-  <div class="tp-head">
-  <div class="m-top">
-    <span class="m-title">切り抜き</span>
-    <button type="button" class="m-x" id="clip-close" aria-label="切り抜きのパネルを閉じる(切り抜きは残る)" title="パネルを閉じる(切り抜きは残る)">×</button>
-  </div>
-  <div class="psec-tools" role="group" aria-label="まとめて開く・閉じる">
-    <button type="button" class="psec-all" data-psec-all aria-pressed="false" title="下の項目をまとめて開く・たたむ">▼ すべて開く</button>
-    <button type="button" class="psec-all" data-info-all aria-pressed="false" title="このパネルの説明(ⓘ)をまとめて開く・閉じる">ⓘ すべて開く</button>
-  </div>
-  </div>
-  <div class="tp-sub">
-    <button type="button" class="ctrl-info m-info" aria-expanded="false" aria-controls="info-clip" aria-label="切り抜きの説明">ⓘ</button>
-    <button type="button" class="cut-on" id="clip-on" aria-pressed="false" title="切り抜く・切り抜かない">切り抜いていない</button>
-  </div>
-  <div id="info-clip" class="ctrl-info-body tool-info" hidden>
-    モデルを 箱・楕円(円)・多角形 の柱で切り抜いて、内側だけ(または外側だけ)を見ます。パネルを × で閉じても切り抜きは残ります(右の列の「切抜」が光ります)。<br>
-    <b>切り抜いている / 切り抜いていない</b>: 切り抜きの ON / OFF。範囲はデータごとにこの端末に残ります。<br>
-    切り抜いている間は、残った点の範囲(境界)を取り直して、断面の位置のスライダー・真上 / 正対の「全体」・外形の枠と寸法・目盛り・高さの色分け・遊覧の経路が、その範囲に合わせて動きます。
-    断面と一緒に使うと、切り抜いた範囲の中で断面を切れます。<br>
-    ★(視点のブックマーク)と共有リンクには切り抜きも記録されます。VR では左トリガーで範囲を持って動かせます。
-  </div>
-  <div id="clip-body">
+  <div class="knife-part" id="knife-clip">
+    <div class="knife-ph"><span class="knife-pt">範囲(切り抜き)</span>
+      <button type="button" class="ctrl-info m-info" aria-expanded="false" aria-controls="info-clip" aria-label="範囲(切り抜き)の説明">ⓘ</button>
+      <button type="button" class="cut-on" id="clip-on" aria-pressed="false" title="切り抜く・切り抜かない">切り抜いていない</button>
+    </div>
+    <div id="info-clip" class="ctrl-info-body tool-info" hidden>
+      モデルを 箱・楕円(円)・多角形 の柱で切り抜いて、内側だけ(または外側だけ)を見ます。<br>
+      <b>切り抜いている / 切り抜いていない</b>: 切り抜きの ON / OFF。範囲はデータごとにこの端末に残ります。<br>
+      切り抜いている間は、残った点の範囲(境界)を取り直して、断面の位置のスライダー・真上 / 正対の「全体」・外形の枠と寸法・目盛り・高さの色分け・遊覧の経路が、その範囲に合わせて動きます。<br>
+      VR では左トリガーで範囲を持って動かせます。
+    </div>
+    <div id="clip-body">
     <section class="psec" data-sec="shape">
       <div class="psec-top"><button type="button" class="psec-h" aria-expanded="true">形<span class="psec-v" id="clip-sum-shape"></span></button><button type="button" class="ctrl-info psec-i" aria-expanded="false" aria-controls="info-clip-shape" aria-label="形の説明">ⓘ</button></div>
       <div id="info-clip-shape" class="ctrl-info-body tool-info" hidden>
@@ -3515,14 +3396,10 @@
         </div>
       </div>
     </section>
-    <section class="psec" data-sec="show">
-      <div class="psec-top"><button type="button" class="psec-h" aria-expanded="true">見せ方<span class="psec-v" id="clip-sum-show"></span></button><button type="button" class="ctrl-info psec-i" aria-expanded="false" aria-controls="info-clip-show" aria-label="見せ方の説明">ⓘ</button></div>
+    <section class="psec" data-sec="keep">
+      <div class="psec-top"><button type="button" class="psec-h" aria-expanded="true">残し方<span class="psec-v" id="clip-sum-show"></span></button><button type="button" class="ctrl-info psec-i" aria-expanded="false" aria-controls="info-clip-show" aria-label="残し方の説明">ⓘ</button></div>
       <div id="info-clip-show" class="ctrl-info-body tool-info" hidden>
         <b>内側を残す</b>: 範囲の中だけを見ます(部屋・1棟・1階だけ)。<b>外側を残す</b>: 範囲の中を消します(屋根・手前の木など、じゃまな所だけを消す)。<br>
-        <b>表示・舞う</b>(断面と共通。どちらのパネルで変えても同じ): 外枠を表示 = 範囲の枠を紫の線で・断面の外枠を白い線で(初めはオフ)。
-        切り口を強調 = 境界のすぐ近くの点を白に(色分けが白色の時は水色)。
-        切る時に舞う = 切った時・動かした時に、消える点が舞い散り、戻る点が集まってきます(演出の再生中も。初めはオフ)。オンの時は 強さ・速さ を変えられます。
-        試す = 水平の断面で上から下へ切って見せ、終わったら元の断面に戻します(舞うがオフでも、試す間だけ舞います)。<br>
         <b>外は細かく読まない</b>(内側を残す時): 範囲の外のデータは読まないので、範囲の中を細かく・軽く見られます。
       </div>
       <div class="psec-b">
@@ -3531,18 +3408,6 @@
             <button type="button" class="cut-b" data-clip-keep="in" aria-pressed="true" title="範囲の中だけを見る">内側を残す</button>
             <button type="button" class="cut-b" data-clip-keep="out" aria-pressed="false" title="範囲の中を消す">外側を残す</button>
           </div>
-        </div>
-        <div class="cut-row"><span class="cut-k">表示</span>
-          <button type="button" class="cut-b" id="clip-frame" aria-pressed="false" title="外枠(切抜は紫の線・断面は白い線)を表示する・しない(断面と共通。初めはオフ)">外枠を表示</button>
-          <button type="button" class="cut-b" id="clip-edge" aria-pressed="true" title="断面・切抜の境界のすぐ近くの点を白にする(色分けが白色の時は水色。断面と共通)">切り口を強調</button>
-        </div>
-        <div class="cut-row look-free"><span class="cut-k">舞う</span>
-          <button type="button" class="cut-b" data-look-fly aria-pressed="false" title="切った時・動かした時に、消える点が舞い散り、戻る点が集まってくる(断面・切抜の両方。演出の再生中も)">切る時に舞う</button>
-          <button type="button" class="cut-b" data-look-try aria-pressed="false" title="水平の断面で上から下へ切って見せ、終わったら元の断面に戻す(舞うがオフでも、試す間だけ舞う)">試す</button>
-        </div>
-        <div class="look-free" data-look-gains hidden>
-          <div class="cut-row sl-row look-free"><div class="sl-head"><span class="cut-k">強さ</span><span class="cut-val" data-look-gval="amp">×1</span></div><div class="sl-line"><input type="range" min="0" max="1000" step="1" value="500" data-look-gain="amp" aria-label="舞う強さ"></div><div class="sl-ends"><span>弱く</span><span>強く</span></div></div>
-          <div class="cut-row sl-row look-free"><div class="sl-head"><span class="cut-k">速さ</span><span class="cut-val" data-look-gval="speed">×1</span></div><div class="sl-line"><input type="range" min="0" max="1000" step="1" value="500" data-look-gain="speed" aria-label="舞う速さ"></div><div class="sl-ends"><span>遅く</span><span>速く</span></div></div>
         </div>
         <div class="cut-row" id="clip-lod-row"><span class="cut-k">読み込み</span>
           <button type="button" class="cut-b" id="clip-lod" aria-pressed="true" title="範囲の外のデータを読まない(内側を残す時)">外は細かく読まない</button>
@@ -3588,6 +3453,142 @@
         <div class="cut-row cut-sub"><span class="cut-hint" id="clip-floors-st"></span></div>
         <div class="cut-row cut-sub"><span class="cut-hint" id="clip-floors-lock"></span></div>
         <div id="clip-floors" class="clip-floors"></div>
+      </div>
+    </section>
+    </div>
+  </div>
+  <div class="knife-part" id="knife-cut">
+    <div class="knife-ph"><span class="knife-pt">切り口(断面)</span>
+      <button type="button" class="ctrl-info m-info" aria-expanded="false" aria-controls="info-cut" aria-label="切り口(断面)の説明">ⓘ</button>
+      <button type="button" class="cut-on" id="cut-on" aria-pressed="false" title="断面で切る・切らない">切っていない</button>
+    </div>
+    <div class="cut-row cut-sub" id="cut-td-note" hidden><span class="cut-hint">真上・正対の間は、下のバーで切ります(切り口の項目は押せません)</span></div>
+    <div id="info-cut" class="ctrl-info-body tool-info" hidden>
+      モデルを1枚の面で切って、中や切り口を見ます。<br>
+      <b>切っている / 切っていない</b>: 断面の ON / OFF。初めは切っていません(パネルを開いても変わりません)。<br>
+      切り抜いている間は、位置のスライダー・往復・外枠が、切り抜いて残った範囲(境界)の端から端になります。
+    </div>
+    <div id="cut-body">
+    <section class="psec" data-sec="dir">
+      <div class="psec-top"><button type="button" class="psec-h" aria-expanded="true">向き<span class="psec-v" id="cut-sum-dir"></span></button><button type="button" class="ctrl-info psec-i" aria-expanded="false" aria-controls="info-cut-dir" aria-label="向きの説明">ⓘ</button></div>
+      <div id="info-cut-dir" class="ctrl-info-body tool-info" hidden>
+        <b>水平</b>: 水平に切る(上下に動かす)。<b>縦</b>: その下で 東西の面 / 南北の面(東西・南北に伸びる縦の面) / 今の方角(向いている方角の縦の面) を選びます(押した時は前回の縦の向き。初めは今の方角)。<br>
+        <b>視線</b>: 今の視線に直角な面(見下ろしていれば面も傾く)。今の方角・視線は、選んだ時の向きのままです(「合わせ直す」で取り直し)。<br>
+        カメラに付いていく面は「動き」の 視点に付く・遊覧の経路に付く で切ります。その間に向きを押すと、「止める」に戻ってその向きで切ります。
+      </div>
+      <div class="psec-b">
+        <div class="cut-row cut-keep">
+          <div class="cut-seg" role="group" aria-label="断面の向き">
+            <button type="button" class="cut-b" data-cut-dir="h" aria-pressed="true" title="水平に切る(上下に動かす)">水平</button>
+            <button type="button" class="cut-b" data-cut-grp="v" aria-pressed="false" title="縦の面で切る(東西の面・南北の面・今の方角。前回の縦の向きで始める)">縦</button>
+            <button type="button" class="cut-b" data-cut-dir="gaze" aria-pressed="false" title="視線に直角な面(傾きも合わせ、視線の方向に前後に動かす)">視線</button>
+          </div>
+        </div>
+        <div class="cut-row cut-sub cut-keep" id="cut-dir-v" hidden>
+          <div class="cut-seg" role="group" aria-label="縦の面の向き">
+            <button type="button" class="cut-b" data-cut-dir="ew" aria-pressed="false" title="東西に伸びる縦の面(南北に動かす)">東西の面</button>
+            <button type="button" class="cut-b" data-cut-dir="ns" aria-pressed="false" title="南北に伸びる縦の面(東西に動かす)">南北の面</button>
+            <button type="button" class="cut-b" data-cut-dir="view" aria-pressed="false" title="向いている方角の縦の面(水平に前後に動かす)">今の方角</button>
+          </div>
+        </div>
+        <div class="cut-row cut-sub" id="cut-reaim-row" hidden><button type="button" class="cut-b" id="cut-reaim">今の方角に合わせ直す</button></div>
+      </div>
+    </section>
+    <section class="psec" data-sec="pos">
+      <div class="psec-top"><button type="button" class="psec-h" aria-expanded="true">位置<span class="psec-v" id="cut-sum-pos"></span></button><button type="button" class="ctrl-info psec-i" aria-expanded="false" aria-controls="info-cut-pos" aria-label="位置の説明">ⓘ</button></div>
+      <div id="info-cut-pos" class="ctrl-info-body tool-info" hidden>
+        <b>スライダー</b>: 面を動かします(名前は動かす向き。水平なら高さ)。<b>−/＋</b>(スライダーの右): 少しずつ動かします(長押しで続けて)。<br>
+        視点に付く・遊覧の経路に付く の間は、位置は動きで決まります(前方・形は「動き」で)。
+      </div>
+      <div class="psec-b">
+        <div class="cut-row sl-row" id="cut-pos-row"><div class="sl-head"><span class="cut-k" id="cut-pos-lab">高さ</span><span class="cut-val" id="cut-pos-val">-</span></div>
+          <div class="sl-line"><input id="cut-pos" type="range" min="0" max="1000" step="1" value="500" aria-label="断面の位置"><span class="sl-step"><button type="button" class="sl-b nudge" data-cut-nudge="-1" aria-label="断面を戻す" title="戻す(長押しで続けて)">−</button><button type="button" class="sl-b nudge" data-cut-nudge="1" aria-label="断面を進める" title="進める(長押しで続けて)">＋</button></span></div>
+        </div>
+        <div class="cut-row" id="cut-nudge-row"><span class="cut-hint" id="cut-step">−/＋ 1回 0.1 m · 長押しで続けて</span></div>
+      </div>
+    </section>
+    <section class="psec" data-sec="motion">
+      <div class="psec-top"><button type="button" class="psec-h" aria-expanded="true">動き<span class="psec-v" id="cut-sum-motion"></span></button><button type="button" class="ctrl-info psec-i" aria-expanded="false" aria-controls="info-cut-motion" aria-label="動きの説明">ⓘ</button></div>
+      <div id="info-cut-motion" class="ctrl-info-body tool-info" hidden>
+        <b>止める</b>: 位置のスライダーで動かします。<b>往復</b>: 面をモデルの端から端まで往復させます。速さは片道にかける秒数で、右ほど速くなります(60〜3 秒。初期 15 秒)。<br>
+        <b>視点に付く</b>: カメラの「前方」の距離に視線に直角な面を置き、見回したり動いたりすると付いていきます(遊覧で視点が進む時も)。
+        手前を消すので、目線の先に切り口、その奥に点群が見えます。<br>
+        <b>遊覧の経路に付く</b>: 遊覧の経路を進む仮の視点に面が付いていきます。自分の視点は動かないので、今の場所から自由に回したり歩いたりして、経路の上を切り口が進む様子を見られます(操作しても止まりません)。
+        ▶ で進め、❚❚ で止めます(遊覧パネルの ▶ でも同じ)。止まっている間は、仮の視点の印(白いカメラの形)と経路の線を出し、動き出すと消します。
+        遊覧の経路が「切り口を追う」の時に選ぶと、遊覧の経路を前回の経路に戻します。<br>
+        <b>前方(半径)・形</b>(視点に付く・遊覧の経路に付く): 面までの距離(球の時は半径。初期 0.5 m)と面の形。縦の面 = 見ている方角に直角な縦の面 / 傾く面 = 視線に直角な面(見上げ・見下ろしで傾く) /
+        球 = 目を中心にした球(片側を消す = 球の内側を消す、反転 = 外側を消す、薄く切る = 球の表面の厚さだけ残す)。
+        「前方」の目盛りはモデルの大きさに合わせ、近い所は細かく(大きさ 166 m なら 10 m まで 1 m 刻み)、遠い所は粗くなります。<br>
+        向きを押すと「止める」に戻ります。遊覧の「切り口を追う」が動いている間は、遊覧が切り口を動かすので選べません(遊覧を止めると選べます)。
+      </div>
+      <div class="psec-b">
+        <div class="cut-row cut-keep">
+          <div class="cut-seg" role="group" aria-label="切り口の動き">
+            <button type="button" class="cut-b" data-cut-motion="stop" aria-pressed="true" title="位置のスライダーで動かす">止める</button>
+            <button type="button" class="cut-b" data-cut-motion="auto" aria-pressed="false" title="モデルの端から端まで往復する">往復</button>
+            <button type="button" class="cut-b" data-cut-motion="eye" aria-pressed="false" title="カメラの前方に面を置き、見回したり動いたりすると付いていく">視点に付く</button>
+            <button type="button" class="cut-b" data-cut-motion="tour" aria-pressed="false" title="遊覧の経路を進む仮の視点に面が付いていく(自分の視点は動かない)">遊覧の経路に付く</button>
+          </div>
+        </div>
+        <div class="cut-row cut-sub cut-keep" id="cut-motion-lock" hidden><span class="cut-hint">遊覧の「切り口を追う」で動いています(遊覧を止めると選べます)</span></div>
+        <div class="cut-row sl-row" id="cut-speed-row"><div class="sl-head"><span class="cut-k">速さ</span><span class="cut-val" id="cut-speed-val">片道 15 秒</span></div>
+          <div class="sl-line"><input id="cut-speed" type="range" min="0" max="12" step="1" value="5" aria-label="往復の速さ(片道の秒数。右ほど速い)"></div>
+          <div class="sl-ends"><span>遅く</span><span>速く</span></div>
+        </div>
+        <div class="cut-row" id="cut-tour-row" hidden><span class="cut-k">遊覧</span>
+          <button type="button" class="cut-b" id="cut-tour-play" aria-pressed="false" title="遊覧の経路を進める・止める(遊覧パネルの ▶ と同じ。自分の視点は動かない)">▶ 経路を進める</button>
+        </div>
+        <div class="cut-row cut-sub" id="cut-travel-note" hidden><span class="cut-hint" id="cut-travel-val"></span></div>
+        <div class="cut-row sl-row" id="cut-ahead-row" hidden><div class="sl-head"><span class="cut-k" id="cut-ahead-lab">前方</span><span class="cut-val" id="cut-ahead-val">10 m</span></div><div class="sl-line"><input id="cut-ahead" type="range" min="0" max="40" step="1" value="10" aria-label="カメラから断面までの距離(m)"></div></div>
+        <div class="cut-row" id="cut-tilt-row" hidden><span class="cut-k">形</span>
+          <div class="cut-seg" role="group" aria-label="視点・経路に付く断面の形">
+            <button type="button" class="cut-b" data-cut-shape="flat" aria-pressed="true" title="見ている方角に直角な縦の面(見上げ・見下ろしでは傾かない)">縦の面</button>
+            <button type="button" class="cut-b" data-cut-shape="tilt" aria-pressed="false" title="視線に直角な面(見上げ・見下ろしで面も傾く)">傾く面</button>
+            <button type="button" class="cut-b" data-cut-shape="sphere" aria-pressed="false" title="自分(目)を中心にした球(半径は「半径」の距離)">球</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="psec" data-sec="mode">
+      <div class="psec-top"><button type="button" class="psec-h" aria-expanded="true">切り方<span class="psec-v" id="cut-sum-show"></span></button><button type="button" class="ctrl-info psec-i" aria-expanded="false" aria-controls="info-cut-show" aria-label="切り方の説明">ⓘ</button></div>
+      <div id="info-cut-show" class="ctrl-info-body tool-info" hidden>
+        <b>片側を消す</b>: 面の片側を消します(「反転」で消す側を入れ替え)。<b>薄く切る</b>: 面の前後の「厚さ」の分だけ残します。
+      </div>
+      <div class="psec-b">
+        <div class="cut-row cut-keep"><span class="cut-k">切り方</span>
+          <div class="cut-seg" role="group" aria-label="断面の見せ方">
+            <button type="button" class="cut-b" data-cut-mode="cut" aria-pressed="true" title="面の片側を消す">片側を消す</button>
+            <button type="button" class="cut-b" data-cut-mode="slab" aria-pressed="false" title="面の前後の厚さだけ残す">薄く切る</button>
+          </div>
+          <button type="button" class="cut-b" id="cut-flip" title="消す側を入れ替える">反転</button>
+        </div>
+        <div class="cut-row sl-row" id="cut-thick-row" hidden><div class="sl-head"><span class="cut-k">厚さ</span><span class="cut-val" id="cut-thick-val">0.50 m</span></div><div class="sl-line"><input id="cut-thick" type="range" min="0" max="1000" step="1" value="500" aria-label="薄く切る厚さ"></div></div>
+      </div>
+    </section>
+    </div>
+  </div>
+  <div id="knife-common">
+    <section class="psec" data-sec="look">
+      <div class="psec-top"><button type="button" class="psec-h" aria-expanded="true">見せ方<span class="psec-v" id="knife-sum-look"></span></button><button type="button" class="ctrl-info psec-i" aria-expanded="false" aria-controls="info-knife-look" aria-label="見せ方の説明">ⓘ</button></div>
+      <div id="info-knife-look" class="ctrl-info-body tool-info" hidden>
+        範囲と切り口の両方に効きます。<br>
+        <b>外枠を表示</b>: 範囲の枠を紫の線で・切り口の外枠を白い線で(初めはオフ)。<b>切り口を強調</b>: 境界のすぐ近くの点を白に(色分けが白色の時は水色)。<br>
+        <b>切る時に舞う</b>: 切った時・動かした時に、消える点が舞い散り、戻る点が集まってきます(演出の再生中も。初めはオフ)。オンの時は 強さ・速さ を変えられます。<br>
+        <b>試す</b>: 水平の断面で上から下へ切って見せ、終わったら元の断面に戻します(舞うがオフでも、試す間だけ舞います。真上・正対の間は押せません)。
+      </div>
+      <div class="psec-b">
+        <div class="cut-row look-free"><span class="cut-k">表示</span>
+          <button type="button" class="cut-b" id="cut-frame" aria-pressed="false" title="外枠(切り抜きは紫の線・断面は白い線)を表示する・しない(範囲と切り口の両方)">外枠を表示</button>
+          <button type="button" class="cut-b" id="cut-edge" aria-pressed="true" title="切り抜き・断面の境界のすぐ近くの点を白にする(色分けが白色の時は水色。範囲と切り口の両方)">切り口を強調</button>
+        </div>
+        <div class="cut-row look-free"><span class="cut-k">舞う</span>
+          <button type="button" class="cut-b" data-look-fly aria-pressed="false" title="切った時・動かした時に、消える点が舞い散り、戻る点が集まってくる(断面・切抜の両方。演出の再生中も)">切る時に舞う</button>
+          <button type="button" class="cut-b" data-look-try aria-pressed="false" title="水平の断面で上から下へ切って見せ、終わったら元の断面に戻す(舞うがオフでも、試す間だけ舞う)">試す</button>
+        </div>
+        <div class="look-free" data-look-gains hidden>
+          <div class="cut-row sl-row look-free"><div class="sl-head"><span class="cut-k">強さ</span><span class="cut-val" data-look-gval="amp">×1</span></div><div class="sl-line"><input type="range" min="0" max="1000" step="1" value="500" data-look-gain="amp" aria-label="舞う強さ"></div><div class="sl-ends"><span>弱く</span><span>強く</span></div></div>
+          <div class="cut-row sl-row look-free"><div class="sl-head"><span class="cut-k">速さ</span><span class="cut-val" data-look-gval="speed">×1</span></div><div class="sl-line"><input type="range" min="0" max="1000" step="1" value="500" data-look-gain="speed" aria-label="舞う速さ"></div><div class="sl-ends"><span>遅く</span><span>速く</span></div></div>
+        </div>
       </div>
     </section>
     <section class="psec" data-sec="export">
@@ -3648,7 +3649,7 @@
       どれも「前線」(下から・上から・中心から・手前から・1階ずつ など)が通った所から順に動きます。<br>
       <b>光る</b>: スキャン波(輪)は押した所(初めはモデルの中心の地面)から光の輪が広がり、点群を押すとそこから広がります。スキャン波(面)は光る水平の面が下から上へ走ります。<br>
       <b>変形</b>: モデルを順に(データの一覧のほかのデータの形へ順に変わり、戻る) / 文字に(モデルごとに指定した文字に変わり、戻る) / モデルと文字を順に(モデル→その文字→次のモデル→その文字… と順に変わり、今のモデルに戻る)。<br>
-      「切る時に舞う」は、断面・切抜のパネルの「見せ方」にあります(演出と一緒に効きます)。
+      「切る時に舞う」は、切るパネルの「見せ方」にあります(演出と一緒に効きます)。
     </div>
     <div class="psec-b">
       <div id="fx-kinds" class="fx-kinds"></div>
@@ -3659,7 +3660,7 @@
     <div class="psec-top"><button type="button" class="psec-h" aria-expanded="true">調整<span class="psec-v" id="fx-sum-tune"></span></button><button type="button" class="ctrl-info psec-i" aria-expanded="false" aria-controls="info-fx-tune" aria-label="調整の説明">ⓘ</button></div>
     <div id="info-fx-tune" class="ctrl-info-body tool-info" hidden>
       種類ごとに、強さ(動く量)・速さ・細かさ(波や渦の細かさ)を 1/4〜4倍 に変えられます(真ん中が ×1)。量はモデルの大きさ(切り抜いている時は切り抜いた範囲)に合わせて決まります。<br>
-      <b>前線</b>(散るの4種類): 動き出す順番。1階ずつ は、切抜パネルの「階を見つける」で階を見つけてある時に使えます。<br>
+      <b>前線</b>(散るの4種類): 動き出す順番。1階ずつ は、切るパネルの「階を見つける」で階を見つけてある時に使えます。<br>
       散る・変形は、元の形で止まっている間は元の点群のまま見せます。その場所の粒子が動き出す直前に元の点が消え(間引きながら動く)、粒子が元の場所に戻った所から元の点が現れます(変形は下から)。<br>
       <b>この種類の初期値に戻す</b>: 強さ・速さ・細かさ・前線を初期値に戻します(文字に・モデルと文字を順に では、今のモデルの文字もタイトルに戻します)。
     </div>
@@ -3763,9 +3764,8 @@
     決まった経路の上で、視点を自動で動かします。設定はこの端末に保存されます。<br>
     <b>▶ 再生 / ❚❚ 一時停止</b>: 動かす・その場で一時停止。<b>■ 止める</b>: 終える(「終わったら元の視点に戻る」なら戻ります)。<br>
     <b>位置</b>: 経路の上のどこへでも移れます(止まっている時は、そこで一時停止)。<br>
-    <b>視点</b>: 経路を進む = 自分の視点が経路の上を動きます。経路外から見る = 経路の上を進む仮の視点が、断面(「視線に追従」の面)を動かします。
+    断面の「動き」が <b>遊覧の経路に付く</b> の時は、▶ で経路を進むのは切り口だけです(仮の視点が断面を動かします)。
     自分の視点は動かないので、今の場所から自由に回したり歩いたりして、経路の上を断面が切っていく様子を見られます(操作しても止まりません)。
-    始める時に、断面が切れていない・「視線に追従」でなければ、「視線に追従」で切ります(片側を消す・前方などは断面パネルの設定のまま)。
     止まっている間(一時停止・止めてパネルを開いている時)は、仮の視点の印(白いカメラの形)と経路の線を出し、動き出すと消します。<br>
     <b>操作すると</b>: ドラッグ・ホイール・キー(スマホ・タブレットは なぞる・ピンチ)で一時停止します。▶ 再生で、今の視点から滑らかに経路へ戻って続きを動きます。<br>
     再生中に経路・視線・大きさなどを変えると、今の視点から新しい経路へ滑らかに移ります。パネルを × で閉じても動き続けます(右の列の「遊覧」が光ります)。<br>
@@ -3774,12 +3774,7 @@
   </div>
   <div class="auto-status" id="auto-status">止まっています。▶ 再生で動き出します</div>
   <div class="cut-row sl-row"><div class="sl-head"><span class="cut-k">位置</span><span class="cut-val" id="auto-pos-val">-</span></div><div class="sl-line"><input id="auto-pos" type="range" min="0" max="1000" step="1" value="0" aria-label="経路の上の位置(動かすとそこへ)"></div></div>
-  <div class="cut-row" id="auto-eye-row"><span class="cut-k">視点</span>
-    <div class="cut-seg" role="group" aria-label="視点">
-      <button type="button" class="cut-b" data-auto-eye="path" aria-pressed="true" title="自分の視点が経路の上を進む">経路を進む</button>
-      <button type="button" class="cut-b" data-auto-eye="slice" aria-pressed="false" title="経路を進む仮の視点が断面(視線に追従)を動かし、自分は今の場所から自由に見る">経路外から見る</button>
-    </div>
-  </div>
+  <div class="cut-row cut-sub" id="auto-eye-note" hidden><span class="cut-hint">断面の動きが「遊覧の経路に付く」です。▶ で経路を進むのは切り口だけで、自分の視点は動きません(断面の「動き」で変えられます)</span></div>
 
   <section class="psec" data-sec="path">
     <div class="psec-top"><button type="button" class="psec-h" aria-expanded="true">経路<span class="psec-v" id="auto-sum-path"></span></button><button type="button" class="ctrl-info psec-i" aria-expanded="false" aria-controls="info-auto-path" aria-label="経路の説明">ⓘ</button></div>
@@ -3799,7 +3794,7 @@
       スマホ・タブレット: 1本指でなぞる = 前後左右・ピンチ = 大きさ・2本指でひねる = 回転・2本指で上下 = 高さ。
       チェックを外すと、いつもどおりモデルを動かしたり回したりします(パネルを閉じても外れます)。<br>
       <b>置き方</b>: 経路は、パネルを開いた時・経路を選んだ時の向き(今いる側・今の方角)で置き、モデルを回して確かめても動きません。▶ 再生はその経路で動きます。「今の向きに合わせ直す」で、今の向きで置き直します。<br>
-      <b>★の巡回</b>: ★(視点のブックマーク)を順に巡ります(2件以上)。<b>記録</b>: 自分で動かした視点を記録して、そのまま再生します。<b>断面と一緒</b>: 断面を端から端へ動かしながら正面から見ます。
+      <b>★の巡回</b>: ★(視点のブックマーク)を順に巡ります(2件以上)。<b>記録</b>: 自分で動かした視点を記録して、そのまま再生します。<b>切り口を追う</b>: 断面を端から端へ動かしながら正面から見ます。
     </div>
     <div class="psec-b">
       <div class="cut-seg" role="group" aria-label="経路">
@@ -3816,7 +3811,7 @@
         <button type="button" class="cut-b" data-auto-path="eight" aria-pressed="false" title="モデルの左右を 8 の字に回る(真ん中はモデルの中を通る)">8の字</button>
         <button type="button" class="cut-b" data-auto-path="tour" aria-pressed="false" title="★(視点のブックマーク)を順に滑らかに巡る">★の巡回</button>
         <button type="button" class="cut-b" data-auto-path="record" aria-pressed="false" title="自分で動かした視点を記録して、そのまま再生する">記録</button>
-        <button type="button" class="cut-b" data-auto-path="slice" aria-pressed="false" title="断面を正面から見たまま、断面と一緒に端から端へ">断面と一緒</button>
+        <button type="button" class="cut-b" data-auto-path="slice" aria-pressed="false" title="遊覧が断面を端から端へ動かし、正面から付いていく">切り口を追う</button>
       </div>
       <div class="cut-row" id="auto-ldir-row" hidden><span class="cut-k">直線の向き</span>
         <div class="cut-seg" role="group" aria-label="直線の向き">
@@ -3876,7 +3871,7 @@
         <div class="cut-row"><button type="button" class="cut-b" id="auto-rec-btn" aria-pressed="false" title="自分で動かす視点を記録する">● 記録を始める</button><span class="cut-val" id="auto-rec-time"></span></div>
         <div class="auto-list" id="auto-rec-list"></div>
       </div>
-      <div class="cut-row" id="auto-slice-row" hidden><span class="cut-hint">断面を切って、端から端へ動かしながら正面から見ます。向き・見せ方は「断面」のパネルで選べます</span></div>
+      <div class="cut-row" id="auto-slice-row" hidden><span class="cut-hint">断面を切って、遊覧が切り口を端から端へ動かし、正面から付いていきます。向き・切り方は切るパネルの切り口で選べます(動きは遊覧が受け持ちます)</span></div>
     </div>
   </section>
 
@@ -3889,7 +3884,7 @@
       <b>注目点</b>: 点群をクリック(タップ)して決めた点を見ます。複数なら「切り替え」の秒数ごとに順に。注目点はデータごとにこの端末に保存されます。<br>
       <b>★の向き / 記録の向き</b>: ★の巡回・記録の時に、記録した向きのまま。<br>
       向きの変わり目は滑らかにつなぎます。往復の折り返しでは振り返らず、同じ向きのまま戻ります(後ろへ下がる)。<br>
-      断面を「視線に追従」にした時は「進行方向」にします(進む先を切り開くように見えます)。ほかの視線も選べます。追従をやめた時、進行方向のままなら元の視線に戻ります。
+      断面の動きを「視点に付く」にした時は「進行方向」にします(進む先を切り開くように見えます)。ほかの視線も選べます。付くのをやめた時、進行方向のままなら元の視線に戻ります。
     </div>
     <div class="psec-b">
       <div class="cut-seg" role="group" aria-label="視線">
@@ -3904,7 +3899,7 @@
         <button type="button" class="cut-b" data-auto-look="bm" aria-pressed="false" title="★に記録した向きを滑らかにつなぐ" hidden>★の向き</button>
         <button type="button" class="cut-b" data-auto-look="rec" aria-pressed="false" title="記録した時の向きのまま" hidden>記録の向き</button>
       </div>
-      <div class="cut-row" id="auto-gaze-note" hidden><span class="cut-hint">断面を「視線に追従」にした時は 進行方向 にします(ほかの視線も選べます。追従をやめた時、進行方向のままなら元の視線に戻ります)</span></div>
+      <div class="cut-row" id="auto-gaze-note" hidden><span class="cut-hint">断面の動きを「視点に付く」にした時は 進行方向 にします(ほかの視線も選べます。付くのをやめた時、進行方向のままなら元の視線に戻ります)</span></div>
       <div class="cut-row sl-row" id="auto-lead-row" hidden><div class="sl-head"><span class="cut-k">先読み</span><span class="cut-val" id="auto-lead-val">-</span></div><div class="sl-line"><input id="auto-lead" type="range" min="0.5" max="5" step="0.5" value="2" aria-label="何秒先を見るか"></div></div>
       <div class="cut-row" id="auto-side-row" hidden><span class="cut-k">どちら</span>
         <div class="cut-seg" role="group" aria-label="進行方向の横">
@@ -3968,7 +3963,7 @@
   <section class="psec" data-sec="play">
     <div class="psec-top"><button type="button" class="psec-h" aria-expanded="false">再生の仕方<span class="psec-v" id="auto-sum-play"></span></button><button type="button" class="ctrl-info psec-i" aria-expanded="false" aria-controls="info-auto-play" aria-label="再生の仕方の説明">ⓘ</button></div>
     <div id="info-auto-play" class="ctrl-info-body tool-info" hidden>
-      <b>繰り返し</b>: 一周する経路は回り続け、往復する経路(円弧の往復・直線・降下・上昇・引き・断面と一緒)は往復を続けます。★の巡回は最初の★へ、記録は最初へ戻って繰り返します。<br>
+      <b>繰り返し</b>: 一周する経路は回り続け、往復する経路(円弧の往復・直線・降下・上昇・引き・切り口を追う)は往復を続けます。★の巡回は最初の★へ、記録は最初へ戻って繰り返します。<br>
       <b>往復</b>: 一周する経路も、行って同じ道を戻ります。<b>1回</b>: 1周(片道・1巡・最後まで)で止まります。<br>
       <b>逆向き</b>: 経路を逆に進みます。<b>終わったら元の視点に戻る</b>: 1回が終わった時・■ 止めるを押した時に、再生を始めた時の視点へ戻ります。
     </div>
@@ -4845,7 +4840,14 @@ const psecStore = {
   set: (k, v) => { _psecSaved[k] = !!v; saveSetting('panelSecs', _psecSaved); },
 };
 function psecFor(prefix) { return { get: (k) => psecStore.get(`${prefix}.${k}`), set: (k, v) => psecStore.set(`${prefix}.${k}`, v) }; }
-const cutSecStore = psecFor('cut');
+const KNIFE_SEC_DEF = { shape: true, range: true, dir: true, pos: true };
+// 前から使っている人(保存がある人)に1回だけ、切り抜き・断面が右の列の「切る」にあることを知らせる
+const knifeNoteDue = !savedSettings.knifeNote && Object.keys(savedSettings).some(k => k !== 'knifeNote');
+if (!savedSettings.knifeNote) saveSetting('knifeNote', 1);
+const knifeSecStore = {
+  get: (k) => { const key = `knife.${k}`; return key in _psecSaved ? !!_psecSaved[key] : !!KNIFE_SEC_DEF[k]; },
+  set: (k, v) => psecStore.set(`knife.${k}`, v),
+};
 function psecInfoPairs(panel) {
   return [...panel.querySelectorAll('.ctrl-info[aria-controls]')].filter(b => !b.closest('.psec[hidden]'))
     .map(b => [b, document.getElementById(b.getAttribute('aria-controls'))]).filter(([, t]) => t);
@@ -5772,7 +5774,7 @@ function exitTopdown() {
   grid.visible = true;
   const scalebar = document.getElementById('topdown-scalebar');
   if (scalebar) scalebar.setAttribute('hidden', '');
-  // 断面はそのまま(切る・切らないは断面パネルで)。正対を終える
+  // 断面はそのまま(切る・切らないは切るパネルで)。正対を終える
   topdownState.view = 'top';
   if (window.__sliceReady) { updateSlicePanel(); sliceSyncUi(); }
   // 一人称に戻ったら、地図表示中なら標準ズーム(14)で敷き直す。
@@ -9292,6 +9294,8 @@ function gateClose() {
   swipeDelta.x = 0; swipeDelta.y = 0;
   // 「待たずに開始」した場合は、裏で続く先読みの小さな進捗表示を出す
   if (preloadState.job && preloadState.job.running) updatePreloadChip(preloadState.job);
+  // 前から使っている人に1回だけ: 切り抜き・断面は右の列の「切る」にある
+  if (knifeNoteDue && !gate.knifeNoted) { gate.knifeNoted = true; setTimeout(() => showToast('切抜と断面は、右の列の「切る」にまとめました(範囲 = 切り抜き・切り口 = 断面)', 6000), 600); }
 }
 
 gateEls.start.addEventListener('click', () => {
@@ -12874,20 +12878,13 @@ function syncNavUi() {
   if (window.__clipFloorsLock) window.__clipFloorsLock(); // 階の一覧: 真上の間は上下を変える操作を押せない
   layoutTopdownBar();
 }
-// 右の列の「断面」は 回す・歩く の時だけ押せる(真上・正対はいつでも押せる)
+// 真上・正対の出入りで: 見せ方の「試す」は押せない(切るパネルの切り口の項目は sliceSyncUi で)
 function syncNavAvail() {
-  if (window.__sliceReady) cutLookSyncUi(); // 見せ方の「試す」は真上・正対の間は押せない
-  const cut = document.getElementById('cut-btn');
-  if (cut) {
-    setDisabledIf(cut, topdownState.active);
-    setAttrIf(cut, 'title', topdownState.active ? '断面(回す・歩くの時に押せます。真上・正対では下のバーのスライダーで切ります)' : '断面(モデルを面で切って中を見る)');
-  }
+  if (window.__sliceReady) cutLookSyncUi();
 }
 // 歩く・回る は一人称の移動の仕方、真上 は真俯瞰図、正対 は縦の断面の断面図(抜けると直前の 歩く/回る に戻る)
 function setNavMode(mode) {
   if ((mode === 'top' || mode === 'face') && window.__sliceReady) cutTryStop(); // 見せ方の「試す」は、真上・正対に入る前にやめて元の断面に戻す
-  // 真上・正対の間は断面パネルを閉じる(断面はバーのスライダーで。右の列の「断面」は押せない)
-  if ((mode === 'top' || mode === 'face') && window.__sliceReady) { const cp = document.getElementById('cut-panel'); if (cp && !cp.hidden) cp.hidden = true; }
   if (mode === 'face') {
     if (renderer.xr.isPresenting) { showToast('VR 中は正対は使えません'); syncNavUi(); return; }
     if (!(topdownState.active && topdownState.view === 'face')) {
@@ -13013,38 +13010,37 @@ function showToast(text, ms = 2200) {
     <dt>⚙</dt><dd>設定(表示レベル・色分け・点のサイズ・表示するもの など)を開く・閉じる</dd>
     <dt>回す / 歩く / 真上 / 正対</dt><dd>操作の種類(下の説明)。最初は「回す」。正対は真横から遠近なしで見る図(断面も切れる)</dd>
     <dt>計測</dt><dd>座標・距離・水平・高さ・勾配・面積・角度を測る</dd>
-    <dt>切抜</dt><dd>箱・楕円・多角形の柱で切り抜いて、内側だけ(外側だけ)を見る(下の説明)</dd>
-    <dt>断面</dt><dd>モデルを面で切って中を見る(下の説明)</dd>
+    <dt>切る</dt><dd>範囲(切り抜き: 箱・楕円・多角形の柱で、内側だけ・外側だけを見る)と、切り口(断面: 面で切って中を見る)(下の説明)</dd>
     <dt>遊覧</dt><dd>決まった経路で視点を自動で動かす(下の説明)</dd>
     <dt>演出</dt><dd>うねる・散る・光る・変形などの動きを付ける。動画でも保存できる(下の説明)</dd>
     <dt>?</dt><dd>この操作ガイド${isTouchDevice ? '' : '(? キー・F1 でも開閉。Esc で閉じる)'}</dd>
     <dt>遅く / ふつう / 速く</dt><dd>「歩く」の時だけ押せる。移動の速さを押すごとに切り替える</dd>
     <dt>▲ ▼</dt><dd>速さのボタンの下。「歩く」の時だけ押せる。押している間、上昇・下降</dd></dl>`;
   const cutHtml = (tap) => `
-    <h3>断面</h3>
-    <dl><dt>断面ボタン</dt><dd>断面のパネルを開く(最初は切った状態)。パネルを閉じても断面は残る</dd>
-    <dt>向き</dt><dd>水平 / 縦(東西の面・南北の面・今の方角。向いている方角の縦の面で水平に前後) / 視線(今の視線: 視線に直角な面。傾きも合わせ、視線の方向に前後 / 視線に追従: 視線に直角な面がカメラに付いていく)。縦・視線は前回の向きで始める</dd>
-    <dt>視線に追従</dt><dd>カメラの前方(「前方」の距離)に視線に直角な面を置き、見回したり動いたりすると付いていく(遊覧でも手で動かしても)。手前を消すので、目線の先に切り口、その奥に点群が見える。面は「縦の面のまま」(見ている方角だけ)か「傾きも」</dd>
-    <dt>見せ方</dt><dd>片側を消す(反転で残す側を入れ替え) / 薄く切る(厚さだけ残す)</dd>
-    <dt>自動・速さ・位置</dt><dd>パネルの上: 「▶ 自動で往復」(モデルの端から端。「■ 往復を止める」で止める)と速さ、位置のスライダー・−/＋(長押しで続けて)</dd>
-    <dt>外枠を表示</dt><dd>断面の外枠(白い線)・切抜の範囲(紫の線)を表示する・しない(切抜と共通。初めはオフ)</dd>
-    <dt>切り口を強調</dt><dd>断面・切抜の境界のすぐ近くの点を白にする(色分けが白色の時は水色。切抜と共通)</dd>
-    <dt>切る時に舞う</dt><dd>断面・切抜を切った時・動かした時に、消える点が舞い散り、戻る点が集まってくる(切抜と共通。演出の再生中も。強さ・速さ)。「試す」で水平の断面を上から下へ切って見せる</dd>
-    <dt>真上・正対</dt><dd>いつでも押せる。水平の断面は真上、東西の面・南北の面・今の方角の断面は正対で、そのまま遠近なしで見られる(${tap}で計測・画像保存も)。それ以外の断面はその間だけ休み、閉じると戻る。バーの「連続保存」で、決まった間隔の断面の画像をまとめて ZIP で保存</dd></dl>
-    <h3>切り抜き</h3>
-    <dl><dt>切抜ボタン</dt><dd>切り抜きのパネルを開く。パネルを閉じても切り抜きは残る。範囲はデータごとに端末に残る</dd>
+    <h3>切る(範囲 = 切り抜き・切り口 = 断面)</h3>
+    <dl><dt>切るボタン</dt><dd>切るパネルを開く。範囲(切り抜き)で残す所を決め、切り口(断面)で中を見る。どちらか一方でも両方でも。パネルを閉じても残る(右の列の「切る」が光る。切り抜きだけの時は紫)。真上・正対の間も開ける(切り口の項目は押せない)</dd>
+    <dt>見せ方</dt><dd>外枠を表示(切り抜きの紫の線・断面の白い線。初めはオフ) / 切り口を強調(境界のすぐ近くの点を白に。色分けが白色の時は水色) / 切る時に舞う(切った時・動かした時に、消える点が舞い散り、戻る点が集まってくる。演出の再生中も。強さ・速さ)。「試す」で水平の断面を上から下へ切って見せる。範囲と切り口の両方に効く</dd>
+    <dt>点の書き出し</dt><dd>残った点を PLY・CSV で保存(「範囲の中を細かく読む」で細かくしてから)</dd></dl>
+    <h3>範囲(切り抜き)</h3>
+    <dl><dt>切り抜いている</dt><dd>切り抜きの ON / OFF。範囲はデータごとに端末に残る</dd>
     <dt>形</dt><dd>箱 / 楕円・円 / 多角形(点群を${tap}して頂点を置き、ダブル${tap}${tap === 'クリック' ? '・Enter' : ''}・「完了」で閉じる。真上で描くと地図のように描ける)</dd>
     <dt>作り直す</dt><dd>今見ている所の周り / モデル全体 / 計測の「面積」で囲んだ点</dd>
     <dt>範囲</dt><dd>4つの横の端・下端・上端のスライダーと −/＋(刻み 1 cm / 10 cm / 1 m)、向き(今の方角に合わせる)</dd>
-    <dt>見せ方</dt><dd>内側を残す / 外側を残す(じゃまな所だけ消す)、外は細かく読まない。外枠(紫の線)・切り口の強調・切る時に舞う は断面と共通</dd>
+    <dt>残し方</dt><dd>内側を残す / 外側を残す(じゃまな所だけ消す)、外は細かく読まない</dd>
     <dt>境界</dt><dd>残った点の範囲を取り直し(自動で追従 / 固定)、断面の範囲・真上 / 正対の「全体」・外形の枠・目盛り・高さの色分け・遊覧の経路をそれに合わせる</dd>
-    <dt>階</dt><dd>「階を見つける」で床の高さを探し、「この階だけ」に切り抜く・「平面図」(床から 1.2 m で切って真上から)。床下・階と階の間(天井裏)・屋根裏も「この間だけ」「断面」で見られる。行のチェックで複数の階をまとめて表示(離れた階はその間を消す)、「解除」で一覧を消して上下を元に戻す。真上の間は、この階だけ・この間だけ・チェック・解除は押せない</dd>
-    <dt>点の書き出し</dt><dd>残った点を PLY・CSV で保存(「範囲の中を細かく読む」で細かくしてから)</dd></dl>`;
+    <dt>階</dt><dd>「階を見つける」で床の高さを探し、「この階だけ」に切り抜く・「平面図」(床から 1.2 m で切って真上から)。床下・階と階の間(天井裏)・屋根裏も「この間だけ」「断面」で見られる。行のチェックで複数の階をまとめて表示(離れた階はその間を消す)、「解除」で一覧を消して上下を元に戻す。真上の間は、この階だけ・この間だけ・チェック・解除は押せない</dd></dl>
+    <h3>切り口(断面)</h3>
+    <dl><dt>切っている</dt><dd>断面の ON / OFF(最初は切っていない)</dd>
+    <dt>向き</dt><dd>水平 / 縦(東西の面・南北の面・今の方角。向いている方角の縦の面で水平に前後。前回の縦の向きで始める) / 視線(今の視線に直角な面。傾きも合わせ、視線の方向に前後)</dd>
+    <dt>位置</dt><dd>スライダー・−/＋(長押しで続けて)</dd>
+    <dt>動き</dt><dd>止める(位置のスライダーで) / 往復(端から端まで。速さ) / 視点に付く(カメラの前方に視線に直角な面を置き、見回したり動いたりすると付いていく。手前を消すので、目線の先に切り口、その奥に点群が見える。形は 縦の面・傾く面・球) / 遊覧の経路に付く(遊覧の経路を進む仮の視点が断面を動かし、自分は自由に見る。▶ で進める。止まっている間は仮の視点の印と経路の線を出す)。向きを押すと 止める に戻る。遊覧の「切り口を追う」の間は選べない</dd>
+    <dt>切り方</dt><dd>片側を消す(反転で残す側を入れ替え) / 薄く切る(厚さだけ残す)</dd>
+    <dt>真上・正対</dt><dd>いつでも押せる。水平の断面は真上、東西の面・南北の面・今の方角の断面は正対で、そのまま遠近なしで見られる(${tap}で計測・画像保存も)。それ以外の断面はその間だけ休み、閉じると戻る。バーの「連続保存」で、決まった間隔の断面の画像をまとめて ZIP で保存</dd></dl>`;
   const autoHtml = (touch) => `
     <h3>遊覧(決まった経路で視点を自動で動かす)</h3>
     <dl><dt>遊覧ボタン</dt><dd>パネルを開く。▶ 再生で動き出す(パネルを閉じても動き続ける)。■ 止めるで終わる。「位置」で経路の上のどこへでも</dd>
-    <dt>経路</dt><dd>楕円 / 螺旋 / 寄りながら回る(寄る前の距離の何割まで寄るか) / 円弧の往復 / 直線(モデルの前を往復) / 縦の楕円(上と下を通る) / 外形に沿う / 階ごとに周回(1段の高さ) / 降下・上昇 / 引き / 8の字 / ★の巡回(★で止まる秒数) / 記録(自分で動かした視点を記録して再生) / 断面と一緒</dd>
-    <dt>視点</dt><dd>経路を進む(自分の視点が動く) / 経路外から見る(経路を進む仮の視点が「視線に追従」の断面を動かし、自分は自由に見る。止まっている間は仮の視点の印と経路の線を出す)</dd>
+    <dt>経路</dt><dd>楕円 / 螺旋 / 寄りながら回る(寄る前の距離の何割まで寄るか) / 円弧の往復 / 直線(モデルの前を往復) / 縦の楕円(上と下を通る) / 外形に沿う / 階ごとに周回(1段の高さ) / 降下・上昇 / 引き / 8の字 / ★の巡回(★で止まる秒数) / 記録(自分で動かした視点を記録して再生) / 切り口を追う</dd>
+    <dt>断面と</dt><dd>断面の動きが「遊覧の経路に付く」の時は、▶ で進むのは切り口だけ(自分の視点は動かない)。経路の「切り口を追う」は、遊覧が断面を端から端へ動かし、正面から付いていく(その間、断面の動きは選べない)</dd>
     <dt>高さの基準</dt><dd>モデルの下端から / モデルから一定(真下の点群から同じ高さを保つ。楕円・直線・外形・8の字・円弧)</dd>
     <dt>視線</dt><dd>モデル中央 / 進行方向 / 少し先 / 水平 / 進行方向の横 / 向きを固定 / 注目点(${touch ? 'タップ' : 'クリック'}で追加、複数は順に) / 真下 / ★の向き / 記録の向き</dd>
     <dt>速さ</dt><dd>一定(往復は折り返しの手前で滑らかに減速) / 緩急。「速さ」(遅く〜速く)か「時間」(秒)で決める。曲がる所・近い時に減速も</dd>
@@ -14524,9 +14520,9 @@ function layoutToolPanelsTouch() {
   const dp = document.getElementById('dbg-panel');
   if (wp && dp) wp.appendChild(dp);
   document.body.classList.toggle('tablet', isTabletLayout());
-  // 道具のパネル: 計測 → 切り抜き → 断面 → 遊覧 → 演出
+  // 道具のパネル: 計測 → 切る → 遊覧 → 演出
   const tp = document.getElementById('tool-panels');
-  for (const id of ['measure-panel', 'clip-panel', 'cut-panel', 'auto-panel', 'fx-panel']) { const el = document.getElementById(id); if (tp && el) tp.appendChild(el); }
+  for (const id of ['measure-panel', 'cut-panel', 'auto-panel', 'fx-panel']) { const el = document.getElementById(id); if (tp && el) tp.appendChild(el); }
   window.__layoutReady = true;
   layoutBottomUi();
   window.addEventListener('resize', layoutBottomUi);
@@ -14535,7 +14531,7 @@ function layoutToolPanelsTouch() {
     for (const id of ['credit', 'work-panels', 'controls', 'tool-rail', 'dataset-switch', 'tool-panels']) { const el = document.getElementById(id); if (el) ro.observe(el); }
   }
   const mo = new MutationObserver(layoutBottomUi);
-  for (const id of ['measure-panel', 'place-panel', 'dbg-panel', 'controls', 'cut-panel', 'clip-panel', 'auto-panel', 'fx-panel', 'level-btn']) {
+  for (const id of ['measure-panel', 'place-panel', 'dbg-panel', 'controls', 'cut-panel', 'auto-panel', 'fx-panel', 'level-btn']) {
     const el = document.getElementById(id);
     if (el) mo.observe(el, { attributes: true, attributeFilter: ['hidden', 'style', 'class'] });
   }
@@ -14591,13 +14587,13 @@ function resetMeasureToDefaults(clearResults) {
   if (clearResults) { measureClearAll(); measureStoreSave(); }
   measureSetTool(open ? 'distance' : null);
 }
-// 断面: 切っていない状態に戻し、向き(水平。縦は今の方角・視線は今の視線から)・見せ方(片側を消す・外枠なし・切り口を強調・舞わない)・厚さ・往復の速さ(片道 15 秒)・視線に追従(縦の面・前方 0.5 m)を初期値に
+// 断面: 切っていない状態に戻し、向き(水平。縦は今の方角から)・動き(止める)・見せ方(片側を消す・外枠なし・切り口を強調・舞わない)・厚さ・往復の速さ(片道 15 秒)・視線に追従(縦の面・前方 0.5 m)を初期値に
 function resetSliceToDefaults() {
   cutTryStop();
   sliceSetOn(false);
   Object.assign(cutLook, { frame: false, edge: true, fly: false });
   cutLookSave();
-  Object.assign(sliceState, { dir: 'h', mode: 'cut', flip: false, thick: 0.5, travelTilt: false, travelSphere: false, travelAhead: 0.5, auto: false, autoDir: 1, autoSec: SLICE_AUTO_SEC_DEF, edge: true, frame: false, lastV: 'view', lastG: 'gaze' });
+  Object.assign(sliceState, { dir: 'h', mode: 'cut', flip: false, thick: 0.5, travelTilt: false, travelSphere: false, travelAhead: 0.5, auto: false, autoDir: 1, autoSec: SLICE_AUTO_SEC_DEF, edge: true, frame: false, lastV: 'view', lastFix: 'h' });
   sliceSavePrefs();
   sliceApply();
   sliceApplyMeshClipping(true);
@@ -15404,7 +15400,7 @@ function csvSourceShort(kind) {
 // 見せ方は「片側を消す」(反転で残す側を入れ替え)と「薄く切る」(面の前後の厚さだけ残す)。
 // 位置はスライダー・−/＋(長押しで連続)・自動(モデルの端から端を往復)。回す・歩く・真上・正対・VR のどれでも効く。
 // 面はデータセット座標(W系)で持ち、毎フレーム ワールド座標に直してシェーダ(点群)とクリップ面(メッシュ)へ渡す。
-const SLICE_DIR_LABEL = { h: '水平', ew: '東西の面', ns: '南北の面', view: '今の方角', gaze: '今の視線', travel: '視線に追従' };
+const SLICE_DIR_LABEL = { h: '水平', ew: '東西の面', ns: '南北の面', view: '今の方角', gaze: '視線', travel: '視点に付く' };
 const SLICE_AXIS = { h: ['高さ', '下端から'], ew: ['南北', '南端から'], ns: ['東西', '西端から'], view: ['前後', '手前の端から'], gaze: ['前後', '手前の端から'], travel: ['前方', '手前の端から'] };
 // 自動で往復: 端から端までの秒数(片道)。スライダーは右ほど速い(秒数が短い)
 const SLICE_AUTO_SECS = [60, 45, 30, 25, 20, 15, 12, 10, 8, 6, 5, 4, 3], SLICE_AUTO_SEC_DEF = 15;
@@ -15414,7 +15410,7 @@ function sliceAutoSecFrom(sv) {
   if (SLICE_AUTO_SECS.includes(v)) return v;
   return SLICE_AUTO_OLD[sv.autoSpeed] || SLICE_AUTO_SEC_DEF;
 }
-// ── 断面・切抜で共通の見せ方(外枠・切り口を強調・切る時に舞う。どちらのパネルで変えても同じ) ──
+// ── 断面・切抜で共通の見せ方(外枠・切り口を強調・切る時に舞う。切るパネルの「見せ方」) ──
 // 外枠は初めはオフ(この保存が無い時は、前の断面・切抜の保存もオフで始める)。切り口を強調は、前の保存のどちらかが強調ならオン。切る時に舞う は初めはオフ
 const cutLook = (() => {
   const s = savedSettings.cutLook, sv = savedSettings.slice || {}, cv = savedSettings.clip || {};
@@ -15425,7 +15421,7 @@ function cutLookSave() { saveSetting('cutLook', { v: 1, frame: cutLook.frame, ed
 // 見せ方の「試す」: t = 始めてからの秒(-1 = 試していない)、saved = 始める前の断面
 const cutTry = { t: -1, step: -1, saved: null };
 let cutFlyT = 0; // 切る時に舞う: ノイズの時間
-const SLICE_DIRS_V = ['ew', 'ns', 'view'], SLICE_DIRS_G = ['gaze', 'travel'];
+const SLICE_DIRS_V = ['ew', 'ns', 'view'], SLICE_DIRS_FIX = ['h', 'ew', 'ns', 'view', 'gaze'];
 const _sliceSaved = savedSettings.slice || {};
 const sliceState = {
   on: false,
@@ -15446,11 +15442,11 @@ const sliceState = {
   frame: cutLook.frame,         // 外枠(白い線)を表示(共通の見せ方)
   movedAt: 0,                   // 最後に動かした時刻(枠を出す)
   lastV: SLICE_DIRS_V.includes(_sliceSaved.lastV) ? _sliceSaved.lastV : SLICE_DIRS_V.includes(_sliceSaved.dir) ? _sliceSaved.dir : 'view', // 「縦」で始める向き(前回の縦の向き)
-  lastG: SLICE_DIRS_G.includes(_sliceSaved.lastG) ? _sliceSaved.lastG : SLICE_DIRS_G.includes(_sliceSaved.dir) ? _sliceSaved.dir : 'gaze', // 「視線」で始める向き
+  lastFix: SLICE_DIRS_FIX.includes(_sliceSaved.lastFix) ? _sliceSaved.lastFix : SLICE_DIRS_FIX.includes(_sliceSaved.dir) ? _sliceSaved.dir : 'h', // 視点・経路に付くのをやめた時の向き
 };
 function sliceSavePrefs() {
   saveSetting('slice', { dir: sliceState.dir, mode: sliceState.mode, thick: sliceState.thick, autoSec: sliceState.autoSec, edgeOn: sliceState.edge, frame: sliceState.frame,
-    travelTilt: sliceState.travelTilt, travelSphere: sliceState.travelSphere, travelAhead2: sliceState.travelAhead, lastV: sliceState.lastV, lastG: sliceState.lastG });
+    travelTilt: sliceState.travelTilt, travelSphere: sliceState.travelSphere, travelAhead2: sliceState.travelAhead, lastV: sliceState.lastV, lastFix: sliceState.lastFix });
 }
 // 向きごとの法線(W系。ワールドと同じ向き)。片側を消す時は、既定で法線の向いている側を消す
 const _sliceN = new THREE.Vector3();
@@ -15493,9 +15489,10 @@ const sliceNearlyHorizontal = () => !sliceIsSphere() && ( sliceState.dir === 'h'
 // ── 視線に追従: 面の向きは今の視線(縦の面のまま=見ている方角だけ / 傾きも)、位置はカメラの前方。手前(カメラの側)を消す ──
 const _travelEye = new THREE.Vector3(), _travelN = new THREE.Vector3(), _travelD = new THREE.Vector3();
 function sliceTravelTick() {
-  // 遊覧の「経路外から見る」の間は、遊覧の経路を進む仮の視点に付いていく(自分の視点ではなく)
+  // 遊覧の経路に付く の間は、遊覧の経路を進む仮の視点に付いていく(自分の視点ではなく。遊覧が止まって仮の視点が無い間は、そのまま)
   const ve = autoVirtualEye();
-  // 真上・正対の間、遊覧の「断面と一緒」の間は動かさない
+  if (!ve && autoVirtual()) return;
+  // 真上・正対の間、遊覧の「切り口を追う」の間は動かさない
   if (!ve && (topdownState.active || (autoState.status === 'play' && autoState.path === 'slice'))) return;
   const d = ve ? _travelD.set(-Math.sin(ve.yaw) * Math.cos(ve.pitch), Math.sin(ve.pitch), -Math.cos(ve.yaw) * Math.cos(ve.pitch)) : camera.getWorldDirection(_travelD); // VR では頭の向き
   if (Math.hypot(d.x, d.z) > 1e-4) sliceState.viewYaw = Math.atan2(-d.x, -d.z); // 真上・真下を見ている間は方角をそのまま
@@ -15613,7 +15610,7 @@ function sliceApplyMeshClipping(force) {
     }
   });
 }
-// 断面の外枠(白い線)。断面パネルの「外枠を表示」が ON の間は常に出す(薄く切る時は2枚)
+// 断面の外枠(白い線)。見せ方の「外枠を表示」が ON の間は常に出す(薄く切る時は2枚)
 const sliceFrame = new THREE.Group();
 sliceFrame.name = 'slice-frame';
 sliceFrame.visible = false;
@@ -15724,7 +15721,10 @@ function sliceSetDir(dir) {
   const wasFace = topdownState.active && topdownState.view === 'face';
   sliceState.dir = dir;
   if (SLICE_DIRS_V.includes(dir)) sliceState.lastV = dir;
-  if (SLICE_DIRS_G.includes(dir)) sliceState.lastG = dir;
+  if (dir !== 'travel') {
+    sliceState.lastFix = dir;
+    if (window.__autoReady && autoState.eye === 'slice') autoSetEye('path'); // 遊覧の経路に付く をやめる(止める)
+  }
   if (dir === 'view' || dir === 'gaze' || dir === 'travel') sliceAimNow();
   if (dir === 'travel' && !sliceState.travelTilt) sliceState.viewPitch = 0;
   if (dir === 'travel') sliceState.auto = false; // 向き・位置はカメラに付いていく
@@ -15813,7 +15813,7 @@ function sliceReset() {
   sliceSyncUi();
   updateSlicePanel();
 }
-// ── 断面パネル ──
+// ── 切るパネルの切り口(断面) ──
 let _sliceUiAt = 0;
 function sliceSyncUiSoon() { const now = performance.now(); if (now - _sliceUiAt > 120) { _sliceUiAt = now; sliceSyncLive(); } }
 // 位置だけが変わった時: パネルの位置の表示・スライダーと、真俯瞰図のバーの断面の行だけを、変わる所だけ書き換える
@@ -15832,23 +15832,30 @@ function sliceSyncLive() {
   }
   updateSlicePanel();
 }
+// 右の列の「切る」: 切り抜き・断面のどちらかがあれば光る(切り抜きだけの時は紫)。パネルを開いている時は押されている
+function knifeRailSync() {
+  const b = document.getElementById('cut-btn'), panel = document.getElementById('cut-panel');
+  if (!b) return;
+  const clip = !!window.__clipReady && clipState.on;
+  b.classList.toggle('on', sliceState.on || clip);
+  b.classList.toggle('on-clip', clip && !sliceState.on);
+  setAttrIf(b, 'aria-pressed', panel && !panel.hidden ? 'true' : 'false');
+}
 function sliceSyncUi() {
   const $ = (id) => document.getElementById(id);
   const panel = $('cut-panel');
-  const railBtn = $('cut-btn');
-  if (railBtn) {
-    railBtn.classList.toggle('on', sliceState.on);
-    railBtn.setAttribute('aria-pressed', panel && !panel.hidden ? 'true' : 'false');
-  }
+  knifeRailSync();
   if (!panel) return;
-  const on = sliceState.on;
+  const on = sliceState.on, td = topdownState.active;
+  setDisabledIf($('cut-on'), td);
+  setHiddenIf($('cut-td-note'), !td);
   const onBtn = $('cut-on');
   onBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
   onBtn.textContent = on ? '切っている' : '切っていない';
   panel.querySelectorAll('[data-cut-dir]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cutDir === sliceState.dir ? 'true' : 'false'));
-  const grp = SLICE_DIRS_V.includes(sliceState.dir) ? 'v' : SLICE_DIRS_G.includes(sliceState.dir) ? 'g' : 'h';
+  const grp = SLICE_DIRS_V.includes(sliceState.dir) ? 'v' : 'x';
   panel.querySelectorAll('[data-cut-grp]').forEach(b => setAttrIf(b, 'aria-pressed', b.dataset.cutGrp === grp ? 'true' : 'false'));
-  setHiddenIf($('cut-dir-v'), grp !== 'v'); setHiddenIf($('cut-dir-g'), grp !== 'g');
+  setHiddenIf($('cut-dir-v'), grp !== 'v');
   panel.querySelectorAll('[data-cut-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cutMode === sliceState.mode ? 'true' : 'false'));
   {
     const i = SLICE_AUTO_SECS.indexOf(sliceState.autoSec), sp = $('cut-speed'), r0 = sliceRange();
@@ -15856,7 +15863,7 @@ function sliceSyncUi() {
     const mps = Math.max(0, r0.max - r0.min) / sliceState.autoSec;
     $('cut-speed-val').textContent = `片道 ${sliceState.autoSec} 秒(約 ${mps < 10 ? mps.toFixed(1) : Math.round(mps)} m/秒)`;
   }
-  $('cut-flip').disabled = !on || sliceState.mode !== 'cut';
+  $('cut-flip').disabled = td || !on || sliceState.mode !== 'cut';
   $('cut-thick-row').hidden = sliceState.mode !== 'slab';
   const tv = (Math.log(sliceState.thick / 0.05) / Math.log(100)) * 1000;
   if (document.activeElement !== $('cut-thick')) $('cut-thick').value = String(Math.round(tv));
@@ -15870,34 +15877,90 @@ function sliceSyncUi() {
   if (document.activeElement !== $('cut-pos')) $('cut-pos').value = String(Math.round((sliceState.pos - r.min) / Math.max(1e-6, r.max - r.min) * 1000));
   const st = sliceStep();
   $('cut-step').textContent = `−/＋ 1回 ${st < 1 ? st.toFixed(2) : st} m · 長押しで続けて`;
-  const ab = $('cut-auto');
-  ab.setAttribute('aria-pressed', sliceState.auto ? 'true' : 'false');
-  ab.textContent = sliceState.auto ? '■ 往復を止める' : '▶ 自動で往復';
   $('cut-edge').setAttribute('aria-pressed', sliceState.edge ? 'true' : 'false');
   $('cut-frame').setAttribute('aria-pressed', sliceState.frame ? 'true' : 'false');
   cutLookSyncUi();
   $('cut-reaim-row').hidden = sliceState.dir !== 'view' && sliceState.dir !== 'gaze';
   const travel = sliceState.dir === 'travel';
-  for (const id of ['cut-auto-row', 'cut-speed-row', 'cut-pos-row', 'cut-nudge-row']) $(id).hidden = travel;
+  for (const id of ['cut-pos-row', 'cut-nudge-row']) $(id).hidden = travel;
   $('cut-ahead-row').hidden = !travel; $('cut-tilt-row').hidden = !travel;
+  sliceMotionSyncUi();
   lenSlider($('cut-ahead'), sliceAheadStops(), sliceState.travelAhead);
   $('cut-ahead-val').textContent = `${fmtLenM(sliceState.travelAhead)} m`;
   panel.querySelectorAll('[data-cut-shape]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cutShape === sliceShape() ? 'true' : 'false'));
   setTextIf($('cut-ahead-lab'), sliceState.travelSphere ? '半径' : '前方');
   $('cut-ahead').setAttribute('aria-label', sliceState.travelSphere ? '球の半径(m)' : 'カメラから断面までの距離(m)');
   $('cut-travel-note').hidden = !(travel && on);
-  if (travel && on) $('cut-travel-val').textContent = sliceState.travelSphere ? `自分(目)を中心に 半径 ${fmtLenM(sliceState.travelAhead)} m の球。動くと付いていく`
-    : `カメラの ${fmtLenM(sliceState.travelAhead)} m 前(${sliceState.travelTilt ? '視線' : '見ている方角'}に直角)。見回したり動いたりすると付いていく`;
+  if (travel && on) {
+    const vt = sliceMotion() === 'tour';
+    $('cut-travel-val').textContent = sliceState.travelSphere ? `${vt ? '遊覧の仮の視点' : '自分(目)'}を中心に 半径 ${fmtLenM(sliceState.travelAhead)} m の球。${vt ? '経路を進むと' : '動くと'}付いていく`
+      : `${vt ? '遊覧の仮の視点' : 'カメラ'}の ${fmtLenM(sliceState.travelAhead)} m 前(${sliceState.travelTilt ? '視線' : '見ている方角'}に直角)。${vt ? '経路を進むと付いていく' : '見回したり動いたりすると付いていく'}`;
+  }
   $('cut-reaim').textContent = sliceState.dir === 'gaze' ? '今の視線に合わせ直す' : '今の方角に合わせ直す';
   [...panel.querySelectorAll('#cut-body .psec-b button, #cut-body .psec-b input')].forEach(el => {
-    if (el.id === 'cut-flip' || el.closest('.look-free')) return;
-    el.disabled = !on && !el.hasAttribute('data-cut-dir') && !el.hasAttribute('data-cut-grp') && !el.hasAttribute('data-cut-mode');
+    if (el.closest('.look-free')) return;
+    if (el.id === 'cut-flip') { if (td) el.disabled = true; return; }
+    el.disabled = td || (!on && !el.hasAttribute('data-cut-dir') && !el.hasAttribute('data-cut-grp') && !el.hasAttribute('data-cut-mode') && !el.hasAttribute('data-cut-motion') && el.id !== 'cut-tour-play');
   });
-  setTextIf($('cut-sum-dir'), sliceState.dir === 'travel' ? `${SLICE_DIR_LABEL.travel}(${SLICE_SHAPE_LABEL[sliceShape()]})` : SLICE_DIR_LABEL[sliceState.dir]);
+  setTextIf($('cut-sum-dir'), sliceState.dir === 'travel' ? '動きで決まる' : SLICE_DIRS_V.includes(sliceState.dir) ? `縦(${SLICE_DIR_LABEL[sliceState.dir]})` : SLICE_DIR_LABEL[sliceState.dir]);
   setTextIf($('cut-sum-pos'), sliceSumPos());
   setTextIf($('cut-sum-show'), sliceState.mode === 'slab' ? `薄く切る ${$('cut-thick-val').textContent}` : `片側を消す${sliceState.flip ? '(反転)' : ''}`);
-  psecSync(panel, cutSecStore);
+  psecSync(panel, knifeSecStore);
   syncNavAvail();
+}
+// ── 切り口の動き: 止める / 往復 / 視点に付く(視線に追従) / 遊覧の経路に付く(遊覧を進む仮の視点に付く) ──
+const SLICE_MOTION_LABEL = { stop: '止める', auto: '往復', eye: '視点に付く', tour: '遊覧の経路に付く' };
+function sliceMotion() {
+  if (window.__autoReady && autoState.eye === 'slice' && autoState.path !== 'slice') return 'tour';
+  if (sliceState.dir === 'travel') return 'eye';
+  return sliceState.auto ? 'auto' : 'stop';
+}
+// 遊覧の「切り口を追う」が動いている間は、遊覧が切り口を動かすので選べない
+function sliceMotionLocked() { return !!window.__autoReady && autoState.status === 'play' && autoState.path === 'slice'; }
+function sliceSetMotion(m) {
+  if (!SLICE_MOTION_LABEL[m]) return;
+  if (sliceMotionLocked()) { showToast('断面: 遊覧の「切り口を追う」で動いています(遊覧を止めると選べます)'); return; }
+  if (m === 'tour') {
+    if (autoState.path === 'slice') {
+      autoSetPath(AUTO_PATHS[autoState.lastPath] && autoState.lastPath !== 'slice' ? autoState.lastPath : 'ellipse');
+      showToast(`遊覧: 経路を「${AUTO_PATHS[autoState.path]}」に戻しました(切り口を追う とは一緒に使えません)`, 3500);
+    }
+    sliceState.auto = false;
+    autoSetEye('slice');
+    if (sliceState.dir !== 'travel') sliceSetDir('travel'); else if (!sliceState.on) sliceSetOn(true);
+    sliceSyncUi();
+    return;
+  }
+  autoLeaveVirtual();
+  if (m === 'eye') {
+    if (sliceState.dir !== 'travel') sliceSetDir('travel'); else if (!sliceState.on) sliceSetOn(true);
+    sliceSyncUi();
+    return;
+  }
+  if (sliceState.dir === 'travel') sliceSetDir(SLICE_DIRS_FIX.includes(sliceState.lastFix) ? sliceState.lastFix : 'h');
+  else if (!sliceState.on) sliceSetOn(true);
+  if (!sliceState.on) { sliceSyncUi(); return; }
+  sliceState.auto = m === 'auto';
+  if (sliceState.auto) { const r = sliceRange(); sliceState.autoDir = sliceState.pos >= r.max - 1e-6 ? -1 : (sliceState.pos <= r.min + 1e-6 ? 1 : sliceState.autoDir); }
+  sliceSyncUi();
+}
+function sliceMotionSyncUi() {
+  const $ = (id) => document.getElementById(id);
+  const panel = $('cut-panel');
+  if (!panel) return;
+  const m = sliceMotion(), lock = sliceMotionLocked();
+  panel.querySelectorAll('[data-cut-motion]').forEach(b => setAttrIf(b, 'aria-pressed', !lock && b.dataset.cutMotion === m ? 'true' : 'false'));
+  panel.querySelectorAll('[data-cut-motion]').forEach(b => setDisabledIf(b, lock || topdownState.active));
+  setHiddenIf($('cut-motion-lock'), !lock);
+  setHiddenIf($('cut-speed-row'), m !== 'auto' || lock);
+  setHiddenIf($('cut-tour-row'), m !== 'tour');
+  const playing = !!window.__autoReady && autoState.status === 'play';
+  const tp = $('cut-tour-play');
+  setTextIf(tp, m === 'tour' && playing ? '❚❚ 一時停止' : '▶ 経路を進める');
+  setAttrIf(tp, 'aria-pressed', m === 'tour' && playing ? 'true' : 'false');
+  const sec = sliceState.autoSec;
+  setTextIf($('cut-sum-motion'), lock ? '遊覧の「切り口を追う」' : m === 'auto' ? `往復 片道 ${sec} 秒` : m === 'eye' || m === 'tour'
+    ? `${SLICE_MOTION_LABEL[m]}(${SLICE_SHAPE_LABEL[sliceShape()]} · ${sliceState.travelSphere ? '半径' : '前方'} ${fmtLenM(sliceState.travelAhead)} m)${m === 'tour' && playing ? ' · 進んでいる' : ''}` : '止める');
 }
 // 位置の表示の「全体」: 切り抜いている間は、切り抜いて残った範囲
 function sliceSpanLabel() { return window.__clipReady && clipState.on && clipState.has ? '切り抜いた範囲' : '全体'; }
@@ -15912,24 +15975,24 @@ function sliceSumPos() {
   const $ = (id) => document.getElementById(id);
   const panel = $('cut-panel'), railBtn = $('cut-btn');
   if (!panel || !railBtn) return;
-  // 右端の列の「断面」: パネルを開く・閉じる(切っている / 切っていない は変えない)。閉じても断面は残る(列のボタンが光ったまま)
+  // 右端の列の「切る」: パネルを開く・閉じる(切り抜き・断面の ON / OFF は変えない)。閉じても残る(列のボタンが光ったまま)
   railBtn.addEventListener('click', () => {
-    if (topdownState.active) return; // 真上・正対の間は押せない(バーのスライダーで切る)
     const open = panel.hidden;
     panel.hidden = !open;
-    sliceSyncUi();
-    if (open) showToast(sliceState.on ? '断面: 向き・見せ方・位置をパネルで決めます。パネルを閉じても断面は残ります'
-      : '断面: 「切っていない」を押すと切ります。向き・見せ方・位置もパネルで決めます');
+    if (!open && clipState.drawing) clipDrawCancel();
+    sliceSyncUi(); clipSyncUi();
+    if (open) showToast(topdownState.active ? '切る: 真上・正対の間は、範囲(切り抜き)・階・見せ方を使えます。断面は下のバーで切ります'
+      : '切る: 範囲(切り抜き)で残す所を決め、切り口(断面)で中を見ます。パネルを閉じても残ります');
   });
-  $('cut-close').addEventListener('click', () => { panel.hidden = true; sliceSyncUi(); });
-  psecSetup(panel, cutSecStore);
+  $('cut-close').addEventListener('click', () => { panel.hidden = true; clipDrawCancel(); sliceSyncUi(); clipSyncUi(); });
+  psecSetup(panel, knifeSecStore);
+  testHooks.knife = { open: () => { if (panel.hidden) railBtn.click(); }, close: () => { if (!panel.hidden) $('cut-close').click(); } };
   $('cut-on').addEventListener('click', () => { if (!sliceState.on && topdownState.active && topdownState.view === 'face') faceSliceOn(); else sliceSetOn(!sliceState.on); });
   panel.querySelectorAll('[data-cut-dir]').forEach(b => b.addEventListener('click', () => sliceSetDir(b.dataset.cutDir)));
-  // 縦・視線: 前回のその向きで切る(もうその分け方で切っている時は、そのまま)
+  // 縦: 前回の縦の向きで切る(もう縦で切っている時は、そのまま)
   panel.querySelectorAll('[data-cut-grp]').forEach(b => b.addEventListener('click', () => {
-    const list = b.dataset.cutGrp === 'v' ? SLICE_DIRS_V : SLICE_DIRS_G;
-    if (sliceState.on && list.includes(sliceState.dir)) return;
-    sliceSetDir(list.includes(sliceState.dir) ? sliceState.dir : (b.dataset.cutGrp === 'v' ? sliceState.lastV : sliceState.lastG));
+    if (sliceState.on && SLICE_DIRS_V.includes(sliceState.dir)) return;
+    sliceSetDir(SLICE_DIRS_V.includes(sliceState.dir) ? sliceState.dir : sliceState.lastV);
   }));
   panel.querySelectorAll('[data-cut-mode]').forEach(b => b.addEventListener('click', () => {
     sliceState.mode = b.dataset.cutMode === 'slab' ? 'slab' : 'cut';
@@ -15960,9 +16023,12 @@ function sliceSumPos() {
     sliceState.auto = false;
     sliceSetPos(sliceState.pos + Number(v) * sliceStep());
   });
-  $('cut-auto').addEventListener('click', () => {
-    sliceState.auto = !sliceState.auto;
-    if (sliceState.auto) { const r = sliceRange(); sliceState.autoDir = sliceState.pos >= r.max - 1e-6 ? -1 : (sliceState.pos <= r.min + 1e-6 ? 1 : sliceState.autoDir); }
+  panel.querySelectorAll('[data-cut-motion]').forEach(b => b.addEventListener('click', () => sliceSetMotion(b.dataset.cutMotion)));
+  // 遊覧の経路に付く: 遊覧を進める・止める(遊覧パネルの ▶ と同じ遊覧。自分の視点は動かない)
+  $('cut-tour-play').addEventListener('click', () => {
+    if (sliceMotion() !== 'tour') sliceSetMotion('tour');
+    if (sliceMotion() !== 'tour') return;
+    if (autoState.status === 'play') autoPause(); else autoPlay();
     sliceSyncUi();
   });
   $('cut-speed').addEventListener('input', (e) => {
@@ -16053,6 +16119,8 @@ function cutLookSyncUi() {
     setAttrIf(b, 'title', td && !trying ? '試す(真上・正対の間は押せません)' : '水平の断面で上から下へ切って見せ、終わったら元の断面に戻す(舞うがオフでも、試す間だけ舞う)');
   });
   document.querySelectorAll('[data-look-gains]').forEach(r => setHiddenIf(r, !cutLook.fly));
+  const ls = [cutLook.frame && '外枠', cutLook.edge && '切り口を強調', cutLook.fly && '舞う', trying && '試している'].filter(Boolean);
+  setTextIf(document.getElementById('knife-sum-look'), ls.length ? ls.join('・') : 'なし');
   if (!window.__fxReady) return;
   const g = fxGain('cut');
   for (const k of ['amp', 'speed']) {
@@ -17152,12 +17220,7 @@ function downloadBlob(name, blob) {
   setTimeout(() => URL.revokeObjectURL(url), 5000);
 }
 
-// ═══ 切り抜きパネル ═══
-const CLIP_SEC_DEF = { shape: true, range: true, show: true, bounds: false, floors: false, export: false };
-const clipSecStore = {
-  get: (k) => { const key = `clip.${k}`; return key in _psecSaved ? !!_psecSaved[key] : (CLIP_SEC_DEF[k] ?? true); },
-  set: (k, v) => psecStore.set(`clip.${k}`, v),
-};
+// ═══ 切るパネルの範囲(切り抜き) ═══
 // 端の名前(地理の向きが分からない端末の3Dデータは X・Z)
 function clipEndLabels() {
   return currentGeoFrame ? { w: '西端', e: '東端', s: '南端', n: '北端', u: '東西', v: '南北' } : { w: 'X− 端', e: 'X+ 端', s: 'Z+ 端', n: 'Z− 端', u: 'X', v: 'Z' };
@@ -17245,7 +17308,7 @@ function clipBoundsText() {
 }
 // 頻繁に変わる所だけ(0.5 秒おき)
 function clipSyncLive() {
-  const panel = document.getElementById('clip-panel');
+  const panel = document.getElementById('cut-panel');
   if (!panel || panel.hidden) return;
   setTextIf(document.getElementById('clip-bounds-info'), clipBoundsText());
   setTextIf(document.getElementById('clip-sum-bounds'), clipState.on && clipBounds.ver >= 0 ? `${clipState.bmode === 'fixed' ? '固定' : '自動'} · 点 ${clipBounds.count.toLocaleString('ja-JP')}` : (clipState.bmode === 'fixed' ? '固定' : '自動で追従'));
@@ -17254,11 +17317,8 @@ function clipSyncLive() {
 }
 function clipSyncUi() {
   const $ = (id) => document.getElementById(id);
-  const panel = $('clip-panel'), railBtn = $('clip-btn');
-  if (railBtn) {
-    railBtn.classList.toggle('on', clipState.on);
-    railBtn.setAttribute('aria-pressed', panel && !panel.hidden ? 'true' : 'false');
-  }
+  const panel = $('cut-panel');
+  if (window.__sliceReady) knifeRailSync();
   if (!panel) return;
   const on = clipState.on, dr = clipState.drawing;
   const onBtn = $('clip-on');
@@ -17296,8 +17356,6 @@ function clipSyncUi() {
   setDisabledIf($('clip-circle'), clipState.shape !== 'ellipse');
   // 見せ方
   panel.querySelectorAll('[data-clip-keep]').forEach(b => setAttrIf(b, 'aria-pressed', b.dataset.clipKeep === clipState.keep ? 'true' : 'false'));
-  setAttrIf($('clip-frame'), 'aria-pressed', clipState.frame ? 'true' : 'false');
-  setAttrIf($('clip-edge'), 'aria-pressed', clipState.edge ? 'true' : 'false');
   cutLookSyncUi();
   setAttrIf($('clip-lod'), 'aria-pressed', clipState.lodSkip ? 'true' : 'false');
   setHiddenIf($('clip-lod-row'), clipState.keep !== 'in');
@@ -17315,22 +17373,12 @@ function clipSyncUi() {
   setTextIf($('clip-sum-floors'), clipState.floors ? (clipState.floors.ok ? `${clipState.floors.floors.length}階${clipState.floorSel.size ? ` · ${clipState.floorSel.size} 行を表示` : ''}` : '見つかりません') : '');
   setTextIf($('clip-sum-export'), clipState.fine ? '細かく読んでいます' : '');
   clipSyncLive();
-  psecSync(panel, clipSecStore);
+  psecSync(panel, knifeSecStore);
 }
 (function setupClipPanel() {
   const $ = (id) => document.getElementById(id);
-  const panel = $('clip-panel'), railBtn = $('clip-btn');
-  if (!panel || !railBtn) return;
-  railBtn.addEventListener('click', () => {
-    const open = panel.hidden;
-    panel.hidden = !open;
-    if (!open && clipState.drawing) clipDrawCancel();
-    clipSyncUi();
-    if (open) showToast(clipState.on ? '切り抜き: 形・範囲・見せ方をパネルで決めます。パネルを閉じても切り抜きは残ります'
-      : '切り抜き: 「切り抜いていない」を押すか、形・範囲を決めると切り抜きます');
-  });
-  $('clip-close').addEventListener('click', () => { panel.hidden = true; clipDrawCancel(); clipSyncUi(); });
-  psecSetup(panel, clipSecStore);
+  const panel = $('cut-panel');
+  if (!panel) return;
   $('clip-on').addEventListener('click', () => clipSetOn(!clipState.on));
   panel.querySelectorAll('[data-clip-shape]').forEach(b => b.addEventListener('click', () => {
     const s = b.dataset.clipShape;
@@ -17377,8 +17425,6 @@ function clipSyncUi() {
     if (!clipEditBegin()) return;
     clipChanged({ resetBounds: true });
   }));
-  $('clip-frame').addEventListener('click', () => cutLookSet('frame', !cutLook.frame));
-  $('clip-edge').addEventListener('click', () => cutLookSet('edge', !cutLook.edge));
   $('clip-lod').addEventListener('click', () => { clipState.lodSkip = !clipState.lodSkip; clipSavePrefs(); clipSyncUi(); });
   panel.querySelectorAll('[data-clip-bmode]').forEach(b => b.addEventListener('click', () => {
     clipState.bmode = b.dataset.clipBmode === 'fixed' ? 'fixed' : 'auto';
@@ -17964,7 +18010,7 @@ function addBookmarkButton() {
 const AUTO_PATHS = {
   ellipse: '楕円', spiral: '螺旋', approach: '寄りながら回る', arc: '円弧の往復', line: '直線', vertical: '縦の楕円',
   outline: '外形に沿う', floors: '階ごとに周回', crane: '降下・上昇', reveal: '引き', eight: '8の字',
-  tour: '★の巡回', record: '記録', slice: '断面と一緒',
+  tour: '★の巡回', record: '記録', slice: '切り口を追う',
 };
 const AUTO_LOOKS = {
   center: 'モデル中央', ahead: '進行方向', lead: '少し先', level: '水平', side: '進行方向の横',
@@ -17992,6 +18038,7 @@ function autoPrefsFrom(sv) {
   sv = sv || {};
   return {
     path: AUTO_PATHS[sv.path] ? sv.path : 'ellipse',
+    lastPath: AUTO_PATHS[sv.lastPath] && sv.lastPath !== 'slice' ? sv.lastPath : 'ellipse', // 切り口を追う の前の経路
     look: AUTO_LOOKS[sv.look] ? sv.look : 'center',
     ease: sv.ease === true,                         // 緩急
     speedMode: _aOne(sv.speedMode, ['speed', 'time'], 'speed'),
@@ -18018,7 +18065,7 @@ function autoPrefsFrom(sv) {
     fixedMode: _aOne(sv.fixedMode, ['now', 'north'], 'now'),
     focusSec: autoNum(sv.focusSec, 2, 20, 6),        // 注目点の切り替え(秒)
     lineMode: _aOne(sv.lineMode, ['stopped', 'always', 'off'], 'stopped'), // 経路の線
-    eye: _aOne(sv.eye, ['path', 'slice'], 'path'),    // 視点: 経路を進む / 経路外から見る(経路を進む仮の視点が「視線に追従」の断面を動かし、自分は自由に見る)
+    eye: _aOne(sv.eye, ['path', 'slice'], 'path'),    // 進むもの: path = 自分の視点 / slice = 切り口だけ(断面の動きの「遊覧の経路に付く」。仮の視点が断面を動かし、自分は自由に見る)
     vrCap: autoNum(sv.vrCap, 1, 10, 3),              // VR 中の速さの上限(m/秒)
     recSel: typeof sv.recSel === 'string' ? sv.recSel : '',
     secOpen: Object.assign({ path: true, look: true, speed: true, play: false, view: false }, sv.secOpen || {}),
@@ -18047,12 +18094,31 @@ const autoState = {
   last: null,       // 最後に置いた視点(ほかの操作で動いたかを調べる)
   lookYaw: null, lookPitch: 0, tyPrev: 0, tpPrev: 0, // 視線を滑らかにする
   fixedYaw: 0, fixedPitch: 0, focusT: 0,
-  vEye: null,       // 経路外から見る: 経路を進む仮の視点 { pos(ワールド), yaw, pitch }
+  vEye: null,       // 遊覧の経路に付く: 経路を進む仮の視点 { pos(ワールド), yaw, pitch }
 };
-// 経路外から見る(再生中・一時停止中): 仮の視点。それ以外は null
+window.__autoReady = true;
+// 遊覧の経路に付く(再生中・一時停止中): 仮の視点。それ以外は null
 const autoVirtual = () => autoState.eye === 'slice' && autoState.path !== 'slice';
+// 進むもの: path = 自分の視点 / slice = 切り口だけ(再生中に変えても、その場所から続ける)
+function autoSetEye(v) {
+  const s = autoState;
+  v = v === 'slice' ? 'slice' : 'path';
+  if (s.eye === v) return;
+  s.eye = v;
+  if (s.status !== 'idle' && s.geo) {
+    if (autoVirtual()) { autoVirtualSlice(); s.blend = null; autoVirtualPlace(s.geo, autoFrac(s.u)); }
+    else { s.vEye = null; if (s.status === 'play') autoBeginBlend(0.8); }
+  }
+  autoSave(); autoSyncUi();
+}
+// 遊覧の経路に付く をやめる(切り口だけが進んでいたら、遊覧を一時停止してから。自分の視点が急に動き出さないように)
+function autoLeaveVirtual() {
+  if (autoState.eye !== 'slice') return;
+  if (autoState.status === 'play' && autoVirtual()) autoPause();
+  autoSetEye('path');
+}
 function autoVirtualEye() { const s = autoState; return autoVirtual() && s.status !== 'idle' && s.vEye ? s.vEye : null; }
-// 経路外から見る を始める時: 断面を「視線に追従」で切る(片側を消す・前方などは断面パネルの設定のまま)
+// 遊覧の経路に付く で始める時: 断面を仮の視点に付ける(片側を消す・前方などは切るパネルの設定のまま)
 function autoVirtualSlice() {
   if (!autoVirtual()) return;
   if (sliceState.dir !== 'travel') sliceSetDir('travel');
@@ -18071,11 +18137,32 @@ if (autoState.look === 'bm' && autoState.path !== 'tour') autoState.look = 'cent
 if (autoState.look === 'rec' && autoState.path !== 'record') autoState.look = 'center';
 // 遊覧の中見出しの開閉(遊覧の設定と一緒に保存)
 const autoSecStore = { get: (k) => !!autoState.secOpen[k], set: (k, v) => { autoState.secOpen[k] = !!v; autoSave(); } };
+// 経路を選ぶ(選んだ時の向きで経路を置く。視線は経路に合うものに)。切り口を追う は、切り口の動きが 視点に付く・遊覧の経路に付く なら「止める」に戻してから
+function autoSetPath(p) {
+  const s = autoState;
+  if (!AUTO_PATHS[p] || s.path === p) return;
+  if (p === 'slice' && (sliceState.dir === 'travel' || s.eye === 'slice')) {
+    autoLeaveVirtual();
+    if (sliceState.dir === 'travel') sliceSetDir(SLICE_DIRS_FIX.includes(sliceState.lastFix) ? sliceState.lastFix : 'h');
+    showToast('断面: 切り口の動きを「止める」にしました(切り口を追う は、遊覧が切り口を端から端へ動かします)', 3500);
+  }
+  s.path = p;
+  if (p !== 'slice') s.lastPath = p;
+  if (s.status === 'idle') autoPlaceAnchor(true); // 選んだ時の向きで経路を置く
+  const cur = s.lookPreGaze != null ? s.lookPreGaze : s.look;
+  let nl = cur;
+  if (p === 'tour') nl = 'bm';                     // ★の巡回は ★の向き から
+  else if (p === 'record') nl = 'rec';             // 記録は 記録の向き から
+  else if (cur === 'bm' || cur === 'rec') nl = 'center';
+  s.look = nl;
+  if (s.lookPreGaze != null) s.lookPreGaze = nl;   // 断面の追従中も、やめた時は選んだ経路に合う視線のまま
+  autoRefresh();
+}
 function autoSave() {
   const s = autoState;
   const keys = ['path', 'look', 'ease', 'speedMode', 'speed', 'timeSec', 'size', 'heightM', 'heightRef', 'aglM', 'turns', 'near', 'arc', 'floorH', 'dir',
     'play', 'reverse', 'returnHome', 'curveSlow', 'distSlow', 'dwell', 'leadSec', 'sideDir', 'fixedMode', 'focusSec', 'lineMode', 'vrCap', 'recSel', 'secOpen',
-    'lineDir', 'sx', 'sz', 'sy', 'eye'];
+    'lineDir', 'sx', 'sz', 'sy', 'eye', 'lastPath'];
   const o = {};
   for (const k of keys) o[k] = s[k];
   saveSetting('autoCam', o);
@@ -18426,7 +18513,7 @@ function autoBuildGeom(kind, m, anchor, preview) {
       g.ease = (p, t) => 1 - 0.6 * Math.cos(2 * TAU * t); break;
     }
     case 'slice': {
-      // 断面を正面から見たまま、断面と一緒に端から端へ(断面の向き・見せ方は断面パネルのとおり)
+      // 切り口を追う: 断面を正面から見たまま、断面と一緒に端から端へ(断面の向き・見せ方は切るパネルのとおり)
       const Dsl = Math.max(m.U, m.sy / 2) * s.size * 1.1;
       const n = new THREE.Vector3(), p0 = new THREE.Vector3();
       const plane = (t) => {
@@ -18881,7 +18968,7 @@ function autoGeoKey() {
 // 今の視点 → 経路 へ滑らかに乗り移る
 function autoBeginBlend(minDur = 1.0) {
   const s = autoState, g = s.geo;
-  if (autoVirtual()) { s.blend = null; s.lookYaw = null; return; } // 経路外から見る: 仮の視点はそのまま経路に置く
+  if (autoVirtual()) { s.blend = null; s.lookYaw = null; return; } // 遊覧の経路に付く: 仮の視点はそのまま経路に置く
   if (g.setV) g.setV(autoV(g));
   const E = autoEval(g, s.u);
   const d = dolly.position.distanceTo(E.pos);
@@ -18895,6 +18982,7 @@ function autoPlay() {
   autoVirtualSlice();
   const fresh = s.status === 'idle';
   if (fresh) { s.anchor = autoPlaceAnchor(); s.origin = { pos: dolly.position.clone(), yaw: dolly.rotation.y, pitch: pitchTarget }; s.fixedYaw = dolly.rotation.y; s.fixedPitch = pitchTarget; s.focusT = 0; }
+  if (s.path === 'slice' && sliceState.dir === 'travel') sliceSetDir(SLICE_DIRS_FIX.includes(sliceState.lastFix) ? sliceState.lastFix : 'h'); // 切り口を追う は固定の向きで
   if (s.path === 'slice' && !sliceState.on) sliceSetOn(true);
   if (s.path === 'slice') sliceState.auto = false; // 断面はこちらで動かす
   const g = autoBuild();
@@ -18978,7 +19066,7 @@ function autoScrubTo(frac) {
   s.pausedBy = 'scrub';
   const g = s.geo;
   if (g.setV) g.setV(autoV(g));
-  if (autoVirtual()) { autoVirtualPlace(g, s.u); autoSyncUi(); return; } // 経路外から見る: 仮の視点だけを置く
+  if (autoVirtual()) { autoVirtualPlace(g, s.u); autoSyncUi(); return; } // 遊覧の経路に付く: 仮の視点だけを置く
   const E = autoEval(g, s.u);
   if (g.onFrame) g.onFrame(E.s);
   const L = autoLookTarget(g, E);
@@ -19042,7 +19130,7 @@ function autoFrame(dt) {
   const L = autoLookFilter(T.yaw, T.pitch, dt);
   let yaw = L.yaw, pitch = L.pitch;
   if (virt) {
-    // 経路外から見る: 仮の視点を置く(自分の視点は動かさない)
+    // 遊覧の経路に付く: 仮の視点を置く(自分の視点は動かさない)
     s.vEye = { pos: E.pos.clone(), yaw, pitch: autoClampPitch(pitch) };
     if (ended) autoFinishOnce();
     return;
@@ -19105,7 +19193,7 @@ function autoLineSet(g) {
   autoLine.geometry = new THREE.BufferGeometry();
   autoLine.geometry.setAttribute('position', new THREE.BufferAttribute(arr, 3));
 }
-// 経路外から見る: 仮の視点の印(小さなカメラの形。向きは見ている向き)
+// 遊覧の経路に付く: 仮の視点の印(小さなカメラの形。向きは見ている向き)
 const autoEyeMark = (() => {
   const v = [0, 0, 0, -0.5, -0.35, -1, 0, 0, 0, 0.5, -0.35, -1, 0, 0, 0, 0.5, 0.35, -1, 0, 0, 0, -0.5, 0.35, -1,
     -0.5, -0.35, -1, 0.5, -0.35, -1, 0.5, -0.35, -1, 0.5, 0.35, -1, 0.5, 0.35, -1, -0.5, 0.35, -1, -0.5, 0.35, -1, -0.5, -0.35, -1,
@@ -19155,7 +19243,7 @@ function autoMarkersUpdate() {
 // 表示する・しない(毎フレーム): 線は「止まっている時(パネルを開いている間)」「常に」「表示しない」。注目点の印はパネルを開いて「注目点」の時
 function autoAfterFrame(dt) {
   const s = autoState;
-  if (s.status === 'play' && autoVirtual()) autoFrame(dt); // 経路外から見る: 仮の視点を進める
+  if (s.status === 'play' && autoVirtual()) autoFrame(dt); // 遊覧の経路に付く: 仮の視点を進める
   autoRecTick();
   const panel = document.getElementById('auto-panel');
   const open = panel && !panel.hidden;
@@ -19163,7 +19251,7 @@ function autoAfterFrame(dt) {
   const g = s.status !== 'idle' && s.geo ? s.geo : (open ? _autoPreview : null);
   const virt = autoVirtual() && s.status !== 'play' && (s.status === 'pause' || open);
   const show = autoEditActive() ? !!g // 経路を直接直している間は、いつも線を出す
-    : autoVirtual() ? virt && !!g // 経路外から見る: 止まっている間だけ(動き出したら消す)
+    : autoVirtual() ? virt && !!g // 遊覧の経路に付く: 止まっている間だけ(動き出したら消す)
     : s.lineMode === 'always' ? !!g : s.lineMode === 'stopped' ? !!g && open && s.status !== 'play' : false;
   autoEyeMarkUpdate(virt ? (s.vEye || (g ? autoEyeAt(g) : null)) : null);
   if (show) autoLineSet(g);
@@ -19272,8 +19360,8 @@ function autoSyncUi() {
   hide('auto-slice-row', P !== 'slice');
   hide('auto-ldir-row', P !== 'line');
   pressed('[data-auto-ldir]', b => b.dataset.autoLdir === s.lineDir);
-  hide('auto-eye-row', P === 'slice');
-  pressed('[data-auto-eye]', b => b.dataset.autoEye === s.eye);
+  hide('auto-eye-note', !autoVirtual());
+  if (window.__sliceReady) sliceMotionSyncUi(); // 断面の「動き」(経路を進める・切り口を追う の間は選べない)
   {
     const axes = autoScaleAxes(P, s.lineDir);
     hide('auto-sx-row', !axes.includes('x')); hide('auto-sz-row', !axes.includes('z')); hide('auto-sy-row', !axes.includes('y'));
@@ -19359,7 +19447,7 @@ function autoSyncUi() {
   const stc = `auto-status ${autoRec.on ? 'pause' : s.status}`;
   if (st.className !== stc) st.className = stc;
   setTextIf(st, autoRec.on ? '● 記録中: 視点を動かしてください(■ 記録を終える で保存)'
-    : s.status === 'play' ? (s.blend ? `経路へ移っています · ${AUTO_PATHS[P]}` : `再生中 · ${AUTO_PATHS[P]} · ${AUTO_LOOKS[s.look]}${autoVirtual() ? ' · 経路外から見る' : ''}`)
+    : s.status === 'play' ? (s.blend ? `経路へ移っています · ${AUTO_PATHS[P]}` : `再生中 · ${AUTO_PATHS[P]} · ${AUTO_LOOKS[s.look]}${autoVirtual() ? ' · 切り口だけ進む' : ''}`)
     : s.status === 'pause' ? ({ user: '一時停止中(操作したため)。▶ 再生で今の視点から続きへ', blocked: '一時停止中(移動・真上・読み込みのため)。▶ 再生で続きから',
       nogeo: '一時停止中(経路を作れません)', vr: '一時停止中(VR で止めました)。▶ 再生で続きから', scrub: '位置を選びました。▶ 再生でここから' }[s.pausedBy] || '一時停止中。▶ 再生で続きから')
     : s.ended ? `最後まで動きました${s.returnHome ? '(元の視点に戻ります)' : ''}。▶ 再生でもう一度`
@@ -19383,20 +19471,7 @@ function autoSyncUi() {
   $('auto-play').addEventListener('click', () => { if (s.status === 'play') autoPause('button'); else autoPlay(); });
   $('auto-stop').addEventListener('click', autoStop);
   psecSetup(panel, autoSecStore, autoSyncUi);
-  panel.querySelectorAll('[data-auto-path]').forEach(b => b.addEventListener('click', () => {
-    const p = b.dataset.autoPath;
-    if (s.path === p) return;
-    s.path = p;
-    if (s.status === 'idle') autoPlaceAnchor(true); // 選んだ時の向きで経路を置く
-    const cur = s.lookPreGaze != null ? s.lookPreGaze : s.look;
-    let nl = cur;
-    if (p === 'tour') nl = 'bm';                     // ★の巡回は ★の向き から
-    else if (p === 'record') nl = 'rec';             // 記録は 記録の向き から
-    else if (cur === 'bm' || cur === 'rec') nl = 'center';
-    s.look = nl;
-    if (s.lookPreGaze != null) s.lookPreGaze = nl;   // 断面の追従中も、やめた時は選んだ経路に合う視線のまま
-    autoRefresh();
-  }));
+  panel.querySelectorAll('[data-auto-path]').forEach(b => b.addEventListener('click', () => autoSetPath(b.dataset.autoPath)));
   panel.querySelectorAll('[data-auto-look]').forEach(b => b.addEventListener('click', () => {
     s.look = b.dataset.autoLook;
     if (s.look === 'fixed') { s.fixedYaw = dolly.rotation.y; s.fixedPitch = pitchTarget; } // 今の向きのまま
@@ -19413,17 +19488,6 @@ function autoSyncUi() {
   bindSeg('data-auto-fixed', 'fixedMode', v => (v === 'north' ? 'north' : 'now'));
   bindSeg('data-auto-line', 'lineMode', v => (['stopped', 'always', 'off'].includes(v) ? v : 'stopped'));
   bindSeg('data-auto-ldir', 'lineDir', v => (v === 'perp' ? 'perp' : 'par'));
-  // 視点: 経路を進む / 経路外から見る(再生中に変えても、その場所から続ける)
-  panel.querySelectorAll('[data-auto-eye]').forEach(b => b.addEventListener('click', () => {
-    const v = b.dataset.autoEye === 'slice' ? 'slice' : 'path';
-    if (s.eye === v) return;
-    s.eye = v;
-    if (s.status !== 'idle' && s.geo) {
-      if (autoVirtual()) { autoVirtualSlice(); s.blend = null; autoVirtualPlace(s.geo, autoFrac(s.u)); }
-      else { s.vEye = null; if (s.status === 'play') autoBeginBlend(0.8); }
-    }
-    autoSave(); autoSyncUi();
-  }));
   for (const [id, key] of [['auto-sx', 'sx'], ['auto-sz', 'sz'], ['auto-sy', 'sy']]) {
     $(id).addEventListener('input', (e) => { s[key] = AUTO_MUL[Math.max(0, Math.min(AUTO_MUL.length - 1, Math.round(Number(e.target.value))))] ?? 1; autoRefresh(); });
   }
@@ -20283,8 +20347,8 @@ function layoutTopdownBar() {
   compass?.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); north(); } });
   document.getElementById('td-north')?.addEventListener('click', north);
 
-  // 断面(断面パネルと同じもの): スライダーの右の端(真上は一番上・正対は一番手前)では切らない。動かすと切る
-  // (真上は水平で上を消す・正対は見ている向きの縦の面で手前を消す)。断面パネルで始めた断面は、そのまま続ける。
+  // 断面(切るパネルの切り口と同じもの): スライダーの右の端(真上は一番上・正対は一番手前)では切らない。動かすと切る
+  // (真上は水平で上を消す・正対は見ている向きの縦の面で手前を消す)。切るパネルで始めた断面は、そのまま続ける。
   // ここで切った断面は、回す・歩くに戻っても残る。位置は PC の ↑ ↓ キーでも動かせる(切っている時)
   const sliceSlider = document.getElementById('slice-slider');
   sliceSlider?.addEventListener('input', () => {
@@ -20338,7 +20402,7 @@ function layoutTopdownBar() {
   window.addEventListener('resize', layoutTopdownBar);
   if ('ResizeObserver' in window) new ResizeObserver(layoutTopdownBar).observe(bar);
   const mo = new MutationObserver(layoutTopdownBar);
-  for (const id of ['measure-panel', 'cut-panel', 'clip-panel', 'auto-panel', 'fx-panel', 'gsi-attribution']) {
+  for (const id of ['measure-panel', 'cut-panel', 'auto-panel', 'fx-panel', 'gsi-attribution']) {
     const el = document.getElementById(id);
     if (el) mo.observe(el, { attributes: true, attributeFilter: ['hidden'] });
   }
@@ -22007,7 +22071,7 @@ function fxPartFill(p, snap, steps) {
   fxPart.dust.fill(0);
   const P = FX_PATTERNS[p], g = fxGain(p), box = snap.box;
   fxPart.front = fxComputeFront(P.kind === 'part' ? fxFront(p) : 'bottom', snap.pos, n, box, fxPart.meta);
-  if (P.kind === 'part' && fxFront(p) === 'floors' && fxPart.front.kind !== 'floors') fxState.status2 = '階を見つけていないので「下から」組み上がります(切抜パネルの「階を見つける」で1階ずつに)';
+  if (P.kind === 'part' && fxFront(p) === 'floors' && fxPart.front.kind !== 'floors') fxState.status2 = '階を見つけていないので「下から」組み上がります(切るパネルの「階を見つける」で1階ずつに)';
   fxPartDirty('position', 'color', 'aPosB', 'aColB', 'aMeta', 'aDust');
   const u = fxPartUniforms;
   u.uPMode.value = P.kind === 'part' ? P.pmode : 5;
@@ -23148,7 +23212,7 @@ function fxVrButtons(session) {
   _fxVrBtn = pressed;
 }
 
-// ── 共通の見せ方の操作(断面・切抜の両方のパネルにある 舞う・試す・強さ・速さ) ──
+// ── 共通の見せ方の操作(切るパネルの 舞う・試す・強さ・速さ) ──
 document.addEventListener('click', (e) => {
   if (e.target.closest('[data-look-fly]')) cutLookSet('fly', !cutLook.fly);
   else if (e.target.closest('[data-look-try]')) { if (cutTry.t >= 0) cutTryStop(); else cutTryStart(); }
@@ -23207,7 +23271,7 @@ renderer.setAnimationLoop(() => {
     targetVel.set(0, 0, 0);
     targetYawVel = 0;
   } else if (autoState.status === 'play' && !autoVirtual()) {
-    // 遊覧(操作すると一時停止して、次のフレームから通常の操作に戻る)。経路外から見る時は、いつもどおり操作できる(仮の視点は autoAfterFrame で進める)
+    // 遊覧(操作すると一時停止して、次のフレームから通常の操作に戻る)。遊覧の経路に付く 時は、いつもどおり操作できる(仮の視点は autoAfterFrame で進める)
     autoFrame(dt);
   } else if (topdownState.active) {
     // 真俯瞰モード中: WASD/ジョイスティックで中心を地図スクロール、←→/スワイプで向き回転。

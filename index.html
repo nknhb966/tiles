@@ -2041,6 +2041,8 @@
       display: flex; flex-direction: column; gap: 8px; overflow-y: auto; overscroll-behavior: contain; pointer-events: none;
     }
     #tool-panels > * { position: static !important; width: auto !important; max-height: none !important; pointer-events: auto; box-sizing: border-box; }
+    #tool-panels > #tool-panels-pad { flex: 0 0 auto; height: 0; pointer-events: none; }
+    body.touch #tool-panels.padded { pointer-events: none; }
     body.touch #tool-panels { left: 8px; right: var(--rail-space, 62px); width: auto; top: var(--top-ui, 56px); max-height: 40vh; pointer-events: auto; touch-action: pan-y; }
     @media (orientation: landscape) and (max-height: 500px) {
       body.touch #tool-panels { right: auto; width: min(400px, 48vw); max-height: calc(100vh - var(--top-ui, 44px) - 8px); }
@@ -2397,13 +2399,27 @@
     .ch-level-row.sl-line { gap: 4px; }
     .ch-ends { margin-top: 2px; }
 
-    /* ══ 切るパネル: 範囲(切り抜き)は紫・切り口(断面)と共通の項目は黄 ══ */
+    /* ══ 切るパネル: 範囲(切り抜き)は紫・切り口(断面)は黄・範囲と切り口の共通は緑 ══ */
     .knife-part { display: flex; flex-direction: column; gap: 6px; padding-top: 6px; border-top: 1px solid var(--psec-line); }
     .knife-ph { display: flex; align-items: center; gap: 6px; }
     .knife-pt { font-weight: bold; color: var(--acc); letter-spacing: 0.05em; }
     .knife-ph .cut-on { margin-left: auto; }
     #knife-common { display: flex; flex-direction: column; gap: 6px; padding-top: 6px; border-top: 1px solid var(--psec-line); }
     #knife-clip { --acc: #c79bff; --psec-line: rgba(199,155,255,0.25); }
+    #knife-common { --acc: #7ee08a; --psec-line: rgba(126,224,138,0.3); }
+    /* 遊覧パネルの「切り口(断面)」: 切るパネルの 動き・切り方・見せ方 と同じ設定(切り口の黄) */
+    #tm-cut { --acc: #ffd36b; display: flex; flex-direction: column; gap: 6px; padding-top: 6px; border-top: 1px solid rgba(255,211,107,0.3); }
+    #tm-cut .knife-pt { color: #ffd36b; }
+    #tm-cut .tm-note { font-size: 11px; color: #9fb4bf; }
+    #tm-cut .psec-h { color: #ffd36b; }
+    #tm-cut .cut-b { color: #ffd36b; border-color: rgba(255,211,107,0.55); }
+    #tm-cut .cut-b[aria-pressed="true"] { background: rgba(255,211,107,0.25); color: #fff; }
+    #tm-cut input[type="range"] { accent-color: #ffd36b; }
+    #tm-cut.off .cut-row:not(.cut-keep):not(.look-free) { opacity: 0.45; }
+    #knife-common .psec-h { color: #7ee08a; }
+    #knife-common .cut-b, #knife-common .m-act { color: #7ee08a; border-color: rgba(126,224,138,0.55); }
+    #knife-common .cut-b[aria-pressed="true"] { background: rgba(126,224,138,0.28); color: #fff; }
+    #knife-common input[type="range"] { accent-color: #7ee08a; }
     #knife-clip .cut-on { color: #c79bff; border-color: rgba(199,155,255,0.6); }
     #knife-clip .cut-on[aria-pressed="true"] { background: rgba(199,155,255,0.3); color: #fff; }
     #knife-clip .psec-h { color: #c79bff; }
@@ -2425,9 +2441,40 @@
     #tool-rail #cut-btn.on.on-clip { border-color: #c79bff; color: #c79bff; box-shadow: inset 0 0 0 1px rgba(199,155,255,0.5); }
     #tool-rail #cut-btn.on.on-clip[aria-pressed="true"] { background: rgba(199,155,255,0.25); color: #fff; }
     body.clip-drawing canvas { cursor: crosshair; }
-    /* ★: 共有リンク・画像で保存 */
-    .bm-acts { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin: 0 0 8px; }
-    .bm-acts .m-act { margin: 0; }
+    /* 共有パネル(画像・動画で保存・保存先・共有リンク)。色は桃 */
+    #share-panel {
+      display: flex; flex-direction: column; gap: 6px;
+      padding: 8px 10px; background: rgba(0,0,0,0.86); border: 1px solid rgba(255,143,196,0.55); border-radius: 6px;
+      color: #dcebf2; font: 12px sans-serif; backdrop-filter: blur(8px);
+      --acc: #ff8fc4; --psec-line: rgba(255,143,196,0.25);
+    }
+    #share-panel[hidden] { display: none; }
+    #share-panel .m-title { color: #ff8fc4; }
+    #share-panel .psec-h { color: #ff8fc4; }
+    #share-panel .cut-b, #share-panel .m-act { color: #ff8fc4; border-color: rgba(255,143,196,0.55); }
+    #share-panel .cut-b[aria-pressed="true"] { background: rgba(255,143,196,0.26); color: #fff; }
+    #share-panel .cut-b[hidden] { display: none; }
+    #share-panel input[type="range"] { accent-color: #ff8fc4; }
+    #share-panel .sl-b { color: var(--acc); border-color: color-mix(in srgb, var(--acc) 45%, transparent); background: color-mix(in srgb, var(--acc) 8%, transparent); }
+    #share-panel .sl-b.held { background: color-mix(in srgb, var(--acc) 35%, transparent); color: #fff; }
+    #share-panel .psec + .psec { border-top: 1px solid var(--psec-line); }
+    .sh-folder { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #fff; }
+    #tool-rail #share-btn.on { border-color: #ff8fc4; color: #ff8fc4; box-shadow: inset 0 0 0 1px rgba(255,143,196,0.5); }
+    #tool-rail #share-btn.on[aria-pressed="true"] { background: rgba(255,143,196,0.25); color: #fff; }
+    /* 保存の続き(写真・フォルダへ。時間のかかる保存の後は、もう一度押してもらう) */
+    #save-ready {
+      position: fixed; top: 48px; left: 50%; transform: translateX(-50%); z-index: 1210; display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+      max-width: calc(100vw - 24px); padding: 8px 10px; background: rgba(0,0,0,0.92); border: 1px solid rgba(255,143,196,0.7); border-radius: 8px; color: #fff; font: 13px sans-serif;
+    }
+    #save-ready[hidden] { display: none; }
+    #save-ready .m-act { margin: 0; width: auto; padding: 6px 12px; color: #ff8fc4; border-color: rgba(255,143,196,0.6); }
+    #save-ready .m-x { margin-left: 2px; }
+    /* 高画質の画像を準備中の印(押すと中止) */
+    #img-chip {
+      position: fixed; top: 8px; left: 50%; transform: translateX(-50%); z-index: 1200; display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 12px; background: rgba(40,0,24,0.88); border: 1px solid #ff8fc4; border-radius: 16px; color: #fff; font: bold 12px sans-serif; cursor: pointer;
+    }
+    #img-chip[hidden] { display: none; }
     /* 計測: コピー・CSV・すべて消去 */
     .m-acts.m-acts3 { grid-template-columns: repeat(3, 1fr); margin-top: 0; }
     /* 真上・正対のバー: 連続断面 */
@@ -2469,6 +2516,7 @@
     .fx-mt-row.off input { accent-color: #555; }
     .fx-mt-why { padding-left: 20px; font-size: 11px; color: #6b7a82; }
     .fx-mt input { margin: 0; accent-color: #ffa94d; }
+    .fx-mt-st { margin-left: auto; padding-left: 6px; font-size: 11px; color: #9fb4bf; white-space: nowrap; }
     .fx-text { width: 100%; box-sizing: border-box; resize: vertical; min-height: 56px; padding: 5px 6px; background: #0b1016; color: #fff; border: 1px solid rgba(255,169,77,0.6); border-radius: 3px; font: 13px sans-serif; }
     #tool-rail #fx-btn.on { border-color: #ffa94d; color: #ffa94d; box-shadow: inset 0 0 0 1px rgba(255,169,77,0.5); }
     #tool-rail #fx-btn.on[aria-pressed="true"] { background: rgba(255,169,77,0.25); color: #fff; }
@@ -2864,7 +2912,7 @@
       <label><input type="checkbox" data-ra-del="text"> 演出の文字も消す</label>
       <label><input type="checkbox" data-ra-del="meas"> 計測の結果も消す</label>
     </div>
-    <div class="cp-note" style="margin:6px 0 10px">設定パネル・計測・切る・遊覧・演出・真上と正対・動画で保存の値を、開いていないパネルの分も含めてすべて最初の状態に戻します。
+    <div class="cp-note" style="margin:6px 0 10px">設定パネル・計測・切る・遊覧・演出・共有(画像と動画の画質・解像度・保存先)・真上と正対の値を、開いていないパネルの分も含めてすべて最初の状態に戻します。
       動いているもの(遊覧・演出・録画・連続保存・計測中の点)は止め、道具のパネルは閉じて、中見出しの開閉も初めの状態にします(この設定パネルは開いたまま)。
       ★・遊覧の記録・切り抜きの範囲・演出の文字・計測の結果は残します(チェックしたものは、今のデータの分を消します。確認の画面で件数を出します)。</div>
     <button type="button" class="dbg-btn" id="settings-reset-btn">設定を初期値に戻す</button>
@@ -2887,13 +2935,8 @@
 <div id="bm-pop" hidden role="dialog" aria-label="視点のブックマーク">
   <div class="m-top"><span class="m-title">視点のブックマーク</span><button type="button" class="m-x" id="bm-close" aria-label="閉じる">×</button></div>
   <button type="button" class="m-act" id="bm-add">＋ 今の視点を追加</button>
-  <div class="bm-acts">
-    <button type="button" class="m-act" id="bm-share" title="今の視点・断面・切り抜き・演出を開くリンクを作って、コピー(スマホは共有)します">共有リンク</button>
-    <button type="button" class="m-act" id="bm-shot" title="今の画面を画像(PNG)で保存します(出典・計測の値入り。P キー)">画像で保存</button>
-    <button type="button" class="m-act" id="bm-rec" aria-pressed="false" title="今の画面を動画で保存します(もう一度押すと止めて保存。V キー)">動画で保存</button>
-  </div>
   <div id="bm-list"></div>
-  <div class="cut-hint">このデータの視点(位置・向き・回す/歩く/真上/正対)と断面・切り抜き・演出を、この端末に記録します。共有リンクは、同じデータを開いて同じ視点にするリンクです(端末の3Dデータは共有できません)。</div>
+  <div class="cut-hint">このデータの視点(位置・向き・回す/歩く/真上/正対)と断面・切り抜き・演出を、この端末に記録します。画像・動画で保存・共有リンクは、右の列の「共有」にあります。</div>
 </div>
 
 
@@ -3284,13 +3327,14 @@
   <button type="button" class="tr-btn" id="cut-btn" aria-pressed="false" title="切る(範囲で切り抜く・切り口(断面)で中を見る)">切る</button>
   <button type="button" class="tr-btn" id="auto-btn" aria-pressed="false" title="遊覧(決まった経路で視点を自動で動かす)">遊覧</button>
   <button type="button" class="tr-btn" id="fx-btn" aria-pressed="false" title="演出(うねる・散る・光る・変形などの動きを付ける)">演出</button>
+  <button type="button" class="tr-btn" id="share-btn" aria-pressed="false" title="共有(画像・動画で保存・共有リンク)">共有</button>
   <button type="button" class="tr-btn" data-open-help title="操作ガイド(? キー)">?</button>
   <button type="button" class="tr-btn" id="speed-cycle" aria-pressed="false" disabled title="移動の速さ(「歩く」の時に押せます)">ふつう</button>
   <button type="button" class="tr-btn tr-vert" id="rail-up" data-vert="up" disabled title="上へ(「歩く」の時、押している間 上昇)" aria-label="上へ">▲</button>
   <button type="button" class="tr-btn tr-vert" id="rail-down" data-vert="down" disabled title="下へ(「歩く」の時、押している間 下降)" aria-label="下へ">▼</button>
 </div>
 <!-- 道具のパネル(計測・切り抜き・断面・遊覧・演出)を縦に並べる入れ物 -->
-<div id="tool-panels"></div>
+<div id="tool-panels"><div id="tool-panels-pad" aria-hidden="true"></div></div>
 <!-- 切るパネル(範囲 = 切り抜き・切り口 = 断面・共通の見せ方・点の書き出し) -->
 <div id="cut-panel" hidden role="region" aria-label="切る">
   <div class="tp-head">
@@ -3535,7 +3579,7 @@
         <b>遊覧の経路に付く</b>: 遊覧の経路を進む仮の視点に面が付いていきます。自分の視点は動かないので、今の場所から自由に回したり歩いたりして、経路の上を切り口が進む様子を見られます(操作しても止まりません)。
         ▶ で進め、❚❚ で止めます(遊覧パネルの ▶ でも同じ)。止まっている間は、仮の視点の印(白いカメラの形)と経路の線を出し、動き出すと消します。
         遊覧の経路が「切り口を追う」の時に選ぶと、遊覧の経路を前回の経路に戻します。<br>
-        <b>前方(半径)・形</b>(視点に付く・遊覧の経路に付く): 面までの距離(球の時は半径。初期 0.5 m)と形(初めは球)。
+        <b>前方(半径)・形</b>(視点に付く・遊覧の経路に付く): 面までの距離(球の時は半径。初期 2.4 m)と形(初めは球)。
         球 = 目を中心にした球(片側を消す = 球の内側を消す、反転 = 外側を消す、薄く切る = 球の表面の厚さだけ残す) / 傾く面 = 視線に直角な面(見上げ・見下ろしで傾く) / 縦の面 = 見ている方角に直角な縦の面。
         「前方」の目盛りはモデルの大きさに合わせ、近い所は細かく(大きさ 166 m なら 10 m まで 1 m 刻み)、遠い所は粗くなります。<br>
         向きを押すと「止める」に戻ります。遊覧の「切り口を追う」が動いている間は、遊覧が切り口を動かすので選べません(遊覧を止めると選べます)。
@@ -3641,7 +3685,7 @@
   </div>
 </div>
 
-<!-- 演出パネル(うねる・散る・光る・変形。見本を順に再生・動画で保存) -->
+<!-- 演出パネル(うねる・散る・光る・変形。見本を順に再生) -->
 <div id="fx-panel" hidden role="region" aria-label="演出">
   <div class="tp-head">
   <div class="m-top">
@@ -3713,7 +3757,10 @@
   <section class="psec" data-sec="morph" hidden>
     <div class="psec-top"><button type="button" class="psec-h" aria-expanded="true">変形の相手<span class="psec-v" id="fx-sum-morph"></span></button><button type="button" class="ctrl-info psec-i" aria-expanded="false" aria-controls="info-fx-morph" aria-label="変形の相手の説明">ⓘ</button></div>
     <div id="info-fx-morph" class="ctrl-info-body tool-info" hidden>
-      チェックを入れたデータへ、一覧の順に変わり、最後に今のデータへ戻ります(1つにつき 変わる 4 秒 + 見せる 3 秒)。相手は粗い段階だけを読み込みます(保存してあれば通信しません)。
+      チェックを入れたデータへ、一覧の順に変わり、最後に今のデータへ戻ります(1つにつき 変わる 4 秒 + 見せる 3 秒)。
+      変わる間は粒子で、相手の形で止まっている間は、Web のデータの相手を本物の点群で、表示レベルどおりの細かさで見せます(読み込みが間に合わない間は粒子のまま。端末の3Dデータの相手は粒子で見せます)。<br>
+      <b>相手を読み込む</b>: チェックした Web のデータを、今の表示レベルで見る分だけ先にこの端末に保存します(データの一覧の「レベルNで保存」と同じ。保存した分は通信しません)。
+      「レベルNで保存」「完全保存」で今のレベル以上を保存済みのものは読みません(行の右に保存の状態)。保存は裏で進み、データの一覧の上の印でも進み具合が分かります。
       「モデルと文字を順に」では、それぞれの相手の文字もここで指定できます(この端末にモデルごとに覚えます。空ならタイトル。↺ でタイトルに戻す)。
       端末の3Dデータは、点群(LAS・LAZ・PLY・XYZ・PCD・COPC)も3Dモデル(OBJ・glTF・GLB・STL。表面から点を取り、色は頂点の色・テクスチャ・材質の色から)も使えます。
       Web のデータで、開いた時・試した時に点群でない(3Dモデル)と分かったものと、タイル一覧を取得できないものは、グレーで選べません。<br>
@@ -3721,6 +3768,7 @@
     </div>
     <div class="psec-b">
       <div id="fx-morph-list" class="fx-morph-list"></div>
+      <div class="cut-row"><button type="button" class="cut-b" id="fx-morph-load" title="チェックした Web のデータを、今の表示レベルで見る分だけこの端末に保存する(保存済みのものは読まない)">相手を読み込む</button><span class="cut-hint" id="fx-morph-load-st"></span></div>
       <div class="cut-row"><span class="cut-k">置き方</span>
         <div class="cut-seg" role="group" aria-label="置き方">
           <button type="button" class="cut-b" data-fx-align="fit" aria-pressed="true">大きさをそろえる</button>
@@ -3754,10 +3802,50 @@
       </div>
     </div>
   </section>
+</div>
+
+<!-- 共有パネル(画像で保存・動画で保存・保存先・共有リンク。項目ごとに折りたたむ) -->
+<div id="share-panel" hidden role="region" aria-label="共有">
+  <div class="tp-head">
+  <div class="m-top">
+    <span class="m-title">共有</span>
+    <button type="button" class="m-x" id="share-close" aria-label="共有のパネルを閉じる" title="パネルを閉じる(録画は続く)">×</button>
+  </div>
+  <div class="psec-tools" role="group" aria-label="まとめて開く・閉じる">
+    <button type="button" class="psec-all" data-psec-all aria-pressed="false" title="下の項目をまとめて開く・たたむ">▼ すべて開く</button>
+    <button type="button" class="psec-all" data-info-all aria-pressed="false" title="このパネルの説明(ⓘ)をまとめて開く・閉じる">ⓘ すべて開く</button>
+  </div>
+  </div>
+  <section class="psec" data-sec="img">
+    <div class="psec-top"><button type="button" class="psec-h" aria-expanded="true">画像で保存<span class="psec-v" id="sh-sum-img"></span></button><button type="button" class="ctrl-info psec-i" aria-expanded="false" aria-controls="info-sh-img" aria-label="画像で保存の説明">ⓘ</button></div>
+    <div id="info-sh-img" class="ctrl-info-body tool-info" hidden>
+      今の画面の 3D の絵を PNG 画像で保存します(ボタンやパネルは映りません)。データ名・日時・断面・切り抜きを左上、出典を左下に入れ、計測の値も入ります。P キーでも保存します。<br>
+      <b>画質</b>: すぐ保存 = 今読み込まれている点で、すぐに描きます。高画質 = 保存する解像度で描き直し、細かい段階の読み込みを待ってから写します(待つのは 20 秒まで。その間は操作できません。上の印を押すと中止)。<br>
+      <b>解像度</b>: 画面のまま(今の画面の画素数) / フル HD(長い辺 1920) / 4K(長い辺 3840) / 8K(長い辺 7680。PC で、端末が対応していれば)。縦横の比は画面のままです。大きいほど保存に時間とメモリがかかります。<br>
+      真上・正対の間は、バーの精細さ(2倍・4倍)で図(縮尺・方位入り)を保存します。保存先は下の「保存先」で選んだ所です。VR 中は保存できません。
+    </div>
+    <div class="psec-b">
+      <div class="cut-row"><span class="cut-k">画質</span>
+        <div class="cut-seg" role="group" aria-label="画像の画質">
+          <button type="button" class="cut-b" data-img-q="fast" aria-pressed="true" title="今読み込まれている点で、すぐに描く">すぐ保存</button>
+          <button type="button" class="cut-b" data-img-q="hq" aria-pressed="false" title="保存する解像度で描き直し、細かい段階の読み込みを待ってから写す(待つ間は操作できない)">高画質</button>
+        </div>
+      </div>
+      <div class="cut-row"><span class="cut-k">解像度</span>
+        <div class="cut-seg" role="group" aria-label="画像の解像度">
+          <button type="button" class="cut-b" data-img-res="screen" aria-pressed="true" title="今の画面の画素数のまま">画面のまま</button>
+          <button type="button" class="cut-b" data-img-res="fhd" aria-pressed="false" title="長い辺 1920(縦横の比は画面のまま)">フル HD</button>
+          <button type="button" class="cut-b" data-img-res="4k" aria-pressed="false" title="長い辺 3840(縦横の比は画面のまま)">4K</button>
+          <button type="button" class="cut-b" data-img-res="8k" aria-pressed="false" title="長い辺 7680(PC で、端末が対応していれば)">8K</button>
+        </div>
+      </div>
+      <div class="cut-row"><button type="button" class="cut-b btn-main" id="sh-shot">画像で保存</button></div>
+    </div>
+  </section>
   <section class="psec" data-sec="rec">
     <div class="psec-top"><button type="button" class="psec-h" aria-expanded="true">動画で保存<span class="psec-v" id="fx-sum-rec"></span></button><button type="button" class="ctrl-info psec-i" aria-expanded="false" aria-controls="info-fx-rec" aria-label="動画で保存の説明">ⓘ</button></div>
     <div id="info-fx-rec" class="ctrl-info-body tool-info" hidden>
-      画面の 3D の絵を録画して保存します(ボタンやパネルは映りません)。もう一度押すか、「長さ」になると止めて保存します。★ の中・V キーでも、ここで選んだ画質・解像度で始めます。<br>
+      画面の 3D の絵を録画して保存します(ボタンやパネルは映りません)。もう一度押すか、「長さ」になると止めて保存します。V キーでも、ここで選んだ画質・解像度で始めます。保存先は下の「保存先」で選んだ所です。<br>
       <b>画質</b>: すぐ保存 = 実際の時間で録ります。高画質 = 1コマずつ描き、コマごとに細かい段階の読み込みを待ってから写します(コマ落ちしない。1コマで待つのは 4 秒まで)。
       時間がかかり、録っている間は画面がゆっくり動き、操作はできません(遊覧・演出・断面の往復など自動の動きを録ります。■ で止めて保存)。「長さ」はできあがる動画の秒数です。<br>
       <b>解像度</b>: 画面のまま / フル HD(長い辺 1920) / 4K(長い辺 3840。端末が対応していれば)。縦横の比は画面のままです。<br>
@@ -3782,9 +3870,46 @@
       <div class="cut-row sl-row"><div class="sl-head"><span class="cut-k">長さ</span><span class="cut-val" id="fx-rec-len-val">30 秒</span></div><div class="sl-line"><input type="range" id="fx-rec-len" min="10" max="120" step="5" value="30" aria-label="録画の長さ(秒)"></div></div>
     </div>
   </section>
+  <section class="psec" data-sec="dest">
+    <div class="psec-top"><button type="button" class="psec-h" aria-expanded="true">保存先(画像・動画)<span class="psec-v" id="sh-sum-dest"></span></button><button type="button" class="ctrl-info psec-i" aria-expanded="false" aria-controls="info-sh-dest" aria-label="保存先の説明">ⓘ</button></div>
+    <div id="info-sh-dest" class="ctrl-info-body tool-info" hidden>
+      画像・動画と、真上・正対の画像保存・連続保存(ZIP)の保存先です。この端末で使えるものだけ出します。<br>
+      <b>ダウンロード</b>: ブラウザのいつもの保存場所へ。<br>
+      <b>写真</b>(スマホ・タブレット): 共有のシートを開きます。「画像を保存」「ビデオを保存」で写真に入ります(ZIP はファイルとして。「ファイルに保存」など)。時間のかかる保存の後は、出てくる「写真に保存」を押してください。<br>
+      <b>フォルダ</b>(PC の Chrome・Edge): 選んだフォルダに直接保存します。初めに押した時にフォルダを選びます(「選び直す」で変えられます)。ブラウザを開き直した後は、保存の時に許可を聞かれることがあります。
+    </div>
+    <div class="psec-b">
+      <div class="cut-row"><span class="cut-k">保存先</span>
+        <div class="cut-seg" role="group" aria-label="保存先">
+          <button type="button" class="cut-b" data-sh-dest="download" aria-pressed="true" title="ブラウザのいつもの保存場所(ダウンロード)へ">ダウンロード</button>
+          <button type="button" class="cut-b" data-sh-dest="photos" aria-pressed="false" title="共有のシートから写真へ(画像を保存・ビデオを保存)" hidden>写真</button>
+          <button type="button" class="cut-b" data-sh-dest="folder" aria-pressed="false" title="選んだフォルダへ直接保存する" hidden>フォルダ</button>
+        </div>
+      </div>
+      <div class="cut-row" id="sh-folder-row" hidden><span class="cut-k">フォルダ</span><span class="sh-folder" id="sh-folder-name">-</span>
+        <button type="button" class="cut-b" id="sh-folder-pick" title="保存するフォルダを選び直す">選び直す</button>
+      </div>
+    </div>
+  </section>
+  <section class="psec" data-sec="link">
+    <div class="psec-top"><button type="button" class="psec-h" aria-expanded="true">共有リンク<span class="psec-v" id="sh-sum-link"></span></button><button type="button" class="ctrl-info psec-i" aria-expanded="false" aria-controls="info-sh-link" aria-label="共有リンクの説明">ⓘ</button></div>
+    <div id="info-sh-link" class="ctrl-info-body tool-info" hidden>
+      今の視点・断面・切り抜き・演出を開くリンクを作って、コピーします(スマホ・タブレットは共有のシートを開きます)。受け取った人が開くと、同じデータを開いて同じ視点になります。端末の3Dデータは共有できません(Web 上のデータの時に使えます)。
+    </div>
+    <div class="psec-b">
+      <div class="cut-row"><button type="button" class="cut-b btn-main" id="sh-link" title="今の視点・断面・切り抜き・演出を開くリンクを作って、コピー(スマホは共有)します">共有リンクを作る</button></div>
+    </div>
+  </section>
 </div>
-
-<!-- 高画質の録画中: 画面の操作を受け付けない(止めるのは上の印・V キー) -->
+<!-- 保存の続き(写真・フォルダへ) -->
+<div id="save-ready" hidden role="alertdialog" aria-label="保存"><span id="save-ready-msg"></span>
+  <button type="button" class="m-act" id="save-ready-go">写真に保存</button>
+  <button type="button" class="m-act" id="save-ready-dl">ダウンロード</button>
+  <button type="button" class="m-x" id="save-ready-x" aria-label="閉じる">×</button>
+</div>
+<!-- 高画質の画像を準備中の印(押すと中止) -->
+<button type="button" id="img-chip" hidden title="高画質の画像の保存をやめる"><span class="rec-t">高画質の画像を準備中</span><span class="rec-x">×</span></button>
+<!-- 高画質の録画中・高画質の画像の準備中: 画面の操作を受け付けない(止めるのは上の印・共有パネルの「止めて保存」・V キー) -->
 <div id="rec-shield" hidden></div>
 <!-- 録画中の印(画面の上の中央。押すと止めて保存) -->
 <button type="button" id="rec-chip" hidden title="録画を止めて保存"><span class="rec-dot">●</span><span class="rec-t">録画中</span><span class="rec-x">■</span></button>
@@ -4660,6 +4785,52 @@ import { XRControllerModelFactory } from 'three/examples/jsm/webxr/XRControllerM
 import { TilesRenderer } from '3d-tiles-renderer';
 import { GLTFExtensionsPlugin } from '3d-tiles-renderer/plugins';
 import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
+// ── 遊覧パネルの「切り口(断面)」: 切るパネルの 動き・切り方・見せ方 を写して、遊覧の「視線」の下に置く ──
+// 写しの操作は切るパネルの同じ項目に渡し、表示(押した状態・値・出す/隠す)は切るパネルから写す(tmSync)。
+// 動きは 切らない・視点に付く・遊覧の経路に付く だけ(止める・往復 は切るパネルで)
+(function tmBuild() {
+  const cut = document.getElementById('cut-panel'), auto = document.getElementById('auto-panel');
+  const after = auto && auto.querySelector('.psec[data-sec="look"]');
+  if (!cut || !after) return;
+  const wrap = document.createElement('div');
+  wrap.id = 'tm-cut';
+  wrap.innerHTML = '<div class="knife-ph"><span class="knife-pt">切り口(断面)</span><span class="tm-note">切るパネルの切り口と同じ設定</span></div>';
+  for (const [k, nk] of [['motion', 'cutmotion'], ['mode', 'cutmode'], ['look', 'cutlook']]) {
+    const src = cut.querySelector(`.psec[data-sec="${k}"]`);
+    if (!src) continue;
+    const c = src.cloneNode(true);
+    c.dataset.sec = nk;
+    for (const el of [c, ...c.querySelectorAll('*')]) {
+      if (el.id) { el.setAttribute('data-mirror-id', el.id); el.id = `tm-${el.id}`; }
+      const ac = el.getAttribute('aria-controls');
+      if (ac) el.setAttribute('aria-controls', `tm-${ac}`);
+      if (el === c) continue;
+      const sel = [];
+      for (const a of [...el.attributes]) {
+        if (!a.name.startsWith('data-') || a.name === 'data-mirror-id' || a.name === 'data-sl-step') continue;
+        sel.push(a.value ? `[${a.name}="${a.value}"]` : `[${a.name}]`);
+        el.removeAttribute(a.name);
+      }
+      if (sel.length) el.setAttribute('data-mirror-sel', sel.join(''));
+    }
+    if (k === 'motion') {
+      c.querySelectorAll('[data-mirror-sel]').forEach(b => { if (/data-cut-motion="(stop|auto)"/.test(b.getAttribute('data-mirror-sel'))) b.remove(); });
+      for (const id of ['tm-cut-speed-row', 'tm-cut-tour-row']) c.querySelector(`#${id}`)?.remove();
+      const seg = c.querySelector('.cut-seg');
+      const off = document.createElement('button');
+      off.type = 'button'; off.className = 'cut-b'; off.dataset.tmAct = 'off';
+      off.title = '断面をやめる'; off.textContent = '切らない';
+      seg?.prepend(off);
+      const info = c.querySelector('.ctrl-info-body');
+      if (info) info.innerHTML = '切るパネルの切り口(断面)の「動き」と同じ設定です(どちらで変えても同じ)。<b>止める・往復</b>は切るパネルで選びます(その間は、ここではどれも選ばれていない表示)。<br>' +
+        '<b>切らない</b>: 断面をやめます。<b>視点に付く</b>: 自分の視点に切り口が付き、遊覧の ▶ で経路を進むと、切りながら見ていきます(進んでいる間、2本指のピンチ・PC のホイールで経路の大きさ、2本指の上下・Shift+ホイールで経路の高さ。★の巡回は除く)。' +
+        '<b>遊覧の経路に付く</b>: 遊覧の経路を進む仮の視点に切り口が付き、自分は好きな所から見ます。<br>' +
+        '<b>前方(半径)・形</b>: 面までの距離(球の時は半径。初期 2.4 m)と形(球・傾く面・縦の面。初めは球)。';
+    }
+    wrap.appendChild(c);
+  }
+  after.after(wrap);
+})();
 
 console.log('Three.js r' + THREE.REVISION + ' / 3D Tiles VR Viewer');
 
@@ -5028,7 +5199,7 @@ const _inFwd = new THREE.Vector3();
 const _inRight = new THREE.Vector3();
 
 function handlePCInput(dt) {
-  if (recState.on && recState.hq) return; // 高画質の録画中は操作を受け付けない
+  if ((recState.on && recState.hq) || imgHq.on) return; // 高画質の録画中・画像の準備中は操作を受け付けない
   const yaw = dolly.rotation.y;
   const forward = _inFwd.set(-Math.sin(yaw), 0, -Math.cos(yaw));
   const right   = _inRight.set( Math.cos(yaw), 0, -Math.sin(yaw));
@@ -5205,7 +5376,7 @@ const SWIPE_YAW_SENS = 0.005;   // 1pxあたりのヨー(rad)
 let pitchTarget = 0;            // 目標ピッチ(rad)。+で見上げ, -で見下ろし。±90度。
 const PITCH_MAX = Math.PI / 2;  // 最大±90度
 function handleTouchInput(dt) {
-  if (recState.on && recState.hq) return; // 高画質の録画中は操作を受け付けない
+  if ((recState.on && recState.hq) || imgHq.on) return; // 高画質の録画中・画像の準備中は操作を受け付けない
   const yaw = dolly.rotation.y;
   const forward = _inFwd.set(-Math.sin(yaw), 0, -Math.cos(yaw));
   const right   = _inRight.set( Math.cos(yaw), 0, -Math.sin(yaw));
@@ -8876,6 +9047,7 @@ function loadTileset(id, opts = {}) {
 
   // 重ねて表示していたデータを片付ける(組み合わせは保存してあり、読込後に戻す)
   overlayDisposeAll();
+  try { fxViewDisposeAll(); } catch { /* 演出の準備前 */ } // 変形の相手の本物のデータも
   resetTileLoadStats();
   // 既存のtilesを破棄
   if (tiles) {
@@ -12041,7 +12213,7 @@ function renderLevelNow() {
 // 1.5秒ごとの平均 fps で判断。目標の85%未満が2回続いたら下げ、目標の95%以上が4回続いたら上げる。
 // 上げた直後に重くなって下げた場合、そのレベルへは一定時間(30秒→60秒→…最大8分)上げない。
 function levelAutoTick(dt) {
-  if (recState.on && recState.hq) return; // 高画質の録画中は fps で表示レベルを変えない
+  if ((recState.on && recState.hq) || imgHq.on) return; // 高画質の録画中・画像の準備中は fps で表示レベルを変えない
   trackMotion();
   levelState.points = renderer.info.render.points;
   levelState.winFrames++;
@@ -12708,6 +12880,12 @@ const navDrag = { id: null, mode: null, x0: 0, y0: 0, x: 0, y: 0, moved: false, 
       return;
     }
     if (autoEditActive()) { autoEditScale(Math.pow(1.08, -Math.max(-4, Math.min(4, dy / 100)))); return; } // 経路を直接直す: 大きさ
+    // 遊覧の「視点に付く」で進んでいる間: ホイール = 経路の大きさ・Shift+ホイール = 経路の高さ(止めずに。Shift で横のスクロールになるブラウザもあるので横の量も見る)
+    if (autoEyeGestActive()) {
+      const d = e.shiftKey ? (e.deltaY || e.deltaX) * (e.deltaMode === 1 ? 33 : 1) : dy;
+      if (e.shiftKey) autoEyeHeight(d * 0.5); else autoEyeScale(Math.pow(1.08, -Math.max(-4, Math.min(4, d / 100))));
+      return;
+    }
     navWheel(e.clientX, e.clientY, dy);
   }, { passive: false });
 })();
@@ -12785,7 +12963,11 @@ function gestState() {
     let dAng = s.ang - gest.ang;
     if (dAng > Math.PI) dAng -= Math.PI * 2;
     if (dAng < -Math.PI) dAng += Math.PI * 2;
-    if (autoEditActive()) {
+    if (autoEyeGestActive()) {
+      // 遊覧の「視点に付く」で進んでいる間: ピンチ = 経路の大きさ・2本指で上下 = 経路の高さ(止めずに)
+      if (Math.abs(ratio - 1) > 0.002) autoEyeScale(ratio);
+      if (sdy) autoEyeHeight(sdy);
+    } else if (autoEditActive()) {
       // 経路を直接直す: ピンチ = 大きさ・ひねる = 回転(指と同じ向き)・2本指で上下 = 高さ
       if (Math.abs(ratio - 1) > 0.002) autoEditScale(ratio);
       if (Math.abs(dAng) > 0.002) autoEditRotate(-dAng);
@@ -13076,13 +13258,14 @@ function showToast(text, ms = 2200) {
     <dl><dt>⌂ 初期位置</dt><dd>最初に見る場所と向きに戻る</dd>
     <dt>水平</dt><dd>見上げ・見下ろしている時だけ出る。目線を水平に戻す${isTouchDevice ? '' : '(H キーでも)'}</dd>
     <dt>データ名 ▼</dt><dd>データの一覧(切り替え・保存・重ねて表示・CSV の読み込みと書き出し)</dd>
-    <dt>★</dt><dd>視点のブックマーク。今の視点(断面・切り抜き・演出も)を記録して、すぐ戻れる。「共有リンク」で同じ視点を開くリンクを、「画像で保存」で今の画面の画像(出典・計測の値入り${isTouchDevice ? '' : '。P キーでも'})を、「動画で保存」で録画を${isTouchDevice ? '' : '(V キーでも)'}作る</dd>
+    <dt>★</dt><dd>視点のブックマーク。今の視点(断面・切り抜き・演出も)を記録して、すぐ戻れる</dd>
     <dt>⚙</dt><dd>設定(表示レベル・色分け・点のサイズ・表示するもの など)を開く・閉じる</dd>
     <dt>回す / 歩く / 真上 / 正対</dt><dd>操作の種類(下の説明)。最初は「回す」。正対は真横から遠近なしで見る図(断面も切れる)</dd>
     <dt>計測</dt><dd>座標・距離・水平・高さ・勾配・面積・角度を測る</dd>
     <dt>切る</dt><dd>範囲(切り抜き: 箱・楕円・多角形の柱で、内側だけ・外側だけを見る)と、切り口(断面: 面で切って中を見る)(下の説明)</dd>
     <dt>遊覧</dt><dd>決まった経路で視点を自動で動かす(下の説明)</dd>
-    <dt>演出</dt><dd>うねる・散る・光る・変形などの動きを付ける。動画でも保存できる(下の説明)</dd>
+    <dt>演出</dt><dd>うねる・散る・光る・変形などの動きを付ける(下の説明)</dd>
+    <dt>共有</dt><dd>画像で保存(画質・解像度${isTouchDevice ? '' : '。P キーでも'})・動画で保存(画質・解像度・長さ${isTouchDevice ? '' : '。V キーでも'})・保存先(ダウンロード / 写真 / フォルダ。使える端末だけ)・共有リンク(同じデータ・視点を開くリンク)。項目ごとにたためる</dd>
     <dt>?</dt><dd>この操作ガイド${isTouchDevice ? '' : '(? キー・F1 でも開閉。Esc で閉じる)'}</dd>
     <dt>遅く / ふつう / 速く</dt><dd>「歩く」の時だけ押せる。移動の速さを押すごとに切り替える</dd>
     <dt>▲ ▼</dt><dd>速さのボタンの下。「歩く」の時だけ押せる。押している間、上昇・下降</dd></dl>`;
@@ -13125,10 +13308,10 @@ function showToast(text, ms = 2200) {
     <dt>光る</dt><dd>スキャン波(輪): 点群を${touch ? 'タップ' : 'クリック'}した所から光の輪が広がる / スキャン波(面): 光る水平の面が下から上へ</dd>
     <dt>変形</dt><dd>モデルを順に(データの一覧のほかのデータの形へ順に変わり、戻る。大きさをそろえる / 本来の大きさ) / 文字に(モデルごとに指定した文字に変わり、戻る。3行まで・ゴシック / 明朝・色) / モデルと文字を順に(モデル→その文字→次のモデル→その文字…)</dd>
     <dt>文字</dt><dd>モデルごとにこの端末に覚える。空ならタイトル。「タイトルに戻す」、相手の一覧の ↺ でタイトルに。「すべて初期値に戻す」ではすべてのモデルの文字がタイトルに戻る</dd>
-    <dt>元の点群と粒子</dt><dd>散る・変形で、元の形の間は元の点群のまま見せる。粒子が動き出す所から元の点を間引きながら動き、戻った所から元の点が現れる</dd>
+    <dt>元の点群と粒子</dt><dd>散る・変形で、元の形の間は元の点群のまま見せる。粒子が動き出す所から元の点を間引きながら動き、戻った所から元の点が現れる。モデルを順に・モデルと文字を順に では、Web のデータの相手の形で止まっている間も、相手を本物の点群で表示レベルどおりに見せる(「相手を読み込む」で先に端末に保存しておくと、すぐ細かく出る)</dd>
     <dt>調整</dt><dd>種類ごとに 強さ・速さ・細かさ(1/4〜4倍)。量はモデル(切り抜いている時は その範囲)の大きさに合わせる</dd>
-    <dt>動画で保存</dt><dd>画面の 3D の絵を録画して保存(10〜120 秒。MP4。出典・データ名などを焼き込む)。演出のパネル・★ の中${touch ? '' : '・V キー'}から。録画中は上に「● 録画中」が出て、押すと止めて保存</dd>
-    <dt>ほかの機能と</dt><dd>散る・変形は、動いている間だけ今見えている点から取り出した粒子(断面・切抜で見えていない点は除く)に置き換えるので、少し粗く見える。計測を使う間は止めて元の形に。★ と共有リンクには演出も記録される</dd></dl>`;
+    <dt>動画で保存</dt><dd>画面の 3D の絵を録画して保存(10〜120 秒。MP4。出典・データ名などを焼き込む)。右の列の「共有」${touch ? '' : '・V キー'}から。録画中は上に「● 録画中」が出て、押すと止めて保存(高画質の録画中は、共有パネルの「止めて保存」も押せる)</dd>
+    <dt>ほかの機能と</dt><dd>散る・変形は、動いている間だけ今見えている点から取り出した粒子(断面・切抜で見えていない点は除く)に置き換えるので、動いている間は少し粗く見える。計測を使う間は止めて元の形に。★ と共有リンクには演出も記録される</dd></dl>`;
   const pcHtml = `
     <h3>回す(最初はこちら)</h3>
     <dl><dt>左ドラッグ</dt><dd>つかんだ所を中心にモデルを回す</dd>
@@ -14179,6 +14362,7 @@ function fullDlEmit(force) {
   }
   fullDl.lastEmit = now;
   renderFullDlChip();
+  if (typeof fxMorphSaveSync === 'function' && !document.getElementById('fx-panel')?.hidden) { fxMorphSaveSync(); if (!fullDlActive()) fxMorphSaveCheck(true); }
   if (typeof chooser !== 'undefined' && chooser.open) renderChooser();
 }
 function fullDlPct(cur) { return cur && cur.total ? Math.floor(cur.done / cur.total * 100) : 0; }
@@ -14581,6 +14765,9 @@ function layoutToolPanelsTouch() {
   }
   setStyleIfChanged(tp, 'maxHeight', mh);
 }
+// 右の列のボタン → 道具のパネル
+const RAIL_PANELS = { 'measure-toggle': 'measure-panel', 'cut-btn': 'cut-panel', 'auto-btn': 'auto-panel', 'fx-btn': 'fx-panel', 'share-btn': 'share-panel' };
+const RAIL_PANEL_IDS = Object.values(RAIL_PANELS);
 (function setupLayout10() {
   const wp = document.getElementById('work-panels');
   // 並び: 配置の調整 → アノテーション配置
@@ -14591,7 +14778,7 @@ function layoutToolPanelsTouch() {
   document.body.classList.toggle('tablet', isTabletLayout());
   // 道具のパネル: 計測 → 切る → 遊覧 → 演出
   const tp = document.getElementById('tool-panels');
-  for (const id of ['measure-panel', 'cut-panel', 'auto-panel', 'fx-panel']) { const el = document.getElementById(id); if (tp && el) tp.appendChild(el); }
+  for (const id of ['measure-panel', 'cut-panel', 'auto-panel', 'fx-panel', 'share-panel', 'tool-panels-pad']) { const el = document.getElementById(id); if (tp && el) tp.appendChild(el); }
   window.__layoutReady = true;
   layoutBottomUi();
   window.addEventListener('resize', layoutBottomUi);
@@ -14600,11 +14787,52 @@ function layoutToolPanelsTouch() {
     for (const id of ['credit', 'work-panels', 'controls', 'tool-rail', 'dataset-switch', 'tool-panels']) { const el = document.getElementById(id); if (el) ro.observe(el); }
   }
   const mo = new MutationObserver(layoutBottomUi);
-  for (const id of ['measure-panel', 'place-panel', 'dbg-panel', 'controls', 'cut-panel', 'auto-panel', 'fx-panel', 'level-btn']) {
+  for (const id of ['measure-panel', 'place-panel', 'dbg-panel', 'controls', 'cut-panel', 'auto-panel', 'fx-panel', 'share-panel', 'level-btn']) {
     const el = document.getElementById(id);
     if (el) mo.observe(el, { attributes: true, attributeFilter: ['hidden', 'style', 'class'] });
   }
+  // 道具のパネルを開け閉めしたら、下の余白は無しに戻す
+  const moPad = new MutationObserver(() => railPanelPad(0));
+  for (const id of RAIL_PANEL_IDS) { const el = document.getElementById(id); if (el) moPad.observe(el, { attributes: true, attributeFilter: ['hidden'] }); }
+  // 右の列の 計測・切る・遊覧・演出・共有: 押すと開いて その道具のパネルを列の一番上へ(一つだけ開いた時と同じ見え方)。
+  // 一番上に出ている時に押すと閉じる。スクロールして離れていた時は閉じずに一番上へ戻す
+  document.getElementById('tool-rail')?.addEventListener('click', (e) => {
+    const b = e.target.closest('button'), pid = b && RAIL_PANELS[b.id];
+    const panel = pid && document.getElementById(pid);
+    if (!panel || b.disabled) return;
+    if (!panel.hidden && !railPanelAtTop(panel)) { e.stopImmediatePropagation(); e.preventDefault(); railPanelJump(panel); return; }
+    if (panel.hidden) requestAnimationFrame(() => requestAnimationFrame(() => railPanelJump(panel)));
+  }, true);
 })();
+function railPanelPad(h) {
+  const tp = document.getElementById('tool-panels'), pad = document.getElementById('tool-panels-pad');
+  if (!tp || !pad) return;
+  const v = `${Math.max(0, Math.round(h))}px`;
+  if (pad.style.height !== v) pad.style.height = v;
+  tp.classList.toggle('padded', h > 0);
+}
+// パネルが列の一番上に出ているか(一番下まで寄せても届かない時は、寄せきっていれば一番上とみなす)
+function railPanelAtTop(panel) {
+  const tp = document.getElementById('tool-panels');
+  if (!tp) return true;
+  const want = Math.min(Math.max(0, panel.offsetTop), tp.scrollHeight - tp.clientHeight);
+  return Math.abs(tp.scrollTop - want) <= 3;
+}
+function railPanelJump(panel) {
+  const tp = document.getElementById('tool-panels');
+  if (!tp || !panel || panel.hidden) return;
+  railPanelPad(0);
+  const want = Math.max(0, panel.offsetTop);
+  // 足りない分だけ下に余白を足す(足すと列が伸びるので、届くまで数回)
+  let add = 0;
+  for (let i = 0; i < 4; i++) {
+    const max = tp.scrollHeight - tp.clientHeight;
+    if (want <= max + 1) break;
+    add += want - max;
+    railPanelPad(add);
+  }
+  tp.scrollTop = want;
+}
 // 真俯瞰図のバーの上端(描画中の表示をその上に置く)
 function noteTopdownBarTop() {
   const bar = document.getElementById('topdown-bar');
@@ -14657,12 +14885,12 @@ function resetMeasureToDefaults(clearResults) {
   if (clearResults) { measureClearAll(); measureStoreSave(); }
   measureSetTool(open ? 'distance' : null);
 }
-// 断面: 切っていない状態に戻し、向き(水平。縦は今の方角から)・動き(止める)・切り方(片側を消す)・見せ方(切り口を表示しない・切り口を強調・舞わない・舞い上がる)・厚さ・往復の速さ(片道 15 秒)・視点に付く形(球・前方 0.5 m)を初期値に
+// 断面: 切っていない状態に戻し、向き(水平。縦は今の方角から)・動き(止める)・切り方(片側を消す)・見せ方(切り口を表示しない・切り口を強調・舞わない・舞い上がる)・厚さ・往復の速さ(片道 15 秒)・視点に付く形(球・前方 2.4 m)を初期値に
 function resetSliceToDefaults() {
   sliceSetOn(false);
   Object.assign(cutLook, { frame: false, edge: true, fly: false, kind: 'rise' });
   cutLookSave();
-  Object.assign(sliceState, { dir: 'h', mode: 'cut', flip: false, thick: 0.5, travelTilt: false, travelSphere: true, travelAhead: 0.5, auto: false, autoDir: 1, autoSec: SLICE_AUTO_SEC_DEF, edge: true, frame: false, lastV: 'view', lastFix: 'h' });
+  Object.assign(sliceState, { dir: 'h', mode: 'cut', flip: false, thick: 0.5, travelTilt: false, travelSphere: true, travelAhead: SLICE_AHEAD_DEF, auto: false, autoDir: 1, autoSec: SLICE_AUTO_SEC_DEF, edge: true, frame: false, lastV: 'view', lastFix: 'h' });
   sliceSavePrefs();
   sliceApply();
   sliceApplyMeshClipping(true);
@@ -14707,7 +14935,9 @@ function resetAllToDefaults(del = {}) {
   if (recState.on) recStop();
   if (batchState.running) batchState.stop = true;
   // 道具のパネルを閉じる(計測・切る・遊覧・演出・★)
-  for (const [x, pid] of [['m-close', 'measure-panel'], ['cut-close', 'cut-panel'], ['auto-close', 'auto-panel'], ['fx-close', 'fx-panel'], ['bm-close', 'bm-pop']]) {
+  if (imgHq.on) imgHq.cancel = true;
+  savePromptClose();
+  for (const [x, pid] of [['m-close', 'measure-panel'], ['cut-close', 'cut-panel'], ['auto-close', 'auto-panel'], ['fx-close', 'fx-panel'], ['share-close', 'share-panel'], ['bm-close', 'bm-pop']]) {
     const b = document.getElementById(x), panel = document.getElementById(pid);
     if (b && panel && !panel.hidden) b.click();
   }
@@ -14726,7 +14956,8 @@ function resetAllToDefaults(del = {}) {
   for (const k of Object.keys(ps)) if (k.includes('.')) delete ps[k];
   saveSetting('panelSecs', ps);
   for (const [panel, store] of [[dbgPanel, psecFor('ann')], [document.getElementById('place-panel'), psecFor('place')], [measurePanel, psecFor('measure')],
-    [document.getElementById('cut-panel'), knifeSecStore], [document.getElementById('auto-panel'), autoSecStore], [document.getElementById('fx-panel'), fxSecStore]]) {
+    [document.getElementById('cut-panel'), knifeSecStore], [document.getElementById('auto-panel'), autoSecStore], [document.getElementById('fx-panel'), fxSecStore],
+    [document.getElementById('share-panel'), shareSecStore]]) {
     if (!panel) continue;
     for (const b of panel.querySelectorAll('.ctrl-info[aria-controls]')) {
       const t = document.getElementById(b.getAttribute('aria-controls'));
@@ -14754,8 +14985,13 @@ function resetTopdownToDefaults() {
   batchSyncUi();
   if (topdownState.active) { placeTopdownCamera(); updateCompass(); }
 }
-// 動画で保存: 画質(すぐ保存)・解像度(画面のまま)
-function resetRecToDefaults() { recPrefs.q = 'fast'; recPrefs.res = 'screen'; recSavePrefs(); }
+// 共有: 画像と動画の画質(すぐ保存)・解像度(画面のまま)・保存先(ダウンロード。選んだフォルダも忘れる)
+function resetRecToDefaults() {
+  recPrefs.q = 'fast'; recPrefs.res = 'screen'; recSavePrefs();
+  Object.assign(sharePrefs, { imgQ: 'fast', imgRes: 'screen', dest: 'download' }); shareSavePrefs();
+  if (shareFolder) { shareFolder = null; shareKv('folder', undefined, true); }
+  shareSyncUi();
+}
 (function setupResetAll() {
   const dlg = document.getElementById('reset-all-dialog'), rows = document.getElementById('ra-rows');
   if (!dlg || !rows) return;
@@ -15519,6 +15755,7 @@ const SLICE_DIR_LABEL = { h: '水平', ew: '東西の面', ns: '南北の面', v
 const SLICE_AXIS = { h: ['高さ', '下端から'], ew: ['南北', '南端から'], ns: ['東西', '西端から'], view: ['前後', '手前の端から'], gaze: ['前後', '手前の端から'], travel: ['前方', '手前の端から'] };
 // 自動で往復: 端から端までの秒数(片道)。スライダーは右ほど速い(秒数が短い)
 const SLICE_AUTO_SECS = [60, 45, 30, 25, 20, 15, 12, 10, 8, 6, 5, 4, 3], SLICE_AUTO_SEC_DEF = 15;
+const SLICE_AHEAD_DEF = 2.4; // 視点・経路に付く: 前方(球の半径)の初期値(m)
 const SLICE_AUTO_OLD = { slow: 30, normal: 15, fast: 6 }; // 保存した値が 遅く / ふつう / 速く の時
 function sliceAutoSecFrom(sv) {
   const v = Number(sv.autoSec);
@@ -15550,7 +15787,7 @@ const sliceState = {
   viewPitch: 0,                 // 「今の視線」で決めた傾き(上下。下向きが負)。「視線に追従」では今の視線
   travelTilt: _sliceSaved.travelTilt === true,  // 視線に追従の形: 傾く面(視線に直角)
   travelSphere: _sliceSaved.shapeV === 2 ? _sliceSaved.travelSphere === true : true, // 視点・経路に付く形: 目を中心にした球(初めは球。この印の無い保存も球で始める)
-  travelAhead: Number.isFinite(_sliceSaved.travelAhead2) ? Math.max(0, Math.min(100000, _sliceSaved.travelAhead2)) : 0.5, // 視線に追従: カメラの前方・球の半径(m)
+  travelAhead: _sliceSaved.aheadV === 3 && Number.isFinite(_sliceSaved.travelAhead2) ? Math.max(0, Math.min(100000, _sliceSaved.travelAhead2)) : SLICE_AHEAD_DEF, // 視点・経路に付く: カメラの前方・球の半径(m)
   sphC: new THREE.Vector3(),    // 球の中心(ワールド。目の位置)
   auto: false, autoDir: 1,
   autoSec: sliceAutoSecFrom(_sliceSaved), // 自動で往復: 片道の秒数
@@ -15562,7 +15799,7 @@ const sliceState = {
 };
 function sliceSavePrefs() {
   saveSetting('slice', { dir: sliceState.dir, mode: sliceState.mode, thick: sliceState.thick, autoSec: sliceState.autoSec, edgeOn: sliceState.edge, frame: sliceState.frame,
-    travelTilt: sliceState.travelTilt, travelSphere: sliceState.travelSphere, travelAhead2: sliceState.travelAhead, lastV: sliceState.lastV, lastFix: sliceState.lastFix, shapeV: 2 });
+    travelTilt: sliceState.travelTilt, travelSphere: sliceState.travelSphere, travelAhead2: sliceState.travelAhead, aheadV: 3, lastV: sliceState.lastV, lastFix: sliceState.lastFix, shapeV: 2 });
 }
 // 向きごとの法線(W系。ワールドと同じ向き)。片側を消す時は、既定で法線の向いている側を消す
 const _sliceN = new THREE.Vector3();
@@ -18204,7 +18441,7 @@ function autoPrefsFrom(sv) {
     eye: _aOne(sv.eye, ['path', 'slice'], 'path'),    // 進むもの: path = 自分の視点 / slice = 切り口だけ(断面の動きの「遊覧の経路に付く」。仮の視点が断面を動かし、自分は自由に見る)
     vrCap: autoNum(sv.vrCap, 1, 10, 3),              // VR 中の速さの上限(m/秒)
     recSel: typeof sv.recSel === 'string' ? sv.recSel : '',
-    secOpen: Object.assign({ path: true, look: true, speed: true, play: false, view: false }, sv.secOpen || {}),
+    secOpen: Object.assign({ path: true, look: true, cutmotion: true, cutmode: false, cutlook: false, speed: true, play: false, view: false }, sv.secOpen || {}),
     lineDir: _aOne(sv.lineDir, ['par', 'perp'], 'par'), // 直線: 視線に並行 / 視線に直角
     sx: autoMulSnap(sv.sx), sz: autoMulSnap(sv.sz), sy: autoMulSnap(sv.sy), // 形の倍率: 横・奥行き・高さ
   };
@@ -18757,6 +18994,31 @@ function autoEditMove(dx, dy) {
 }
 // 上へ dy(px。下へなぞると負)だけ高く
 function autoEditHeight(dy) { autoOffSync(); autoState.off.y += -dy * autoEditMPerPx(); autoEdit.dirty = true; }
+// 遊覧の「視点に付く」で進んでいる間の、経路の大きさ・高さの操作(★の巡回・記録・切り口を追う は大きさ・高さが無いので効かない)
+function autoEyeGestActive() {
+  const s = autoState;
+  return s.status === 'play' && !autoVirtual() && !renderer.xr.isPresenting && !topdownState.active && !gate.active && !autoEditActive()
+    && !!window.__sliceReady && sliceState.on && sliceMotion() === 'eye' && !['tour', 'record', 'slice'].includes(s.path);
+}
+let _autoEyeToastAt = 0;
+function autoEyeToast() {
+  const now = performance.now();
+  if (now - _autoEyeToastAt < 120) return;
+  _autoEyeToastAt = now;
+  const s = autoState;
+  showToast(`遊覧: 経路の大きさ ×${s.size.toFixed(2)}・高さ ${s.heightRef === 'ground' ? `モデルから ${fmtLenM(s.aglM)}` : `下端から ${fmtLenM(s.heightM)}`} m`, 1500);
+}
+// 大きさを f 倍(0.10〜1.00。遊覧パネルの「大きさ」)
+function autoEyeScale(f) { autoEditScale(f); autoEyeToast(); }
+// 2本指で上へ dy(px)なぞった分だけ上へ(遊覧パネルの「高さ」。高さの基準が「モデルから一定」の時はその高さ)
+function autoEyeHeight(dy) {
+  const s = autoState, dm = -dy * autoEditMPerPx() / (worldScale || 1);
+  if (!Number.isFinite(dm) || !dm) return;
+  if (s.heightRef === 'ground') s.aglM = Math.max(0.1, s.aglM + dm);
+  else s.heightM = Math.max(0, s.heightM + dm);
+  autoEdit.dirty = true;
+  autoEyeToast();
+}
 // 上から見て左回りに a(ラジアン)
 function autoEditRotate(a) { autoOffSync(); const o = autoState.off; o.r = autoWrap((o.r || 0) + a); autoEdit.dirty = true; }
 // 大きさを f 倍(0.10〜1.00)
@@ -19604,6 +19866,63 @@ function autoSyncUi() {
     : !g ? (tour ? '★が2件以上必要です' : rec ? '記録がありません(下の「● 記録を始める」で記録)' : 'モデルの読み込みを待っています') : '止まっています。▶ 再生で動き出します');
   autoSyncLive();
 }
+// 写しの元(切るパネルの同じ項目)
+function tmOrig(m) {
+  if (m.dataset.mirrorId) return document.getElementById(m.dataset.mirrorId);
+  return m.dataset.mirrorSel ? document.getElementById('cut-panel')?.querySelector(m.dataset.mirrorSel) : null;
+}
+function tmSync() {
+  const wrap = document.getElementById('tm-cut');
+  if (!wrap || !window.__sliceReady) return;
+  wrap.classList.toggle('off', !sliceState.on);
+  for (const m of wrap.querySelectorAll('[data-mirror-id], [data-mirror-sel]')) {
+    if (m.matches('.psec, .psec-top, .psec-h, .psec-i, .psec-b, .ctrl-info-body')) continue;
+    const o = tmOrig(m);
+    if (!o) continue;
+    setHiddenIf(m, o.hidden);
+    if ('disabled' in o && m.disabled !== o.disabled) m.disabled = o.disabled;
+    if (o.hasAttribute('aria-pressed')) setAttrIf(m, 'aria-pressed', o.getAttribute('aria-pressed'));
+    if (o.tagName === 'INPUT') {
+      for (const k of ['min', 'max', 'step']) if (m[k] !== o[k]) m[k] = o[k];
+      if (m.value !== o.value && document.activeElement !== m) m.value = o.value;
+    } else if (!o.children.length) setTextIf(m, o.textContent);
+    if (m.title !== o.title) m.title = o.title;
+  }
+  // 動き: 切っていない時は「切らない」、止める・往復 の時はどれも選ばれていない
+  const on = sliceState.on;
+  wrap.querySelectorAll('[data-mirror-sel^="[data-cut-motion"]').forEach(b => { if (!on) setAttrIf(b, 'aria-pressed', 'false'); });
+  const off = wrap.querySelector('[data-tm-act="off"]');
+  if (off) { setAttrIf(off, 'aria-pressed', on ? 'false' : 'true'); if (off.disabled !== topdownState.active) off.disabled = topdownState.active; }
+  const sum = document.getElementById('tm-cut-sum-motion');
+  if (sum && !on) setTextIf(sum, '切らない');
+  // −/＋ はスライダーと同じく
+  wrap.querySelectorAll('.sl-line').forEach(l => { const i = l.querySelector('input[type="range"]'); l.querySelectorAll('.sl-b').forEach(b => { if (i && b.disabled !== i.disabled) b.disabled = i.disabled; }); });
+}
+let _tmRaf = 0;
+function tmSyncSoon() { if (!_tmRaf) _tmRaf = requestAnimationFrame(() => { _tmRaf = 0; tmSync(); }); }
+(function setupTourCutMirror() {
+  const wrap = document.getElementById('tm-cut'), body = document.getElementById('cut-panel');
+  if (!wrap || !body) return;
+  wrap.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b || !wrap.contains(b) || b.closest('.psec-top') || b.closest('.sl-step')) return;
+    if (b.dataset.tmAct === 'off') { if (sliceState.on) sliceSetOn(false); sliceSyncUi(); tmSync(); return; }
+    const o = tmOrig(b);
+    if (o && !o.disabled) o.click();
+    tmSync();
+  });
+  for (const type of ['input', 'change']) wrap.addEventListener(type, (e) => {
+    const m = e.target;
+    if (!m || m.tagName !== 'INPUT') return;
+    const o = tmOrig(m);
+    if (!o || o.disabled) return;
+    o.value = m.value;
+    o.dispatchEvent(new Event(type, { bubbles: true }));
+  });
+  // 切るパネルの表示が変わったら写す(押した状態・値の文字・出す/隠す)
+  new MutationObserver(tmSyncSoon).observe(body, { subtree: true, attributes: true, attributeFilter: ['aria-pressed', 'hidden', 'disabled', 'title'], childList: true, characterData: true });
+  setInterval(() => { if (!document.getElementById('auto-panel')?.hidden) tmSync(); }, 400); // スライダーの値(属性ではない)も写す
+})();
 (function setupAutoPanel() {
   const $ = (id) => document.getElementById(id);
   const panel = $('auto-panel'), rail = $('auto-btn');
@@ -19615,6 +19934,7 @@ function autoSyncUi() {
     if (open && s.status === 'idle') autoPlaceAnchor(true); // 開いた時の向きで経路を置く
     if (!open) autoFocusArmed = false;
     autoSyncUi();
+    if (open) tmSync();
     if (open && s.status === 'idle') showToast('遊覧: 経路・視線・速さを選んで ▶ 再生。パネルを閉じても動き続けます');
   });
   $('auto-close').addEventListener('click', () => { panel.hidden = true; autoFocusArmed = false; autoSyncUi(); });
@@ -20566,7 +20886,7 @@ function exportTopdownPNG(factor) {
   // --- PNGダウンロード ---
   out.toBlob((blob) => {
     if (!blob) { alert('画像の生成に失敗しました。'); return; }
-    downloadBlob(`${topdownState.view === 'face' ? '断面図' : '真俯瞰図'}_${fileLabel()}_${fileStamp()}.png`, blob);
+    saveMedia(`${topdownState.view === 'face' ? '断面図' : '真俯瞰図'}_${fileLabel()}_${fileStamp()}.png`, blob, '画像');
   }, 'image/png');
 }
 // 真上・正対の図を factor 倍で描き、縮尺・方位・注記(notes: 左上に出す行)・出典を描き込んだ canvas を返す(連続断面でも使う)
@@ -21051,21 +21371,24 @@ function renderViewCanvas(factor) {
   }
   return out;
 }
-async function exportViewPNG(factor = 2) {
+// 画像で保存(共有パネル・P キー): 共有パネルで選んだ画質・解像度で描き、選んだ保存先へ
+async function exportViewPNG() {
   if (renderer.xr.isPresenting) { showToast('VR 中は画像を保存できません'); return; }
-  if (gate.active) return;
-  if (topdownState.active) { exportTopdownPNG(Math.max(2, factor)); return; }
-  const c = renderViewCanvas(factor);
+  if (gate.active || imgHq.on) return;
+  if (recState.on) { showToast('動画を保存している間は、画像は保存できません'); return; }
+  if (topdownState.active) { exportTopdownPNG(Math.max(2, Number(document.getElementById('export-scale')?.value) || 4)); return; }
+  const f = shareImgFactor(sharePrefs.imgRes);
+  const c = sharePrefs.imgQ === 'hq' ? await shareImgHq(f) : renderViewCanvas(f);
+  if (!c) return;
   const blob = await canvasToBlob(c);
   if (!blob) { showToast('画像の生成に失敗しました'); return; }
-  downloadBlob(`視点_${fileLabel()}_${fileStamp()}.png`, blob);
-  showToast(`画像を保存しました(${c.width}×${c.height})`);
+  const r = await saveMedia(`視点_${fileLabel()}_${fileStamp()}.png`, blob, '画像');
+  if (r === 'download') showToast(`画像を保存しました(${c.width}×${c.height})`);
 }
-document.getElementById('bm-shot')?.addEventListener('click', () => { exportViewPNG(2); });
 window.addEventListener('keydown', (e) => {
   if (e.code !== 'KeyP' || e.repeat || e.altKey || e.ctrlKey || e.metaKey || isTypingTarget(e.target) || gate.active) return;
   e.preventDefault();
-  exportViewPNG(2);
+  exportViewPNG();
 });
 
 // ═══════════════ 共有リンク: 視点・断面・切り抜きを URL(#view=…)に入れる ═══════════════
@@ -21124,7 +21447,7 @@ function shareOnDatasetReady(id) {
 }
 function shareBootCheck() { const s = shareParse(); if (s) shareOpen(s); }
 window.addEventListener('hashchange', () => { const s = shareParse(); if (s) shareOpen(s); });
-document.getElementById('bm-share')?.addEventListener('click', async (e) => {
+document.getElementById('sh-link')?.addEventListener('click', async (e) => {
   const btn = e.currentTarget;
   if (!shareCan()) { showToast('共有リンク: 端末の3Dデータは共有できません(Web 上のデータの時に使えます)', 3500); return; }
   const url = shareUrl();
@@ -21239,8 +21562,8 @@ async function batchRun() {
     batchSyncUi();
   }
   if (files.length) {
-    downloadBlob(`連続断面_${fileLabel()}_${face ? '正対' : '真上'}_${fileStamp()}.zip`, makeZip(files));
-    showToast(`連続保存: ${files.length} 枚を ZIP で保存しました${batchState.stop ? '(中止したところまで)' : ''}`, 3500);
+    const r = await saveMedia(`連続断面_${fileLabel()}_${face ? '正対' : '真上'}_${fileStamp()}.zip`, makeZip(files), 'ZIP');
+    if (r === 'download') showToast(`連続保存: ${files.length} 枚を ZIP で保存しました${batchState.stop ? '(中止したところまで)' : ''}`, 3500);
   }
 }
 function batchRestore(s) {
@@ -21828,7 +22151,7 @@ function fxCloudNormalize(pos, col, n, label) {
   const box = fxRobustBox(pos, n);
   for (let i = 0; i < n; i++) { pos[i * 3] -= box.C.x; pos[i * 3 + 1] -= box.min.y; pos[i * 3 + 2] -= box.C.z; }
   const size = box.max.clone().sub(box.min);
-  return { pos, col, n, label, S: Math.max(0.5, size.x, size.y, size.z) };
+  return { pos, col, n, label, S: Math.max(0.5, size.x, size.y, size.z), off: new THREE.Vector3(box.C.x, box.min.y, box.C.z) };
 }
 // データセット: 見えない所で別にタイルセットを開き、粗い段階のタイルを読んで点を取る
 const FX_MORPH_LOAD_MS = 60000; // 相手のモデルを読む時間の上限(1モデル)
@@ -21887,7 +22210,9 @@ function fxLoadDataset(id, want) {
           }
         }
         t.dispose();
-        resolve(fxCloudNormalize(pos.slice(0, n * 3), col.slice(0, n * 3), n, datasetLabel(id)));
+        const r = fxCloudNormalize(pos.slice(0, n * 3), col.slice(0, n * 3), n, datasetLabel(id));
+        r.frame = { center: center.clone(), rot: rot.clone() }; // 本物のデータを粒子と同じ所に置くため
+        resolve(r);
       } catch (e) { try { t.dispose(); } catch { /* 片付け済み */ } reject(e); }
     };
     const step = () => {
@@ -22291,6 +22616,146 @@ function fxPartStart(p, { demo = false } = {}) {
   }
   return true;
 }
+// ── 変形の相手を、相手の形で止まっている間は本物のデータで見せる(表示レベルどおり) ──
+// Web のデータの相手は、別にタイルセットを開いて粒子と同じ所・向き・大きさに置き、今の視点・表示レベルで読み込む。
+// 粒子が着いて止まった所で本物と入れ替え、次へ動き出す時に粒子へ戻す。読み込みが間に合わない間は粒子のまま。
+// 開いておくのは、変わる間は行き先、止まっている間は今の相手とその次だけ
+const fxViews = new Map(); // key → { key, id, tiles, mat, cam, root, failed, pts, ptsAt, ready }
+function fxViewable(k) { return typeof k === 'string' && k.startsWith('ds:') && !!(fxTargets.cache.get(k) || {}).frame; }
+// 本物のデータの点: 元の点群と同じ描き方で、演出・断面・切り抜き・切る時に舞う は効かせない(粒子と同じ形を見せる)
+function fxViewMaterial() {
+  const u = Object.assign({}, cubeUniforms, {
+    uFxMode: { value: 0 }, uFxTh: { value: new THREE.Vector4(0, 1, 0, 1) }, uSliceMode: { value: 0 }, uClipMode: { value: 0 }, uFxCutOn: { value: 0 },
+  });
+  return new THREE.ShaderMaterial({ uniforms: u, vertexShader: CUBE_VERT, fragmentShader: CUBE_FRAG, vertexColors: true, depthWrite: true, alphaToCoverage: true });
+}
+function fxViewEnsure(k) {
+  let v = fxViews.get(k);
+  if (v) return v;
+  const id = k.slice(3);
+  let t;
+  try {
+    t = new TilesRenderer(tilesetUrl(id));
+    t.registerPlugin(new PreloadStorePlugin(getPreloadStore(id)));
+    t.registerPlugin(new GLTFExtensionsPlugin({ dracoLoader }));
+  } catch { return null; }
+  for (const q of [t.downloadQueue, t.parseQueue, t.processNodeQueue]) if (q && typeof q.schedulingCallback === 'function') q.schedulingCallback = (cb) => setTimeout(cb, 0);
+  if (t.downloadQueue) t.downloadQueue.maxJobs = Math.max(2, Math.round(DOWNLOAD_MAX_JOBS / 2));
+  const mat = fxViewMaterial();
+  v = { key: k, id, tiles: t, mat, cam: null, root: false, failed: false, pts: 0, ptsAt: 0, ready: false };
+  t.addEventListener('load-model', ({ scene: ts }) => {
+    ts.traverse(o => {
+      if (!o.isPoints) return;
+      const prev = o.material;
+      o.material = mat;
+      if (prev && prev !== mat && prev.dispose) prev.dispose();
+      pointsHook(o);
+    });
+  });
+  t.addEventListener('load-root-tileset', () => { v.root = true; });
+  t.addEventListener('load-error', (e) => { if (!e || !e.tile) v.failed = true; });
+  t.group.visible = false;
+  datasetFrame.add(t.group);
+  fxViews.set(k, v);
+  fxViewPlace(v);
+  return v;
+}
+// 粒子と同じ所に置く: W = 置く所 + 倍率 × (向き × (地球中心の座標 − 中心) − ずらし)
+const _fxvQ = new THREE.Vector3();
+function fxViewPlace(v) {
+  const c = fxTargets.cache.get(v.key), box = fxPart.snap && fxPart.snap.box;
+  if (!c || !c.frame || !c.off || !box) return;
+  const sc = fxState.morph.align === 'real' ? 1 : box.S / c.S;
+  const g = v.tiles.group;
+  g.quaternion.copy(c.frame.rot);
+  g.scale.setScalar(sc);
+  _fxvQ.copy(c.frame.center).applyQuaternion(c.frame.rot).multiplyScalar(sc);
+  g.position.set(box.C.x - sc * c.off.x - _fxvQ.x, box.ground - sc * c.off.y - _fxvQ.y, box.C.z - sc * c.off.z - _fxvQ.z);
+  g.updateMatrixWorld(true);
+}
+function fxViewDispose(v) {
+  fxViews.delete(v.key);
+  try { v.tiles.group.removeFromParent(); } catch { /* 片付け済み */ }
+  try { v.tiles.dispose(); } catch { /* 片付け済み */ }
+  try { v.mat.dispose(); } catch { /* 片付け済み */ }
+}
+function fxViewDisposeAll() { for (const v of [...fxViews.values()]) fxViewDispose(v); }
+// 毎フレーム: 今の視点・表示レベルで読み込む。読めた点の数で、見せられるか決める
+function fxViewTick(cam) {
+  if (!fxViews.size) return;
+  const now = performance.now();
+  const qn = (pq) => (pq?.items?.length ?? 0) + (pq?.currJobs ?? 0);
+  for (const v of fxViews.values()) {
+    const t = v.tiles;
+    if (v.cam !== cam) { if (v.cam) { try { t.deleteCamera(v.cam); } catch { /* 外し済み */ } } t.setCamera(cam); v.cam = cam; }
+    t.errorTarget = lodErrorTarget;
+    const baseLayer = (cam === camera && renderer.xr.isPresenting) ? renderer.xr.getSession()?.renderState?.baseLayer : null;
+    if (baseLayer) t.setResolution(cam, baseLayer.framebufferWidth / 2, baseLayer.framebufferHeight);
+    else t.setResolutionFromRenderer(cam, renderer);
+    t.update();
+    if (now - v.ptsAt > 250) {
+      v.ptsAt = now;
+      let n = 0;
+      t.group.traverse(o => { if (o.isPoints && o.visible) n += o.geometry?.attributes?.position?.count || 0; });
+      v.pts = n;
+      const idle = qn(t.downloadQueue) + qn(t.parseQueue) + qn(t.processNodeQueue) === 0;
+      v.ready = !v.failed && v.root && n > 0 && (idle || n >= (fxPart.n || 0) * 0.8);
+    }
+  }
+}
+// 区間ごと: 開いておく相手を決め、相手の形で止まっていて読めていれば、粒子と元の点群を隠して本物を見せる
+function fxViewSync(s) {
+  const L = fxMorph.list;
+  if (L.length < 2) { fxViewDisposeAll(); return; }
+  const to = L[(fxMorph.idx + 1) % L.length], after = L[(fxMorph.idx + 2) % L.length];
+  const keep = s.k === 'hold' ? [to, after] : [to];
+  for (const v of [...fxViews.values()]) if (!keep.includes(v.key)) fxViewDispose(v);
+  for (const k of keep) if (fxViewable(k)) { const v = fxViewEnsure(k); if (v) fxViewPlace(v); }
+  const show = s.k === 'hold' && fxViewable(to) ? fxViews.get(to) : null;
+  const on = !!(show && show.ready);
+  for (const v of fxViews.values()) v.tiles.group.visible = on && v === show;
+  if (on) { fxPart.obj.visible = false; cubeUniforms.uFxMode.value = 9; }
+}
+// ── 変形の相手を先に読み込む(今の表示レベルで見る分を、この端末に保存。データの一覧の「レベルNで保存」と同じ) ──
+const fxSaveLv = new Map(); // データ id → 保存済みのレベル(記録)
+let _fxSaveAt = 0;
+async function fxMorphSaveCheck(force = false) {
+  const now = performance.now();
+  if (!force && now - _fxSaveAt < 1500) return;
+  _fxSaveAt = now;
+  for (const c of fxMorphTargets()) {
+    if (!c.key.startsWith('ds:')) continue;
+    const id = c.key.slice(3);
+    try { const man = await getPreloadStore(id).readManifest(); fxSaveLv.set(id, (man && man.doneLevel) || 0); } catch { fxSaveLv.set(id, 0); }
+  }
+  fxMorphSaveSync();
+}
+function fxMorphSaveState(id) {
+  const job = dlJob(id);
+  if (job) return fullDl.cur && fullDl.cur.id === id ? `保存中 ${fullDlPct(fullDl.cur)}%` : '保存待ち';
+  const lv = fxSaveLv.get(id);
+  if (lv == null) return '';
+  return lv >= levelState.level ? (lv >= 10 ? '完全保存済み' : `レベル${lv}で保存済み`) : '未保存';
+}
+function fxMorphSaveNeed() {
+  return fxMorphTargets().filter(c => c.key.startsWith('ds:')).map(c => c.key.slice(3))
+    .filter(id => !dlJob(id) && (fxSaveLv.get(id) ?? 0) < levelState.level);
+}
+function fxMorphSaveSync() {
+  const box = document.getElementById('fx-morph-list');
+  if (box) box.querySelectorAll('[data-fx-mst]').forEach(el => setTextIf(el, fxMorphSaveState(el.dataset.fxMst)));
+  const need = fxMorphSaveNeed(), busy = fxMorphTargets().some(c => c.key.startsWith('ds:') && dlJob(c.key.slice(3)));
+  const b = document.getElementById('fx-morph-load');
+  if (b) { setDisabledIf(b, !need.length); setTextIf(b, need.length ? `相手を読み込む(${need.length}件)` : busy ? '読み込み中' : '相手は読み込み済み'); }
+  setTextIf(document.getElementById('fx-morph-load-st'), need.length ? `レベル${levelState.level}で保存します` : '');
+}
+function fxMorphSaveStart() {
+  const need = fxMorphSaveNeed();
+  if (!need.length) { showToast('変形の相手は、今の表示レベルで保存済みです'); return; }
+  fullDlEnqueue(need.map(id => ({ id, mode: 'level', level: levelState.level })));
+  showToast(`変形の相手 ${need.length}件を、レベル${levelState.level}で見る分だけこの端末に保存します(データの一覧の「レベル${levelState.level}で保存」と同じ)`, 4000);
+  fxMorphSaveSync();
+}
 // 変形: 次の相手を posB に用意する(用意できたら true)
 const fxMorph = { list: [], idx: 0, ready: false, prepared: -1, base: null, err: '', skipped: [] };
 // 相手の読み込みを始める(読めなかった相手は、その文字と一緒に順番から外す)
@@ -22559,6 +23024,7 @@ function fxTick(dt) {
   if (leaving && !fxState.thin) fxPartRefill(p);
   fxState.thin = !!leaving;
   fxSyncApply(vis);
+  if (morph) fxViewSync(s);
 }
 // 元の点群と粒子の出し方: null = 元の点群だけ / 'part' = 粒子だけ / { dir, order } = 粒子と一緒に、元の点を消していく(dir 1)・出していく(dir -1)
 function fxSyncApply(st) {
@@ -22659,6 +23125,7 @@ function fxPause(by = 'user') {
 function fxStop() {
   fxState.status = 'idle'; fxState.pausedBy = null; fxState.demo = false; fxState.waiting = '';
   fxPartFree();
+  fxViewDisposeAll();
   fxPart.snap = null;
   fxMorph.base = null;
   fxState.pre = 0; fxState.thin = false;
@@ -22675,6 +23142,7 @@ function fxSetPattern(p, { demo = false } = {}) {
   fxState.t = 0; fxState.status2 = ''; fxState.waiting = '';
   fxState.ringW = null;
   if (wasPart || fxPart.obj) fxPartFree();
+  fxViewDisposeAll();
   { const { right } = fxCamW(); fxState.dirW.copy(right); }
   fxState.demoMul = demo && fxIsPart(p) ? Math.max(1, fxCycleLen(p) / FX_DEMO_SEC) : 1;
   fxSyncUi();
@@ -22880,8 +23348,9 @@ async function recStart() {
     : `録画を始めました(${recState.limit} 秒まで。もう一度押すと止めて保存${isTouchDevice ? '' : '。V キーでも'})`, hq ? 5000 : 3000);
 }
 function recRestoreDpr() { if (window.__recDpr) { window.__recDpr = 0; applyRenderScale(); } }
-function recSave(blob, ext) {
-  downloadBlob(`演出_${fileLabel()}_${fileStamp()}.${ext}`, blob);
+async function recSave(blob, ext) {
+  const r = await saveMedia(`演出_${fileLabel()}_${fileStamp()}.${ext}`, blob, '動画');
+  if (r !== 'download') return;
   const mb = (blob.size / 1e6).toFixed(1);
   if (ext === 'webm') showToast(`この端末(ブラウザ)では MP4 にできないため、WebM で保存しました(${mb} MB)`, 5000);
   else showToast(`動画を保存しました(MP4・${mb} MB)`, 3000);
@@ -23071,13 +23540,15 @@ function recSyncUi() {
   const hq = recState.on && recState.hq;
   const sec = recState.on ? (hq ? Math.floor(recState.nFrames / REC_FPS) : Math.floor((performance.now() - recState.t0) / 1000)) : 0;
   const lab = recState.on ? `■ 止めて保存(${hq ? '動画 ' : ''}${sec} / ${recState.limit} 秒)` : '● 動画で保存';
-  for (const id of ['fx-rec', 'bm-rec']) { const b = document.getElementById(id); if (b) { setTextIf(b, id === 'bm-rec' ? (recState.on ? `■ 止める ${sec}秒` : '動画で保存') : lab); setAttrIf(b, 'aria-pressed', recState.on ? 'true' : 'false'); } }
+  const rb = document.getElementById('fx-rec');
+  if (rb) { setTextIf(rb, lab); setAttrIf(rb, 'aria-pressed', recState.on ? 'true' : 'false'); }
+  const sb = document.getElementById('share-btn');
+  if (sb) sb.classList.toggle('on', recState.on || imgHq.on);
   const chip = document.getElementById('rec-chip');
   if (chip) { setHiddenIf(chip, !recState.on); if (recState.on) setTextIf(chip.querySelector('.rec-t'), hq ? `高画質で保存中 動画 ${sec} / ${recState.limit} 秒` : `録画中 ${sec} / ${recState.limit} 秒`); }
   document.querySelectorAll('[data-rec-q], [data-rec-res]').forEach(b => setDisabledIf(b, recState.on));
 }
-document.getElementById('bm-rec')?.addEventListener('click', () => { if (recState.on) recStop(); else recStart(); });
-// 画質・解像度(演出パネルの「動画で保存」。★ の中・V キーもこれで録る)
+// 画質・解像度(共有パネルの「動画で保存」。V キーもこれで録る)
 document.addEventListener('click', (e) => {
   const q = e.target.closest('[data-rec-q]'), r = e.target.closest('[data-rec-res]');
   if (!q && !r) return;
@@ -23085,7 +23556,7 @@ document.addEventListener('click', (e) => {
   if (q) recPrefs.q = q.dataset.recQ === 'hq' ? 'hq' : 'fast';
   if (r && ['screen', 'fhd', '4k'].includes(r.dataset.recRes)) recPrefs.res = r.dataset.recRes;
   recSavePrefs();
-  fxSyncUi();
+  shareSyncUi();
 });
 document.getElementById('rec-chip')?.addEventListener('click', recStop);
 window.addEventListener('keydown', (e) => {
@@ -23093,6 +23564,248 @@ window.addEventListener('keydown', (e) => {
   e.preventDefault();
   if (recState.on) recStop(); else recStart();
 });
+
+// ═══════════════ 共有パネル: 画像で保存・動画で保存・保存先・共有リンク ═══════════════
+const _shareSaved = savedSettings.share || {};
+const sharePrefs = {
+  imgQ: _shareSaved.imgQ === 'hq' ? 'hq' : 'fast',
+  imgRes: ['screen', 'fhd', '4k', '8k'].includes(_shareSaved.imgRes) ? _shareSaved.imgRes : 'screen',
+  dest: ['download', 'photos', 'folder'].includes(_shareSaved.dest) ? _shareSaved.dest : 'download',
+};
+function shareSavePrefs() { saveSetting('share', { imgQ: sharePrefs.imgQ, imgRes: sharePrefs.imgRes, dest: sharePrefs.dest }); }
+const SHARE_SEC_DEF = { img: true, rec: true, dest: false, link: true };
+const shareSecStore = {
+  get: (k) => { const key = `share.${k}`; return key in _psecSaved ? !!_psecSaved[key] : !!SHARE_SEC_DEF[k]; },
+  set: (k, v) => psecStore.set(`share.${k}`, v),
+};
+const IMG_RES_LONG = { fhd: 1920, '4k': 3840, '8k': 7680 };
+const IMG_RES_LABEL = { screen: '画面のまま', fhd: 'フル HD', '4k': '4K', '8k': '8K' };
+const IMG_HQ_WAIT_MS = 20000; // 高画質の画像: 読み込みを待つ上限
+const imgHq = { on: false, cancel: false };
+// 描ける大きさの上限(WebGL の描画の大きさ・2D の canvas の画素数。スマホは 2D の canvas が 1,670 万画素まで)
+function shareImgLimits() {
+  let rb = 4096;
+  try { const gl = renderer.getContext(); rb = Math.min(gl.getParameter(gl.MAX_RENDERBUFFER_SIZE), gl.getParameter(gl.MAX_TEXTURE_SIZE)) || 4096; } catch { /* 既定 */ }
+  return { side: rb, area: isTouchDevice ? 16.7e6 : 120e6 };
+}
+// その解像度で描けるか(長い辺・画素数が上限に収まるか)
+function shareResOk(res) {
+  const L = IMG_RES_LONG[res];
+  if (!L) return true;
+  const lim = shareImgLimits(), r = Math.min(window.innerWidth, window.innerHeight) / Math.max(window.innerWidth, window.innerHeight);
+  return L <= lim.side && L * L * r <= lim.area;
+}
+// 画面(CSS の大きさ)に対する倍率
+function shareImgFactor(res) {
+  const W = window.innerWidth, H = window.innerHeight, css = Math.max(W, H), L = IMG_RES_LONG[res];
+  const lim = shareImgLimits();
+  const f = L ? L / css : Math.max(1, renderer.getPixelRatio());
+  return Math.max(0.5, Math.min(f, lim.side / css, Math.sqrt(lim.area / (W * H))));
+}
+// 高画質: 描く解像度を保存する大きさにして、細かい段階の読み込みが落ち着くのを待ってから描く(待つ間は操作を受け付けない)
+async function shareImgHq(f) {
+  imgHq.on = true; imgHq.cancel = false;
+  const shield = document.getElementById('rec-shield'), chip = document.getElementById('img-chip');
+  setHiddenIf(shield, false); setHiddenIf(chip, false); recSyncUi();
+  window.__recDpr = f; applyRenderScale();
+  const t0 = performance.now();
+  let idle = 0, out = null;
+  try {
+    while (!imgHq.cancel) {
+      await new Promise(r => requestAnimationFrame(r));
+      idle = recTilesBusy() ? 0 : idle + 1;
+      setTextIf(chip.querySelector('.rec-t'), `高画質の画像を準備中 ${Math.floor((performance.now() - t0) / 1000)} 秒(細かい点を読み込んでいます。押すと中止)`);
+      if (idle >= 10 || performance.now() - t0 > IMG_HQ_WAIT_MS) break;
+    }
+    if (!imgHq.cancel) out = renderViewCanvas(f);
+  } catch (e) { showToast(`画像を描けませんでした(${e.message})`); out = null; }
+  finally {
+    window.__recDpr = 0; applyRenderScale();
+    imgHq.on = false;
+    setHiddenIf(shield, !(recState.on && recState.hq)); setHiddenIf(chip, true); recSyncUi();
+  }
+  if (imgHq.cancel) showToast('高画質の画像の保存をやめました');
+  return out;
+}
+// ── 保存先 ──
+let _shareCanPhotos = null;
+function shareCanPhotos() {
+  if (_shareCanPhotos === null) {
+    try { _shareCanPhotos = !!(isTouchDevice && navigator.canShare && navigator.canShare({ files: [new File([new Uint8Array([0])], 'a.png', { type: 'image/png' })] })); }
+    catch { _shareCanPhotos = false; }
+  }
+  return _shareCanPhotos;
+}
+function shareCanFolder() { return typeof window.showDirectoryPicker === 'function' && !isTouchDevice; }
+// 選んだフォルダ(この端末の IndexedDB に覚える)
+let shareFolder = null;
+const SHARE_DB = 'tilesViewer.share.v1';
+function shareDb() {
+  return new Promise((res, rej) => {
+    const r = indexedDB.open(SHARE_DB, 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onsuccess = () => res(r.result);
+    r.onerror = () => rej(r.error);
+  });
+}
+async function shareKv(k, v, del = false) {
+  try {
+    const db = await shareDb();
+    return await new Promise((res) => {
+      const tx = db.transaction('kv', v === undefined && !del ? 'readonly' : 'readwrite'), st = tx.objectStore('kv');
+      const rq = del ? st.delete(k) : v === undefined ? st.get(k) : st.put(v, k);
+      rq.onsuccess = () => res(rq.result); rq.onerror = () => res(undefined);
+    });
+  } catch { return undefined; }
+}
+if (shareCanFolder()) shareKv('folder').then(h => { if (h && h.kind === 'directory') { shareFolder = h; shareSyncUi(); } });
+async function shareFolderPick() {
+  if (!shareCanFolder()) return false;
+  try {
+    const h = await window.showDirectoryPicker({ id: 'tiles-viewer-save', mode: 'readwrite' });
+    shareFolder = h;
+    await shareKv('folder', h);
+    showToast(`保存先のフォルダ: 「${h.name}」`, 3000);
+    return true;
+  } catch (e) { if (e && e.name !== 'AbortError') showToast(`フォルダを選べませんでした(${e.message})`); return false; }
+}
+function shareDestEff() {
+  const d = sharePrefs.dest;
+  if (d === 'photos' && shareCanPhotos()) return 'photos';
+  if (d === 'folder' && shareCanFolder() && shareFolder) return 'folder';
+  return 'download';
+}
+// 保存の続き: 押してもらってから、写真(共有のシート)・フォルダへ
+const _saveReady = { file: null, dest: '', what: '' };
+function savePrompt(file, dest, what) {
+  Object.assign(_saveReady, { file, dest, what });
+  const el = document.getElementById('save-ready');
+  if (!el) { downloadBlob(file.name, file); return; }
+  setTextIf(document.getElementById('save-ready-msg'), `${what}ができました。`);
+  setTextIf(document.getElementById('save-ready-go'), dest === 'folder' ? `フォルダ「${shareFolder ? shareFolder.name : ''}」に保存` : '写真に保存');
+  el.hidden = false;
+}
+function savePromptClose() { _saveReady.file = null; setHiddenIf(document.getElementById('save-ready'), true); }
+async function shareWriteFolder(file) {
+  const h = shareFolder;
+  const fh = await h.getFileHandle(file.name, { create: true });
+  const w = await fh.createWritable();
+  await w.write(file);
+  await w.close();
+  showToast(`${file.name} をフォルダ「${h.name}」に保存しました`, 3500);
+}
+// 画像・動画・ZIP を、共有パネルで選んだ保存先へ。返す値: 'download' / 'photos' / 'folder' / 'wait'(押してもらうのを待つ)
+async function saveMedia(name, blob, what) {
+  name = String(name).replace(/[\\/:*?"<>|]/g, '_');
+  const dest = shareDestEff();
+  if (dest === 'download') { downloadBlob(name, blob); return 'download'; }
+  const file = new File([blob], name, { type: blob.type || 'application/octet-stream' });
+  if (dest === 'photos') {
+    if (!(navigator.canShare && navigator.canShare({ files: [file] }))) { downloadBlob(name, blob); showToast(`${what}は写真に入れられないので、ダウンロードで保存しました`, 3500); return 'download'; }
+    try { await navigator.share({ files: [file] }); return 'photos'; }
+    catch (e) {
+      // 時間のかかる保存の後は、押した直後でないと共有のシートを開けない: もう一度押してもらう
+      if (e && e.name === 'AbortError') { showToast(`${what}: 写真への保存をやめました`, 3000); return 'photos'; }
+      savePrompt(file, 'photos', what); return 'wait';
+    }
+  }
+  try {
+    let perm = await shareFolder.queryPermission({ mode: 'readwrite' });
+    if (perm !== 'granted') { try { perm = await shareFolder.requestPermission({ mode: 'readwrite' }); } catch { perm = 'prompt'; } }
+    if (perm !== 'granted') { savePrompt(file, 'folder', what); return 'wait'; }
+    await shareWriteFolder(file);
+    return 'folder';
+  } catch (e) {
+    downloadBlob(name, blob);
+    showToast(`フォルダに保存できなかったので、ダウンロードで保存しました(${e.message})`, 4000);
+    return 'download';
+  }
+}
+(function setupSaveReady() {
+  const $ = (id) => document.getElementById(id);
+  $('save-ready-x')?.addEventListener('click', savePromptClose);
+  $('save-ready-dl')?.addEventListener('click', () => { const f = _saveReady.file; if (f) downloadBlob(f.name, f); savePromptClose(); });
+  $('save-ready-go')?.addEventListener('click', async () => {
+    const f = _saveReady.file, d = _saveReady.dest;
+    if (!f) { savePromptClose(); return; }
+    try {
+      if (d === 'photos') await navigator.share({ files: [f] });
+      else {
+        const perm = await shareFolder.requestPermission({ mode: 'readwrite' });
+        if (perm !== 'granted') { showToast('フォルダへの保存が許可されませんでした(ダウンロードで保存できます)', 3500); return; }
+        await shareWriteFolder(f);
+      }
+      savePromptClose();
+    } catch (e) { if (!e || e.name !== 'AbortError') showToast(`保存できませんでした(${e && e.message})`, 3500); }
+  });
+})();
+function shareSyncUi() {
+  const $ = (id) => document.getElementById(id);
+  const panel = $('share-panel'), rail = $('share-btn');
+  if (rail) { setAttrIf(rail, 'aria-pressed', panel && !panel.hidden ? 'true' : 'false'); rail.classList.toggle('on', recState.on || imgHq.on); }
+  if (!panel) return;
+  // 画像
+  if (!shareResOk(sharePrefs.imgRes)) sharePrefs.imgRes = shareResOk('4k') ? '4k' : 'screen';
+  panel.querySelectorAll('[data-img-q]').forEach(b => { setAttrIf(b, 'aria-pressed', b.dataset.imgQ === sharePrefs.imgQ ? 'true' : 'false'); setDisabledIf(b, imgHq.on); });
+  panel.querySelectorAll('[data-img-res]').forEach(b => { setAttrIf(b, 'aria-pressed', b.dataset.imgRes === sharePrefs.imgRes ? 'true' : 'false'); setHiddenIf(b, !shareResOk(b.dataset.imgRes)); setDisabledIf(b, imgHq.on); });
+  setDisabledIf($('sh-shot'), imgHq.on || recState.on);
+  setTextIf($('sh-sum-img'), `${sharePrefs.imgQ === 'hq' ? '高画質' : 'すぐ保存'} · ${IMG_RES_LABEL[sharePrefs.imgRes]}`);
+  // 動画
+  const rl = $('fx-rec-len');
+  if (rl && document.activeElement !== rl && rl.value !== String(fxState.recLen)) rl.value = String(fxState.recLen);
+  setTextIf($('fx-rec-len-val'), `${fxState.recLen} 秒`);
+  setTextIf($('fx-sum-rec'), recState.on ? '録画中' : `${recPrefs.q === 'hq' ? '高画質' : 'すぐ保存'} · ${{ screen: '画面のまま', fhd: 'フル HD', '4k': '4K' }[recPrefs.res]} · ${fxState.recLen} 秒まで`);
+  panel.querySelectorAll('[data-rec-q]').forEach(b => { setAttrIf(b, 'aria-pressed', b.dataset.recQ === recPrefs.q ? 'true' : 'false'); setDisabledIf(b, recState.on); });
+  panel.querySelectorAll('[data-rec-res]').forEach(b => { setAttrIf(b, 'aria-pressed', b.dataset.recRes === recPrefs.res ? 'true' : 'false'); setDisabledIf(b, recState.on); });
+  setDisabledIf($('fx-rec'), imgHq.on);
+  recSyncUi();
+  // 保存先
+  const canP = shareCanPhotos(), canF = shareCanFolder();
+  const dest = shareDestEff();
+  panel.querySelectorAll('[data-sh-dest]').forEach(b => {
+    const k = b.dataset.shDest;
+    setHiddenIf(b, (k === 'photos' && !canP) || (k === 'folder' && !canF));
+    setAttrIf(b, 'aria-pressed', k === dest ? 'true' : 'false');
+  });
+  setHiddenIf($('sh-folder-row'), !(canF && shareFolder));
+  setTextIf($('sh-folder-name'), shareFolder ? shareFolder.name : '-');
+  setTextIf($('sh-sum-dest'), dest === 'photos' ? '写真' : dest === 'folder' ? `フォルダ「${shareFolder.name}」` : 'ダウンロード');
+  setTextIf($('sh-sum-link'), shareCan() ? '' : '端末の3Dデータは共有できません');
+  setDisabledIf($('sh-link'), !shareCan());
+  psecSync(panel, shareSecStore);
+}
+(function setupSharePanel() {
+  const $ = (id) => document.getElementById(id);
+  const panel = $('share-panel'), rail = $('share-btn');
+  if (!panel || !rail) return;
+  rail.addEventListener('click', () => { panel.hidden = !panel.hidden; shareSyncUi(); });
+  $('share-close')?.addEventListener('click', () => { panel.hidden = true; shareSyncUi(); });
+  psecSetup(panel, shareSecStore, shareSyncUi);
+  panel.addEventListener('click', async (e) => {
+    const q = e.target.closest('[data-img-q]'), r = e.target.closest('[data-img-res]'), d = e.target.closest('[data-sh-dest]');
+    if (q && !imgHq.on) { sharePrefs.imgQ = q.dataset.imgQ === 'hq' ? 'hq' : 'fast'; shareSavePrefs(); }
+    else if (r && !imgHq.on && IMG_RES_LABEL[r.dataset.imgRes]) { sharePrefs.imgRes = r.dataset.imgRes; shareSavePrefs(); }
+    else if (d) {
+      const k = d.dataset.shDest;
+      if (k === 'folder' && !shareFolder && !(await shareFolderPick())) { shareSyncUi(); return; }
+      sharePrefs.dest = k; shareSavePrefs();
+    } else if (e.target.closest('#sh-folder-pick')) { if (await shareFolderPick()) { sharePrefs.dest = 'folder'; shareSavePrefs(); } }
+    else if (e.target.closest('#sh-shot')) { exportViewPNG(); return; }
+    else return;
+    shareSyncUi();
+  });
+  $('fx-rec-len')?.addEventListener('input', (e) => { fxState.recLen = Math.max(10, Math.min(120, Math.round(Number(e.target.value) / 5) * 5)); fxSavePrefs(); shareSyncUi(); });
+  // 高画質の画像: 上の印で中止
+  $('img-chip')?.addEventListener('click', () => { imgHq.cancel = true; });
+  // 高画質の録画中・画像の準備中は画面を覆うが、共有パネルの「止めて保存」だけは押せる
+  $('rec-shield')?.addEventListener('click', (e) => {
+    const b = $('fx-rec');
+    if (!b || !recState.on) return;
+    const rc = b.getBoundingClientRect();
+    if (e.clientX >= rc.left && e.clientX <= rc.right && e.clientY >= rc.top && e.clientY <= rc.bottom) recStop();
+  });
+  shareSyncUi();
+})();
 renderer.xr.addEventListener('sessionstart', () => { if (recState.on) recStop(); });
 // ═══ 演出パネル ═══
 const FX_SEC_DEF = { kind: true, tune: true, morph: true, text: true, rec: true };
@@ -23154,7 +23867,7 @@ function fxSyncUi() {
   const useList = p === 'morph' || p === 'mtext', useText = p === 'text' || p === 'mtext';
   setHiddenIf(panel.querySelector('.psec[data-sec="morph"]'), !useList);
   setHiddenIf(panel.querySelector('.psec[data-sec="text"]'), !useText);
-  if (useList) fxRenderMorphList();
+  if (useList) { fxRenderMorphList(); fxMorphSaveSync(); }
   panel.querySelectorAll('[data-fx-align]').forEach(b => setAttrIf(b, 'aria-pressed', b.dataset.fxAlign === fxState.morph.align ? 'true' : 'false'));
   const ta = $('fx-text'), curId = String(bmCurId() ?? '');
   // 入力中でなければ(または別のモデルに切り替わったら)、このモデルの文字を出す
@@ -23164,20 +23877,13 @@ function fxSyncUi() {
   setDisabledIf($('fx-text-title'), !fxState.texts[curId]);
   panel.querySelectorAll('[data-fx-font]').forEach(b => setAttrIf(b, 'aria-pressed', b.dataset.fxFont === fxState.text.font ? 'true' : 'false'));
   panel.querySelectorAll('[data-fx-tcolor]').forEach(b => setAttrIf(b, 'aria-pressed', b.dataset.fxTcolor === fxState.text.color ? 'true' : 'false'));
-  // 動画
-  const rl = $('fx-rec-len');
-  if (rl && document.activeElement !== rl && rl.value !== String(fxState.recLen)) rl.value = String(fxState.recLen);
-  setTextIf($('fx-rec-len-val'), `${fxState.recLen} 秒`);
-  recSyncUi();
   // 見出しの値
   setTextIf($('fx-sum-kind'), fxState.demo ? '見本を順に' : P.label);
   setTextIf($('fx-sum-tune'), `強さ ×${g.amp} · 速さ ×${g.speed} · 細かさ ×${g.detail}`);
   setTextIf($('fx-sum-morph'), `${fxMorphTargets().length}件 · ${fxState.morph.align === 'real' ? '本来の大きさ' : '大きさをそろえる'}`);
   setTextIf($('fx-sum-text'), fxTextFor(curId).replace(/\n/g, ' ').slice(0, 14));
-  setTextIf($('fx-sum-rec'), recState.on ? '録画中' : `${recPrefs.q === 'hq' ? '高画質' : 'すぐ保存'} · ${{ screen: '画面のまま', fhd: 'フル HD', '4k': '4K' }[recPrefs.res]} · ${fxState.recLen} 秒まで`);
-  document.querySelectorAll('[data-rec-q]').forEach(b => { setAttrIf(b, 'aria-pressed', b.dataset.recQ === recPrefs.q ? 'true' : 'false'); setDisabledIf(b, recState.on); });
-  document.querySelectorAll('[data-rec-res]').forEach(b => { setAttrIf(b, 'aria-pressed', b.dataset.recRes === recPrefs.res ? 'true' : 'false'); setDisabledIf(b, recState.on); });
   psecSync(panel, fxSecStore);
+  shareSyncUi();
 }
 let _fxMorphSig = '';
 // 文字の設定が変わった: 文字を使う演出は始めからやり直す(新しい文字で)
@@ -23196,11 +23902,14 @@ function fxRenderMorphList() {
     const id = fxKeyId(c.key), v = fxTextFor(id);
     // 変形できないもの: グレーで、チェックを外して選べない(訳を下に)
     if (!c.ok) return `<div class="fx-mt-row off"><label class="fx-mt"><input type="checkbox" disabled> <span>${escapeHtml(c.label)}</span></label><div class="fx-mt-why">${escapeHtml(c.why)}</div></div>`;
-    return `<div class="fx-mt-row"><label class="fx-mt"><input type="checkbox" data-fx-mt="${escapeHtml(c.key)}" ${!sel || sel.includes(c.key) ? 'checked' : ''}> <span>${escapeHtml(c.label)}</span></label>` +
+    return `<div class="fx-mt-row"><label class="fx-mt"><input type="checkbox" data-fx-mt="${escapeHtml(c.key)}" ${!sel || sel.includes(c.key) ? 'checked' : ''}> <span>${escapeHtml(c.label)}</span>` +
+      (c.key.startsWith('ds:') ? `<span class="fx-mt-st" data-fx-mst="${escapeHtml(c.key.slice(3))}"></span>` : '') + `</label>` +
       (withText ? `<div class="fx-mt-text"><textarea rows="${lines(v)}" maxlength="92" data-fx-mtext="${escapeHtml(id)}" placeholder="${escapeHtml(fxModelTitle(id))}" aria-label="${escapeHtml(c.label)} の文字">${escapeHtml(v)}</textarea>` +
         `<button type="button" class="cut-b fx-mt-title" data-fx-mtitle="${escapeHtml(id)}" title="タイトルに戻す" aria-label="${escapeHtml(c.label)} の文字をタイトルに戻す">↺</button></div>` : '') + '</div>';
   }).join('')
     : '<div class="m-empty">ほかのデータがありません(データの一覧に足すと、変形の相手にできます)</div>';
+  fxMorphSaveSync();
+  fxMorphSaveCheck(true);
 }
 let _fxUiAt = 0;
 function fxSyncLive() {
@@ -23234,6 +23943,7 @@ function fxSyncLive() {
     if (pb) { fxSetPattern(pb.dataset.fxPat); if (fxState.status !== 'play') fxPlay(); return; }
     const fb = e.target.closest('[data-fx-front]');
     if (fb) { fxState.fronts[fxState.pattern] = fb.dataset.fxFront; fxSavePrefs(); if (fxPart.obj) fxPartFree(); fxState.status2 = ''; fxSyncUi(); return; }
+    if (e.target.closest('#fx-morph-load')) { fxMorphSaveStart(); return; }
     const ab = e.target.closest('[data-fx-align]');
     if (ab) { fxState.morph.align = ab.dataset.fxAlign === 'real' ? 'real' : 'fit'; fxSavePrefs(); if ((fxState.pattern === 'morph' || fxState.pattern === 'mtext') && fxPart.obj) fxPartFree(); fxSyncUi(); return; }
     const fo = e.target.closest('[data-fx-font]');
@@ -23264,7 +23974,6 @@ function fxSyncLive() {
       }
       fxSyncUi();
     }
-    if (e.target.id === 'fx-rec-len') { fxState.recLen = Math.max(10, Math.min(120, Math.round(Number(e.target.value) / 5) * 5)); fxSavePrefs(); fxSyncUi(); }
     // 相手の文字(モデルと文字を順に)
     const mid = e.target.dataset && e.target.dataset.fxMtext;
     if (mid != null) {
@@ -23351,7 +24060,7 @@ document.addEventListener('input', (e) => {
 });
 cutLookSyncUi();
 testHooks.look = { state: cutLook, set: cutLookSet, hist: fxSH };
-testHooks.fx = { state: fxState, part: fxPart, morph: fxMorph, targets: fxTargets, play: fxPlay, pause: fxPause, stop: fxStop, setPattern: fxSetPattern, demo: fxDemoStart, next: fxNext,
+testHooks.fx = { state: fxState, part: fxPart, morph: fxMorph, targets: fxTargets, views: () => [...fxViews.values()].map(v => ({ key: v.key, ready: v.ready, pts: v.pts, vis: v.tiles.group.visible, root: v.root })), saveLv: fxSaveLv, viewMap: fxViews, play: fxPlay, pause: fxPause, stop: fxStop, setPattern: fxSetPattern, demo: fxDemoStart, next: fxNext,
   uniforms: () => ({ mode: cubeUniforms.uFxMode.value, cutOn: cubeUniforms.uFxCutOn.value, cutP: cubeUniforms.uFxCutP.value.toArray(), histN: cubeUniforms.uFxHN.value, seg: fxPartUniforms.uPSeg.value.toArray(), pt: fxPartUniforms.uPT.value }),
   textShape: fxTextShape, capture: fxCaptureState, apply: fxApplyCaptured, rec: recState, recStart, recStop, loadDataset: fxLoadDataset, bmGo, bmCapture, vrButtons: fxVrButtons };
 
@@ -23580,7 +24289,7 @@ renderer.setAnimationLoop(() => {
     // (VR時はworldを直接書いた値、非VR時は階層から計算された値)
     tiles.update();
   }
-  if (!topdownState.active) overlayTick(camera);
+  if (!topdownState.active) { overlayTick(camera); fxViewTick(camera); }
 
   // ロード進捗UIの更新(rendering⇄ready 判定もここで行う)
   updateLoadProgress();
@@ -23620,6 +24329,7 @@ renderer.setAnimationLoop(() => {
       tiles.update();
     }
     overlayTick(orthoCamera);
+    fxViewTick(orthoCamera);
     if (localInstances.size) { orthoCamera.updateMatrixWorld(true); localUpdate(orthoCamera); }
     pcTick();
     renderScene(orthoCamera);

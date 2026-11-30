@@ -2413,6 +2413,8 @@
     #clip-panel .cut-row.sl-row[hidden] { display: none; }
     .clip-bounds { line-height: 1.55; color: #cde; }
     .clip-floors { display: flex; flex-direction: column; gap: 4px; }
+    .clip-fl-ck { margin: 0 4px 0 0; accent-color: #c08cff; flex: 0 0 auto; }
+    .clip-fl-ck:disabled { opacity: 0.4; }
     .clip-floors:empty { display: none; }
     .clip-fl { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; padding: 3px 0; border-top: 1px dashed rgba(199,155,255,0.2); }
     .clip-fl-name { flex: 1 1 120px; min-width: 0; color: #fff; }
@@ -3494,7 +3496,7 @@
       <div class="psec-top"><button type="button" class="psec-h" aria-expanded="true">見せ方<span class="psec-v" id="clip-sum-show"></span></button><button type="button" class="ctrl-info psec-i" aria-expanded="false" aria-controls="info-clip-show" aria-label="見せ方の説明">ⓘ</button></div>
       <div id="info-clip-show" class="ctrl-info-body tool-info" hidden>
         <b>内側を残す</b>: 範囲の中だけを見ます(部屋・1棟・1階だけ)。<b>外側を残す</b>: 範囲の中を消します(屋根・手前の木など、じゃまな所だけを消す)。<br>
-        <b>外枠を表示</b>: 範囲の枠を紫の線で。<b>切り口を強調</b>: 範囲の境界のすぐ近くの点を白に(色分けが白色の時は水色)。<br>
+        <b>外枠を表示</b>: 範囲の枠を紫の線で(初めはオフ)。<b>切り口を強調</b>: 範囲の境界のすぐ近くの点を白に(色分けが白色の時は水色)。<br>
         <b>外は細かく読まない</b>(内側を残す時): 範囲の外のデータは読まないので、範囲の中を細かく・軽く見られます。
       </div>
       <div class="psec-b">
@@ -3505,7 +3507,7 @@
           </div>
         </div>
         <div class="cut-row"><span class="cut-k">表示</span>
-          <button type="button" class="cut-b" id="clip-frame" aria-pressed="true" title="範囲の枠(紫の線)を表示する・しない">外枠を表示</button>
+          <button type="button" class="cut-b" id="clip-frame" aria-pressed="false" title="範囲の枠(紫の線)を表示する・しない(初めはオフ)">外枠を表示</button>
           <button type="button" class="cut-b" id="clip-edge" aria-pressed="true" title="範囲の境界のすぐ近くの点を白にする">切り口を強調</button>
         </div>
         <div class="cut-row" id="clip-lod-row"><span class="cut-k">読み込み</span>
@@ -3537,14 +3539,20 @@
       <div id="info-clip-floors" class="ctrl-info-body tool-info" hidden>
         <b>階を見つける</b>: 点の高さの分布から、床・天井のような水平な面がまとまっている高さを探して、階に分けます(切り抜いている時は、その範囲の横の広がりの中で。上下は切らずに探します)。<br>
         <b>この階だけ</b>: その階の床から上の階の床の手前までに切り抜きます(横の範囲は今のまま。切り抜いていない時はモデル全体)。<br>
+        <b>チェック</b>: チェックした行(階・床下・間・屋根裏)を、まとめて表示します。離れた行(1階と 3階など)は、その間を消して表示します。
+        範囲の下端・上端のスライダーは、チェックした行の一番下と一番上を示し、動かすとチェックが外れて、その上下の 1 つの範囲になります。<br>
+        <b>解除</b>: 階の一覧を消し、上下を階で切り抜く前に戻します(平面図・断面で切った断面も、そのままなら切る前に戻します)。<br>
+        真上(真俯瞰図)の間は、この階だけ・この間だけ・チェック・解除は押せません(平面図・断面は押せます)。<br>
         <b>平面図</b>: その階だけにして、床から 1.2 m の高さで水平に切り(上を消す)、真上から見ます。<br>
         <b>床下・階と階の間・屋根裏</b>: 点の下端から1階の床まで / 下の階の天井から上の階の床まで(天井裏・床の厚み) / いちばん上の階の天井から屋根まで。
         「この間だけ」でそこだけに切り抜き、「断面」でそこだけにして真ん中の高さで水平に切り、真上から見ます。<br>
         読み込んでいる点で探すので、全体が見える所から使うと確かです。屋根や地面も階に数えることがあります。
       </div>
       <div class="psec-b">
-        <div class="cut-row"><span class="cut-k"></span><button type="button" class="cut-b" id="clip-floors-find" title="点の高さの分布から階を探す">階を見つける</button></div>
+        <div class="cut-row"><span class="cut-k"></span><button type="button" class="cut-b" id="clip-floors-find" title="点の高さの分布から階を探す">階を見つける</button>
+          <button type="button" class="cut-b" id="clip-floors-clear" hidden title="階の一覧を消し、階で切り抜いた上下を元に戻す">解除</button></div>
         <div class="cut-row cut-sub"><span class="cut-hint" id="clip-floors-st"></span></div>
+        <div class="cut-row cut-sub"><span class="cut-hint" id="clip-floors-lock"></span></div>
         <div id="clip-floors" class="clip-floors"></div>
       </div>
     </section>
@@ -3721,7 +3729,7 @@
     決まった経路の上で、視点を自動で動かします。設定はこの端末に保存されます。<br>
     <b>▶ 再生 / ❚❚ 一時停止</b>: 動かす・その場で一時停止。<b>■ 止める</b>: 終える(「終わったら元の視点に戻る」なら戻ります)。<br>
     <b>位置</b>: 経路の上のどこへでも移れます(止まっている時は、そこで一時停止)。<br>
-    <b>視点</b>: 経路を進む = 自分の視点が経路の上を動きます。断面だけ動かす = 経路の上を進む仮の視点が、断面(「視線に追従」の面)を動かします。
+    <b>視点</b>: 経路を進む = 自分の視点が経路の上を動きます。経路外から見る = 経路の上を進む仮の視点が、断面(「視線に追従」の面)を動かします。
     自分の視点は動かないので、今の場所から自由に回したり歩いたりして、経路の上を断面が切っていく様子を見られます(操作しても止まりません)。
     始める時に、断面が切れていない・「視線に追従」でなければ、「視線に追従」で切ります(片側を消す・前方などは断面パネルの設定のまま)。
     止まっている間(一時停止・止めてパネルを開いている時)は、仮の視点の印(白いカメラの形)と経路の線を出し、動き出すと消します。<br>
@@ -3735,7 +3743,7 @@
   <div class="cut-row" id="auto-eye-row"><span class="cut-k">視点</span>
     <div class="cut-seg" role="group" aria-label="視点">
       <button type="button" class="cut-b" data-auto-eye="path" aria-pressed="true" title="自分の視点が経路の上を進む">経路を進む</button>
-      <button type="button" class="cut-b" data-auto-eye="slice" aria-pressed="false" title="経路を進む仮の視点が断面(視線に追従)を動かし、自分は今の場所から自由に見る">断面だけ動かす</button>
+      <button type="button" class="cut-b" data-auto-eye="slice" aria-pressed="false" title="経路を進む仮の視点が断面(視線に追従)を動かし、自分は今の場所から自由に見る">経路外から見る</button>
     </div>
   </div>
 
@@ -6667,6 +6675,8 @@ const CLIP_GLSL = /* glsl */`
   uniform vec2  uClipPoly[${CLIP_POLY_MAX}]; // 多角形の頂点(-1〜1)
   uniform float uClipPolyN;  // 多角形の頂点の数
   uniform float uClipEdgeW;  // 切り口を強調する幅(m。0=強調しない)
+  uniform vec4  uClipB[4];   // 高さの帯(W系): (下端, 上端, 下端, 上端) × 4 = 8 本まで
+  uniform float uClipBN;     // 高さの帯の数(0 = 下端・上端の 1 本だけ)
   float clipSD(vec3 wp) {
     vec3 q = (uClipM * vec4(wp, 1.0)).xyz;
     vec2 p = q.xz;
@@ -6694,7 +6704,19 @@ const CLIP_GLSL = /* glsl */`
       }
       lat = inside ? -md : md;
     }
-    return max(lat, max(uClipH.z - q.y, q.y - uClipH.w));
+    // 高さ: 帯がある時は、いちばん近い帯の外への距離(どれかの帯の中ならマイナス)
+    float ys = max(uClipH.z - q.y, q.y - uClipH.w);
+    if (uClipBN > 0.5) {
+      int nb = int(uClipBN + 0.5);
+      ys = 1e20;
+      for (int i = 0; i < 8; i++) {
+        if (i >= nb) break;
+        vec4 bb = uClipB[i >> 1];
+        vec2 ab = (i & 1) == 0 ? bb.xy : bb.zw;
+        ys = min(ys, max(ab.x - q.y, q.y - ab.y));
+      }
+    }
+    return max(lat, ys);
   }
 `;
 
@@ -7129,6 +7151,8 @@ const cubeUniforms = {
   uClipPoly:    { value: Array.from({ length: CLIP_POLY_MAX }, () => new THREE.Vector2()) },
   uClipPolyN:   { value: 0 },
   uClipEdgeW:   { value: 0 },
+  uClipB:       { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) },
+  uClipBN:      { value: 0 },
   // 演出(fxTick が毎フレーム設定)
   uFxMode:  { value: 0 },
   uFxTime:  { value: 0 },
@@ -12804,6 +12828,7 @@ function syncNavUi() {
   }
   if (window.__sliceReady) { updateSlicePanel(); sliceSyncUi(); }
   syncNavAvail();
+  if (window.__clipFloorsLock) window.__clipFloorsLock(); // 階の一覧: 真上の間は上下を変える操作を押せない
   layoutTopdownBar();
 }
 // 真上・正対 を使えるか: 断面が無い時はどちらも。断面がある時は、真上は水平の時だけ、正対は東西の面・南北の面・今の方角の時だけ
@@ -12991,13 +13016,13 @@ function showToast(text, ms = 2200) {
     <dt>範囲</dt><dd>4つの横の端・下端・上端のスライダーと −/＋(刻み 1 cm / 10 cm / 1 m)、向き(今の方角に合わせる)</dd>
     <dt>見せ方</dt><dd>内側を残す / 外側を残す(じゃまな所だけ消す)、外枠(紫の線)・切り口の強調、外は細かく読まない</dd>
     <dt>境界</dt><dd>残った点の範囲を取り直し(自動で追従 / 固定)、断面の範囲・真上 / 正対の「全体」・外形の枠・目盛り・高さの色分け・遊覧の経路をそれに合わせる</dd>
-    <dt>階</dt><dd>「階を見つける」で床の高さを探し、「この階だけ」に切り抜く・「平面図」(床から 1.2 m で切って真上から)。床下・階と階の間(天井裏)・屋根裏も「この間だけ」「断面」で見られる</dd>
+    <dt>階</dt><dd>「階を見つける」で床の高さを探し、「この階だけ」に切り抜く・「平面図」(床から 1.2 m で切って真上から)。床下・階と階の間(天井裏)・屋根裏も「この間だけ」「断面」で見られる。行のチェックで複数の階をまとめて表示(離れた階はその間を消す)、「解除」で一覧を消して上下を元に戻す。真上の間は、この階だけ・この間だけ・チェック・解除は押せない</dd>
     <dt>点の書き出し</dt><dd>残った点を PLY・CSV で保存(「範囲の中を細かく読む」で細かくしてから)</dd></dl>`;
   const autoHtml = (touch) => `
     <h3>遊覧(決まった経路で視点を自動で動かす)</h3>
     <dl><dt>遊覧ボタン</dt><dd>パネルを開く。▶ 再生で動き出す(パネルを閉じても動き続ける)。■ 止めるで終わる。「位置」で経路の上のどこへでも</dd>
     <dt>経路</dt><dd>楕円 / 螺旋 / 寄りながら回る(寄る前の距離の何割まで寄るか) / 円弧の往復 / 直線(モデルの前を往復) / 縦の楕円(上と下を通る) / 外形に沿う / 階ごとに周回(1段の高さ) / 降下・上昇 / 引き / 8の字 / ★の巡回(★で止まる秒数) / 記録(自分で動かした視点を記録して再生) / 断面と一緒</dd>
-    <dt>視点</dt><dd>経路を進む(自分の視点が動く) / 断面だけ動かす(経路を進む仮の視点が「視線に追従」の断面を動かし、自分は自由に見る。止まっている間は仮の視点の印と経路の線を出す)</dd>
+    <dt>視点</dt><dd>経路を進む(自分の視点が動く) / 経路外から見る(経路を進む仮の視点が「視線に追従」の断面を動かし、自分は自由に見る。止まっている間は仮の視点の印と経路の線を出す)</dd>
     <dt>高さの基準</dt><dd>モデルの下端から / モデルから一定(真下の点群から同じ高さを保つ。楕円・直線・外形・8の字・円弧)</dd>
     <dt>視線</dt><dd>モデル中央 / 進行方向 / 少し先 / 水平 / 進行方向の横 / 向きを固定 / 注目点(${touch ? 'タップ' : 'クリック'}で追加、複数は順に) / 真下 / ★の向き / 記録の向き</dd>
     <dt>速さ</dt><dd>一定(往復は折り返しの手前で滑らかに減速) / 緩急。「速さ」(遅く〜速く)か「時間」(秒)で決める。曲がる所・近い時に減速も</dd>
@@ -14560,7 +14585,8 @@ function resetSliceToDefaults() {
 function resetClipToDefaults() {
   clipDrawCancel();
   clipSetOn(false);
-  Object.assign(clipState, { shape: 'box', keep: 'in', frame: true, edge: true, lodSkip: true, bmode: 'auto', step: 0.1, has: false, poly: [], polyUser: false, floors: null, fine: false });
+  Object.assign(clipState, { shape: 'box', keep: 'in', frame: false, edge: true, lodSkip: true, bmode: 'auto', step: 0.1, has: false, poly: [], polyUser: false, floors: null, fine: false,
+    bands: null, floorSel: new Set(), floorPrev: null, floorSlice: null, floorY: null });
   clipSavePrefs();
   clipStoreFlush(); clipStoreSave();
   clipBoundsReset(); clipApply(); clipRenderFloors(); clipSyncUi();
@@ -15429,7 +15455,7 @@ const sliceNearlyHorizontal = () => !sliceIsSphere() && ( sliceState.dir === 'h'
 // ── 視線に追従: 面の向きは今の視線(縦の面のまま=見ている方角だけ / 傾きも)、位置はカメラの前方。手前(カメラの側)を消す ──
 const _travelEye = new THREE.Vector3(), _travelN = new THREE.Vector3(), _travelD = new THREE.Vector3();
 function sliceTravelTick() {
-  // 遊覧の「断面だけ動かす」の間は、遊覧の経路を進む仮の視点に付いていく(自分の視点ではなく)
+  // 遊覧の「経路外から見る」の間は、遊覧の経路を進む仮の視点に付いていく(自分の視点ではなく)
   const ve = autoVirtualEye();
   // 真上・正対の間、遊覧の「断面と一緒」の間は動かさない
   if (!ve && (topdownState.active || (autoState.status === 'play' && autoState.path === 'slice'))) return;
@@ -15930,7 +15956,7 @@ const clipState = {
   on: false,
   shape: CLIP_SHAPE_LABEL[_clipSaved.shape] ? _clipSaved.shape : 'box',
   keep: _clipSaved.keep === 'out' ? 'out' : 'in',
-  frame: _clipSaved.frame !== false,         // 外枠を表示
+  frame: _clipSaved.frameDef === 2 && _clipSaved.frame === true, // 外枠を表示(初めはオフ。frameDef の印が無い保存もオフで始める)
   edge: _clipSaved.edge !== false,           // 切り口を強調
   lodSkip: _clipSaved.lodSkip !== false,     // 外は細かく読まない(内側を残す時)
   bmode: _clipSaved.bmode === 'fixed' ? 'fixed' : 'auto', // 境界: 自動で追従 / 固定
@@ -15945,9 +15971,14 @@ const clipState = {
   fine: false,          // 範囲の中を細かく読む(書き出し用)
   floors: null,         // 見つけた階
   polyVer: -1,          // uniform に入れた多角形の版
+  bands: null,          // 高さの帯 [[下端, 上端], ...](W系。離れた階を選んだ時だけ。y0・y1 はその一番下・一番上)
+  floorSel: new Set(),  // 階の一覧でチェックした行(floors.rows の番号)
+  floorPrev: null,      // 階で切り抜く前の { on, keep, y0, y1, bands }(解除で戻す)
+  floorSlice: null,     // 平面図・断面で切った断面 { prev: 切る前の断面, sig: 切った直後の印 }(解除で、そのままなら戻す)
+  floorY: null,         // 階のチェック・高さの帯で決めた [下端, 上端](ほかの操作で変わったら、チェックと帯をやめる)
 };
 function clipSavePrefs() {
-  saveSetting('clip', { shape: clipState.shape, keep: clipState.keep, frame: clipState.frame, edge: clipState.edge,
+  saveSetting('clip', { shape: clipState.shape, keep: clipState.keep, frame: clipState.frame, frameDef: 2, edge: clipState.edge,
     lodSkip: clipState.lodSkip, bmode: clipState.bmode, step: clipState.step });
 }
 // 範囲の向き: 東(E)・北(N) を yaw だけ左回りに回した単位ベクトル(W系の xz)
@@ -15963,7 +15994,8 @@ function clipRegionSnap() {
   const r6 = (v) => Math.round(v * 1e6) / 1e6, r4 = (v) => Math.round(v * 1e4) / 1e4;
   return { shape: clipState.shape, keep: clipState.keep, cx: r4(clipState.cx), cz: r4(clipState.cz), yaw: r6(clipState.yaw), hu: r4(clipState.hu), hv: r4(clipState.hv),
     y0: clipFinite(clipState.y0) ? r4(clipState.y0) : null, y1: clipFinite(clipState.y1) ? r4(clipState.y1) : null,
-    poly: clipState.poly.map(([s, t]) => [r6(s), r6(t)]) };
+    poly: clipState.poly.map(([s, t]) => [r6(s), r6(t)]),
+    bands: clipState.bands ? clipState.bands.map(([a, b]) => [r4(a), clipFinite(b) ? r4(b) : null]) : null };
 }
 // 保存した範囲・★・共有リンクの範囲を読む(おかしな値は使わない)
 function clipRegionLoad(r) {
@@ -15977,6 +16009,16 @@ function clipRegionLoad(r) {
   clipState.polyUser = poly.length >= 3;
   if (clipState.shape === 'poly' && clipState.poly.length < 3) clipState.shape = 'box';
   if (r.keep === 'in' || r.keep === 'out') clipState.keep = r.keep;
+  // 高さの帯(2本以上。下から順で重ならないものだけ)
+  clipState.bands = null;
+  if (Array.isArray(r.bands) && r.bands.length >= 2) {
+    const bs = r.bands.slice(0, 8).map(b => (Array.isArray(b) && num(b[0]) ? [b[0], num(b[1]) ? b[1] : CLIP_INF] : null));
+    if (bs.every((b, i) => b && b[1] > b[0] && (i === 0 || b[0] > bs[i - 1][1]))) {
+      clipState.bands = bs; clipState.y0 = bs[0][0]; clipState.y1 = bs[bs.length - 1][1];
+    }
+  }
+  clipState.floorSel = new Set(); clipState.floorPrev = null; clipState.floorSlice = null;
+  clipState.floorY = clipState.bands ? [clipState.y0, clipState.y1] : null;
   return true;
 }
 let _clipStoreT = null, _clipStoreId = null;
@@ -16083,6 +16125,11 @@ function clipRectFromModel() {
   clipState.y0 = -CLIP_INF; clipState.y1 = CLIP_INF;
   return true;
 }
+// 上下を作り直した時: 高さの帯・階のチェック・解除の戻し先を捨てる
+function clipFloorForget() {
+  clipState.bands = null; clipState.floorSel.clear(); clipState.floorPrev = null; clipState.floorSlice = null; clipState.floorY = null;
+  if (typeof clipRenderFloors === 'function') clipRenderFloors();
+}
 const CLIP_SQUARE = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
 // 範囲が無ければモデル全体で作る(多角形が無い時は長方形の多角形)
 function clipEnsureRegion() {
@@ -16117,7 +16164,13 @@ function clipParams() {
   const ax = clipAxes();
   const poly = clipState.poly.map(([s, t]) => [s, t]);
   return { keepIn: clipState.keep === 'in', shape: clipState.shape, cx: clipState.cx, cz: clipState.cz, ...ax,
-    hu: clipState.hu, hv: clipState.hv, y0: clipState.y0, y1: clipState.y1, poly, lateralOnly: false };
+    hu: clipState.hu, hv: clipState.hv, y0: clipState.y0, y1: clipState.y1, poly, lateralOnly: false,
+    bands: clipState.bands ? clipState.bands.map(b => b.slice()) : null };
+}
+// 高さが範囲の中か(帯がある時は、どれかの帯の中)
+function clipInY(P, y) {
+  if (P.bands) { for (const [a, b] of P.bands) if (y >= a && y <= b) return true; return false; }
+  return y >= P.y0 && y <= P.y1;
 }
 // 底面の形の中か(u, v は切り抜きの座標)
 function clipInFoot(P, u, v) {
@@ -16136,7 +16189,7 @@ function clipInFoot(P, u, v) {
 // W系の点を残すか
 function clipKeepW(P, x, y, z) {
   const dx = x - P.cx, dz = z - P.cz;
-  const inside = (P.lateralOnly || (y >= P.y0 && y <= P.y1)) && clipInFoot(P, dx * P.ex + dz * P.ez, dx * P.nx + dz * P.nz);
+  const inside = (P.lateralOnly || clipInY(P, y)) && clipInFoot(P, dx * P.ex + dz * P.ez, dx * P.nx + dz * P.nz);
   return P.keepIn ? inside : !inside;
 }
 // 範囲を囲む箱(W系。上下を切らない時は モデルの上下まで)
@@ -16170,6 +16223,12 @@ function clipApply() {
              0, 0, 0, 1);
   u.uClipM.value.multiplyMatrices(_clipL, _clipFinv);
   u.uClipH.value.set(clipState.hu, clipState.hv, clipState.y0, clipState.y1);
+  const bs = clipState.bands, fy = clipState.floorY;
+  if ((fy && (fy[0] !== clipState.y0 || fy[1] !== clipState.y1)) || (bs && (bs[0][0] !== clipState.y0 || bs[bs.length - 1][1] !== clipState.y1))) {
+    clipState.floorY = null; clipState.bands = null; clipState.floorSel.clear(); clipRenderFloors(); clipSyncUi();
+  }
+  u.uClipBN.value = clipState.bands ? clipState.bands.length : 0;
+  if (clipState.bands) clipState.bands.forEach(([a, b], i) => u.uClipB.value[i >> 1].setComponent((i & 1) * 2, a).setComponent((i & 1) * 2 + 1, b));
   if (clipState.polyVer !== clipState.ver) {
     clipState.polyVer = clipState.ver;
     const arr = u.uClipPoly.value;
@@ -16186,7 +16245,7 @@ function clipInjectMaterial(m) {
   m.onBeforeCompile = function (shader, r) {
     if (prev) prev.call(this, shader, r);
     if (!shader.fragmentShader.includes('#include <clipping_planes_fragment>') || !shader.vertexShader.includes('#include <project_vertex>')) return;
-    for (const k of ['uClipMode', 'uClipShape', 'uClipM', 'uClipH', 'uClipPoly', 'uClipPolyN', 'uClipEdgeW']) shader.uniforms[k] = cubeUniforms[k];
+    for (const k of ['uClipMode', 'uClipShape', 'uClipM', 'uClipH', 'uClipPoly', 'uClipPolyN', 'uClipEdgeW', 'uClipB', 'uClipBN']) shader.uniforms[k] = cubeUniforms[k];
     shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vClipW;')
       .replace('#include <project_vertex>', '#include <project_vertex>\nvClipW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
     shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vClipW;\n' + CLIP_GLSL)
@@ -16210,7 +16269,7 @@ function clipMeshEnsure(force) {
 const clipFrame = new THREE.Group();
 clipFrame.name = 'clip-frame';
 clipFrame.visible = false;
-const CLIP_FRAME_VERTS = 520;
+const CLIP_FRAME_VERTS = 4200;
 const clipFrameLines = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: 0xc79bff, transparent: true, opacity: 0.95, depthTest: false }));
 clipFrameLines.geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(CLIP_FRAME_VERTS * 3), 3));
 clipFrameLines.frustumCulled = false; clipFrameLines.renderOrder = 997;
@@ -16245,16 +16304,21 @@ function clipFrameUpdate() {
   if (showRegion) {
     const ax = clipAxes(), ring = clipOutline(), n = ring.length;
     const bw = clipState.keep === 'in' && !clipBounds.box.isEmpty() && clipBounds.ver >= 0 ? clipBounds.box : null;
-    const y0 = clipFinite(clipState.y0) ? clipState.y0 : (bw ? bw.min.y : ys.raw0), y1 = clipFinite(clipState.y1) ? clipState.y1 : (bw ? bw.max.y : ys.raw1);
+    const lo = bw ? bw.min.y : ys.raw0, hi = bw ? bw.max.y : ys.raw1;
+    const fin = (y, d) => (clipFinite(y) ? y : d);
+    // 高さの帯がある時は、帯ごとに枠を描く
+    const spans = clipState.bands ? clipState.bands.map(([b0, b1]) => [fin(b0, lo), fin(b1, hi)]) : [[fin(clipState.y0, lo), fin(clipState.y1, hi)]];
     const xz = ring.map(([s, t]) => { const u = s * clipState.hu, v = t * clipState.hv; return [clipState.cx + u * ax.ex + v * ax.nx, clipState.cz + u * ax.ez + v * ax.nz]; });
     const a = clipFrameLines.geometry.attributes.position;
     let k = 0;
     const put = (x, y, z) => { if (k < CLIP_FRAME_VERTS) { clipWToWorld(x, y, z, _clipFP); a.setXYZ(k++, _clipFP.x, _clipFP.y, _clipFP.z); } };
-    for (let i = 0; i < n; i++) {
-      const p = xz[i], q = xz[(i + 1) % n];
-      put(p[0], y0, p[1]); put(q[0], y0, q[1]);
-      put(p[0], y1, p[1]); put(q[0], y1, q[1]);
-      if (clipState.shape !== 'ellipse' || i % 8 === 0) { put(p[0], y0, p[1]); put(p[0], y1, p[1]); }
+    for (const [y0, y1] of spans) {
+      for (let i = 0; i < n; i++) {
+        const p = xz[i], q = xz[(i + 1) % n];
+        put(p[0], y0, p[1]); put(q[0], y0, q[1]);
+        put(p[0], y1, p[1]); put(q[0], y1, q[1]);
+        if (clipState.shape !== 'ellipse' || i % 8 === 0) { put(p[0], y0, p[1]); put(p[0], y1, p[1]); }
+      }
     }
     clipFrameLines.geometry.setDrawRange(0, k);
     a.needsUpdate = true;
@@ -16304,6 +16368,7 @@ function clipReset() {
   if (clipState.drawing) clipDrawCancel();
   clipState.on = false; clipState.fine = false; clipState.has = false; clipState.floors = null;
   clipState.poly = []; clipState.polyUser = false;
+  clipFloorForget();
   clipBoundsReset();
   clipApply();
   clipSyncUi();
@@ -16318,6 +16383,7 @@ function clipOnDatasetReady(id) {
 // ── 作り直す ──
 function clipMakeFromModel() {
   if (!clipRectFromModel()) { showToast('切り抜き: 表示中のモデルの範囲が分かりません'); return false; }
+  clipFloorForget();
   clipState.has = true;
   if (clipState.shape === 'poly' && !clipState.polyUser) clipState.poly = CLIP_SQUARE.map(p => p.slice());
   if (clipState.poly.length < 3) clipState.poly = CLIP_SQUARE.map(p => p.slice());
@@ -16348,6 +16414,7 @@ function clipMakeFromView() {
   const ax = clipAxes(), cE = c.x * ax.ex + c.z * ax.ez, cN = c.x * ax.nx + c.z * ax.nz;
   clipSetEnds(cE - half, cE + half, cN - half, cN + half);
   clipState.y0 = -CLIP_INF; clipState.y1 = CLIP_INF;
+  clipFloorForget();
   clipState.has = true;
   if (clipState.poly.length < 3) { clipState.poly = CLIP_SQUARE.map(p => p.slice()); clipState.polyUser = false; }
   if (!clipState.on) { clipState.on = true; clipMeshEnsure(true); }
@@ -16757,12 +16824,80 @@ function clipFindFloors() {
 // 間(床下・階と階の間・屋根裏)の名前
 function clipBandLabel(r) { return r.kind === 'under' ? '床下' : r.kind === 'attic' ? '屋根裏' : `${r.i + 1}階と${r.i + 2}階の間`; }
 // その間だけに切り抜く(上下の面が入るよう、少し広げる)
+// 階の一覧の行の高さの範囲(W系)
+function clipRowRange(row) {
+  if (row.kind === 'floor') { const r = clipFloorRange(row.f); return [r.y0, r.y1]; }
+  return [row.a - 0.1, row.b + 0.1];
+}
+// 階で切り抜く前の範囲を覚える(解除で戻す)
+function clipFloorSavePrev(wasOn) {
+  if (clipState.floorPrev) return;
+  clipState.floorPrev = { on: wasOn, keep: clipState.keep, y0: clipState.y0, y1: clipState.y1,
+    bands: clipState.bands ? clipState.bands.map(b => b.slice()) : null };
+}
+// チェックした行の高さだけに切り抜く(離れた行は高さの帯を分ける。つながる行は 1 つにまとめる)
+function clipFloorSelApply() {
+  const r = clipState.floors;
+  if (!r || !r.ok) return;
+  const sel = [...clipState.floorSel].filter(k => r.rows[k]);
+  if (!sel.length) { clipFloorRestore(); return; }
+  const wasOn = clipState.on;
+  if (!clipEditBegin()) return;
+  clipFloorSavePrev(wasOn);
+  const spans = sel.map(k => clipRowRange(r.rows[k])).sort((p, q) => p[0] - q[0]);
+  const merged = [];
+  for (const sp of spans) {
+    const last = merged[merged.length - 1];
+    if (last && sp[0] <= last[1] + 1e-6) last[1] = Math.max(last[1], sp[1]); else merged.push(sp.slice());
+  }
+  if (merged.length > 8) { showToast('切り抜き: 離れた高さは 8 つまでです(上の方の分は入りません)', 3500); merged.length = 8; }
+  clipState.y0 = merged[0][0]; clipState.y1 = merged[merged.length - 1][1];
+  clipState.bands = merged.length > 1 ? merged : null;
+  clipState.floorY = [clipState.y0, clipState.y1];
+  clipState.keep = 'in';
+  clipChanged({ resetBounds: true });
+  clipRenderFloors();
+}
+// 1 行だけ(この階だけ・この間だけ・平面図・断面)
+function clipFloorSelOnly(k) { clipState.floorSel = new Set([k]); clipFloorSelApply(); }
+// 階で切り抜く前の範囲に戻す
+function clipFloorRestore() {
+  const pv = clipState.floorPrev;
+  clipState.floorPrev = null;
+  clipState.floorSel.clear();
+  if (pv) {
+    Object.assign(clipState, { keep: pv.keep, y0: pv.y0, y1: pv.y1, bands: pv.bands, floorY: pv.bands ? [pv.y0, pv.y1] : null });
+    clipChanged({ resetBounds: true });
+    if (!pv.on && clipState.on) clipSetOn(false);
+  }
+  clipRenderFloors();
+}
+// 解除: 階の一覧を消し、階で切り抜いた上下を元に戻す(平面図・断面で切った断面は、そのままなら切る前に戻す)
+function clipFloorsClear() {
+  clipFloorRestore();
+  const fs = clipState.floorSlice;
+  clipState.floorSlice = null;
+  if (fs && sliceState.on && clipSliceSig() === fs.sig) {
+    const b = fs.prev;
+    sliceSusp = null;
+    if (b.on) { Object.assign(sliceState, b); sliceState.on = true; sliceApply(); sliceApplyMeshClipping(true); }
+    else { sliceState.on = false; sliceApply(); sliceApplyMeshClipping(true); }
+    sliceSyncUi(); updateSlicePanel();
+  }
+  clipState.floors = null;
+  setTextIf(document.getElementById('clip-floors-st'), '');
+  clipRenderFloors();
+  clipSyncUi();
+  showToast('階: 解除しました(上下を階で切り抜く前に戻しました)');
+}
+function clipSliceSnap() {
+  return { on: sliceState.on, dir: sliceState.dir, mode: sliceState.mode, flip: sliceState.flip, pos: sliceState.pos, viewYaw: sliceState.viewYaw, viewPitch: sliceState.viewPitch, thick: sliceState.thick };
+}
+function clipSliceSig() { return [sliceState.dir, sliceState.mode, sliceState.flip, sliceState.pos.toFixed(4)].join('|'); }
 function clipBandOnly(k) {
   const r = clipState.floors && clipState.floors.rows && clipState.floors.rows[k];
   if (!r || r.kind === 'floor') return;
-  if (!clipEditBegin()) return;
-  clipState.y0 = r.a - 0.1; clipState.y1 = r.b + 0.1; clipState.keep = 'in';
-  clipChanged({ resetBounds: true });
+  clipFloorSelOnly(k);
   showToast(`切り抜き: ${clipBandLabel(r)}だけにしました(${fmtYm(r.a)} 〜 ${fmtYm(r.b)})`);
 }
 // 断面: その間だけにして、真ん中の高さで水平に切り(上を消す)、真上から見る
@@ -16777,25 +16912,28 @@ function clipBandCut(k) {
 function clipHSliceTop(y) {
   const inTop = topdownState.active && topdownState.view === 'top';
   if (topdownState.active && !inTop) setNavMode(navState.mode);
+  if (!clipState.floorSlice) clipState.floorSlice = { prev: clipSliceSnap(), sig: '' };
   sliceSusp = null;
   sliceState.dir = 'h'; sliceState.mode = 'cut'; sliceState.flip = false; sliceState.auto = false;
   sliceSavePrefs();
   if (!sliceState.on) { sliceState.on = true; sliceApplyMeshClipping(true); }
   sliceState.pos = y; sliceState.movedAt = performance.now();
   sliceApply(); sliceSyncUi(); updateSlicePanel();
+  clipState.floorSlice.sig = clipSliceSig();
   clipBounds.fitAfter = true;
   if (inTop) topdownFit(); else setNavMode('top');
 }
 function clipFloorRange(f) {
   return { y0: f.floor - 0.1, y1: f.ceil != null ? f.ceil + 0.1 : CLIP_INF };
 }
+// floors.rows の中の、i 階の行の番号
+function clipFloorRow(i) { const rows = (clipState.floors && clipState.floors.rows) || []; return rows.findIndex(r => r.kind === 'floor' && r.i === i); }
 function clipFloorOnly(i) {
   const f = clipState.floors && clipState.floors.floors[i];
   if (!f) return;
-  if (!clipEditBegin()) return;
-  const r = clipFloorRange(f);
-  clipState.y0 = r.y0; clipState.y1 = r.y1; clipState.keep = 'in';
-  clipChanged({ resetBounds: true });
+  const k = clipFloorRow(i);
+  if (k < 0) return;
+  clipFloorSelOnly(k);
   showToast(`切り抜き: ${i + 1}階だけにしました(床 ${fmtYm(f.floor)} 〜 ${f.ceil != null ? '天井 ' + fmtYm(f.ceil) : '上まで'})`);
 }
 // 平面図: その階だけにして、床から 1.2 m(低い階はその半分)で水平に切り(上を消す)、真上から見る
@@ -16814,21 +16952,38 @@ function clipRenderFloors() {
   const box = document.getElementById('clip-floors');
   if (!box) return;
   const r = clipState.floors;
-  if (!r || !r.ok) { box.innerHTML = ''; return; }
+  setHiddenIf(document.getElementById('clip-floors-clear'), !(r && r.ok) && !clipState.floorPrev);
+  if (!r || !r.ok) { box.innerHTML = ''; clipFloorsLockSync(); return; }
+  const ck = (k, name) => `<input type="checkbox" class="clip-fl-ck" data-clip-ck="${k}" ${clipState.floorSel.has(k) ? 'checked' : ''} aria-label="${name}を表示に入れる">`;
   box.innerHTML = (r.rows || []).map((row, k) => {
     if (row.kind === 'floor') {
       const f = row.f, i = row.i;
       const hgt = f.ceil != null ? `天井まで ${(f.ceil - f.floor).toFixed(2)} m` : '上まで';
-      return `<div class="clip-fl"><span class="clip-fl-name">${i + 1}階<small>床 ${fmtYm(f.floor)} · ${hgt}</small></span>` +
+      return `<div class="clip-fl">${ck(k, `${i + 1}階`)}<span class="clip-fl-name">${i + 1}階<small>床 ${fmtYm(f.floor)} · ${hgt}</small></span>` +
         `<button type="button" class="cut-b" data-clip-floor="${i}" title="この階だけに切り抜く">この階だけ</button>` +
         `<button type="button" class="cut-b" data-clip-plan="${i}" title="この階だけにして、床から 1.2 m で切り、真上から見る">平面図</button></div>`;
     }
     const name = clipBandLabel(row), th = row.kind === 'between' ? '厚さ' : '高さ';
-    return `<div class="clip-fl band"><span class="clip-fl-name">${name}<small>${fmtYm(row.a)} 〜 ${fmtYm(row.b)} · ${th} ${(row.b - row.a).toFixed(2)} m</small></span>` +
+    return `<div class="clip-fl band">${ck(k, name)}<span class="clip-fl-name">${name}<small>${fmtYm(row.a)} 〜 ${fmtYm(row.b)} · ${th} ${(row.b - row.a).toFixed(2)} m</small></span>` +
       `<button type="button" class="cut-b" data-clip-band="${k}" title="${name}だけに切り抜く">この間だけ</button>` +
       `<button type="button" class="cut-b" data-clip-bandcut="${k}" title="${name}だけにして、真ん中の高さで切り、真上から見る">断面</button></div>`;
   }).join('');
+  clipFloorsLockSync();
 }
+// 真上(真俯瞰図)の間は、上下を変える操作(この階だけ・この間だけ・チェック・解除)を押せない
+const CLIP_FLOOR_LOCK_TITLE = '真上(真俯瞰図)の間は押せません(真俯瞰図を閉じると使えます)';
+function clipFloorsLockSync() {
+  const lock = topdownState.active && topdownState.view !== 'face';
+  const els = [...document.querySelectorAll('#clip-floors [data-clip-floor], #clip-floors [data-clip-band], #clip-floors [data-clip-ck], #clip-floors-clear')];
+  for (const el of els) {
+    setDisabledIf(el, lock);
+    if (el.dataset.title0 === undefined) el.dataset.title0 = el.getAttribute('title') || '';
+    const t = lock ? CLIP_FLOOR_LOCK_TITLE : el.dataset.title0;
+    if (t) setAttrIf(el, 'title', t); else if (el.hasAttribute('title')) el.removeAttribute('title');
+  }
+  setTextIf(document.getElementById('clip-floors-lock'), lock && els.length ? CLIP_FLOOR_LOCK_TITLE : '');
+}
+window.__clipFloorsLock = clipFloorsLockSync;
 
 // ═══ 切り抜いた点の書き出し(PLY・CSV)。座標は データセットの原点からの 東・北・上(m) ═══
 function clipCollectPoints() {
@@ -16993,7 +17148,7 @@ function clipDimsText() {
     : `${lb.u} ${(clipState.hu * 2).toFixed(2)} m × ${lb.v} ${(clipState.hv * 2).toFixed(2)} m`;
   const ht = clipFinite(clipState.y0) || clipFinite(clipState.y1)
     ? `高さ ${clipFinite(clipState.y0) ? fmtYm(clipState.y0) : '下まで'} 〜 ${clipFinite(clipState.y1) ? fmtYm(clipState.y1) : '上まで'}` : '上下は切らない';
-  return `${wd} · ${ht}`;
+  return `${wd} · ${ht}${clipState.bands ? `(${clipState.bands.length} か所に分けて表示)` : ''}`;
 }
 function clipBoundsText() {
   if (!clipState.on || !clipState.has) return '切り抜いている間、残った点の範囲を取り直します';
@@ -17077,7 +17232,7 @@ function clipSyncUi() {
   setTextIf($('clip-sum-shape'), dr ? '多角形を描いています' : CLIP_SHAPE_LABEL[clipState.shape]);
   setTextIf($('clip-sum-range'), clipState.has ? clipDimsText() : '-');
   setTextIf($('clip-sum-show'), `${clipState.keep === 'in' ? '内側を残す' : '外側を残す'}`);
-  setTextIf($('clip-sum-floors'), clipState.floors ? (clipState.floors.ok ? `${clipState.floors.floors.length}階` : '見つかりません') : '');
+  setTextIf($('clip-sum-floors'), clipState.floors ? (clipState.floors.ok ? `${clipState.floors.floors.length}階${clipState.floorSel.size ? ` · ${clipState.floorSel.size} 行を表示` : ''}` : '見つかりません') : '');
   setTextIf($('clip-sum-export'), clipState.fine ? '細かく読んでいます' : '');
   clipSyncLive();
   psecSync(panel, clipSecStore);
@@ -17156,11 +17311,20 @@ function clipSyncUi() {
     setTimeout(() => {
       const r = clipFindFloors();
       clipState.floors = r;
+      clipState.floorSel.clear();
       setTextIf(st, r.ok ? `${r.floors.length} 階見つかりました(点 ${r.n.toLocaleString('ja-JP')} を調べました)` : r.n < 50 ? '点が少なくて調べられません' : '階のような水平な面が見つかりませんでした');
       clipRenderFloors();
       clipSyncUi();
     }, 20);
   });
+  $('clip-floors').addEventListener('change', (e) => {
+    const c = e.target.closest('[data-clip-ck]');
+    if (!c) return;
+    const k = Number(c.dataset.clipCk);
+    if (c.checked) clipState.floorSel.add(k); else clipState.floorSel.delete(k);
+    clipFloorSelApply();
+  });
+  $('clip-floors-clear').addEventListener('click', clipFloorsClear);
   $('clip-floors').addEventListener('click', (e) => {
     const a = e.target.closest('[data-clip-floor]'), p = e.target.closest('[data-clip-plan]');
     const b = e.target.closest('[data-clip-band]'), c = e.target.closest('[data-clip-bandcut]');
@@ -17773,7 +17937,7 @@ function autoPrefsFrom(sv) {
     fixedMode: _aOne(sv.fixedMode, ['now', 'north'], 'now'),
     focusSec: autoNum(sv.focusSec, 2, 20, 6),        // 注目点の切り替え(秒)
     lineMode: _aOne(sv.lineMode, ['stopped', 'always', 'off'], 'stopped'), // 経路の線
-    eye: _aOne(sv.eye, ['path', 'slice'], 'path'),    // 視点: 経路を進む / 断面だけ動かす(経路を進む仮の視点が「視線に追従」の断面を動かし、自分は自由に見る)
+    eye: _aOne(sv.eye, ['path', 'slice'], 'path'),    // 視点: 経路を進む / 経路外から見る(経路を進む仮の視点が「視線に追従」の断面を動かし、自分は自由に見る)
     vrCap: autoNum(sv.vrCap, 1, 10, 3),              // VR 中の速さの上限(m/秒)
     recSel: typeof sv.recSel === 'string' ? sv.recSel : '',
     secOpen: Object.assign({ path: true, look: true, speed: true, play: false, view: false }, sv.secOpen || {}),
@@ -17802,12 +17966,12 @@ const autoState = {
   last: null,       // 最後に置いた視点(ほかの操作で動いたかを調べる)
   lookYaw: null, lookPitch: 0, tyPrev: 0, tpPrev: 0, // 視線を滑らかにする
   fixedYaw: 0, fixedPitch: 0, focusT: 0,
-  vEye: null,       // 断面だけ動かす: 経路を進む仮の視点 { pos(ワールド), yaw, pitch }
+  vEye: null,       // 経路外から見る: 経路を進む仮の視点 { pos(ワールド), yaw, pitch }
 };
-// 断面だけ動かす(再生中・一時停止中): 仮の視点。それ以外は null
+// 経路外から見る(再生中・一時停止中): 仮の視点。それ以外は null
 const autoVirtual = () => autoState.eye === 'slice' && autoState.path !== 'slice';
 function autoVirtualEye() { const s = autoState; return autoVirtual() && s.status !== 'idle' && s.vEye ? s.vEye : null; }
-// 断面だけ動かす を始める時: 断面を「視線に追従」で切る(片側を消す・前方などは断面パネルの設定のまま)
+// 経路外から見る を始める時: 断面を「視線に追従」で切る(片側を消す・前方などは断面パネルの設定のまま)
 function autoVirtualSlice() {
   if (!autoVirtual()) return;
   if (sliceState.dir !== 'travel') sliceSetDir('travel');
@@ -18636,7 +18800,7 @@ function autoGeoKey() {
 // 今の視点 → 経路 へ滑らかに乗り移る
 function autoBeginBlend(minDur = 1.0) {
   const s = autoState, g = s.geo;
-  if (autoVirtual()) { s.blend = null; s.lookYaw = null; return; } // 断面だけ動かす: 仮の視点はそのまま経路に置く
+  if (autoVirtual()) { s.blend = null; s.lookYaw = null; return; } // 経路外から見る: 仮の視点はそのまま経路に置く
   if (g.setV) g.setV(autoV(g));
   const E = autoEval(g, s.u);
   const d = dolly.position.distanceTo(E.pos);
@@ -18733,7 +18897,7 @@ function autoScrubTo(frac) {
   s.pausedBy = 'scrub';
   const g = s.geo;
   if (g.setV) g.setV(autoV(g));
-  if (autoVirtual()) { autoVirtualPlace(g, s.u); autoSyncUi(); return; } // 断面だけ動かす: 仮の視点だけを置く
+  if (autoVirtual()) { autoVirtualPlace(g, s.u); autoSyncUi(); return; } // 経路外から見る: 仮の視点だけを置く
   const E = autoEval(g, s.u);
   if (g.onFrame) g.onFrame(E.s);
   const L = autoLookTarget(g, E);
@@ -18797,7 +18961,7 @@ function autoFrame(dt) {
   const L = autoLookFilter(T.yaw, T.pitch, dt);
   let yaw = L.yaw, pitch = L.pitch;
   if (virt) {
-    // 断面だけ動かす: 仮の視点を置く(自分の視点は動かさない)
+    // 経路外から見る: 仮の視点を置く(自分の視点は動かさない)
     s.vEye = { pos: E.pos.clone(), yaw, pitch: autoClampPitch(pitch) };
     if (ended) autoFinishOnce();
     return;
@@ -18860,7 +19024,7 @@ function autoLineSet(g) {
   autoLine.geometry = new THREE.BufferGeometry();
   autoLine.geometry.setAttribute('position', new THREE.BufferAttribute(arr, 3));
 }
-// 断面だけ動かす: 仮の視点の印(小さなカメラの形。向きは見ている向き)
+// 経路外から見る: 仮の視点の印(小さなカメラの形。向きは見ている向き)
 const autoEyeMark = (() => {
   const v = [0, 0, 0, -0.5, -0.35, -1, 0, 0, 0, 0.5, -0.35, -1, 0, 0, 0, 0.5, 0.35, -1, 0, 0, 0, -0.5, 0.35, -1,
     -0.5, -0.35, -1, 0.5, -0.35, -1, 0.5, -0.35, -1, 0.5, 0.35, -1, 0.5, 0.35, -1, -0.5, 0.35, -1, -0.5, 0.35, -1, -0.5, -0.35, -1,
@@ -18910,7 +19074,7 @@ function autoMarkersUpdate() {
 // 表示する・しない(毎フレーム): 線は「止まっている時(パネルを開いている間)」「常に」「表示しない」。注目点の印はパネルを開いて「注目点」の時
 function autoAfterFrame(dt) {
   const s = autoState;
-  if (s.status === 'play' && autoVirtual()) autoFrame(dt); // 断面だけ動かす: 仮の視点を進める
+  if (s.status === 'play' && autoVirtual()) autoFrame(dt); // 経路外から見る: 仮の視点を進める
   autoRecTick();
   const panel = document.getElementById('auto-panel');
   const open = panel && !panel.hidden;
@@ -18918,7 +19082,7 @@ function autoAfterFrame(dt) {
   const g = s.status !== 'idle' && s.geo ? s.geo : (open ? _autoPreview : null);
   const virt = autoVirtual() && s.status !== 'play' && (s.status === 'pause' || open);
   const show = autoEditActive() ? !!g // 経路を直接直している間は、いつも線を出す
-    : autoVirtual() ? virt && !!g // 断面だけ動かす: 止まっている間だけ(動き出したら消す)
+    : autoVirtual() ? virt && !!g // 経路外から見る: 止まっている間だけ(動き出したら消す)
     : s.lineMode === 'always' ? !!g : s.lineMode === 'stopped' ? !!g && open && s.status !== 'play' : false;
   autoEyeMarkUpdate(virt ? (s.vEye || (g ? autoEyeAt(g) : null)) : null);
   if (show) autoLineSet(g);
@@ -19114,7 +19278,7 @@ function autoSyncUi() {
   const stc = `auto-status ${autoRec.on ? 'pause' : s.status}`;
   if (st.className !== stc) st.className = stc;
   setTextIf(st, autoRec.on ? '● 記録中: 視点を動かしてください(■ 記録を終える で保存)'
-    : s.status === 'play' ? (s.blend ? `経路へ移っています · ${AUTO_PATHS[P]}` : `再生中 · ${AUTO_PATHS[P]} · ${AUTO_LOOKS[s.look]}${autoVirtual() ? ' · 断面だけ動かす' : ''}`)
+    : s.status === 'play' ? (s.blend ? `経路へ移っています · ${AUTO_PATHS[P]}` : `再生中 · ${AUTO_PATHS[P]} · ${AUTO_LOOKS[s.look]}${autoVirtual() ? ' · 経路外から見る' : ''}`)
     : s.status === 'pause' ? ({ user: '一時停止中(操作したため)。▶ 再生で今の視点から続きへ', blocked: '一時停止中(移動・真上・読み込みのため)。▶ 再生で続きから',
       nogeo: '一時停止中(経路を作れません)', vr: '一時停止中(VR で止めました)。▶ 再生で続きから', scrub: '位置を選びました。▶ 再生でここから' }[s.pausedBy] || '一時停止中。▶ 再生で続きから')
     : s.ended ? `最後まで動きました${s.returnHome ? '(元の視点に戻ります)' : ''}。▶ 再生でもう一度`
@@ -19168,7 +19332,7 @@ function autoSyncUi() {
   bindSeg('data-auto-fixed', 'fixedMode', v => (v === 'north' ? 'north' : 'now'));
   bindSeg('data-auto-line', 'lineMode', v => (['stopped', 'always', 'off'].includes(v) ? v : 'stopped'));
   bindSeg('data-auto-ldir', 'lineDir', v => (v === 'perp' ? 'perp' : 'par'));
-  // 視点: 経路を進む / 断面だけ動かす(再生中に変えても、その場所から続ける)
+  // 視点: 経路を進む / 経路外から見る(再生中に変えても、その場所から続ける)
   panel.querySelectorAll('[data-auto-eye]').forEach(b => b.addEventListener('click', () => {
     const v = b.dataset.autoEye === 'slice' ? 'slice' : 'path';
     if (s.eye === v) return;
@@ -20871,6 +21035,7 @@ function vrClipGrabBegin() {
       const ax = clipAxes(), cE = pw.x * ax.ex + pw.z * ax.ez, cN = pw.x * ax.nx + pw.z * ax.nz;
       clipSetEnds(cE - sz / 2, cE + sz / 2, cN - sz / 2, cN + sz / 2);
       clipState.y0 = -CLIP_INF; clipState.y1 = CLIP_INF; clipState.has = true;
+      clipFloorForget();
       if (clipState.poly.length < 3) { clipState.poly = CLIP_SQUARE.map(q => q.slice()); clipState.polyUser = false; }
       if (clipState.shape === 'poly' && !clipState.polyUser) clipState.shape = 'box';
     }
@@ -20878,7 +21043,8 @@ function vrClipGrabBegin() {
     clipChanged({ resetBounds: true });
   }
   const h = Math.hypot(d.x, d.z) > 1e-4 ? Math.atan2(-d.x, -d.z) : 0;
-  vrTools.left.grab = { p0: pw.clone(), h0: h, cx: clipState.cx, cz: clipState.cz, yaw: clipState.yaw, y0: clipState.y0, y1: clipState.y1 };
+  vrTools.left.grab = { p0: pw.clone(), h0: h, cx: clipState.cx, cz: clipState.cz, yaw: clipState.yaw, y0: clipState.y0, y1: clipState.y1,
+    bands: clipState.bands ? clipState.bands.map(b => b.slice()) : null };
 }
 function vrClipGrabHold() {
   const g = vrTools.left.grab, c = vrCtrlFor('left');
@@ -20897,6 +21063,8 @@ function vrClipGrabHold() {
   const ddy = pw.y - g.p0.y;
   if (clipFinite(g.y0)) clipState.y0 = g.y0 + ddy;
   if (clipFinite(g.y1)) clipState.y1 = g.y1 + ddy;
+  if (g.bands && clipState.bands) clipState.bands = g.bands.map(([a, b]) => [clipFinite(a) ? a + ddy : a, clipFinite(b) ? b + ddy : b]);
+  if (clipState.floorY) { clipState.floorY = [clipState.y0, clipState.y1]; clipState.floorSel.clear(); }
   clipChanged({ save: false, ui: false });
 }
 function vrClipGrabEnd() {
@@ -22010,14 +22178,15 @@ function fxCutTick(g) {
   // 切り抜き
   const en = clipState.has ? clipEnds() : null;
   const cCur = { on: clipState.on && clipState.has, keep: clipState.keep, shape: clipState.shape, yaw: clipState.yaw, poly: clipState.poly, ws,
-    ends: en ? [en.w, en.e, en.s, en.n, clipState.y0, clipState.y1] : null, umode: u.uClipMode.value };
+    ends: en ? [en.w, en.e, en.s, en.n, clipState.y0, clipState.y1] : null, umode: u.uClipMode.value,
+    bands: clipState.bands ? clipState.bands.map(b => b.join(',')).join(';') : '' };
   const cp = fxCut.c.prev;
   if (cp) {
     if (!cp.on && cCur.on) { fxCutStart('c', 1, BIG); fxCut.c.hist = []; }
     else if (cp.on && !cCur.on) { fxCutStart('c', 0, 0, cp.umode); fxCut.c.hist = []; }
     else if (cp.on && cCur.on) {
       const inf = cp.ends.some((x, i) => clipFinite(x) !== clipFinite(cCur.ends[i]));
-      if (cp.keep !== cCur.keep || cp.shape !== cCur.shape || cp.poly !== cCur.poly || Math.abs(cp.yaw - cCur.yaw) > 1e-6 || cp.ws !== cCur.ws || inf) fxCutWhole('c');
+      if (cp.keep !== cCur.keep || cp.shape !== cCur.shape || cp.poly !== cCur.poly || Math.abs(cp.yaw - cCur.yaw) > 1e-6 || cp.ws !== cCur.ws || inf || cp.bands !== cCur.bands) fxCutWhole('c');
     }
   }
   fxCut.c.prev = cCur;
@@ -22926,7 +23095,7 @@ renderer.setAnimationLoop(() => {
     targetVel.set(0, 0, 0);
     targetYawVel = 0;
   } else if (autoState.status === 'play' && !autoVirtual()) {
-    // 遊覧(操作すると一時停止して、次のフレームから通常の操作に戻る)。断面だけ動かす時は、いつもどおり操作できる(仮の視点は autoAfterFrame で進める)
+    // 遊覧(操作すると一時停止して、次のフレームから通常の操作に戻る)。経路外から見る時は、いつもどおり操作できる(仮の視点は autoAfterFrame で進める)
     autoFrame(dt);
   } else if (topdownState.active) {
     // 真俯瞰モード中: WASD/ジョイスティックで中心を地図スクロール、←→/スワイプで向き回転。

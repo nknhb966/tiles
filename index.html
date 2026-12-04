@@ -631,16 +631,18 @@
     }
     #gsi-attribution[hidden] { display: none; }
 
-    /* 真俯瞰モードの縮尺バー(右下、出典の上に配置) */
+    /* 真上・正対の縮尺: 画面の右下(ほかのボタン・パネルに重ならない所。スマホは右の列の下。位置は JS) */
     #topdown-scalebar {
       position: fixed;
-      right: 12px; bottom: 56px;
+      right: auto; bottom: auto; left: -999px; top: -999px;
       z-index: 110;
       text-align: center;
       pointer-events: none;
       user-select: none;
     }
     #topdown-scalebar[hidden] { display: none; }
+    /* ボタンの文字は選択しない(矢印キー・続けて押した時に青く反転しないように) */
+    button { -webkit-user-select: none; user-select: none; }
 
     /* 断面表示のクリップ高さパネル(画面上部中央) */
     #slice-panel {
@@ -1643,7 +1645,6 @@
     .tdb-titlebox { flex: 1; min-width: 0; }
     .tdb-title { font-weight: bold; color: #00c8ff; letter-spacing: 1px; font-size: 13px; }
     .tdb-hint { color: rgba(200,221,232,0.75); font-size: 11px; line-height: 1.4; }
-    body #topdown-bar #topdown-scalebar { position: absolute; right: 8px; bottom: 100%; margin-bottom: 8px; }
     .tdb-x {
       flex: none; width: 34px; height: 30px; padding: 0; background: transparent; color: #00c8ff;
       border: 1px solid rgba(0,200,255,0.45); border-radius: 4px; font-size: 18px; line-height: 1; cursor: pointer;
@@ -2045,7 +2046,7 @@
     }
     #tool-panels > * { position: static !important; width: auto !important; max-height: none !important; pointer-events: auto; box-sizing: border-box; }
     #tool-panels > #tool-panels-pad { flex: 0 0 auto; height: 0; pointer-events: none; }
-    body.touch #tool-panels.padded { pointer-events: none; }
+    #tool-panels { pointer-events: auto; }
     body.touch #tool-panels { left: 8px; right: var(--rail-space, 62px); width: auto; top: var(--top-ui, 56px); max-height: 40vh; pointer-events: auto; touch-action: pan-y; }
     @media (orientation: landscape) and (max-height: 500px) {
       body.touch #tool-panels { right: auto; width: min(400px, 48vw); max-height: calc(100vh - var(--top-ui, 44px) - 8px); }
@@ -2155,8 +2156,8 @@
     #quick-bar .qb-fx.on { border-color: #ffa94d; }
     #quick-bar .qb-fx .qb-b[aria-pressed="true"] { color: #ffa94d; }
     body.touch #quick-bar .qb-b { height: 32px; }
-    /* 歩くのスティックをいつも出す(スマホ・タブレット)。出さない時は ▲▼ も出さない(上下は2本指でなぞる) */
-    body.touch.stick-fixed.nav-walk:not(.topdown-open) #joystick-base.touch-ui { display: block !important; }
+    /* スティックをいつも出す(スマホ・タブレットの 歩く・真上・正対)。出さない時は ▲▼ も出さない(上下は2本指でなぞる) */
+    body.touch.stick-fixed.nav-walk #joystick-base.touch-ui, body.touch.stick-fixed.topdown-open #joystick-base.touch-ui { display: block !important; }
     body.touch.stick-float #tool-rail .tr-vert { display: none !important; }
     body.touch.stick-fixed #stick-hint { display: none !important; }
     body:not(.touch) .stick-opt { display: none; }
@@ -2856,7 +2857,7 @@
         <button type="button" class="dbg-btn" data-nav-mode="top" aria-pressed="false">真上</button>
         <button type="button" class="dbg-btn" data-nav-mode="face" aria-pressed="false">正対</button>
       </div>
-      <label class="stick-opt cp-check"><input type="checkbox" id="stick-fixed"> 歩くのスティックをいつも出す(左下)</label>
+      <label class="stick-opt cp-check"><input type="checkbox" id="stick-fixed"> スティックをいつも出す(歩く・真上・正対。左下)</label>
       <div id="info-nav" class="ctrl-info-body" hidden>
         <b>歩く</b>: 一人称で歩き回ります。建物の中や街並みを見るのに向いています。<br>
         <b>回す</b>: つかんだ所を中心に、模型を手に取って回すようにモデルを回して見ます。全体を見るのに向いています(最初はこちら)。<br>
@@ -2865,7 +2866,8 @@
         断面を切っている時は、真上は水平の断面の時だけ、正対は東西の面・南北の面・今の方角の断面の時だけ選べます。<br>
         <b>移動の速さ</b>(歩く): 右端の列の速さのボタンで 遅く→ふつう→速く を切り替えます。ふつうは、モデル全体を囲む箱の対角線を 20 秒で横切る速さです(大きいモデルは速く、小さいモデルはゆっくり)。<br>
         <b>▲ ▼</b>(歩く): 速さのボタンの下。「歩く」の時だけ押せます(PC はいつも)。押している間、上昇・下降します。<br>
-        <b>歩くのスティックをいつも出す</b>(スマホ・タブレット): オン(初め)は左下にスティックをいつも出し、その円を触って動かします(左側のほかの所は見回す)。
+        <b>スティックをいつも出す</b>(スマホ・タブレット): オン(初め)は 歩く・真上・正対 の間、左下にスティックをいつも出し、その円を触って動かします(左側のほかの所は見回す。真上・正対では平行移動で、なぞって動かすこともできます)。
+        パネルはスティックの上までの高さにし、入りきらない分はパネルの中でスクロールします。
         オフは、左側を触った時だけ その場所にスティックが出ます。オフの時は ▲ ▼ も出さず、上下は2本指でなぞって動きます。<br>
         PC は回す・歩くの区別がなく、左ドラッグで回す・Alt(option)+左ドラッグで見回す・右ドラッグで平行移動です。<br>
         見上げ・見下ろしている時は、左上の「水平」で目線を水平に戻せます(水平な時は押せません)。<br>
@@ -3053,7 +3055,7 @@
   </div>
   <div id="info-topdown" class="ctrl-info-body tool-info" hidden>
     <div data-td-info="top">
-      真上から遠近なしで見下ろした図(真俯瞰図)です。地図のように、どこでも同じ縮尺で見られます(縮尺はバーの右上の線)。<br>
+      真上から遠近なしで見下ろした図(真俯瞰図)です。地図のように、どこでも同じ縮尺で見られます(縮尺は画面の右下の線。スマホは右の列の下)。<br>
       <b>表示範囲</b>: 画面の短い辺に入る長さ(m)。スライダーか数字で。<b>全体</b>: モデル全体が入るように戻します。<br>
       <b>北を上に</b>: 北を画面の上に(OFF: 真上にした時に向いていた方向が上)。左の方位磁針を押しても切り替わります。<br>
       <b>断面の高さ</b>: スライダーを右の端(一番上)から左へ動かすと、その高さより下だけを表示します(切るパネルの切り口と同じ断面。PC は切っている時 ↑↓ キーでも)。
@@ -3063,7 +3065,7 @@
       <b>2倍 / 4倍・画像保存</b>: 今の図を PNG 画像で保存します。2倍・4倍は画像の精細さで、画面の縦横それぞれ2倍・4倍の画素数で描きます
       (例: 1280×720 の画面なら 4倍で 5120×2880)。4倍は細部まで拡大して見られますが、保存に時間とメモリがかかります。縮尺・方位・出典も入ります。<br>
       <b>連続保存</b>: 断面を「m おき」の間隔で端から端まで動かしながら、画像をまとめて1つの ZIP で保存します(各階の平面図・断面図をまとめて作る時に)。断面の切り方(片側を消す / 薄く切る)は切るパネルのまま。精細さは 2倍まで(4倍を選んでいても 2倍)で、200 枚までです。切り抜いている時は、切り抜いた範囲の端から端までです。
-      今の拡大・位置に関わらず、モデル全体と外形の枠(寸法は枠の外側)が入るように合わせ、ZIP の中の画像はすべて同じ画素数・縮尺・位置です(重ねて比べられます)。切り口の面に点が1つも無い位置は飛ばします。
+      今の拡大・位置に関わらず、モデル全体と外形の枠(寸法は枠の外側)が入るように合わせ、ZIP の中の画像はすべて同じ画素数・縮尺・位置です(重ねて比べられます)。切り口の面にデータが無い位置(点も 3D モデルの面も無い)は飛ばします。
       ZIP はいつもダウンロード(共有の保存先がフォルダの時はそのフォルダ)へ保存します。<br>
       計測もできます。× か「回す」「歩く」で元の視点に戻ります。VR 中は使えません。<br>
       真上・正対の間も、右の列の「切る」でパネルを開けます(範囲・階・見せ方・点の書き出し。真上で多角形も描けます)。切り口の項目は押せません(断面はこのバーのスライダーで)。
@@ -3071,7 +3073,7 @@
     <div data-td-info="face" hidden>
       真横から遠近なしで見た図(立面図)です。初めは今向いている方角を見ます。<br>
       <b>方位磁針</b>: 見ている方角(上が見ている向き)。押すと裏側から見ます(片側を消す断面の時は、反対側の半分の切り口)。<br>
-      <b>表示範囲・全体</b>: 真俯瞰図と同じです(縮尺はバーの右上の線)。<br>
+      <b>表示範囲・全体</b>: 真俯瞰図と同じです(縮尺は画面の右下の線。スマホは右の列の下)。<br>
       <b>東西の面 / 南北の面 / 今の方角</b>: 見る向きを選び直します(東西の面 = 東西に伸びる面を正面から)。2本指をひねる(PC は右ドラッグ・← →)と、画面の中央を中心に向きが回ります。<br>
       <b>断面の位置</b>: スライダーを右の端(一番手前)から左へ動かすと、見ている向きの縦の面でその位置より手前を消して切り口を見ます(切るパネルの切り口と同じ断面。PC は切っている時 ↑↓ キーでも)。
       右の端に戻すと切りません。東西の面・南北の面・今の方角を切っている時は、その断面のまま始まり、ここで動かした位置は「回す」「歩く」に戻っても残ります。
@@ -3079,7 +3081,7 @@
       <b>2倍 / 4倍・画像保存</b>: 今の図を PNG 画像で保存します。2倍・4倍は画像の精細さで、画面の縦横それぞれ2倍・4倍の画素数で描きます
       (例: 1280×720 の画面なら 4倍で 5120×2880)。4倍は細部まで拡大して見られますが、保存に時間とメモリがかかります。縮尺・方位・出典も入ります。<br>
       <b>連続保存</b>: 断面を「m おき」の間隔で端から端まで動かしながら、画像をまとめて1つの ZIP で保存します(各階の平面図・断面図をまとめて作る時に)。断面の切り方(片側を消す / 薄く切る)は切るパネルのまま。精細さは 2倍まで(4倍を選んでいても 2倍)で、200 枚までです。切り抜いている時は、切り抜いた範囲の端から端までです。
-      今の拡大・位置に関わらず、モデル全体と外形の枠(寸法は枠の外側)が入るように合わせ、ZIP の中の画像はすべて同じ画素数・縮尺・位置です(重ねて比べられます)。切り口の面に点が1つも無い位置は飛ばします。
+      今の拡大・位置に関わらず、モデル全体と外形の枠(寸法は枠の外側)が入るように合わせ、ZIP の中の画像はすべて同じ画素数・縮尺・位置です(重ねて比べられます)。切り口の面にデータが無い位置(点も 3D モデルの面も無い)は飛ばします。
       ZIP はいつもダウンロード(共有の保存先がフォルダの時はそのフォルダ)へ保存します。<br>
       計測もできます。× か「回す」「歩く」で元の視点に戻ります。「真上」で真俯瞰図に切り替わります。<br>
       真上・正対の間も、右の列の「切る」でパネルを開けます(範囲・階・見せ方・点の書き出し)。切り口の項目は押せません(断面はこのバーのスライダーで)。
@@ -3802,8 +3804,8 @@
   <div id="info-fx-panel" class="ctrl-info-body tool-info" hidden>
     点群に動きを付けます。パネルを × で閉じても続きます(右の列の「演出」が光ります)。設定はこの端末に保存されます。<br>
     <b>▶ 再生 / ❚❚ 一時停止 / ■ 止める</b>: 動かす・その場で止める・やめて元の形に戻す。<b>見本を順に再生</b>: 「モデルを順に」「モデルと文字を順に」以外の 11 種類を 8 秒ずつ順に見せます(遊覧と一緒にも動かせます)。<br>
-    <b>うねる・光る</b>は、今の点群をそのまま動かします。<b>散る・変形</b>は、動いている間だけ、今見えている点から取り出した粒子(PC 60万・スマホ 20万・VR 15万点まで)に置き換えるので、普段より少し粗く見えます。
-    元の形で止まっている間は元の点群のまま見せ、粒子が動き出す所から元の点を間引きながら動かし、粒子が元の場所に戻った所から元の点を戻します。<br>
+    どの種類も、表示している点(表示レベルどおり)をそのまま動かします。動いている間も止まっている間も、点は減りません。
+    <b>散る・変形</b>で点が動いている間は、その点群のタイルの読み込み・出し入れを止めます(途中で点が増えたり減ったりしません。止まっている間は今の視点・表示レベルどおりに読みます)。重い時は、点を減らさずに動きの計算を軽くします。<br>
     計測を使っている間は止めて元の形にします(計測の種類を外すと続きから)。ダブルクリックの移動・回す中心は、見えている位置で拾います。<br>
     断面・切抜で見えていない点は、演出にも出ません。★(視点のブックマーク)と共有リンクには演出も記録され、開くと始まります。<br>
     VR 中は、左スティックの押し込みで 再生 / 一時停止、左グリップを握りながら押し込むと次の種類。目のすぐ近くは動きを弱めます。
@@ -3815,7 +3817,7 @@
       <b>散る</b>: 舞い散る(渦を巻いて散り、戻る) / 風に流れる(始めた時の画面の左から右へ) / 崩れる(落ちて地面に積もり、組み直る) / 組み上がる(周りから舞い上がって集まる)。
       どれも「前線」(下から・上から・中心から・手前から・1階ずつ など)が通った所から順に動きます。<br>
       <b>光る</b>: スキャン波(輪)は押した所(初めはモデルの中心の地面)から光の輪が広がり、点群を押すとそこから広がります。スキャン波(面)は光る水平の面が下から上へ走ります。<br>
-      <b>変形</b>: モデルを順に(データの一覧のほかのデータの形へ順に変わり、戻る) / 文字に(モデルごとに指定した文字に変わり、戻る) / モデルと文字を順に(モデル→その文字→次のモデル→その文字… と順に変わり、今のモデルに戻る)。<br>
+      <b>変形</b>: 文字に(モデルごとに指定した文字に変わり、戻る) / モデルを順に(データの一覧のほかのデータの形へ順に変わり、戻る) / モデルと文字を順に(モデル→その文字→次のモデル→その文字… と順に変わり、今のモデルに戻る)。<br>
       「切る時に舞う」は、切るパネルの「見せ方」にあります(演出と一緒に効きます)。
     </div>
     <div class="psec-b">
@@ -3828,7 +3830,7 @@
     <div id="info-fx-tune" class="ctrl-info-body tool-info" hidden>
       種類ごとに、強さ(動く量)・速さ・細かさ(波や渦の細かさ)を 1/4〜4倍 に変えられます(真ん中が ×1)。量はモデルの大きさ(切り抜いている時は切り抜いた範囲)に合わせて決まります。<br>
       <b>前線</b>(散るの4種類): 動き出す順番。1階ずつ は、切るパネルの「階を見つける」で階を見つけてある時に使えます。<br>
-      散る・変形は、元の形で止まっている間は元の点群のまま見せます。その場所の粒子が動き出す直前に元の点が消え(間引きながら動く)、粒子が元の場所に戻った所から元の点が現れます(変形は下から)。<br>
+      散る・変形は、前線の順に その場所の点が動き出し、戻る時もその順に元の場所へ着きます(変形は下から)。<br>
       <b>この種類の初期値に戻す</b>: 強さ・速さ・細かさ・前線を初期値に戻します(文字に・モデルと文字を順に では、今のモデルの文字もタイトルに戻します)。
     </div>
     <div class="psec-b">
@@ -3853,8 +3855,8 @@
     <div class="psec-top"><button type="button" class="psec-h" aria-expanded="true">変形の相手<span class="psec-v" id="fx-sum-morph"></span></button><button type="button" class="ctrl-info psec-i" aria-expanded="false" aria-controls="info-fx-morph" aria-label="変形の相手の説明">ⓘ</button></div>
     <div id="info-fx-morph" class="ctrl-info-body tool-info" hidden>
       チェックを入れたデータへ、一覧の順に変わり、最後に今のデータへ戻ります(1つにつき 変わる 4 秒 + 見せる 3 秒)。
-      相手も元のモデルと同じ見せ方です(元の点群で待つ・前線の順): 相手の形で止まっている間は本物の点群を表示レベルどおりの細かさで見せ、変わる間は 粒子が離れる順に本物を消し、粒子が着く順に本物を出します。
-      Web のデータと端末の点群(LAS・LAZ・PLY・COPC など)が相手の時です(読み込みが間に合わない間は粒子のまま。端末の3Dモデル(面)の相手は粒子で見せます)。<br>
+      変わる間は、今の形の点がそのまま相手の形へ動き、全部着いてから一度に相手の本物(表示レベルどおりの点群)へ入れ替えます。次へ変わる時は、その本物の点がそのまま動きます。
+      Web のデータと端末の点群(LAS・LAZ・PLY・COPC など)が相手の時です(読み込みが間に合わない間は、着いた点のままで見せます。端末の3Dモデル(面)の相手も、着いた点で見せます)。<br>
       <b>相手を読み込む</b>: チェックした Web のデータを、今の表示レベルで見る分だけ先にこの端末に保存します(データの一覧の「レベルNで保存」と同じ。保存した分は通信しません)。
       「レベルNで保存」「完全保存」で今のレベル以上を保存済みのものは読みません(行の右に保存の状態)。保存は裏で進み、データの一覧の上の印でも進み具合が分かります。
       「モデルと文字を順に」では、それぞれの相手の文字もここで指定できます(この端末にモデルごとに覚えます。空ならタイトル。↺ でタイトルに戻す)。
@@ -3878,7 +3880,7 @@
     <div id="info-fx-text" class="ctrl-info-body tool-info" hidden>
       今開いているモデルの文字です。モデルごとにこの端末に覚えます(3行・1行 30 文字まで)。空にするとタイトルが入ります。<b>タイトルに戻す</b> でタイトルに戻し、「すべて初期値に戻す」ではすべてのモデルの文字がタイトルに戻ります。
       書体と色は、すべてのモデルで共通です。文字は今の形の中ほどの高さに、形の幅の 8 割で立てて、始めた時に見ている人の方へ向けます(VR は目の前 4 m)。字形は端末のフォントで変わります。<br>
-      <b>色</b>: 元の点の色(建物の色のまま文字になる) / 1色 / 高さの色。文字に使い切れない粒子は、文字のまわりを粉のように漂います。
+      <b>色</b>: 元の点の色(建物の色のまま文字になる) / 1色 / 高さの色。文字の形に入りきらない分の点は、文字のまわりを粉のように漂います。
     </div>
     <div class="psec-b">
       <div class="cut-row"><span class="cut-hint" id="fx-text-for">今のモデルの文字</span><button type="button" class="cut-b" id="fx-text-title" title="この文字をタイトルに戻す">タイトルに戻す</button></div>
@@ -3886,7 +3888,6 @@
       <div class="cut-row"><span class="cut-k">書体</span>
         <div class="cut-seg" role="group" aria-label="書体">
           <button type="button" class="cut-b" data-fx-font="kaisho" aria-pressed="true" title="毛筆の楷書(Web フォント「Yuji Syuku」。初めて使う時に読み込む)">楷書</button>
-          <button type="button" class="cut-b" data-fx-font="gyosho" aria-pressed="false" title="毛筆の行書(Web フォント「Yuji Mai」。初めて使う時に読み込む)">行書</button>
           <button type="button" class="cut-b" data-fx-font="mincho" aria-pressed="false">明朝</button>
           <button type="button" class="cut-b" data-fx-font="gothic" aria-pressed="false">ゴシック</button>
         </div>
@@ -4061,7 +4062,7 @@
     自分の視点は動かないので、今の場所から自由に回したり歩いたりして、経路の上を断面が切っていく様子を見られます(操作しても止まりません)。
     止まっている間(一時停止・止めてパネルを開いている時)は、仮の視点の印(白いカメラの形)と経路の線を出し、動き出すと消します。<br>
     <b>再生中の見回し</b>: 自分の視点が進んでいる間は、ドラッグ(回す でも)・1本指・向きを変えるキーで見回しても止まりません。見回した分は視線の上に足され(例: 進行方向のまま右を見続ける)、視線のボタンを押すと戻ります。移動の操作(WASD・スティック・ピンチ・ホイール)は一時停止します。<br>
-    <b>再生中の操作</b>: 止めるのは ❚❚(このパネル・画面の下のよく使うボタン)と Space キー(PC)だけです。ピンチで広げる・ホイールを前へ で経路が小さく(寄る)、2本指で上へなぞる・Shift+ホイールを前へ で経路が低くなります(★の巡回・記録・切り口を追う を除く。その間は向きを保ち、離すと視線へ戻ります)。移動など ほかの操作は効きません。▶ 再生で、今の視点から滑らかに経路へ戻って続きを動きます。<br>
+    <b>再生中の操作</b>: 止めるのは ❚❚(このパネル・画面の下のよく使うボタン)と Space キー(PC)だけです。ピンチで広げる・ホイールを前へ で経路が小さく(寄る)、2本指で上へなぞる・Shift+ホイールを前へ で経路が低くなります(★の巡回・記録・切り口を追う を除く。変えている間も経路の上を進み、向きは視線の設定どおり)。移動など ほかの操作は効きません。▶ 再生で、今の視点から滑らかに経路へ戻って続きを動きます。<br>
     再生中に経路・視線・大きさなどを変えると、今の視点から新しい経路へ滑らかに移ります。パネルを × で閉じても動き続けます(右の列の「遊覧」が光ります)。<br>
     真上(真俯瞰図)・正対の間は止まります。VR 中は位置だけが動きます(「表示とVR」)。<br>
     <b>タブ</b>: 経路・視線 / 切り口(切るパネルの切り口と同じ設定) / 速さ・再生(速さ・再生の仕方・表示とVR) を切り替えて、その中の項目だけを出します。<br>
@@ -5272,6 +5273,11 @@ function moveKeyBlockedByFocus(e) {
 window.addEventListener('keydown', (e) => {
   if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') keys.fine = true;
   if (moveKeyBlockedByFocus(e)) return;
+  if (e.code && e.code.startsWith('Arrow') && !e.altKey && !e.ctrlKey && !e.metaKey && !gate.active && document.getElementById('help-overlay')?.hidden !== false) {
+    e.preventDefault();
+    const sel = window.getSelection && window.getSelection();
+    if (sel && sel.rangeCount && !sel.isCollapsed) sel.removeAllRanges();
+  }
   switch (e.code) {
     case 'KeyW':       keys.forward  = true; break;
     case 'KeyS':       keys.back     = true; break;
@@ -6179,8 +6185,8 @@ function updateScaleBar() {
   // 1実メートルあたりの画面ピクセル数
   const pxPerMeter = (shortPx / topdownState.rangeM) * worldScale;
 
-  // 目標バー長(画面短辺の約1/5)に対応するメートルを求め、キリの良い値に丸める
-  const targetPx = shortPx * 0.2;
+  // 目標バー長(画面短辺の約1/5。スマホは右の列の幅まで)に対応するメートルを求め、キリの良い値に丸める
+  const targetPx = Math.min(shortPx * 0.2, scaleBarMaxPx());
   const roughM = targetPx / pxPerMeter;
   // 1,2,5×10^n から roughM 以下で最大のキリの良い値を選ぶ
   const pow = Math.pow(10, Math.floor(Math.log10(roughM)));
@@ -6192,6 +6198,44 @@ function updateScaleBar() {
   line.style.width = `${barPx}px`;
   // 表示単位: 1000m以上はkm表記
   label.textContent = (niceM >= 1000) ? `${(niceM/1000)} km` : `${niceM} m`;
+  layoutScaleBar();
+}
+// スマホ(タブレットを除く): 縮尺は右の列の下に置くので、長さは列の幅まで
+function scaleBarPhone() { return isTouchDevice && !isTabletLayout(); }
+function scaleBarMaxPx() {
+  if (!scaleBarPhone()) return Infinity;
+  const rl = document.getElementById('tool-rail')?.getBoundingClientRect();
+  return Math.max(30, (rl && rl.width ? rl.width : 48) - 8);
+}
+// 縮尺の置き場所: PC・タブレットは画面の右下(設定パネル・右の列などに重なる時はその左)、スマホは右の列の下(▼の下)
+function layoutScaleBar() {
+  const bar = document.getElementById('topdown-scalebar');
+  if (!bar || bar.hidden) return;
+  if (bar.parentElement !== document.body) document.body.appendChild(bar);
+  const W = window.innerWidth, H = window.innerHeight, bw = bar.offsetWidth, bh = bar.offsetHeight;
+  const rect = (id) => { const e = document.getElementById(id); if (!e || e.hidden) return null; const r = e.getBoundingClientRect(); return r.width && r.height ? r : null; };
+  let x, y;
+  if (scaleBarPhone()) {
+    const rl = rect('tool-rail');
+    x = rl ? (rl.left + rl.right) / 2 - bw / 2 : W - 8 - bw;
+    y = (rl ? rl.bottom : 60) + 10;
+    const cr = rect('credit');
+    const lim = (cr && cr.right > x ? cr.top : H) - 6 - bh;
+    if (y > lim) y = lim;
+  } else {
+    x = W - 16 - bw; y = H - 16 - bh;
+    for (let i = 0; i < 6; i++) {
+      let moved = false;
+      for (const id of ['controls', 'tool-rail', 'quick-bar', 'topdown-bar', 'credit', 'tool-panels', 'work-panels']) {
+        const r = rect(id);
+        if (r && x < r.right + 8 && x + bw > r.left - 8 && y < r.bottom + 8 && y + bh > r.top - 8) { x = r.left - 12 - bw; moved = true; }
+      }
+      if (!moved) break;
+    }
+  }
+  x = Math.max(4, Math.min(W - 4 - bw, x)); y = Math.max(4, Math.min(H - 4 - bh, y));
+  setStyleIfChanged(bar, 'left', `${Math.round(x)}px`);
+  setStyleIfChanged(bar, 'top', `${Math.round(y)}px`);
 }
 
 // 真俯瞰の中心を画面の上下左右方向に移動(WASD)。dt と移動速度を渡す。
@@ -7190,8 +7234,110 @@ const FX_NOISE_GLSL = /* glsl */`
   }
 `;
 // ── 演出(今の点群をそのまま動かすもの): うねる・光る。と、断面・切抜の見せ方の 切る時に舞う ──
+// 散る・変形: 本物の点そのものを動かす(点ごとの位置・乱数・前線から、毎フレーム描く位置を決める。W系で計算)
+const FX_REAL_GLSL = /* glsl */`
+  uniform float uPMode;    // 1=舞い散る / 2=風に流れる / 3=崩れる / 4=組み上がる / 5=変形
+  uniform vec4  uPSeg;     // x=区間の長さ y=1点が動く時間 z=向き(1=散る・変わる / -1=戻る / 0=止まっている) w=止まっている時の量(0 か 1)
+  uniform float uPT;       // 区間の始まりからの時間
+  uniform float uPTime;    // 経過時間(漂いに使う)
+  uniform float uPDist;    // 散る距離(W系 m)
+  uniform float uPFreq;    // 細かさ(1 / 渦の大きさ。W系)
+  uniform vec3  uPWind;    // 風の向き(W系)
+  uniform vec4  uPBox;     // x=下端 y=上端 z=大きさ S w=地面の高さ(W系)
+  uniform vec3  uPC;       // 中心(W系)
+  uniform float uPSteps;   // 流す回数
+  uniform vec4  uPEye;     // xyz=目(W系) w=1 なら目の近くは動きを弱める(VR)
+  uniform vec2  uPNear;    // 動かさない距離・弱め終わる距離(W系)
+  uniform vec2  uPFront;   // x=1 なら前線を使わず ばらばらに / y=1 なら前線を逆に
+  uniform vec4  uPO;       // W系: xyz=原点(ワールド) w=縮尺(ワールド = 原点 + 縮尺 × W)
+  uniform highp sampler2D uMFrom; // 変形: 今の形の点(Z 曲線の順。xyz=W系 w=色と漂う印)
+  uniform highp sampler2D uMTo;   // 変形: 行き先の形の点(同じ)
+  uniform highp sampler2D uMCdf;  // 変形: 動かす点群の分布(箱を区切ったセルごとの、Z 曲線の順番の範囲 0〜1)
+  uniform vec4  uMA;       // 変形: x=1 なら今の形は uMFrom(0 なら自分の位置) y=その点の数 z=行き先の点の数(0 なら自分の位置へ戻る) w=1 なら行き先でも自分の色
+  uniform vec4  uMW;       // 変形: x=uMFrom の幅 y=uMTo の幅 z=重なる点を散らす量(W系) w=セルの数(1辺)
+  uniform vec4  uMBoxA;    // 変形: 分布の箱(W系) xyz=最小
+  uniform vec4  uMBoxB;    // 変形: xyz=1 ÷ 箱の大きさ
+  uniform vec4  uMFr;      // 変形の動き出す順(高さ): x=下端 y=1 ÷ 高さの幅 z=1 なら行き先の高さで w=1 なら今の形でも自分の色
+  // この点の進み(0〜1): 前線が通った所から順に動き出す
+  float fxRealProgress(float f, float h) {
+    if (uPSeg.z == 0.0) return uPSeg.w;
+    if (uPFront.x > 0.5) f = h;
+    if (uPFront.y > 0.5) f = 1.0 - f;
+    float start = (f * 0.85 + h * 0.15) * max(uPSeg.x - uPSeg.y, 0.0);
+    float e = clamp((uPT - start) / max(uPSeg.y, 1e-3), 0.0, 1.0);
+    e = e * e * (3.0 - 2.0 * e);
+    return uPSeg.z > 0.0 ? e : 1.0 - e;
+  }
+  // 渦に沿って len だけ流した位置
+  vec3 fxRealFlow(vec3 p0, vec3 bias, float len) {
+    vec3 x = p0;
+    float st = len / max(uPSteps, 1.0);
+    for (int k = 0; k < 6; k++) {
+      if (float(k) >= uPSteps) break;
+      x += normalize(fxCurl(x * uPFreq + vec3(0.0, uPTime * 0.05, 0.0)) + bias) * st;
+    }
+    return x;
+  }
+  // 変形: この点の順番(0〜1)。分布の箱のセルの範囲の中で、点ごとの乱数で決める
+  float fxMRank(vec3 p, float h) {
+    float g = uMW.w;
+    vec3 c = clamp(floor((p - uMBoxA.xyz) * uMBoxB.xyz * g), 0.0, g - 1.0);
+    float id = c.x + g * (c.y + g * c.z);
+    float w = float(textureSize(uMCdf, 0).x);
+    vec2 r = texelFetch(uMCdf, ivec2(int(mod(id, w)), int(floor(id / w))), 0).rg;
+    return mix(r.x, r.y, h);
+  }
+  vec4 fxMAt(highp sampler2D tx, float rank, float n, float w) {
+    float i = min(floor(rank * n), n - 1.0);
+    return texelFetch(tx, ivec2(int(mod(i, w)), int(floor(i / w))), 0);
+  }
+  vec3 fxMRgb(float v) { float c = abs(v) - 1.0; return vec3(floor(c / 65536.0), mod(floor(c / 256.0), 256.0), mod(c, 256.0)) / 255.0; }
+  // pw: ワールドの位置 / h・h2: 点ごとの乱数 / dust: 文字のまわりを漂う量。戻り値: 描く位置(ワールド)。変形では色(vColor)も変える
+  vec3 fxRealMove(vec3 pw, float h, float h2, inout float dust) {
+    vec3 p0 = (pw - uPO.xyz) / uPO.w;
+    float att = uPEye.w > 0.5 ? smoothstep(uPNear.x, uPNear.y, distance(p0, uPEye.xyz)) : 1.0;
+    float S = uPBox.z;
+    vec3 q = p0;
+    if (uPMode > 4.5) {
+      float rk = fxMRank(p0, h2);
+      vec3 jit = (vec3(fract(h2 * 197.3), fract(h2 * 71.7), fract(h2 * 13.1)) - 0.5) * uMW.z;
+      vec3 a = p0, b = p0, ca = vColor, cb = vColor;
+      float da = 0.0, db = 0.0;
+      if (uMA.x > 0.5) { vec4 tx = fxMAt(uMFrom, rk, uMA.y, uMW.x); a = tx.xyz + jit; if (uMFr.w < 0.5) ca = fxMRgb(tx.w); da = tx.w < 0.0 ? 1.0 : 0.0; }
+      if (uMA.z > 0.5) { vec4 tx = fxMAt(uMTo, rk, uMA.z, uMW.y); b = tx.xyz + jit; if (uMA.w < 0.5) cb = fxMRgb(tx.w); db = tx.w < 0.0 ? 1.0 : 0.0; }
+      float f = clamp(((uMFr.z > 0.5 ? b.y : a.y) - uMFr.x) * uMFr.y, 0.0, 1.0);
+      float e = fxRealProgress(f, h);
+      q = mix(a, b, e);
+      float mid = sin(3.14159265 * e);
+      if (mid > 0.001) q += fxCurl(q * uPFreq + vec3(0.0, uPTime * 0.05, 0.0)) * (uPDist * mid * att);
+      vColor = mix(ca, cb, e);
+      dust = mix(da, db, e);
+      if (dust > 0.0) q += fxCurl(q * uPFreq * 1.7 + vec3(uPTime * 0.12, 0.0, 0.0)) * (S * 0.02 * dust);
+    } else {
+      float e = fxRealProgress(fxFrontF(pw, h), h);
+      if (e > 0.0) {
+        if (uPMode < 1.5) q = fxRealFlow(p0, vec3(0.0, 0.25, 0.0), uPDist * e * att);
+        else if (uPMode < 2.5) q = fxRealFlow(p0, uPWind * 1.6, uPDist * e * att);
+        else if (uPMode < 3.5) {
+          float ground = uPBox.w;
+          vec3 c = fxCurl(p0 * uPFreq);
+          vec2 o2 = (p0.xz - uPC.xz) * 0.18 * e + c.xz * uPDist * e;
+          float y = mix(p0.y, ground + (p0.y - ground) * 0.03 + h * S * 0.004, e * e);
+          q = mix(p0, vec3(p0.x + o2.x, y, p0.z + o2.y), att);
+        } else {
+          vec2 r = p0.xz - uPC.xz;
+          vec2 dirOut = r / max(length(r), 1e-3);
+          vec3 c = fxCurl(p0 * uPFreq + vec3(0.0, uPTime * 0.05, 0.0));
+          vec3 sc = vec3(p0.x + dirOut.x * uPDist, uPBox.w + h * S * 0.08, p0.z + dirOut.y * uPDist) + c * S * 0.1;
+          q = mix(p0, sc, e * att) + vec3(0.0, sin(3.14159265 * e) * S * 0.15 * att, 0.0);
+        }
+      }
+    }
+    return uPO.xyz + q * uPO.w;
+  }
+`;
 const FX_LIVE_GLSL = /* glsl */`
-  uniform float uFxMode;   // 0=なし / 1=ゆらぎ / 2=波 / 3=呼吸 / 4=ねじれ / 5=スキャン波(輪) / 6=スキャン波(面) / 8=粒子と入れ替え中(間引く・戻す) / 9=粒子に置き換え中(描かない)
+  uniform float uFxMode;   // 0=なし / 1=ゆらぎ / 2=波 / 3=呼吸 / 4=ねじれ / 5=スキャン波(輪) / 6=スキャン波(面) / 7=散る・変形(点そのものを動かす)
   uniform float uFxTime;   // 経過時間(秒。速さを掛けたもの)
   uniform float uFxPhase;  // 周期の進み(ラジアン)。スキャン波では後ろのかすかな光の強さ
   uniform float uFxAmp;    // 強さ(ワールド m。ねじれはラジアン)
@@ -7214,9 +7360,6 @@ const FX_LIVE_GLSL = /* glsl */`
   uniform vec4  uFxHB[16];
   uniform vec4  uFxHT[4];  // それぞれの時刻: 今からの経過 ÷ 舞う時間(0〜。1 を越えたものは終わった動き)
   uniform float uFxHN;     // 過去の断面の数(0 = 調べない)
-  uniform vec4  uFxTh;     // 粒子と入れ替え中: x=区間の始まりからの時間 y=1 粒子が離れていく(元の点が消える) / -1 粒子が戻ってくる(元の点が現れる)
-                           //   z=0 ばらばらの順 / 1 前線の順 / 2 前線の逆順 w=ばらばらの時に消える・現れるのにかける時間
-  uniform vec4  uFxTs;     // 前線の順: x=前線が端から端まで進む時間(区間 − 1粒が動く時間) y=1粒が動く時間 z=消え始めを早める幅
   uniform vec4  uFxFa;     // 前線の式: xyz=向き(中心からの距離の時は中心。ワールド)
   uniform vec4  uFxFb;     // 前線の式: x=足す値 y=0 向き / 1 中心からの距離 / 2 ばらばら / 3 1階ずつ z=掛ける値
   uniform float uFxFl[16]; // 1階ずつ: 各階の床の高さ(W系。下から)
@@ -7247,7 +7390,7 @@ const FX_LIVE_GLSL = /* glsl */`
     }
     return 2.0;
   }
-  // 前線の値(0〜1。粒子が動き出す順番と同じ式)
+  // 前線の値(0〜1。点が動き出す順番)
   float fxFrontF(vec3 p, float h) {
     float v;
     if (uFxFb.y < 0.5) v = dot(p, uFxFa.xyz);
@@ -7264,19 +7407,6 @@ const FX_LIVE_GLSL = /* glsl */`
       v = k + 0.35 * clamp((y - bot) / max(0.1, top - bot), 0.0, 1.0);
     }
     return clamp(v * uFxFb.z + uFxFb.x, 0.0, 1.0);
-  }
-  // 粒子と入れ替え中に、元の点を描くか(1 = 描く / 0 = 描かない)。
-  // 前線の順: その場所の粒子が動き出す前に消え、その場所の粒子が戻り終える頃に現れる / ばらばら: 時間 w の間に、点ごとに決まった時に消える・現れる
-  float fxSyncVis(vec3 p, float h) {
-    float t = uFxTh.x, th;
-    if (uFxTh.z < 0.5) {
-      th = h * uFxTh.w;
-    } else {
-      float f = fxFrontF(p, h);
-      if (uFxTh.z > 1.5) f = 1.0 - f;
-      th = uFxTh.y > 0.0 ? f * 0.85 * uFxTs.x - h * uFxTs.z : (f * 0.85 + 0.15 * h) * uFxTs.x + uFxTs.y;
-    }
-    return uFxTh.y > 0.0 ? (t < th ? 1.0 : 0.0) : (t >= th ? 1.0 : 0.0);
   }
   // 描く位置をずらす。スキャン波は通った所の色を変える
   vec3 fxDisplace(vec3 p) {
@@ -7372,6 +7502,7 @@ const CUBE_VERT = /* glsl */`
   varying vec3 vColor;
   varying float vEdge;        // 切り口の強調(0〜1)
   ${FX_LIVE_GLSL}
+  ${FX_REAL_GLSL}
 
   // 高さの色: 青 → 水色 → 緑 → 黄 → 赤
   vec3 heightRamp(float t) {
@@ -7393,12 +7524,6 @@ const CUBE_VERT = /* glsl */`
   void main() {
     vColor = color;
     vEdge = 0.0;
-    // 演出で粒子に置き換えている間は描かない
-    if (uFxMode > 8.5) {
-      gl_Position = vec4(2.0, 2.0, 2.0, 1.0);
-      gl_PointSize = 0.0;
-      return;
-    }
     vec4 mvPos;
 
     // 描く割合: 全体(上限を超えた時の間引き) × タイル(少しずつ出し入れする等)
@@ -7460,9 +7585,16 @@ const CUBE_VERT = /* glsl */`
       }
       // 光る: 切り口をまたいだ点を明るく、少し大きく
       if (glow > 0.0) { vColor = mix(vColor, vec3(1.0, 0.97, 0.85), glow); sizeK *= 1.0 + 0.6 * glow; }
-      // 演出: 描く位置をずらす(切り抜き・断面・色分けは元の位置で決める)。粒子と入れ替え中は、間引く・戻す
-      if (uFxMode > 7.5) sizeK = min(sizeK, fxSyncVis(worldPos.xyz, hash13(position)));
-      else if (uFxMode > 0.5) worldPos.xyz = fxDisplace(worldPos.xyz);
+      // 演出: 描く位置をずらす(切り抜き・断面は元の位置で決める)。散る・変形は点そのものを動かす(色分けの高さは動かした所で)
+      if (uFxMode > 6.5) {
+        float dust = 0.0;
+        worldPos.xyz = fxRealMove(worldPos.xyz, hash13(position * 1.37 + 17.1), hash13(position * 2.11 + 3.7), dust);
+        if (dust > 0.0) sizeK *= 1.0 - 0.4 * dust;
+        if (uColorMode > 0.5 && uColorMode < 1.5) {
+          float t = clamp((worldPos.y - uHeightRange.x) / max(1e-6, uHeightRange.y - uHeightRange.x), 0.0, 1.0);
+          vColor = heightRamp(t);
+        }
+      } else if (uFxMode > 0.5) worldPos.xyz = fxDisplace(worldPos.xyz);
       if (fly > 0.0) worldPos.xyz = fxCutFly(worldPos.xyz, fly);
       mvPos = viewMatrix * worldPos;
     } else {
@@ -7537,6 +7669,8 @@ const CUBE_FRAG = /* glsl */`
 `;
 
 // uniform(点サイズ・密度間引き・断面)。全 Points で共有
+// 使わない時のテクスチャ(変形の形・分布)
+const FX_TEX0 = (() => { const x = new THREE.DataTexture(new Float32Array(4), 1, 1, THREE.RGBAFormat, THREE.FloatType); x.needsUpdate = true; return x; })();
 const cubeUniforms = {
   uSizePx:  { value: 2.0 },   // 点の大きさ(CSS px)
   uPxScale: { value: 1.0 },   // CSS px → 描画バッファ px(毎フレーム updatePointUniforms で設定)
@@ -7588,12 +7722,19 @@ const cubeUniforms = {
   uFxHN:    { value: 0 },
   uFxCutC:  { value: new THREE.Vector4() },
   uFxCutW:  { value: new THREE.Vector4(1, 0, 0, 0) },
-  uFxTh:    { value: new THREE.Vector4(0, 1, 0, 1) },
-  uFxTs:    { value: new THREE.Vector4(1, 1, 0, 0) },
   uFxFl:    { value: new Array(16).fill(0) },
   uFxFlP:   { value: new THREE.Vector4(0, 0, 0, 1) },
   uFxFa:    { value: new THREE.Vector4(0, 1, 0, 0) },
   uFxFb:    { value: new THREE.Vector4(0, 0, 1, 0) },
+  // 散る・変形(点そのものを動かす。fxTick が設定)
+  uPMode: { value: 1 }, uPSeg: { value: new THREE.Vector4(1, 1, 0, 0) }, uPT: { value: 0 }, uPTime: { value: 0 },
+  uPDist: { value: 1 }, uPFreq: { value: 0.1 }, uPWind: { value: new THREE.Vector3(1, 0, 0) },
+  uPBox: { value: new THREE.Vector4(0, 1, 1, 0) }, uPC: { value: new THREE.Vector3() }, uPSteps: { value: 4 },
+  uPEye: { value: new THREE.Vector4() }, uPNear: { value: new THREE.Vector2(1, 3) }, uPFront: { value: new THREE.Vector2() },
+  uPO: { value: new THREE.Vector4(0, 0, 0, 1) },
+  uMFrom: { value: FX_TEX0 }, uMTo: { value: FX_TEX0 }, uMCdf: { value: FX_TEX0 },
+  uMA: { value: new THREE.Vector4() }, uMW: { value: new THREE.Vector4(1, 1, 0, 32) },
+  uMBoxA: { value: new THREE.Vector4() }, uMBoxB: { value: new THREE.Vector4(1, 1, 1, 0) }, uMFr: { value: new THREE.Vector4(0, 1, 0, 0) },
 
   uShape:   { value: 0.0 },   // 点の形(0=立方体 / 1=丸)
 };
@@ -13044,7 +13185,7 @@ function navTap(cx, cy, kind) {
 //   タップ=計測の点を追加、ダブルタップ=その地点へ移動
 const touchPtrs = new Map();
 const STICK_RADIUS = 60;
-// 歩くのスティックをいつも出す時の位置(layoutBottomUi で決める)
+// スティックをいつも出す時の位置(layoutBottomUi で決める)
 const stickFixedPos = { x: 84, y: 400 };
 let stickFixed = savedSettings.stickFixed !== false;
 function stickFixedOn() { return isTouchDevice && stickFixed; }
@@ -13115,8 +13256,8 @@ function gestState() {
     } else if (autoLookOnly()) {
       // 遊覧の再生中: ピンチで広げる = 経路を小さく(寄る)・2本指で上へ = 経路を低く。ほかの2本指の操作は何もしない(止めない)
       if (autoGestOk()) {
-        if (Math.abs(ratio - 1) > 0.002) autoTourScale(1 / ratio, true);
-        if (sdy) autoTourHeight(sdy, true);
+        if (Math.abs(ratio - 1) > 0.002) autoTourScale(1 / ratio);
+        if (sdy) autoTourHeight(sdy);
       }
     } else if (topdownState.active) {
       if (Math.abs(ratio - 1) > 0.002) {
@@ -13160,7 +13301,11 @@ function gestState() {
       p.role = 'ignore'; touchPtrs.set(p.id, p);
     } else {
       const hasStick = others.some(o => o.role === 'stick');
-      if (topdownState.active) p.role = 'map';
+      if (topdownState.active) {
+        // 真上・正対: いつも出すスティックに触れたら平行移動、ほかはなぞって移動
+        if (!hasStick && stickFixedOn() && Math.hypot(e.clientX - stickFixedPos.x, e.clientY - stickFixedPos.y) < STICK_RADIUS + 28) { p.role = 'stick'; stickStart(p); }
+        else p.role = 'map';
+      }
       else if (autoEditActive()) p.role = 'apmove'; // 経路を直接直す: 前後左右
       else if (navState.mode === 'walk' && !hasStick && stickFixedOn() && Math.hypot(e.clientX - stickFixedPos.x, e.clientY - stickFixedPos.y) < STICK_RADIUS + 28) { p.role = 'stick'; stickStart(p); }
       else if (navState.mode === 'walk' && !hasStick && !stickFixedOn() && e.clientX < window.innerWidth * 0.45) { p.role = 'stick'; stickStart(p); }
@@ -13202,7 +13347,6 @@ function gestState() {
     if (p.role === 'g') {
       // 2本指の片方を離した: 残りの指は離すまで使わない(急に別の操作に変わらないように)
       gest.active = false;
-      autoHoldRelease();
       for (const o of touchPtrs.values()) if (o.role === 'g') o.role = 'ignore';
       return;
     }
@@ -13230,10 +13374,11 @@ function gestState() {
 // 真上・正対のバーの案内(端末別)
 function tdbHintText() {
   const face = topdownState.view === 'face';
-  if (isTouchDevice) return face ? 'なぞる: 移動 · 2本指: 拡大縮小・ひねると向きを回す · ダブルタップ: 寄る' : 'なぞる: 移動 · 2本指: 拡大縮小・回転 · ダブルタップ: 寄る';
+  if (isTouchDevice) { const mv = stickFixedOn() ? 'スティック・なぞる: 移動' : 'なぞる: 移動'; return face ? `${mv} · 2本指: 拡大縮小・ひねると向きを回す · ダブルタップ: 寄る` : `${mv} · 2本指: 拡大縮小・回転 · ダブルタップ: 寄る`; }
   return face ? 'ドラッグ/W A S D: 移動 · ホイール: 拡大縮小 · 右ドラッグ/← →: 向きを回す · ↑↓: 断面を前後(切っている時) · ダブルクリック: 寄る'
     : 'ドラッグ/W A S D: 移動 · ホイール: 拡大縮小 · 右ドラッグ/← →: 回転 · ダブルクリック: 寄る';
 }
+let _navLayoutKey = '';
 function syncNavUi() {
   const face = topdownState.active && topdownState.view === 'face';
   const m = topdownState.active ? (face ? 'face' : 'top') : navState.mode;
@@ -13242,6 +13387,7 @@ function syncNavUi() {
   document.body.classList.toggle('nav-walk', !topdownState.active && navState.mode === 'walk');
   document.body.classList.toggle('topdown-open', topdownState.active);
   document.body.classList.toggle('face-open', face);
+  if (window.__layoutReady && _navLayoutKey !== m) { _navLayoutKey = m; requestAnimationFrame(layoutBottomUi); }
   const spd = document.getElementById('speed-cycle');
   if (spd) {
     const can = !topdownState.active && (navState.mode === 'walk' || !isTouchDevice);
@@ -13453,19 +13599,19 @@ function showToast(text, ms = 2200) {
     <dt>速さ</dt><dd>一定(往復は折り返しの手前で滑らかに減速) / 緩急。「速さ」(遅く〜速く)か「時間」(秒)で決める。曲がる所・近い時に減速も</dd>
     <dt>再生の仕方</dt><dd>繰り返し / 往復 / 1回、逆向き、終わったら元の視点に戻る</dd>
     <dt>表示とVR</dt><dd>経路の線(止まっている時 / 常に / 表示しない)、VR 中の速さの上限</dd>
-    <dt>再生中の操作</dt><dd>止めるのは ❚❚(遊覧パネル・画面の下のボタン)${touch ? '' : '・Space キー'}だけ。${touch ? '1本指でなぞる' : 'ドラッグ・← →'}で見回す(視線のボタンで戻す)、${touch ? 'ピンチで広げる' : 'ホイールを前へ'}と経路が小さく(寄る)、${touch ? '2本指で上へなぞる' : 'Shift+ホイールを前へ'}と経路が低くなる(★の巡回・記録・切り口を追う を除く。その間は向きを保ち、離すと視線へ戻る)。移動など ほかの操作は効かない。▶ 再生で今の視点から滑らかに経路へ戻って続きを動く</dd></dl>`;
+    <dt>再生中の操作</dt><dd>止めるのは ❚❚(遊覧パネル・画面の下のボタン)${touch ? '' : '・Space キー'}だけ。${touch ? '1本指でなぞる' : 'ドラッグ・← →'}で見回す(視線のボタンで戻す)、${touch ? 'ピンチで広げる' : 'ホイールを前へ'}と経路が小さく(寄る)、${touch ? '2本指で上へなぞる' : 'Shift+ホイールを前へ'}と経路が低くなる(★の巡回・記録・切り口を追う を除く。変えている間も経路の上を進み、向きは視線の設定どおり)。移動など ほかの操作は効かない。▶ 再生で今の視点から滑らかに経路へ戻って続きを動く</dd></dl>`;
   const fxHtml = (touch) => `
     <h3>演出(動きを付ける)</h3>
     <dl><dt>演出ボタン</dt><dd>パネルを開く。種類を選ぶと動き出す。❚❚ 一時停止 / ■ 止める(元の形に戻る)。パネルを閉じても続く。「見本を順に再生」で 11 種類を 8 秒ずつ(モデルを順に・モデルと文字を順に は除く)</dd>
     <dt>うねる</dt><dd>ゆらぎ / 波(一方向へ進む) / 呼吸(膨らんで縮む) / ねじれ(上ほど回る)</dd>
     <dt>散る</dt><dd>舞い散る / 風に流れる(画面の左から右へ) / 崩れる(落ちて積もり、組み直る) / 組み上がる。「前線」(下から・上から・中心から・手前から・1階ずつ など)が通った所から順に動く</dd>
     <dt>光る</dt><dd>スキャン波(輪): 点群を${touch ? 'タップ' : 'クリック'}した所から光の輪が広がる / スキャン波(面): 光る水平の面が下から上へ</dd>
-    <dt>変形</dt><dd>モデルを順に(データの一覧のほかのデータの形へ順に変わり、戻る。大きさをそろえる / 本来の大きさ) / 文字に(モデルごとに指定した文字に変わり、戻る。3行まで・ゴシック / 明朝・色) / モデルと文字を順に(モデル→その文字→次のモデル→その文字…)</dd>
+    <dt>変形</dt><dd>文字に(モデルごとに指定した文字に変わり、戻る。3行まで・書体(楷書・明朝・ゴシック)・色) / モデルを順に(データの一覧のほかのデータの形へ順に変わり、戻る。大きさをそろえる / 本来の大きさ) / モデルと文字を順に(モデル→その文字→次のモデル→その文字…)</dd>
     <dt>文字</dt><dd>モデルごとにこの端末に覚える。空ならタイトル。「タイトルに戻す」、相手の一覧の ↺ でタイトルに。「すべて初期値に戻す」ではすべてのモデルの文字がタイトルに戻る</dd>
-    <dt>元の点群と粒子</dt><dd>散る・変形で、元の形の間は元の点群のまま見せる。粒子が動き出す所から元の点を間引きながら動き、戻った所から元の点が現れる。モデルを順に・モデルと文字を順に では、相手(Web のデータ・端末の点群)も同じ見せ方: 止まっている間は本物の点群を表示レベルどおりに、変わる間は粒子の動きに合わせて前線の順に消す・出す(Web のデータは「相手を読み込む」で先に端末に保存しておくと、すぐ細かく出る)</dd>
+    <dt>点の動かし方</dt><dd>どの種類も、表示している点(表示レベルどおり)をそのまま動かす(点は減らない)。散る・変形で点が動いている間は、タイルの読み込み・出し入れを止める(止まっている間は表示レベルどおりに読む)。モデルを順に・モデルと文字を順に では、全部着いてから一度に相手の本物(Web のデータ・端末の点群)へ入れ替え、次はその点が動く(Web のデータは「相手を読み込む」で先に端末に保存しておくと、すぐ細かく出る)</dd>
     <dt>調整</dt><dd>種類ごとに 強さ・速さ・細かさ(1/4〜4倍)。量はモデル(切り抜いている時は その範囲)の大きさに合わせる</dd>
     <dt>動画で保存</dt><dd>画面の 3D の絵を録画して保存(10〜120 秒。MP4。出典・データ名などを焼き込む)。右の列の「共有」${touch ? '' : '・V キー'}から。録画中は上に「● 録画中」が出て、押すと止めて保存(高画質の録画中は、共有パネルの「止めて保存」も押せる)</dd>
-    <dt>ほかの機能と</dt><dd>散る・変形は、動いている間だけ今見えている点から取り出した粒子(断面・切抜で見えていない点は除く)に置き換えるので、動いている間は少し粗く見える。計測を使う間は止めて元の形に。★ と共有リンクには演出も記録される</dd></dl>`;
+    <dt>ほかの機能と</dt><dd>断面・切抜で見えていない点は動かない(見えない)まま。計測を使う間は止めて元の形に。★ と共有リンクには演出も記録される</dd></dl>`;
   const pcHtml = `
     <h3>視点の操作(PC は回す・歩くの区別なし)</h3>
     <dl><dt>左ドラッグ</dt><dd>つかんだ所を中心にモデルを回す</dd>
@@ -14797,9 +14943,10 @@ function layoutBottomUi() {
       }
       if (q.height) topRef = Math.min(topRef, q.top);
     }
-    // いつも出すスティック(歩く)は、その上の左
+    // いつも出すスティック(歩く・真上・正対)は、その上の左
     stickFixedPos.x = 24 + STICK_RADIUS;
     stickFixedPos.y = Math.round(topRef - 10 - STICK_RADIUS);
+    stickCapY = stickShown() ? stickFixedPos.y - STICK_RADIUS - 10 : Infinity;
     const base = document.getElementById('joystick-base');
     if (base && stickFixedOn() && !base.classList.contains('active')) { setStyleIfChanged(base, 'left', `${stickFixedPos.x}px`); setStyleIfChanged(base, 'top', `${stickFixedPos.y}px`); }
     const h = Math.round(window.innerHeight - topRef + 6);
@@ -14814,6 +14961,23 @@ function layoutBottomUi() {
   }
   layoutToolPanelsTouch();
   layoutWorkPanels();
+  layoutControlsAboveStick();
+  if (topdownState.active) layoutScaleBar();
+}
+// いつも出すスティックが出ている(歩く・真上・正対)時は、左のパネルの下端をスティックの上で止める(はみ出す分はパネルの中でスクロール)
+let stickCapY = Infinity;
+function stickShown() { return stickFixedOn() && document.body.classList.contains('touch') && (topdownState.active || navState.mode === 'walk'); }
+function stickCapFor(rect) {
+  if (!Number.isFinite(stickCapY) || !rect || !rect.width) return Infinity;
+  const l = stickFixedPos.x - STICK_RADIUS - 8, r = stickFixedPos.x + STICK_RADIUS + 8;
+  return rect.right > l && rect.left < r ? Math.max(120, Math.round(stickCapY - rect.top)) : Infinity;
+}
+// スマホの設定パネル(本体の高さ。ふだんは CSS の高さまで)
+function layoutControlsAboveStick() {
+  const cb = document.getElementById('controls-body');
+  if (!cb || !isTouchDevice) return;
+  const cap = stickCapFor(cb.getBoundingClientRect());
+  setStyleIfChanged(cb, 'maxHeight', Number.isFinite(cap) ? `min(${cap}px, ${document.body.classList.contains('touch-wide') ? 'calc(100vh - 160px)' : 'calc(100vh - 220px)'})` : '');
 }
 // PC・タブレット: 作業モードのパネルは左上(⌂ 初期位置・データ名の下)に「配置の調整」「アノテーション配置」の順で縦に並べる。
 // 幅は右の設定パネル(閉じている時は右端の列)まで(最大 540px)、高さは画面に合わせ、はみ出す分はスクロール。
@@ -14886,11 +15050,12 @@ function layoutWorkPanels() {
   const bar = document.getElementById('topdown-bar');
   if (bar && !bar.hidden && topdownState.active) { const br = bar.getBoundingClientRect(); if (br.height) bottom = Math.min(bottom, br.top - 8); }
   const maxH = `${Math.max(160, Math.round(bottom - top))}px`;
+  const capH = (x) => { const c = stickCapFor({ left: x, right: x + width, top, width }); return Number.isFinite(c) ? `${Math.max(120, Math.min(Math.round(bottom - top), c))}px` : maxH; };
   wp.style.left = `${left}px`;
   wp.style.top = `${top}px`;
   wp.style.right = 'auto';
   wp.style.width = `${width}px`;
-  wp.style.maxHeight = maxH;
+  wp.style.maxHeight = capH(left);
   // 描画中の表示(下の中央): 作業パネルが出ている時は、作業パネル(と道具のパネル)と設定パネルの間の中央へ
   const lp = document.getElementById('load-progress');
   if (lp) {
@@ -14905,7 +15070,7 @@ function layoutWorkPanels() {
     if (shown && tl + mw > rightEdge) tl = Math.max(left, rightEdge - mw);
     setStyleIfChanged(tp, 'left', `${tl}px`);
     setStyleIfChanged(tp, 'top', `${top}px`);
-    setStyleIfChanged(tp, 'maxHeight', maxH);
+    setStyleIfChanged(tp, 'maxHeight', capH(tl));
   }
 }
 // スマホ: 道具のパネル(計測・断面)は上の帯の下。作業パネルが出ていればその下、真上・正対の時はバーの上まで
@@ -14931,7 +15096,18 @@ function layoutToolPanelsTouch() {
     const crH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--credit-h')) || 30;
     mh = `${Math.max(120, Math.round(window.innerHeight - crH - tr.top - 2))}px`;
   }
+  // スティックが出ている時は、その上まで(縦画面のふだんの高さ 40vh より低い時だけ)
+  const cap = stickCapFor(tr);
+  if (Number.isFinite(cap)) {
+    const cur = mh ? parseFloat(mh) : (isPhoneLandscape() ? Infinity : window.innerHeight * 0.4);
+    if (cap < cur) mh = `${cap}px`;
+  }
   setStyleIfChanged(tp, 'maxHeight', mh);
+  if (wp) {
+    const wcap = stickCapFor(wp.getBoundingClientRect());
+    const wcur = window.innerHeight * (isPhoneLandscape() ? 0.48 : 0.42);
+    setStyleIfChanged(wp, 'maxHeight', Number.isFinite(wcap) && wcap < wcur ? `${wcap}px` : '');
+  }
 }
 // 右の列のボタン → 道具のパネル
 const RAIL_PANELS = { 'measure-toggle': 'measure-panel', 'cut-btn': 'cut-panel', 'auto-btn': 'auto-panel', 'fx-btn': 'fx-panel', 'share-btn': 'share-panel' };
@@ -14955,13 +15131,15 @@ const RAIL_PANEL_IDS = Object.values(RAIL_PANELS);
     for (const id of ['credit', 'work-panels', 'controls', 'tool-rail', 'dataset-switch', 'tool-panels']) { const el = document.getElementById(id); if (el) ro.observe(el); }
   }
   const mo = new MutationObserver(layoutBottomUi);
-  for (const id of ['measure-panel', 'place-panel', 'dbg-panel', 'controls', 'cut-panel', 'auto-panel', 'fx-panel', 'share-panel', 'level-btn']) {
+  for (const id of ['measure-panel', 'place-panel', 'dbg-panel', 'controls', 'cut-panel', 'auto-panel', 'fx-panel', 'share-panel', 'level-btn', 'topdown-bar']) {
     const el = document.getElementById(id);
     if (el) mo.observe(el, { attributes: true, attributeFilter: ['hidden', 'style', 'class'] });
   }
-  // 道具のパネルを開け閉めしたら、下の余白は無しに戻す
-  const moPad = new MutationObserver(() => railPanelPad(0));
+  // 道具のパネルを開け閉めしたら、列の高さはふだんに戻す。スクロールしたり中身が伸び縮みしたら、縮めた高さを合わせ直す
+  const moPad = new MutationObserver(() => railPanelUnfit());
   for (const id of RAIL_PANEL_IDS) { const el = document.getElementById(id); if (el) moPad.observe(el, { attributes: true, attributeFilter: ['hidden'] }); }
+  tp?.addEventListener('scroll', railPanelFit, { passive: true });
+  if ('ResizeObserver' in window) { const roFit = new ResizeObserver(() => railPanelFit()); for (const id of RAIL_PANEL_IDS) { const el = document.getElementById(id); if (el) roFit.observe(el); } }
   // 右の列の 計測・切る・遊覧・演出・共有: 押すと開いて その道具のパネルを列の一番上へ(一つだけ開いた時と同じ見え方)。
   // 閉じていたパネルは中見出しをすべてたたんで開く。開いていたパネルは開閉をそのままに一番上へ。
   // 一番上に出ている時に押すと閉じる。スクロールして離れていた時は閉じずに一番上へ戻す
@@ -14973,12 +15151,21 @@ const RAIL_PANEL_IDS = Object.values(RAIL_PANELS);
     if (panel.hidden) requestAnimationFrame(() => { railPanelFold(panel); requestAnimationFrame(() => railPanelJump(panel)); });
   }, true);
 })();
-function railPanelPad(h) {
-  const tp = document.getElementById('tool-panels'), pad = document.getElementById('tool-panels-pad');
-  if (!tp || !pad) return;
-  const v = `${Math.max(0, Math.round(h))}px`;
-  if (pad.style.height !== v) pad.style.height = v;
-  tp.classList.toggle('padded', h > 0);
+// 下に中身が足りなくて一番上まで寄せられない時は、列の高さを「今のスクロール位置から下の中身」の分に縮める(下に空きを作らない)。
+// 上へスクロールしたり、中身が伸びたりしたら、その分だけ高さを戻す(ふだんの高さに届いたら縮めるのをやめる)
+function railPanelFit() {
+  const tp = document.getElementById('tool-panels');
+  if (!tp || !tp._fit) return;
+  const mx = parseFloat(getComputedStyle(tp).maxHeight);
+  const lim = Number.isFinite(mx) ? mx : Infinity, sh = tp.scrollHeight, h = Math.min(lim, sh - tp.scrollTop);
+  if (h >= Math.min(lim, sh) - 1) { railPanelUnfit(); return; }
+  setStyleIfChanged(tp, 'height', `${Math.ceil(h)}px`);
+}
+function railPanelUnfit() {
+  const tp = document.getElementById('tool-panels');
+  if (!tp) return;
+  tp._fit = false;
+  setStyleIfChanged(tp, 'height', '');
 }
 // パネルが列の一番上に出ているか(一番下まで寄せても届かない時は、寄せきっていれば一番上とみなす)
 function railPanelAtTop(panel) {
@@ -15003,16 +15190,9 @@ function railPanelJump(panel) {
   tp.style.overflowY = 'hidden';
   void tp.offsetHeight;
   requestAnimationFrame(() => { tp.style.overflowY = ''; });
-  railPanelPad(0);
+  railPanelUnfit();
   const want = Math.max(0, panel.offsetTop);
-  // 足りない分だけ下に余白を足す(足すと列が伸びるので、届くまで数回)
-  let add = 0;
-  for (let i = 0; i < 4; i++) {
-    const max = tp.scrollHeight - tp.clientHeight;
-    if (want <= max + 1) break;
-    add += want - max;
-    railPanelPad(add);
-  }
+  if (want > tp.scrollHeight - tp.clientHeight + 1) { tp._fit = true; tp.style.height = `${Math.ceil(tp.scrollHeight - want)}px`; }
   tp.scrollTop = want;
 }
 // 真俯瞰図のバーの上端(描画中の表示をその上に置く)
@@ -15023,7 +15203,7 @@ function noteTopdownBarTop() {
   document.documentElement.style.setProperty('--td-bottom', `${Math.round(window.innerHeight - r.top + 8)}px`);
 }
 
-// ── 設定を初期値に戻す(設定パネルの一番下。2回押しで実行) ──
+// ── 設定パネルの設定を初期値に戻す(「初期値に戻す」の中で使う) ──
 // 戻す: 表示レベル(端末の標準・自動)と個別の調整、点のサイズ(大きさ・立方体)、点の出し方(すべてオン・細かく読む距離 1.5 m・探す範囲 2.5°・近くの点の大きさ 2倍・
 //       細かく読む角度 45°)、
 //       表示するもの(点群・説明パネルを表示、地図は非表示と地図の細かい設定)、視点(歩く)、移動の速さ(ふつう)、表示倍率(1.0)、描画解像度の上限
@@ -18114,7 +18294,13 @@ function pickOpaqueEnd(s) {
   m.depthWrite = s.dw; m.transparent = s.tr; m.blending = s.bl;
 }
 // 画面に描く
-function renderScene(cam) { renderer.render(scene, cam); }
+// 描く(変形で相手の本物を見せている間は、元の点群を描かない)
+function renderScene(cam) {
+  if (!fxReal.mainHidden) { renderer.render(scene, cam); return; }
+  const objs = clipPointObjects(true), vis = objs.map(o => o.visible);
+  for (const o of objs) o.visible = false;
+  try { renderer.render(scene, cam); } finally { objs.forEach((o, i) => { o.visible = vis[i]; }); }
+}
 // 点の出し方(オン / オフ)・細かく読む距離
 function setPtFx(key, on, save = true) {
   if (!PT_FX_KEYS.includes(key)) return;
@@ -18348,7 +18534,7 @@ function syncStructUi() {
     if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = on ? '表示中' : '非表示'; }
   }
 }
-// ── 歩くのスティックをいつも出す(スマホ・タブレット。初めはオン) ──
+// ── スティックをいつも出す(スマホ・タブレットの 歩く・真上・正対。初めはオン) ──
 function setStickFixed(on) {
   stickFixed = !!on;
   saveSetting('stickFixed', stickFixed);
@@ -19282,7 +19468,7 @@ function autoRotate(sign) {
 //   PC: 左ドラッグ = 前後左右 / ホイール = 大きさ / 右ドラッグ = 左右で回転・上下で高さ
 //   スマホ・タブレット: 1本指 = 前後左右 / ピンチ = 大きさ / 2本指でひねる = 回転 / 2本指で上下 = 高さ
 // 変えた分は次のフレームでまとめて経路に入れる(autoAfterFrame)
-const autoEdit = { on: false, dirty: false };
+const autoEdit = { on: false, dirty: false, live: false };
 const _aeP = new THREE.Vector3();
 function autoEditActive() {
   if (!autoEdit.on || gate.active || renderer.xr.isPresenting || topdownState.active) return false;
@@ -19312,15 +19498,8 @@ function autoGestOk() {
   return autoLookOnly() && !renderer.xr.isPresenting && !topdownState.active && !gate.active && !autoEditActive()
     && !['tour', 'record', 'slice'].includes(autoState.path);
 }
-// 大きさ・高さを変えている間は、今見ている向きを保つ(離したら なめらかに視線の設定へ戻す)
-const autoHold = { on: false, yaw: 0, pitch: 0, base: { yaw: 0, pitch: 0 }, at: 0, ret: false, touch: false };
-function autoHoldStart(touch) {
-  autoHold.at = performance.now();
-  autoHold.touch = !!touch;
-  if (autoHold.on) return;
-  Object.assign(autoHold, { on: true, ret: false, yaw: dolly.rotation.y, pitch: pitchTarget, base: autoHold.ret ? autoHold.base : { yaw: autoState.lookOff.yaw, pitch: autoState.lookOff.pitch } });
-}
-function autoHoldRelease() { if (autoHold.on) { autoHold.on = false; autoHold.ret = true; } }
+// 大きさ・高さの操作の効き方(指やホイールの動きの 1/3)。変えている間も経路の上を進み、向きは視線の設定どおり
+const AUTO_GEST_GAIN = 1 / 3;
 let _autoEyeToastAt = 0;
 function autoEyeToast() {
   const now = performance.now();
@@ -19329,16 +19508,15 @@ function autoEyeToast() {
   const s = autoState;
   showToast(`遊覧: 経路の大きさ ×${s.size.toFixed(2)}・高さ ${s.heightRef === 'ground' ? `モデルから ${fmtLenM(s.aglM)}` : `下端から ${fmtLenM(s.heightM)}`} m`, 1500);
 }
-// 大きさを f 倍(0.10〜1.00。遊覧パネルの「大きさ」)
-function autoTourScale(f, touch = false) { autoHoldStart(touch); autoEditScale(f); autoEyeToast(); }
+// 大きさを f 倍(の 1/3 乗。0.10〜1.00。遊覧パネルの「大きさ」)。経路は乗り移りなしで その場で変える
+function autoTourScale(f) { autoEditScale(Math.pow(f, AUTO_GEST_GAIN)); autoEdit.live = true; autoEyeToast(); }
 // 2本指で下へ dy(px)なぞった分だけ上へ(上へなぞると下がる。遊覧パネルの「高さ」。高さの基準が「モデルから一定」の時はその高さ)
-function autoTourHeight(dy, touch = false) {
-  autoHoldStart(touch);
-  const s = autoState, dm = dy * autoEditMPerPx() / (worldScale || 1);
+function autoTourHeight(dy) {
+  const s = autoState, dm = dy * AUTO_GEST_GAIN * autoEditMPerPx() / (worldScale || 1);
   if (!Number.isFinite(dm) || !dm) return;
   if (s.heightRef === 'ground') s.aglM = Math.max(0.1, s.aglM + dm);
   else s.heightM = Math.max(0, s.heightM + dm);
-  autoEdit.dirty = true;
+  autoEdit.dirty = true; autoEdit.live = true;
   autoEyeToast();
 }
 // 上から見て左回りに a(ラジアン)
@@ -19755,7 +19933,7 @@ function autoFinishOnce() {
   autoSyncUi();
 }
 // 再生中に経路・視線・大きさなどを変えた: 作り直して、今の視点から滑らかに乗り移る
-function autoRefresh() {
+function autoRefresh({ live = false } = {}) {
   const s = autoState;
   autoSave();
   if (s.status === 'play' || s.status === 'pause') {
@@ -19765,7 +19943,7 @@ function autoRefresh() {
     const key = autoGeoKey();
     if (s.geoKey !== key) { s.u = autoStartU(g); s.trav = 0; }
     s.geo = g; s.geoKey = key;
-    if (s.status === 'play') autoBeginBlend(0.6);
+    if (s.status === 'play' && !live) autoBeginBlend(0.6);
   }
   autoSyncUi();
 }
@@ -19809,7 +19987,7 @@ function autoFrame(dt) {
     targetVel.set(0, 0, 0); targetYawVel = 0;
     if (xr) handleVRInput(dt); else if (isTouchDevice) handleTouchInput(dt); else handlePCInput(dt);
     const L0 = s.last;
-    if (!xr && L0 && !autoHold.on) {
+    if (!xr && L0) {
       const dy = autoWrap(dolly.rotation.y - L0.yaw) + targetYawVel * dt, dp = pitchTarget - L0.pitch;
       if (Math.abs(dy) > 1e-6 || Math.abs(dp) > 1e-6) {
         const was = !!(s.lookOff.yaw || s.lookOff.pitch);
@@ -19869,20 +20047,6 @@ function autoFrame(dt) {
   }
   dolly.position.copy(pos);
   if (!xr) {
-    // 大きさ・高さを変えている間: 今の向きのまま(その分を視線の上の「ずらし」にしておく)。ホイールは 0.35 秒止まったら離したとみなす
-    if (autoHold.on && !autoHold.touch && performance.now() - autoHold.at > 350) autoHoldRelease();
-    if (autoHold.on) {
-      s.lookOff.yaw = autoWrap(autoHold.yaw - yaw);
-      s.lookOff.pitch = autoHold.pitch - pitch;
-    } else if (autoHold.ret) {
-      // 離した後: ずらしを元(操作の前)へ なめらかに戻す
-      const k = 1 - Math.exp(-dt / 0.45);
-      s.lookOff.yaw = autoWrap(s.lookOff.yaw + autoWrap(autoHold.base.yaw - s.lookOff.yaw) * k);
-      s.lookOff.pitch += (autoHold.base.pitch - s.lookOff.pitch) * k;
-      if (Math.abs(autoWrap(autoHold.base.yaw - s.lookOff.yaw)) < 1e-3 && Math.abs(autoHold.base.pitch - s.lookOff.pitch) < 1e-3) {
-        s.lookOff.yaw = autoHold.base.yaw; s.lookOff.pitch = autoHold.base.pitch; autoHold.ret = false; autoSyncUi();
-      }
-    }
     dolly.rotation.y += autoWrap(yaw + s.lookOff.yaw - dolly.rotation.y);
     pitchTarget = autoClampPitch(pitch + s.lookOff.pitch);
   }
@@ -19994,7 +20158,7 @@ function autoAfterFrame(dt) {
   autoRecTick();
   const panel = document.getElementById('auto-panel');
   const open = panel && !panel.hidden;
-  if (autoEdit.dirty) { autoEdit.dirty = false; autoRefresh(); } // 経路を直接直した分
+  if (autoEdit.dirty) { autoEdit.dirty = false; const live = autoEdit.live; autoEdit.live = false; autoRefresh({ live }); } // 経路を直接直した分(再生中の大きさ・高さの操作は乗り移りなし)
   const g = s.status !== 'idle' && s.geo ? s.geo : (open ? _autoPreview : null);
   const virt = autoVirtual() && s.status !== 'play' && (s.status === 'pause' || open);
   const show = autoEditActive() ? !!g // 経路を直接直している間は、いつも線を出す
@@ -21876,6 +22040,7 @@ const BATCH_MAX = 200;
 const batchState = { running: false, stop: false };
 // 断面の位置の一覧(m おき。範囲の端は除く)
 // 各位置の前後半分の間隔に入る点の数(見えている点。切り抜きの外は数えない)
+// 位置ごとの、切り口の面(前後に半分の間隔)にあるデータの数: 点群は点の数、メッシュ(3D モデル)は面をまたぐ三角形の数
 function batchPointCounts(list, step) {
   const n = sliceNormal(), out = new Uint32Array(list.length);
   if (!list.length) return out;
@@ -21890,6 +22055,34 @@ function batchPointCounts(list, step) {
       if (k >= 0 && k < out.length) out[k]++;
     });
   }
+  for (const o of batchMeshObjects()) {
+    const g = o.geometry, pos = g.attributes.position, idx = g.index;
+    const nv = pos.count, d = new Float32Array(nv), keep = P ? new Uint8Array(nv) : null;
+    clipForEachPoint(o, 0, nv, clipObjToW(o, M), (x, y, z, i) => {
+      d[i] = (n.x * x + n.y * y + n.z * z - p0) / step;
+      if (keep) keep[i] = clipKeepW(P, x, y, z) ? 1 : 0;
+    });
+    const nt = idx ? idx.count / 3 : nv / 3, ia = idx ? idx.array : null;
+    for (let f = 0; f < nt; f++) {
+      const a = ia ? ia[f * 3] : f * 3, b = ia ? ia[f * 3 + 1] : f * 3 + 1, c = ia ? ia[f * 3 + 2] : f * 3 + 2;
+      if (keep && !keep[a] && !keep[b] && !keep[c]) continue;
+      const lo = Math.min(d[a], d[b], d[c]), hi = Math.max(d[a], d[b], d[c]);
+      const k0 = Math.max(0, Math.ceil(lo - 0.5)), k1 = Math.min(out.length - 1, Math.floor(hi + 0.5));
+      for (let k = k0; k <= k1; k++) out[k]++;
+    }
+  }
+  return out;
+}
+// 見えているメッシュ(Web の 3D モデルのタイル・端末の 3D モデル)
+function batchMeshObjects() {
+  const roots = [], out = [];
+  for (const tr of allTileRenderers()) if (tr.group && tr.group.visible) roots.push(tr.group);
+  for (const inst of localInstances.values()) if (inst.root && inst.root.visible) roots.push(inst.root);
+  for (const r of roots) r.traverse(o => {
+    if (!o.isMesh || o.isInstancedMesh || !o.geometry?.attributes?.position?.count) return;
+    if ([].concat(o.material).includes(sharedCubeMaterial)) return;
+    if (fxVisibleChain(o)) out.push(o);
+  });
   return out;
 }
 function batchPositions(step) {
@@ -21935,18 +22128,18 @@ async function batchRun() {
   topdownFit();
   setTopdownRange(topdownState.rangeM * 1.3);
   placeTopdownCamera();
-  // 全体が見える細かさの読み込みを少し待ってから(3 秒まで)、点の無い位置を数える
+  // 全体が見える細かさの読み込みを少し待ってから(3 秒まで)、データの無い位置を数える
   batchState.running = true; batchSyncUi();
   setTextIf(document.getElementById('batch-info'), 'モデル全体を読み込んでいます…');
   for (let t0 = performance.now(), idle = 0; performance.now() - t0 < 3000 && idle < 8 && !batchState.stop;) {
     await new Promise(r => requestAnimationFrame(r));
     idle = recTilesBusy() ? 0 : idle + 1;
   }
-  // 切り口の面に点が1つも無い位置は飛ばす(その位置の前後半分の間隔に点が無い)
+  // 切り口の面にデータが無い位置は飛ばす(その位置の前後半分の間隔に、点も 3D モデルの面も無い)
   const cnt = batchPointCounts(list, step);
   const all = list.length;
   list = list.filter((_, i) => cnt[i] > 0);
-  if (!list.length || batchState.stop) { batchState.running = false; if (!list.length) showToast('連続保存: 切り口に点のある位置がありません'); batchRestore(saved); batchSyncUi(); return; }
+  if (!list.length || batchState.stop) { batchState.running = false; if (!list.length) showToast('連続保存: 切り口にデータのある位置がありません'); batchRestore(saved); batchSyncUi(); return; }
   if (list.length > BATCH_MAX) { list = list.slice(0, BATCH_MAX); showToast(`連続保存: ${BATCH_MAX} 枚までにします`); }
   const sel = document.getElementById('export-scale');
   const factor = Math.min(2, sel ? parseInt(sel.value, 10) || 2 : 2);
@@ -21963,7 +22156,7 @@ async function batchRun() {
       sliceApply(); sliceApplyMeshClipping(true);
       const d = face ? (sign < 0 ? p - r.min : r.max - p) : p - r.min;
       const lab = `${face ? '手前から' : '下から'} ${d.toFixed(2)} m`;
-      const c = renderTopdownCanvas(factor, exportNoteLines([`連続断面 ${i + 1} / ${list.length}${list.length < all ? `(点の無い ${all - list.length} 位置は飛ばす)` : ''}`]));
+      const c = renderTopdownCanvas(factor, exportNoteLines([`連続断面 ${i + 1} / ${list.length}${list.length < all ? `(データの無い ${all - list.length} 位置は飛ばす)` : ''}`]));
       const blob = await canvasToBlob(c);
       if (blob) files.push({ name: `${String(i + 1).padStart(3, '0')}_${face ? '手前から' : '下から'}_${d.toFixed(2)}m.png`, data: new Uint8Array(await blob.arrayBuffer()) });
       setTextIf(info, `${i + 1} / ${list.length} 枚(${lab})`);
@@ -22148,8 +22341,8 @@ testHooks.tools = { measureState, measureClearAll, measureSetTool, measureCsv, m
 
 // ═══════════════ 演出 ═══════════════
 // うねる(ゆらぎ・波・呼吸・ねじれ)・光る(スキャン波) は、今の点群をそのまま点群シェーダでずらす(FX_LIVE_GLSL)。
-// 散る(舞い散る・風に流れる・崩れる・組み上がる)・変形(モデルを順に・文字に)は、演出の間だけ「今見えている点から取り出した粒子」に置き換えて動かす
-// (タイルの入れ替わりで形が崩れないように)。粒子は W系(データセット座標)で持ち、datasetFrame の子にする。
+// 散る(舞い散る・風に流れる・崩れる・組み上がる)・変形(文字に・モデルを順に・モデルと文字を順に)も、表示している点そのものを点群シェーダで動かす(FX_REAL_GLSL)。
+// 点ごとの位置・乱数・前線から、毎フレームの位置を W系(データセット座標)で決める(点が動いている間は、その点群のタイルの読み込み・出し入れを止める)。
 // 大きさの基準 S = モデル(切り抜いている時は切り抜いた範囲)のいちばん長い辺。強さ・速さ・細かさは種類ごとに 1/4〜4倍。
 const FX_PATTERNS = {
   sway:     { label: 'ゆらぎ', kind: 'live', mode: 1, amp: 0.01, len: 0.2, period: 8, desc: 'ノイズの向きにゆらぐ' },
@@ -22173,7 +22366,7 @@ const FX_PATTERNS = {
 // 切る時に舞う(断面・切抜の見せ方): 舞う秒数・量(モデルの大きさに対して)・ノイズの細かさ(同)。強さ・速さは演出の調整と同じ形で fxState.gains.cut に
 const CUT_FLY = { dur: 0.8, amp: 0.05, len: 0.15 };
 const FX_GROUPS = [['うねる', ['sway', 'wave', 'breathe', 'twist']], ['散る', ['scatter', 'wind', 'collapse', 'build']], ['光る', ['ring', 'plane']],
-  ['変形', ['morph', 'text', 'mtext']]];
+  ['変形', ['text', 'morph', 'mtext']]];
 const FX_DEMO = ['sway', 'wave', 'breathe', 'twist', 'scatter', 'wind', 'collapse', 'build', 'ring', 'plane', 'text'];
 const FX_DEMO_SEC = 8;
 const FX_FRONT_LABEL = { bottom: '下から', top: '上から', center: '中心から', near: '手前から', floors: '1階ずつ', wind: '風上から', random: 'ばらばら' };
@@ -22187,16 +22380,16 @@ function fxCleanTexts(o) {
   return out;
 }
 const fxGainDef = () => ({ amp: 1, speed: 1, detail: 1 });
-// 文字の書体: 楷書・行書は Web フォント(毛筆。初めて使う時に読み込む)、明朝・ゴシックは端末の書体
-const FX_FONTS = ['kaisho', 'gyosho', 'mincho', 'gothic'];
-const FX_WEB_FONTS = { kaisho: 'Yuji Syuku', gyosho: 'Yuji Mai' };
+// 文字の書体: 楷書は Web フォント(毛筆。初めて使う時に読み込む)、明朝・ゴシックは端末の書体
+const FX_FONTS = ['kaisho', 'mincho', 'gothic'];
+const FX_WEB_FONTS = { kaisho: 'Yuji Syuku' };
 const _fxFontState = { link: false, ready: new Set(), loading: new Set() };
 function fxFontFamily(font) {
   if (FX_WEB_FONTS[font]) return `"${FX_WEB_FONTS[font]}","Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif`;
   return font === 'mincho' ? '"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",serif'
     : '"Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Noto Sans JP","Noto Sans CJK JP",Meiryo,sans-serif';
 }
-// Web フォントを、使う文字の分だけ読み込む。読み込めたら文字の粒子を作り直す
+// Web フォントを、使う文字の分だけ読み込む。読み込めたら文字の形を作り直す
 function fxFontEnsure(font, text = '') {
   const fam = FX_WEB_FONTS[font];
   if (!fam) return;
@@ -22206,7 +22399,7 @@ function fxFontEnsure(font, text = '') {
     _fxFontState.link = true;
     const l = document.createElement('link');
     l.rel = 'stylesheet';
-    l.href = 'https://fonts.googleapis.com/css2?family=Yuji+Syuku&family=Yuji+Mai&display=swap';
+    l.href = 'https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap';
     document.head.appendChild(l);
   }
   _fxFontState.loading.add(key);
@@ -22221,11 +22414,11 @@ function fxFontEnsure(font, text = '') {
   tryLoad();
 }
 const fxState = {
-  pattern: FX_PATTERNS[_fxSaved.pattern] ? _fxSaved.pattern : 'sway',
+  pattern: _fxSaved.patV === 2 && FX_PATTERNS[_fxSaved.pattern] ? _fxSaved.pattern : 'scatter',
   status: 'idle',            // 'idle' | 'play' | 'pause'
   pausedBy: null,            // 'user' | 'measure'
   t: 0,                      // うねる・光る: 経過時間(秒。速さを掛けたもの)
-  seg: 0, segT: 0,           // 粒子: 区間の番号と、その中の時間(秒。速さを掛けたもの)
+  seg: 0, segT: 0,           // 散る・変形: 区間の番号と、その中の時間(秒。速さを掛けたもの)
   waiting: '',               // 変形: 相手を読み込み中の名前
   demo: false, demoIdx: 0, demoT: 0, demoMul: 1,
   gains: Object.assign({}, _fxSaved.gains || {}),
@@ -22243,7 +22436,7 @@ const fxState = {
   status2: '',               // パネルに出す状態の補足
 };
 function fxSavePrefs() {
-  saveSetting('fx', { pattern: fxState.pattern, gains: fxState.gains, fronts: fxState.fronts, text: fxState.text, textV: 2, texts: fxState.texts, dsMesh: fxState.dsMesh,
+  saveSetting('fx', { pattern: fxState.pattern, patV: 2, gains: fxState.gains, fronts: fxState.fronts, text: fxState.text, textV: 2, texts: fxState.texts, dsMesh: fxState.dsMesh,
     morph: fxState.morph, recLen: fxState.recLen });
 }
 window.__fxReady = true;
@@ -22270,10 +22463,9 @@ function fxSetText(id, v) {
   else fxState.texts[id] = v;
   fxSavePrefs();
 }
-// ── 散る・変形: 元の形の間は元の点群を見せ、粒子が動き出す所から間引き、戻った所から元の点を出す ──
+// ── 散る・変形: 表示している点そのもの(表示レベルどおり)を動かす。写しは作らないので、動いている間も点は減らない ──
 const FX_WAIT_PRE = 0.8;    // 始める前に元の点群を見せる時間(秒)
-const FX_WAIT_LEAD = 0.25;  // 前線の順: 粒子が動き出す少し前から元の点を消し始める幅(秒)
-// 端末に合わせた粒子の数・流す回数(表示レベルが低い時は減らす)
+// 点の分布の見本の数(大きさ・動き出す順番・変形の対応に使う)と、流す回数(表示レベルが低い時は減らす)
 function fxBudget() {
   let n = renderer.xr.isPresenting ? 150000 : isTouchDevice ? 200000 : 600000;
   let steps = renderer.xr.isPresenting || isTouchDevice ? 2 : 4;
@@ -22281,161 +22473,138 @@ function fxBudget() {
   return { n, steps };
 }
 
-// ── 粒子のシェーダ ──
-const FX_PART_VERT = /* glsl */`
-  uniform float uSizePx;
-  uniform float uPxScale;
-  uniform float uMaxPx;
-  uniform float uColorMode;
-  uniform vec2  uHeightRange;
-  uniform float uPMode;    // 1=舞い散る / 2=風に流れる / 3=崩れる / 4=組み上がる / 5=変形
-  uniform vec4  uPSeg;     // x=区間の長さ y=1粒が動く時間 z=向き(1=散る・変わる / -1=戻る / 0=止まっている) w=止まっている時の量(0 か 1)
-  uniform float uPT;       // 区間の始まりからの時間
-  uniform float uPTime;    // 経過時間(漂いに使う)
-  uniform float uPDist;    // 散る距離(W系 m)
-  uniform float uPFreq;    // 細かさ(1 / 渦の大きさ。W系)
-  uniform vec3  uPWind;    // 風の向き(W系)
-  uniform vec4  uPBox;     // x=下端 y=上端 z=大きさ S w=地面の高さ(W系)
-  uniform vec3  uPC;       // 中心(W系)
-  uniform float uPSteps;   // 流す回数
-  uniform vec4  uPEye;     // xyz=目(W系) w=1 なら目の近くは動きを弱める(VR)
-  uniform vec2  uPNear;    // 動かさない距離・弱め終わる距離(W系)
-  uniform vec2  uPFront;   // x=1 なら前線を使わず ばらばらに / y=1 なら前線を逆に
-  attribute vec3 aPosB;    // 変形の相手の位置(W系)
-  attribute vec3 aColB;    // 変形の相手の色
-  attribute vec2 aMeta;    // x=前線(0〜1) y=乱数(0〜1)
-  attribute vec2 aDust;    // 文字のまわりを漂う粒子か(x=今 y=相手)
-  varying vec3 vColor;
-  varying float vEdge;
-  ${FX_NOISE_GLSL}
-  vec3 heightRamp(float t) {
-    vec3 c0 = vec3(0.15, 0.25, 0.95), c1 = vec3(0.0, 0.85, 0.95), c2 = vec3(0.2, 0.9, 0.2), c3 = vec3(1.0, 0.9, 0.1), c4 = vec3(0.95, 0.2, 0.1);
-    float x = t * 4.0;
-    if (x < 1.0) return mix(c0, c1, x);
-    if (x < 2.0) return mix(c1, c2, x - 1.0);
-    if (x < 3.0) return mix(c2, c3, x - 2.0);
-    return mix(c3, c4, x - 3.0);
-  }
-  // この粒子の進み(0〜1): 前線が通った所から順に動き出す
-  float fxProgress() {
-    if (uPSeg.z == 0.0) return uPSeg.w;
-    float f = uPFront.x > 0.5 ? aMeta.y : aMeta.x;
-    if (uPFront.y > 0.5) f = 1.0 - f;
-    float start = (f * 0.85 + aMeta.y * 0.15) * max(uPSeg.x - uPSeg.y, 0.0);
-    float e = clamp((uPT - start) / max(uPSeg.y, 1e-3), 0.0, 1.0);
-    e = e * e * (3.0 - 2.0 * e);
-    return uPSeg.z > 0.0 ? e : 1.0 - e;
-  }
-  // 渦に沿って len だけ流した位置
-  vec3 fxFlow(vec3 p0, vec3 bias, float len) {
-    vec3 x = p0;
-    float st = len / max(uPSteps, 1.0);
-    for (int k = 0; k < 6; k++) {
-      if (float(k) >= uPSteps) break;
-      x += normalize(fxCurl(x * uPFreq + vec3(0.0, uPTime * 0.05, 0.0)) + bias) * st;
-    }
-    return x;
-  }
-  void main() {
-    vec3 p0 = position;
-    float e = fxProgress();
-    float att = uPEye.w > 0.5 ? smoothstep(uPNear.x, uPNear.y, distance(p0, uPEye.xyz)) : 1.0;
-    float S = uPBox.z;
-    vec3 q = p0;
-    vec3 col = color;
-    float dust = 0.0;
-    if (uPMode < 1.5) {
-      if (e > 0.0) q = fxFlow(p0, vec3(0.0, 0.25, 0.0), uPDist * e * att);
-    } else if (uPMode < 2.5) {
-      if (e > 0.0) q = fxFlow(p0, uPWind * 1.6, uPDist * e * att);
-    } else if (uPMode < 3.5) {
-      if (e > 0.0) {
-        float ground = uPBox.w;
-        vec3 c = fxCurl(p0 * uPFreq);
-        vec2 o2 = (p0.xz - uPC.xz) * 0.18 * e + c.xz * S * uPDist / max(S, 1e-6) * e;
-        float y = mix(p0.y, ground + (p0.y - ground) * 0.03 + aMeta.y * S * 0.004, e * e);
-        q = mix(p0, vec3(p0.x + o2.x, y, p0.z + o2.y), att);
-      }
-    } else if (uPMode < 4.5) {
-      if (e > 0.0) {
-        vec2 r = p0.xz - uPC.xz;
-        vec2 dirOut = r / max(length(r), 1e-3);
-        vec3 c = fxCurl(p0 * uPFreq + vec3(0.0, uPTime * 0.05, 0.0));
-        vec3 sc = vec3(p0.x + dirOut.x * uPDist, uPBox.w + aMeta.y * S * 0.08, p0.z + dirOut.y * uPDist) + c * S * 0.1;
-        q = mix(p0, sc, e * att) + vec3(0.0, sin(3.14159265 * e) * S * 0.15 * att, 0.0);
-      }
-    } else {
-      q = mix(p0, aPosB, e);
-      float mid = sin(3.14159265 * e);
-      if (mid > 0.001) q += fxCurl(q * uPFreq + vec3(0.0, uPTime * 0.05, 0.0)) * (uPDist * mid * att);
-      col = mix(color, aColB, e);
-      dust = mix(aDust.x, aDust.y, e);
-      if (dust > 0.0) q += fxCurl(q * uPFreq * 1.7 + vec3(uPTime * 0.12, 0.0, 0.0)) * (S * 0.02 * dust);
-    }
-    vColor = col;
-    vEdge = 0.0;
-    vec4 wp = modelMatrix * vec4(q, 1.0);
-    if (uColorMode > 0.5 && uColorMode < 1.5) {
-      float t = clamp((wp.y - uHeightRange.x) / max(1e-6, uHeightRange.y - uHeightRange.x), 0.0, 1.0);
-      vColor = heightRamp(t);
-    }
-    vec4 mvPos = viewMatrix * wp;
-    gl_PointSize = clamp(uSizePx * (1.0 - 0.4 * dust) * uPxScale, 1.0, uMaxPx);
-    gl_Position = projectionMatrix * mvPos;
-  }
-`;
-const fxPartUniforms = {
-  uSizePx: cubeUniforms.uSizePx, uPxScale: cubeUniforms.uPxScale, uMaxPx: cubeUniforms.uMaxPx,
-  uColorMode: cubeUniforms.uColorMode, uHeightRange: cubeUniforms.uHeightRange, uShape: cubeUniforms.uShape,
-  uPMode: { value: 1 }, uPSeg: { value: new THREE.Vector4(1, 1, 0, 0) }, uPT: { value: 0 }, uPTime: { value: 0 },
-  uPDist: { value: 1 }, uPFreq: { value: 0.1 }, uPWind: { value: new THREE.Vector3(1, 0, 0) },
-  uPBox: { value: new THREE.Vector4(0, 1, 1, 0) }, uPC: { value: new THREE.Vector3() }, uPSteps: { value: 4 },
-  uPEye: { value: new THREE.Vector4() }, uPNear: { value: new THREE.Vector2(1, 3) }, uPFront: { value: new THREE.Vector2() },
-};
-const fxPartMaterial = new THREE.ShaderMaterial({
-  uniforms: fxPartUniforms, vertexShader: FX_PART_VERT, fragmentShader: CUBE_FRAG,
-  vertexColors: true, depthWrite: true, alphaToCoverage: true,
-});
-// 粒子(作った時の数を上限に使い回す)
+// ── 散る・変形の状態 ──
+// 動かす点群(holder): 'main' = 元の点群(重ねたデータ・端末の点群も含む) / 変形の相手の key = 相手の本物(Web・端末の点群)。
+// 動いている間(散る・戻る・変わる)は、動かしている点群のタイルの読み込み・出し入れを止め、画面の外へ出ても描く(点の組が途中で変わらない)
+const fxPartUniforms = cubeUniforms;
 const fxPart = {
-  obj: null, n: 0, cap: 0,
-  snap: null,           // 今の点から取り出した粒子 { pos, col, n, box: { min, max, C, S, ground }, key, at }
-  posA: null, colA: null, posB: null, colB: null, dust: null, meta: null,
+  snap: null,           // 元の点群の分布の見本 { pos, col, n, box: { min, max, C, S, ground }, key, at }
+  n: 0,                 // 見本の数
+  front: null,          // 動き出す順番の式(散る)
 };
-function fxPartAlloc(n) {
-  if (fxPart.obj && fxPart.cap >= n) { fxPart.n = n; fxPart.obj.geometry.setDrawRange(0, n); return; }
-  fxPartFree();
-  const g = new THREE.BufferGeometry();
-  fxPart.posA = new Float32Array(n * 3); fxPart.colA = new Uint8Array(n * 3);
-  fxPart.posB = new Float32Array(n * 3); fxPart.colB = new Uint8Array(n * 3);
-  fxPart.meta = new Float32Array(n * 2); fxPart.dust = new Float32Array(n * 2);
-  g.setAttribute('position', new THREE.BufferAttribute(fxPart.posA, 3));
-  g.setAttribute('color', new THREE.BufferAttribute(fxPart.colA, 3, true));
-  g.setAttribute('aPosB', new THREE.BufferAttribute(fxPart.posB, 3));
-  g.setAttribute('aColB', new THREE.BufferAttribute(fxPart.colB, 3, true));
-  g.setAttribute('aMeta', new THREE.BufferAttribute(fxPart.meta, 2));
-  g.setAttribute('aDust', new THREE.BufferAttribute(fxPart.dust, 2));
-  g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e7);
-  const o = new THREE.Points(g, fxPartMaterial);
-  o.frustumCulled = false;
-  o.name = 'fx-particles';
-  datasetFrame.add(o);
-  fxPart.obj = o; fxPart.cap = n; fxPart.n = n;
-  g.setDrawRange(0, n);
+const FX_CDF_G = 32;    // 変形の対応: 分布の箱を1辺 32 に区切る
+const fxReal = {
+  on: false,
+  frozen: false, frozenHolder: null, frozenObjs: null,
+  mainHidden: false,    // 元の点群を描かない(相手の本物を見せている間)
+  shapes: new Map(),    // 形の key → { tex, n, w, box, colOwn, label, pos }
+  cdfs: new Map(),      // 点群の key('main'・相手の key) → { tex, min, inv }
+  ft: 0, stepAt: 0,     // 重い時に流す回数を減らす
+};
+// 形の点を Z 曲線の順に並べてテクスチャにする(xyz = W系、w = ±(1 + 色)。負は文字のまわりを漂う点)
+function fxShapeTex(pos, col, n, dust, colOwn, label) {
+  const ord = fxOrder(pos, n);
+  const w = Math.max(1, Math.ceil(Math.sqrt(n))), h = Math.max(1, Math.ceil(n / w));
+  const d = new Float32Array(w * h * 4);
+  const min = new THREE.Vector3(Infinity, Infinity, Infinity), max = new THREE.Vector3(-Infinity, -Infinity, -Infinity);
+  for (let k = 0; k < n; k++) {
+    const i = ord[k], x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2];
+    d[k * 4] = x; d[k * 4 + 1] = y; d[k * 4 + 2] = z;
+    const c = col ? col[i * 3] * 65536 + col[i * 3 + 1] * 256 + col[i * 3 + 2] : 0xc8c8c8;
+    d[k * 4 + 3] = (dust && dust[i] > 0 ? -1 : 1) * (1 + c);
+    if (x < min.x) min.x = x; if (y < min.y) min.y = y; if (z < min.z) min.z = z;
+    if (x > max.x) max.x = x; if (y > max.y) max.y = y; if (z > max.z) max.z = z;
+  }
+  const tex = new THREE.DataTexture(d, w, h, THREE.RGBAFormat, THREE.FloatType);
+  tex.minFilter = tex.magFilter = THREE.NearestFilter; tex.generateMipmaps = false; tex.needsUpdate = true;
+  const C = min.clone().add(max).multiplyScalar(0.5);
+  return { tex, n, w, box: { min, max, C }, colOwn: !!colOwn, label, pos };
 }
-function fxPartFree() {
-  if (!fxPart.obj) return;
-  fxPart.obj.removeFromParent();
-  fxPart.obj.geometry.dispose();
-  fxPart.obj = null; fxPart.cap = 0; fxPart.n = 0;
-  fxPart.posA = fxPart.colA = fxPart.posB = fxPart.colB = fxPart.meta = fxPart.dust = null;
+// 点群の分布: 箱を区切ったセルごとに、Z 曲線の順で数えた範囲(0〜1)。シェーダで点の順番を決める(相手の Z 曲線の同じ順番の所へ移る)
+let _fxCdfOrder = null;
+function fxCdfTex(pos, n) {
+  const G = FX_CDF_G, NC = G * G * G;
+  if (!_fxCdfOrder) {
+    const keys = new Float64Array(NC);
+    for (let z = 0; z < G; z++) for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) {
+      const id = x + G * (y + G * z);
+      keys[id] = ((fxMorton(x) | (fxMorton(y) << 1) | (fxMorton(z) << 2)) >>> 0) * NC + id;
+    }
+    keys.sort();
+    _fxCdfOrder = new Uint32Array(NC);
+    for (let i = 0; i < NC; i++) _fxCdfOrder[i] = keys[i] % NC;
+  }
+  const min = new THREE.Vector3(Infinity, Infinity, Infinity), max = new THREE.Vector3(-Infinity, -Infinity, -Infinity);
+  for (let i = 0; i < n; i++) {
+    const x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2];
+    if (x < min.x) min.x = x; if (y < min.y) min.y = y; if (z < min.z) min.z = z;
+    if (x > max.x) max.x = x; if (y > max.y) max.y = y; if (z > max.z) max.z = z;
+  }
+  const inv = new THREE.Vector3(1 / Math.max(1e-6, max.x - min.x), 1 / Math.max(1e-6, max.y - min.y), 1 / Math.max(1e-6, max.z - min.z));
+  const cnt = new Uint32Array(NC);
+  for (let i = 0; i < n; i++) {
+    const cx = Math.min(G - 1, Math.max(0, Math.floor((pos[i * 3] - min.x) * inv.x * G)));
+    const cy = Math.min(G - 1, Math.max(0, Math.floor((pos[i * 3 + 1] - min.y) * inv.y * G)));
+    const cz = Math.min(G - 1, Math.max(0, Math.floor((pos[i * 3 + 2] - min.z) * inv.z * G)));
+    cnt[cx + G * (cy + G * cz)]++;
+  }
+  const W = 256, H = NC / W, d = new Float32Array(NC * 4);
+  let cum = 0;
+  for (let k = 0; k < NC; k++) { const id = _fxCdfOrder[k]; d[id * 4] = cum / Math.max(1, n); cum += cnt[id]; d[id * 4 + 1] = cum / Math.max(1, n); }
+  const tex = new THREE.DataTexture(d, W, H, THREE.RGBAFormat, THREE.FloatType);
+  tex.minFilter = tex.magFilter = THREE.NearestFilter; tex.generateMipmaps = false; tex.needsUpdate = true;
+  return { tex, min, inv };
 }
-function fxPartDirty(...names) {
-  const g = fxPart.obj && fxPart.obj.geometry;
-  if (!g) return;
-  for (const k of names) { const a = g.getAttribute(k); if (a) a.needsUpdate = true; }
+// 動かす点群の分布(元の点群は見本から、相手の本物は相手の点から)
+function fxCdfFor(holder) {
+  let c = fxReal.cdfs.get(holder);
+  if (c) return c;
+  if (holder === 'main') c = fxCdfTex(fxPart.snap.pos, fxPart.snap.n);
+  else { const s = fxReal.shapes.get(holder); if (!s) return null; c = fxCdfTex(s.pos, s.n); }
+  fxReal.cdfs.set(holder, c);
+  return c;
 }
-// ── 今の点から粒子を取り出す(断面・切り抜きで見えていない点は除く) ──
+// 動かす点群(の点の物): 元の点群(重ねたデータ・端末の点群も)か、相手の本物
+function fxHolderObjs(holder) {
+  if (holder === 'main') return clipPointObjects(true);
+  const v = fxViews.get(holder), out = [];
+  if (v) v.obj.traverse(o => { if (o.isPoints) out.push(o); });
+  return out;
+}
+// 動いている間: その点群のタイルの読み込み・出し入れを止め、画面の外でも描く(止めたら戻す)
+function fxRealFreeze(on, holder = fxMorph.holder) {
+  if (on && fxReal.frozen && fxReal.frozenHolder === holder) return;
+  if (fxReal.frozen) {
+    for (const o of fxReal.frozenObjs || []) o.frustumCulled = true;
+    fxReal.frozen = false; fxReal.frozenHolder = null; fxReal.frozenObjs = null;
+  }
+  if (!on) return;
+  const list = [];
+  for (const o of fxHolderObjs(holder)) if (o.frustumCulled) { o.frustumCulled = false; list.push(o); }
+  fxReal.frozen = true; fxReal.frozenHolder = holder; fxReal.frozenObjs = list;
+}
+function fxFreezeMain() { return fxReal.frozen && fxReal.frozenHolder === 'main'; }
+// どの点群を、どう描くか: mode 0 = そのまま / 7 = 動かす。描くのは holder だけ(元の点群でなければ、元の点群は描かない)
+function fxRealShow(holder, mode) {
+  if (holder !== 'main' && !fxViews.get(holder)) holder = fxMorph.holder = 'main';
+  cubeUniforms.uFxMode.value = holder === 'main' ? mode : 0;
+  fxReal.mainHidden = holder !== 'main';
+  for (const v of fxViews.values()) {
+    const me = v.key === holder;
+    v.obj.visible = me;
+    v.mat.uniforms.uFxMode.value = me ? mode : 0;
+  }
+}
+// やめる(次のフレームで始めからやり直す時も)
+function fxRealEnd() {
+  fxRealFreeze(false);
+  fxReal.on = false; fxReal.mainHidden = false;
+  cubeUniforms.uFxMode.value = 0;
+  for (const s of fxReal.shapes.values()) s.tex.dispose();
+  fxReal.shapes.clear();
+  for (const c of fxReal.cdfs.values()) c.tex.dispose();
+  fxReal.cdfs.clear();
+  cubeUniforms.uMFrom.value = cubeUniforms.uMTo.value = cubeUniforms.uMCdf.value = FX_TEX0;
+  for (const v of fxViews.values()) { v.obj.visible = false; v.mat.uniforms.uFxMode.value = 0; }
+  fxMorph.holder = 'main'; fxMorph.prepared = -1;
+}
+// 毎フレーム: W系の原点・縮尺と、動き出す順番の式(表示倍率を変えても合うように)
+function fxRealFrame() {
+  const u = cubeUniforms, O = datasetFrame.position;
+  u.uPO.value.set(O.x, O.y, O.z, worldScale || 1);
+  if (fxPart.front) fxFrontUniforms(u);
+}
+// ── 今の点から分布の見本を取り出す(断面・切り抜きで見えていない点は除く) ──
 function fxSliceKeepWorld(x, y, z) {
   const u = cubeUniforms;
   if (u.uSliceMode.value < 0.5) return true;
@@ -22508,7 +22677,7 @@ function fxRobustBox(pos, n) {
   const S = Math.max(0.5, max.x - min.x, max.y - min.y, max.z - min.z);
   return { min, max, C, S, ground: min.y };
 }
-// ── 前線(粒子が動き出す順番 0〜1) ──
+// ── 前線(点が動き出す順番 0〜1) ──
 function fxCamW() {
   const cam = topdownState.active ? orthoCamera : camera;
   cam.updateMatrixWorld();
@@ -22556,6 +22725,7 @@ function fxComputeFront(front, pos, n, box, meta) {
   return { kind, lin, rad, floors, mn: lmn, mx: lmx };
 }
 // ── 対応づけ: 両方の点を それぞれの箱の中の Z 曲線(モートン順)で並べ、同じ順番どうしをつなぐ(近い所どうしが移る) ──
+// 相手の形の点はこの順でテクスチャに並べ、動かす点群の点はシェーダで分布の表(fxCdfTex)から順番を決める
 function fxMorton(x) { x &= 0x3ff; x = (x | (x << 16)) & 0x030000FF; x = (x | (x << 8)) & 0x0300F00F; x = (x | (x << 4)) & 0x030C30C3; x = (x | (x << 2)) & 0x09249249; return x >>> 0; }
 function fxOrder(pos, n) {
   const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
@@ -22570,28 +22740,6 @@ function fxOrder(pos, n) {
   const ord = new Uint32Array(n);
   for (let i = 0; i < n; i++) ord[i] = keys[i] % 1048576;
   return ord;
-}
-// 相手の点の集まり(tpos, tcol, tn)から n 点を選び、今の粒子(fxPart.posA)の並びに合わせて posB・colB に入れる
-function fxMatchInto(tpos, tcol, tn, n, dustT = null) {
-  const sel = new Float32Array(n * 3), sc = new Uint8Array(n * 3), sd = new Float32Array(n);
-  const idx = new Uint32Array(n);
-  if (tn >= n) {
-    const perm = new Uint32Array(tn); for (let i = 0; i < tn; i++) perm[i] = i;
-    for (let i = 0; i < n; i++) { const j = i + Math.floor(Math.random() * (tn - i)); const t = perm[i]; perm[i] = perm[j]; perm[j] = t; idx[i] = perm[i]; }
-  } else for (let i = 0; i < n; i++) idx[i] = i < tn ? i : Math.floor(Math.random() * tn);
-  const jit = tn < n ? 0.002 : 0;
-  for (let i = 0; i < n; i++) {
-    const j = idx[i];
-    for (let c = 0; c < 3; c++) { sel[i * 3 + c] = tpos[j * 3 + c] + (i >= tn && jit ? (Math.random() - 0.5) * jit : 0); sc[i * 3 + c] = tcol[j * 3 + c]; }
-    sd[i] = dustT ? dustT[j] : 0;
-  }
-  const oa = fxOrder(fxPart.posA, n), ob = fxOrder(sel, n);
-  for (let k = 0; k < n; k++) {
-    const a = oa[k], b = ob[k];
-    fxPart.posB[a * 3] = sel[b * 3]; fxPart.posB[a * 3 + 1] = sel[b * 3 + 1]; fxPart.posB[a * 3 + 2] = sel[b * 3 + 2];
-    fxPart.colB[a * 3] = sc[b * 3]; fxPart.colB[a * 3 + 1] = sc[b * 3 + 1]; fxPart.colB[a * 3 + 2] = sc[b * 3 + 2];
-    fxPart.dust[a * 2 + 1] = sd[b];
-  }
 }
 
 // ── 変形の相手: ほかのデータセット(Web)・端末の点群・文字 ──
@@ -22661,7 +22809,7 @@ function fxLoadDataset(id, want) {
         }
         t.dispose();
         const r = fxCloudNormalize(pos.slice(0, n * 3), col.slice(0, n * 3), n, datasetLabel(id));
-        r.frame = { center: center.clone(), rot: rot.clone() }; // 本物のデータを粒子と同じ所に置くため
+        r.frame = { center: center.clone(), rot: rot.clone() }; // 本物のデータを相手の形と同じ所に置くため
         resolve(r);
       } catch (e) { try { t.dispose(); } catch { /* 片付け済み */ } reject(e); }
     };
@@ -22874,7 +23022,7 @@ function fxTargetGet(key, want) {
   else p = Promise.reject(new Error('相手が分かりません'));
   p = p.then(r => {
     r.want = want; fxTargets.cache.set(key, r); fxTargets.loading.delete(key);
-    if (r.n < want * 0.9) showToast(`${fxTargetLabel(key)}: 粒子 ${fmtPoints(r.n)} / ${fmtPoints(want)} まで読めました(${Math.round(FX_MORPH_LOAD_MS / 1000)} 秒まで読んだ分で変形します)`, 4500);
+    if (r.n < want * 0.9) showToast(`${fxTargetLabel(key)}: 形の点 ${fmtPoints(r.n)} / ${fmtPoints(want)} まで読めました(${Math.round(FX_MORPH_LOAD_MS / 1000)} 秒まで読んだ分の形へ変形します)`, 4500);
     return r;
   },
     e => { fxTargets.loading.delete(key); throw e; });
@@ -22939,7 +23087,7 @@ function fxTextShape(str, font) {
   if (!pix.length) return null;
   return { pix: Int32Array.from(pix), W, H, wText: wmax, thick: px * 0.15 };
 }
-// 文字の点を W系に置く。letters 点は文字、残りは文字のまわりを漂う粒子
+// 文字の点を W系に置く。letters 点は文字、残りは文字のまわりを漂う点
 // ref: 文字を置く基準の形の箱(中心に立て、見る向きに直角な幅の 80% にする)
 function fxTextTarget(n, str, ref) {
   str = String(str || '').trim() || '3D';
@@ -22995,24 +23143,17 @@ function fxHeightRampRgb(t) {
   return C[i].map((v, k) => Math.round((v + (C[i + 1][k] - v) * f) * 255));
 }
 
-// ── 粒子の演出を始める ──
-// 戻り値: true=始めた / null=点の読み込みを待つ / false=始められない
+// ── 散る・変形を始める ──
+// 戻り値(fxRealStart): true=始めた / null=点の読み込みを待つ / false=始められない
 function fxTilesBusy() {
   const q = (pq) => (pq?.items?.length ?? 0) + (pq?.currJobs ?? 0);
   return allTileRenderers().some(t => q(t.downloadQueue) + q(t.parseQueue) > 0);
 }
-// 取り出した点で粒子を作り直す(区間の進みはそのまま)
-function fxPartFill(p, snap, steps) {
-  const n = snap.n;
-  fxPartAlloc(n);
-  fxPart.posA.set(snap.pos); fxPart.colA.set(snap.col);
-  fxPart.posB.set(snap.pos); fxPart.colB.set(snap.col);
-  fxPart.dust.fill(0);
-  const P = FX_PATTERNS[p], g = fxGain(p), box = snap.box;
-  fxPart.front = fxComputeFront(P.kind === 'part' ? fxFront(p) : 'bottom', snap.pos, n, box, fxPart.meta);
+// 見本から、大きさ・動き出す順番の式・動かし方を決める
+function fxRealSetup(p, snap, steps) {
+  const P = FX_PATTERNS[p], g = fxGain(p), box = snap.box, u = cubeUniforms;
+  fxPart.front = fxComputeFront(P.kind === 'part' ? fxFront(p) : 'bottom', snap.pos, snap.n, box, new Float32Array(snap.n * 2));
   if (P.kind === 'part' && fxFront(p) === 'floors' && fxPart.front.kind !== 'floors') fxState.status2 = '階を見つけていないので「下から」組み上がります(切るパネルの「階を見つける」で1階ずつに)';
-  fxPartDirty('position', 'color', 'aPosB', 'aColB', 'aMeta', 'aDust');
-  const u = fxPartUniforms;
   u.uPMode.value = P.kind === 'part' ? P.pmode : 5;
   u.uPBox.value.set(box.min.y, box.max.y, box.S, box.ground);
   u.uPC.value.copy(box.C);
@@ -23020,14 +23161,17 @@ function fxPartFill(p, snap, steps) {
   u.uPFreq.value = 1 / Math.max(1e-3, (P.len || 1 / 6) * box.S / g.detail);
   u.uPWind.value.copy(fxState.dirW);
   if (steps) u.uPSteps.value = steps;
+  fxRealFrame();
 }
-// 元の点群を見せている間に、断面・切り抜き・データが変わっていたら、粒子を取り出し直す(散るだけ)
-function fxPartRefill(p) {
+// 元の点群を見せている間に、断面・切り抜き・データが変わっていたら、見本を取り直す(散るだけ)
+function fxRealRefill(p) {
   if (!fxPart.snap || fxPart.snap.key === fxSnapKey() || FX_PATTERNS[p].kind !== 'part') return;
   const snap = fxTakeSnapshot(fxBudget().n);
-  if (snap) fxPartFill(p, snap, 0);
+  if (!snap) return;
+  fxPart.snap = snap; fxPart.n = snap.n;
+  fxRealSetup(p, snap, 0);
 }
-function fxPartStart(p, { demo = false } = {}) {
+function fxRealStart(p, { demo = false } = {}) {
   const { n: N, steps } = fxBudget();
   const now = performance.now();
   // 開いた直後(共有リンク・★など)は、点が読み込まれるのを少し待つ
@@ -23039,15 +23183,17 @@ function fxPartStart(p, { demo = false } = {}) {
     if (!snap) { showToast('演出: 見えている点がありません(演出は点群に付きます)'); return false; }
   }
   fxState.status2 = '';
-  const n = snap.n;
   const P = FX_PATTERNS[p];
   const { right } = fxCamW();
   fxState.dirW.copy(right);
-  fxPartFill(p, snap, steps);
-  fxPartUniforms.uPTime.value = 0;
+  fxRealEnd();
+  fxPart.snap = snap; fxPart.n = snap.n;
+  fxRealSetup(p, snap, steps);
+  cubeUniforms.uPTime.value = 0;
   fxState.seg = 0;
   fxState.segT = 0;
   fxState.thin = false;
+  fxReal.ft = 0;
   // 始める前に、少し元の点群を見せる
   fxState.pre = FX_WAIT_PRE;
   if (P.kind === 'part') {
@@ -23062,16 +23208,17 @@ function fxPartStart(p, { demo = false } = {}) {
     fxMorph.ready = false;
     fxMorph.skipped = []; fxMorph.err = ''; fxMorph.label = '';
     fxMorph.prepared = -1;
-    fxMorph.base = { pos: snap.pos, col: snap.col, n };
+    fxMorph.holder = 'main';
     if (P.kind === 'morph' && fxMorph.list.length < 2) { showToast('モデルを順に: 変形の相手がありません(データの一覧に、ほかのデータが要ります)', 3500); return false; }
     for (const k of fxMorph.list.slice(1, 3)) if (k.startsWith('ds:') || k.startsWith('local:')) fxMorphLoad(k);
   }
+  fxReal.on = true;
   return true;
 }
 // ── 変形の相手を、相手の形で止まっている間は本物のデータで見せる(表示レベルどおり) ──
-// Web のデータの相手は、別にタイルセットを開いて粒子と同じ所・向き・大きさに置き、今の視点・表示レベルで読み込む。
-// 粒子が着いて止まった所で本物と入れ替え、次へ動き出す時に粒子へ戻す。読み込みが間に合わない間は粒子のまま。
-// 開いておくのは、変わる間は行き先、止まっている間は今の相手とその次だけ
+// Web のデータの相手は、別にタイルセットを開いて相手の形と同じ所・向き・大きさに置き、今の視点・表示レベルで読み込む。
+// 点が全部着いてから、一度に本物へ入れ替える(次へ変わる時は、その本物の点を動かす)。読み込みが間に合わない間は、着いた点のまま。
+// 開いておくのは、変わる間は前と次の相手、止まっている間は今の相手とその次だけ
 const fxViews = new Map(); // key → { key, id, tiles, mat, cam, root, failed, pts, ptsAt, ready }
 function fxViewable(k) {
   if (typeof k !== 'string' || !(fxTargets.cache.get(k) || {}).frame) return false;
@@ -23079,10 +23226,10 @@ function fxViewable(k) {
   if (k.startsWith('local:')) { const it = localItems.get(k.slice(6)); return !!it && (it.format === 'octree' || it.format === 'copc'); }
   return false;
 }
-// 本物のデータの点: 元の点群と同じ描き方で、演出・断面・切り抜き・切る時に舞う は効かせない(粒子と同じ形を見せる)
+// 本物のデータの点: 元の点群と同じ描き方で、断面・切り抜き・切る時に舞う は効かせない(相手の形を見せる)。動かし方は元の点群と同じ
 function fxViewMaterial() {
   const u = Object.assign({}, cubeUniforms, {
-    uFxMode: { value: 0 }, uFxTh: { value: new THREE.Vector4(0, 1, 0, 1) }, uSliceMode: { value: 0 }, uClipMode: { value: 0 }, uFxCutOn: { value: 0 },
+    uFxMode: { value: 0 }, uSliceMode: { value: 0 }, uClipMode: { value: 0 }, uFxCutOn: { value: 0 },
   });
   return new THREE.ShaderMaterial({ uniforms: u, vertexShader: CUBE_VERT, fragmentShader: CUBE_FRAG, vertexColors: true, depthWrite: true, alphaToCoverage: true });
 }
@@ -23141,7 +23288,7 @@ function fxViewEnsureLocal(k) {
   })();
   return v;
 }
-// 粒子と同じ所に置く: W = 置く所 + 倍率 × (向き × (地球中心の座標 − 中心) − ずらし)
+// 相手の形と同じ所に置く: W = 置く所 + 倍率 × (向き × (地球中心の座標 − 中心) − ずらし)
 const _fxvQ = new THREE.Vector3();
 function fxViewPlace(v) {
   const c = fxTargets.cache.get(v.key), box = fxPart.snap && fxPart.snap.box;
@@ -23168,8 +23315,9 @@ function fxViewTick(cam) {
   const now = performance.now();
   const qn = (pq) => (pq?.items?.length ?? 0) + (pq?.currJobs ?? 0);
   for (const v of fxViews.values()) {
+    const frozen = fxReal.frozen && fxReal.frozenHolder === v.key;
     if (v.local) {
-      if (v.pc) { v.obj.updateMatrixWorld(true); v.pc.update(cam); }
+      if (v.pc && !frozen) { v.obj.updateMatrixWorld(true); v.pc.update(cam); }
       if (now - v.ptsAt > 250) {
         v.ptsAt = now;
         let n = 0;
@@ -23185,7 +23333,7 @@ function fxViewTick(cam) {
     const baseLayer = (cam === camera && renderer.xr.isPresenting) ? renderer.xr.getSession()?.renderState?.baseLayer : null;
     if (baseLayer) t.setResolution(cam, baseLayer.framebufferWidth / 2, baseLayer.framebufferHeight);
     else t.setResolutionFromRenderer(cam, renderer);
-    t.update();
+    if (!frozen) t.update();
     if (now - v.ptsAt > 250) {
       v.ptsAt = now;
       let n = 0;
@@ -23196,33 +23344,27 @@ function fxViewTick(cam) {
     }
   }
 }
-// 区間ごと(元の点群で待つ・前線の順 と同じ見せ方): 相手の形で止まっている間は本物だけ。
-// 変わる間は、粒子が離れる順に相手の本物を消し(前の相手)、粒子が着く順に本物を出す(次の相手)。読めていない相手は粒子だけ
-// 開いておくのは、変わる間は前と次の相手、止まっている間は今の相手とその次
-function fxViewSync(s) {
+// 変形の区間ごと: 開いておく相手を決め、動かす点群だけを描く。
+// 変わる間は、今の形の点群(元の点群か相手の本物)を行き先の形へ動かす。行き先の本物は描かずに読み込む。
+// 着いて止まったら、行き先の本物が読めていれば一度に入れ替える(元のモデルはいつでも)。読めていなければ、着いた点のまま
+function fxMorphFrame(s) {
   const L = fxMorph.list;
-  if (L.length < 2) { fxViewDisposeAll(); return; }
+  if (L.length < 2) { fxViewDisposeAll(); fxRealShow('main', 0); return; }
   const from = L[fxMorph.idx], to = L[(fxMorph.idx + 1) % L.length], after = L[(fxMorph.idx + 2) % L.length];
   const keep = s.k === 'hold' ? [to, after] : [from, to];
+  if (fxMorph.holder !== 'main') keep.push(fxMorph.holder);
   for (const v of [...fxViews.values()]) if (!keep.includes(v.key)) fxViewDispose(v);
   for (const k of keep) if (fxViewable(k)) { const v = fxViewEnsure(k); if (v) fxViewPlace(v); }
-  for (const v of fxViews.values()) v.obj.visible = false;
-  const vF = fxViewable(from) ? fxViews.get(from) : null, vT = fxViewable(to) ? fxViews.get(to) : null;
-  if (s.k === 'change') {
-    if (vF && vF.ready) fxViewPhase(vF, { dir: 1, order: s.rand ? 'rand' : 'front' });
-    if (vT && vT.ready) fxViewPhase(vT, { dir: -1, order: s.rev ? 'rev' : 'front' });
-  } else if (s.k === 'hold' && vT && vT.ready) {
-    fxViewPhase(vT, null);
-    fxPart.obj.visible = false; cubeUniforms.uFxMode.value = 9;
-  }
+  if (s.k === 'change') { fxRealShow(fxMorph.holder, 7); return; }
+  const want = to === 'cur' ? 'main' : (fxViewable(to) && fxViews.get(to)?.ready ? to : null);
+  if (want && want !== fxMorph.holder) fxMorph.holder = want;
+  fxRealShow(fxMorph.holder, fxHolderKey() === to ? 0 : 7);
 }
-// 相手の本物の見せ方: null = すべて / { dir, order } = 前線の順に消す(dir 1)・出す(dir -1)
-function fxViewPhase(v, st) {
-  v.obj.visible = true;
-  const u = v.mat.uniforms;
-  if (!st) { u.uFxMode.value = 0; return; }
-  u.uFxMode.value = 8;
-  fxSyncThresh(u, st);
+// 相手を読み込んでいる間: 今の形のまま止めておく
+function fxMorphShowHeld() {
+  cubeUniforms.uPSeg.value.set(1, 1, 0, 1);
+  cubeUniforms.uPT.value = 0;
+  fxRealShow(fxMorph.holder, fxHolderKey() === fxMorph.list[fxMorph.idx] ? 0 : 7);
 }
 // ── 変形の相手を先に読み込む(今の表示レベルで見る分を、この端末に保存。データの一覧の「レベルNで保存」と同じ) ──
 const fxSaveLv = new Map(); // データ id → 保存済みのレベル(記録)
@@ -23264,8 +23406,8 @@ function fxMorphSaveStart() {
   showToast(`変形の相手 ${need.length}件を、レベル${levelState.level}で見る分だけこの端末に保存します(データの一覧の「レベル${levelState.level}で保存」と同じ)`, 4000);
   fxMorphSaveSync();
 }
-// 変形: 次の相手を posB に用意する(用意できたら true)
-const fxMorph = { list: [], idx: 0, ready: false, prepared: -1, base: null, err: '', skipped: [] };
+// 変形: 次の形を用意する(用意できたら true)。holder = 今 動かしている点群('main' か 相手の本物の key)
+const fxMorph = { list: [], idx: 0, ready: false, prepared: -1, holder: 'main', err: '', skipped: [] };
 // 相手の読み込みを始める(読めなかった相手は、その文字と一緒に順番から外す)
 function fxMorphLoad(key) {
   if (fxTargets.cache.has(key) || fxTargets.loading.has(key)) return;
@@ -23287,81 +23429,84 @@ function fxMorphDrop(key, e) {
   fxState.waiting = '';
   if (L.length < 2) { showToast(`${FX_PATTERNS[fxState.pattern].label}: 相手を読み込めませんでした(${fxMorph.err})`, 4000); fxStop(); }
 }
-// 今の形(posA)の大きさ: 文字をその形に合わせて置く
+// 形の点の箱(文字をその形に合わせて置く)
 function fxShapeBox(pos, n) {
   const min = new THREE.Vector3(Infinity, Infinity, Infinity), max = new THREE.Vector3(-Infinity, -Infinity, -Infinity), v = new THREE.Vector3();
   const st = Math.max(1, Math.floor(n / 20000));
   for (let i = 0; i < n; i += st) { v.set(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]); min.min(v); max.max(v); }
   return { min, max, C: min.clone().add(max).multiplyScalar(0.5) };
 }
-function fxMorphPrepare() {
-  const n = fxPart.n, P = FX_PATTERNS[fxState.pattern];
-  const next = fxMorph.list[(fxMorph.idx + 1) % fxMorph.list.length];
-  if (fxMorph.prepared === fxMorph.idx) return true;
-  const box = fxPart.snap.box;
-  if (next === 'cur') {
-    // 元のモデルへ: 文字に では それぞれの粒子が元の位置へ戻る。ほかの形からは近い所どうしで
-    if (P.kind === 'text') { fxPart.posB.set(fxMorph.base.pos); fxPart.colB.set(fxMorph.base.col); for (let i = 0; i < n; i++) fxPart.dust[i * 2 + 1] = 0; }
-    else fxMatchInto(fxMorph.base.pos, fxMorph.base.col, fxMorph.base.n, n);
-    fxMorph.label = fxModelTitle(bmCurId());
-  } else if (next.startsWith('txt:')) {
-    // そのモデルの文字へ(今の形の場所・幅に合わせて立てる)
-    const str = fxTextFor(next.slice(4));
-    const t = fxTextTarget(n, str, fxShapeBox(fxPart.posA, n));
-    if (!t) { fxMorph.err = '文字を点にできませんでした'; return false; }
-    fxMatchInto(t.pos, t.col, t.n, n, t.dust);
-    // 文字の色を「元の点の色」にする時は、粒子は自分の色のまま
-    if (t.colorOrig) fxPart.colB.set(fxPart.colA.subarray(0, n * 3));
-    fxMorph.label = t.label;
-  } else {
-    const c = fxTargets.cache.get(next);
-    if (!c) {
-      fxState.waiting = fxTargetLabel(next);
-      fxMorphLoad(next);
-      return false;
-    }
-    fxState.waiting = '';
-    const scale = fxState.morph.align === 'real' ? 1 : box.S / c.S;
-    const tp = new Float32Array(c.n * 3);
-    for (let i = 0; i < c.n; i++) {
-      tp[i * 3] = box.C.x + c.pos[i * 3] * scale;
-      tp[i * 3 + 1] = box.ground + c.pos[i * 3 + 1] * scale;
-      tp[i * 3 + 2] = box.C.z + c.pos[i * 3 + 2] * scale;
-    }
-    fxMatchInto(tp, c.col, c.n, n);
-    fxMorph.scale = scale;
-    fxMorph.label = `${c.label}${fxState.morph.align === 'real' ? '(本来の大きさ)' : `(大きさ ×${scale < 0.1 ? scale.toFixed(3) : scale.toFixed(2)})`}`;
+// 動かす点群が、自分の本来の形で表す key('cur' か 相手の key)と、その形の箱
+function fxHolderKey() { return fxMorph.holder === 'main' ? 'cur' : fxMorph.holder; }
+function fxHolderBox() {
+  if (fxMorph.holder === 'main') return fxPart.snap.box;
+  const s = fxReal.shapes.get(fxMorph.holder);
+  return s ? s.box : fxPart.snap.box;
+}
+// 形(相手の点の並び)を用意する。null = 読み込み中 / false = 作れない
+function fxShapeFor(key, refBox) {
+  const snap = fxPart.snap, box = snap.box;
+  const put = (s) => { const o = fxReal.shapes.get(key); if (o && o !== s) o.tex.dispose(); fxReal.shapes.set(key, s); return s; };
+  if (key === 'cur') return fxReal.shapes.get(key) || put(fxShapeTex(snap.pos, snap.col, snap.n, null, false, fxModelTitle(bmCurId())));
+  if (key.startsWith('txt:')) {
+    // 文字は、そのたびに今の形の場所・幅と見ている向きに合わせて作る
+    const tt = fxTextTarget(fxPart.n, fxTextFor(key.slice(4)), refBox);
+    if (!tt) return false;
+    return put(fxShapeTex(tt.pos, tt.col, tt.n, tt.dust, tt.colorOrig, tt.label));
   }
-  // 元のモデルから離れる・元のモデルへ戻る変形は、元のモデルでの高さの順に動かす(元の点が消える・現れる順番とそろえる)
-  const from = fxMorph.list[fxMorph.idx];
-  if (next === 'cur') fxMetaBottom(fxPart.posB, n);
-  else if (from === 'cur') fxMetaBottom(fxPart.posA, n);
-  else if (fxViewable(next)) fxMetaBottom(fxPart.posB, n); // 相手の本物が現れる順とそろえる
-  else if (fxViewable(from)) fxMetaBottom(fxPart.posA, n); // 相手の本物が消える順とそろえる
-  fxPartDirty('aPosB', 'aColB', 'aDust', 'aMeta');
+  const c = fxTargets.cache.get(key);
+  if (!c) { fxState.waiting = fxTargetLabel(key); fxMorphLoad(key); return null; }
+  fxState.waiting = '';
+  const had = fxReal.shapes.get(key);
+  if (had) return had;
+  const scale = fxState.morph.align === 'real' ? 1 : box.S / c.S;
+  const tp = new Float32Array(c.n * 3);
+  for (let i = 0; i < c.n; i++) {
+    tp[i * 3] = box.C.x + c.pos[i * 3] * scale;
+    tp[i * 3 + 1] = box.ground + c.pos[i * 3 + 1] * scale;
+    tp[i * 3 + 2] = box.C.z + c.pos[i * 3 + 2] * scale;
+  }
+  return put(fxShapeTex(tp, c.col, c.n, null, false, `${c.label}${fxState.morph.align === 'real' ? '(本来の大きさ)' : `(大きさ ×${scale < 0.1 ? scale.toFixed(3) : scale.toFixed(2)})`}`));
+}
+// 次へ変わる用意: 今の形(動かす点群が本来の形でなければ、その形の点)から、行き先の形(動かす点群の本来の形なら、自分の位置)へ
+function fxMorphPrepare() {
+  if (fxMorph.prepared === fxMorph.idx) return true;
+  const L = fxMorph.list, u = cubeUniforms;
+  const from = L[fxMorph.idx], next = L[(fxMorph.idx + 1) % L.length];
+  const own = fxHolderKey();
+  const shFrom = own === from ? null : fxReal.shapes.get(from);
+  const refBox = shFrom ? shFrom.box : fxHolderBox();
+  let shTo = null;
+  if (next !== own) {
+    shTo = fxShapeFor(next, refBox);
+    if (shTo === null) return false;
+    if (shTo === false) { fxMorph.err = '文字を点にできませんでした'; return false; }
+  }
+  const cd = fxCdfFor(fxMorph.holder);
+  if (!cd) return false;
+  u.uMCdf.value = cd.tex;
+  u.uMBoxA.value.set(cd.min.x, cd.min.y, cd.min.z, 0);
+  u.uMBoxB.value.set(cd.inv.x, cd.inv.y, cd.inv.z, 0);
+  u.uMFrom.value = shFrom ? shFrom.tex : FX_TEX0;
+  u.uMTo.value = shTo ? shTo.tex : FX_TEX0;
+  u.uMA.value.set(shFrom ? 1 : 0, shFrom ? shFrom.n : 0, shTo ? shTo.n : 0, shTo && shTo.colOwn ? 1 : 0);
+  u.uMW.value.set(shFrom ? shFrom.w : 1, shTo ? shTo.w : 1, 0.0015 * fxPart.snap.box.S, FX_CDF_G);
+  // 動き出す順(高さ): 本来の形(元のモデル・相手の本物)へ着く時は行き先の高さ、本来の形から離れる時は今の高さで
+  const toReal = next === 'cur' || next === own || fxViewable(next);
+  const hb = toReal ? (shTo ? shTo.box : fxHolderBox()) : (shFrom ? shFrom.box : fxHolderBox());
+  u.uMFr.value.set(hb.min.y, 1 / Math.max(1e-6, hb.max.y - hb.min.y), toReal ? 1 : 0, shFrom && shFrom.colOwn ? 1 : 0);
+  fxMorph.label = shTo ? shTo.label : (next === 'cur' ? fxModelTitle(bmCurId()) : fxTargetLabel(next));
   fxMorph.prepared = fxMorph.idx;
   return true;
 }
-// 動き出す順番を、その位置の高さ(元のモデルの高さの範囲で 0〜1)にする
-function fxMetaBottom(pos, n) {
-  const fr = fxPart.front, mn = fr ? fr.mn : 0, sp = Math.max(1e-6, (fr ? fr.mx : 1) - mn), m = fxPart.meta;
-  for (let i = 0; i < n; i++) m[i * 2] = Math.max(0, Math.min(1, (pos[i * 3 + 1] - mn) / sp));
-}
-// 変形が終わって見せ終えた: 相手を新しい「今」にする
-function fxMorphSwap() {
-  const n = fxPart.n;
-  fxPart.posA.set(fxPart.posB.subarray(0, n * 3));
-  fxPart.colA.set(fxPart.colB.subarray(0, n * 3));
-  for (let i = 0; i < n; i++) fxPart.dust[i * 2] = fxPart.dust[i * 2 + 1];
-  fxPartDirty('position', 'color', 'aDust');
+// 変形が終わって見せ終えた: 行き先を新しい「今」にする
+function fxMorphNext() {
   fxMorph.idx = (fxMorph.idx + 1) % fxMorph.list.length;
   // 次と その次の相手を先に読み込んでおく
   const L = fxMorph.list;
   for (const d of [1, 2]) { const k = L[(fxMorph.idx + d) % L.length]; if (k && (k.startsWith('ds:') || k.startsWith('local:'))) fxMorphLoad(k); }
 }
-// 変形で、元のモデルの形で止まっている区間か(この区間の後で次へ変わる)
-function fxMorphHoldCur() { const L = fxMorph.list; return L.length > 1 && L[(fxMorph.idx + 1) % L.length] === 'cur'; }
-// 区間の並び(粒子の演出)
+// 区間の並び(散る・変形)
 function fxCycle(p) {
   const P = FX_PATTERNS[p];
   if (P.kind === 'part') return P.cycle;
@@ -23423,7 +23568,9 @@ const _efBox = new THREE.Box3(), _efC = new THREE.Vector3(), _efV = new THREE.Ve
 function fxShowOriginal() {
   const u = cubeUniforms;
   if (u.uFxMode.value !== 0) u.uFxMode.value = 0;
-  if (fxPart.obj) fxPart.obj.visible = false;
+  fxReal.mainHidden = false;
+  if (fxReal.frozen) fxRealFreeze(false);
+  for (const v of fxViews.values()) v.obj.visible = false;
 }
 function fxTick(dt) {
   const u = cubeUniforms;
@@ -23440,7 +23587,7 @@ function fxTick(dt) {
   // 目(VR では近くの動きを弱める)
   const vr = renderer.xr.isPresenting;
   if (P.kind === 'live') {
-    if (fxPart.obj) fxPart.obj.visible = false;
+    if (fxReal.on) fxRealEnd();
     if (run) fxState.t += dt * mul;
     const box = modelWorldBox(_efBox);
     if (box.isEmpty()) { u.uFxMode.value = 0; return; }
@@ -23478,85 +23625,64 @@ function fxTick(dt) {
     }
     return;
   }
-  // 粒子
-  if (!fxPart.obj) {
-    const r = fxPartStart(p, { demo: fxState.demo });
+  // 散る・変形: 表示している点そのものを動かす
+  if (!fxReal.on) {
+    const r = fxRealStart(p, { demo: fxState.demo });
     if (r === false) { fxStop(); return; }
     if (!r) { u.uFxMode.value = 0; return; } // 待っている間は元の点群を見せる
   }
-  const pu = fxPartUniforms;
   const morph = P.kind !== 'part';
-  if (run) pu.uPTime.value += dt * mul;
-  if (vr) { const e = fxCamW().eye; pu.uPEye.value.set(e.x, e.y, e.z, 1); pu.uPNear.value.set(1, 3); } else pu.uPEye.value.w = 0;
+  if (run) u.uPTime.value += dt * mul;
+  if (vr) { const e = fxCamW().eye; u.uPEye.value.set(e.x, e.y, e.z, 1); u.uPNear.value.set(1, 3); } else u.uPEye.value.w = 0;
+  fxRealFrame();
   const cyc = fxCycle(p);
   // 始める前: 少し元の点群を見せる
   if (fxState.pre > 0) {
     if (run) fxState.pre = Math.max(0, fxState.pre - dt * mul);
-    if (fxState.pre > 0) { pu.uPSeg.value.set(1, 1, 0, 0); pu.uPT.value = 0; fxSyncApply(null); return; }
+    if (fxState.pre > 0) { u.uPSeg.value.set(1, 1, 0, 0); u.uPT.value = 0; fxRealFreeze(false); fxRealShow('main', 0); return; }
   }
   let s = cyc[fxState.seg % cyc.length];
-  // 元のモデルの形で止まっているか(その間は元の点群を見せる)
-  const atCur = () => !morph || fxMorph.list[fxMorph.idx] === 'cur';
   if (morph && s.k === 'change' && fxState.segT === 0) {
     // 相手を用意できるまで待つ(読み込み中)
-    if (!fxMorphPrepare()) { pu.uPSeg.value.set(1, 1, 0, 0); pu.uPT.value = 0; fxSyncApply(atCur() ? null : 'part'); return; }
+    if (!fxMorphPrepare()) { fxRealFreeze(false); fxMorphShowHeld(); return; }
   }
   if (run) fxState.segT += dt * mul;
   while (fxState.segT >= s.T) {
     fxState.segT -= s.T;
-    if (morph && s.k === 'hold') fxMorphSwap();
+    if (morph && s.k === 'hold') fxMorphNext();
     fxState.seg = (fxState.seg + 1) % cyc.length;
     s = cyc[fxState.seg];
-    if (morph && s.k === 'change') { if (!fxMorphPrepare()) { fxState.segT = 0; pu.uPSeg.value.set(1, 1, 0, 0); fxSyncApply(atCur() ? null : 'part'); return; } }
+    if (morph && s.k === 'change') { if (!fxMorphPrepare()) { fxState.segT = 0; fxRealFreeze(false); fxMorphShowHeld(); return; } }
   }
   const T = s.T;
-  pu.uPT.value = fxState.segT;
+  u.uPT.value = fxState.segT;
   const tau = s.tau || 1;
-  if (s.k === 'out' || s.k === 'change') pu.uPSeg.value.set(T, Math.min(tau, T), 1, 0);
-  else if (s.k === 'back') pu.uPSeg.value.set(T, Math.min(tau, T), -1, 0);
-  else pu.uPSeg.value.set(T, 1, 0, s.k === 'hold1' || s.k === 'hold' ? 1 : 0);
-  pu.uPFront.value.set(s.rand ? 1 : 0, s.rev ? 1 : 0);
-  // 1階ずつ: 1粒の動く時間を短くして、階ごとに分かれて見えるように
+  if (s.k === 'out' || s.k === 'change') u.uPSeg.value.set(T, Math.min(tau, T), 1, 0);
+  else if (s.k === 'back') u.uPSeg.value.set(T, Math.min(tau, T), -1, 0);
+  else u.uPSeg.value.set(T, 1, 0, s.k === 'hold1' || s.k === 'hold' ? 1 : 0);
+  u.uPFront.value.set(s.rand ? 1 : 0, s.rev ? 1 : 0);
+  // 1階ずつ: 1点の動く時間を短くして、階ごとに分かれて見えるように
   if (P.kind === 'part' && fxFront(p) === 'floors' && clipState.floors && clipState.floors.ok && clipState.floors.floors.length >= 2 && (s.k === 'out' || s.k === 'back') && !s.rand) {
-    pu.uPSeg.value.y = Math.min(pu.uPSeg.value.y, T / (clipState.floors.floors.length + 0.5));
+    u.uPSeg.value.y = Math.min(u.uPSeg.value.y, T / (clipState.floors.floors.length + 0.5));
   }
-  // 元の形の間は元の点群。粒子が離れていく区間は、その場所の粒子が動き出す前に元の点を消し、
-  // 戻ってくる区間は、その場所の粒子が戻った所から元の点を出す(組み上がるの舞い上がりのように ばらばらの順の時は、ばらばらに消す)
-  let vis = 'part';
-  const leave = morph ? s.k === 'change' && atCur() : s.k === 'out';
-  const arrive = morph ? s.k === 'change' && fxMorph.list[(fxMorph.idx + 1) % fxMorph.list.length] === 'cur' : s.k === 'back';
-  const rest = morph ? s.k === 'hold' && fxMorphHoldCur() : s.k === 'hold0';
-  if (leave) vis = { dir: 1, order: s.rand ? 'rand' : 'front' };
-  else if (arrive) vis = { dir: -1, order: s.rev ? 'rev' : 'front' };
-  else if (rest) vis = null;
-  // 粒子が離れ始める時: 元の点群を見せている間に断面・切り抜きが変わっていたら、粒子を取り出し直す
-  const leaving = vis && vis !== 'part' && vis.dir > 0;
-  if (leaving && !fxState.thin) fxPartRefill(p);
-  fxState.thin = !!leaving;
-  fxSyncApply(vis);
-  if (morph) fxViewSync(s);
-}
-// 元の点群と粒子の出し方: null = 元の点群だけ / 'part' = 粒子だけ / { dir, order } = 粒子と一緒に、元の点を消していく(dir 1)・出していく(dir -1)
-function fxSyncApply(st) {
-  const u = cubeUniforms;
-  if (st === null) { u.uFxMode.value = 0; fxPart.obj.visible = false; return; }
-  fxPart.obj.visible = true;
-  if (st === 'part') { u.uFxMode.value = 9; return; }
-  u.uFxMode.value = 8;
-  fxSyncThresh(u, st);
-}
-// 前線の順で消す・出す時の閾値: u.uFxTh はその点群のもの、前線の式(uFxTs・uFxFa・uFxFb・uFxFl・uFxFlP)は元の点群と相手で共通
-function fxSyncThresh(u, st) {
-  const pu = fxPartUniforms, segLen = pu.uPSeg.value.x, tau = pu.uPSeg.value.y;
-  const span = Math.max(1e-3, max0(segLen - tau));
-  // ばらばらの順: 粒子が動き出す間ずっと、点ごとに決まった時に
-  if (st.order === 'rand') {
-    u.uFxTh.value.set(fxState.segT, st.dir, 0, span);
-    return;
+  const moving = s.k === 'out' || s.k === 'back' || s.k === 'change';
+  if (!morph) {
+    // 散る: 離れ始める時、元の点群を見せている間に断面・切り抜きが変わっていたら、見本を取り直す
+    if (s.k === 'out' && !fxState.thin) fxRealRefill(p);
+    fxState.thin = s.k === 'out';
+    fxRealShow('main', s.k === 'hold0' ? 0 : 7);
+  } else fxMorphFrame(s);
+  // 動いている間は、動かしている点群の読み込み・出し入れを止める(止まっている間は表示レベルどおりに読む)
+  fxRealFreeze(moving);
+  // 重い時は、点を減らさずに流す回数を減らす
+  if (moving && run) {
+    fxReal.ft = fxReal.ft ? fxReal.ft * 0.95 + dt * 0.05 : dt;
+    const now = performance.now();
+    if (fxReal.ft > 1 / 25 && u.uPSteps.value > 1 && now - fxReal.stepAt > 1500) { u.uPSteps.value -= 1; fxReal.stepAt = now; fxReal.ft = 0; }
   }
-  u.uFxTh.value.set(fxState.segT, st.dir, st.order === 'rev' ? 2 : 1, 0);
-  u.uFxTs.value.set(max0(segLen - tau), tau, FX_WAIT_LEAD, 0);
-  // 前線の式を ワールド座標の式に直す(W = (ワールド − 原点) / 縮尺)
+}
+// 動き出す順番の式を ワールド座標の式に直して入れる(W = (ワールド − 原点) / 縮尺)
+function fxFrontUniforms(u) {
   const fr = fxPart.front, ws = worldScale || 1, O = datasetFrame.position;
   const sp = Math.max(1e-6, fr.mx - fr.mn), A = 1 / sp;
   if (fr.floors) {
@@ -23574,7 +23700,6 @@ function fxSyncThresh(u, st) {
     u.uFxFb.value.set(-fr.mn / sp, 1, A / ws, 0);
   } else u.uFxFb.value.set(0, 2, 0, 0);
 }
-const max0 = (v) => (v > 0 ? v : 0);
 // 毎フレーム: 切る時に舞う(オンの時)
 const _cfBox = new THREE.Box3(), _cfEye = new THREE.Vector3(), _cfC = new THREE.Vector3(), _cfR = new THREE.Vector3();
 function cutFlyTick(dt) {
@@ -23638,10 +23763,9 @@ function fxPause(by = 'user') {
 }
 function fxStop() {
   fxState.status = 'idle'; fxState.pausedBy = null; fxState.demo = false; fxState.waiting = '';
-  fxPartFree();
+  fxRealEnd();
   fxViewDisposeAll();
-  fxPart.snap = null;
-  fxMorph.base = null;
+  fxPart.snap = null; fxPart.front = null;
   fxState.pre = 0; fxState.thin = false;
   const u = cubeUniforms; u.uFxMode.value = 0;
   fxSyncUi();
@@ -23649,13 +23773,12 @@ function fxStop() {
 // 種類を選ぶ(再生中ならそのまま新しい種類で続ける)
 function fxSetPattern(p, { demo = false } = {}) {
   if (!FX_PATTERNS[p]) return;
-  const wasPart = fxPart.obj && fxIsPart(fxState.pattern);
   if (!demo && fxState.demo) fxState.demo = false;
   fxState.pattern = p;
   if (!demo) fxSavePrefs();
   fxState.t = 0; fxState.status2 = ''; fxState.waiting = '';
   fxState.ringW = null;
-  if (wasPart || fxPart.obj) fxPartFree();
+  if (fxReal.on) fxRealEnd();
   fxViewDisposeAll();
   { const { right } = fxCamW(); fxState.dirW.copy(right); }
   fxState.demoMul = demo && fxIsPart(p) ? Math.max(1, fxCycleLen(p) / FX_DEMO_SEC) : 1;
@@ -23736,7 +23859,7 @@ function fxApplyCaptured(o) {
 function resetFxToDefaults(clearText = false) {
   if (recState.on) recStop();
   fxStop();
-  fxState.pattern = 'sway'; fxState.gains = {}; fxState.fronts = {};
+  fxState.pattern = 'scatter'; fxState.gains = {}; fxState.fronts = {};
   fxState.text = { font: 'kaisho', color: 'height' };
   if (clearText) { const id = bmCurId(); if (id != null) delete fxState.texts[String(id)]; }
   fxState.morph = { targets: null, align: 'fit' };
@@ -24413,7 +24536,7 @@ function fxSyncUi() {
 }
 let _fxMorphSig = '';
 // 文字の設定が変わった: 文字を使う演出は始めからやり直す(新しい文字で)
-function fxRestartText() { if ((fxState.pattern === 'text' || fxState.pattern === 'mtext') && fxPart.obj) fxPartFree(); }
+function fxRestartText() { if ((fxState.pattern === 'text' || fxState.pattern === 'mtext') && fxReal.on) fxRealEnd(); }
 function fxRenderMorphList() {
   const box = document.getElementById('fx-morph-list');
   if (!box) return;
@@ -24468,10 +24591,10 @@ function fxSyncLive() {
     const pb = e.target.closest('[data-fx-pat]');
     if (pb) { fxSetPattern(pb.dataset.fxPat); if (fxState.status !== 'play') fxPlay(); return; }
     const fb = e.target.closest('[data-fx-front]');
-    if (fb) { fxState.fronts[fxState.pattern] = fb.dataset.fxFront; fxSavePrefs(); if (fxPart.obj) fxPartFree(); fxState.status2 = ''; fxSyncUi(); return; }
+    if (fb) { fxState.fronts[fxState.pattern] = fb.dataset.fxFront; fxSavePrefs(); if (fxReal.on) fxRealEnd(); fxState.status2 = ''; fxSyncUi(); return; }
     if (e.target.closest('#fx-morph-load')) { fxMorphSaveStart(); return; }
     const ab = e.target.closest('[data-fx-align]');
-    if (ab) { fxState.morph.align = ab.dataset.fxAlign === 'real' ? 'real' : 'fit'; fxSavePrefs(); if ((fxState.pattern === 'morph' || fxState.pattern === 'mtext') && fxPart.obj) fxPartFree(); fxSyncUi(); return; }
+    if (ab) { fxState.morph.align = ab.dataset.fxAlign === 'real' ? 'real' : 'fit'; fxSavePrefs(); if ((fxState.pattern === 'morph' || fxState.pattern === 'mtext') && fxReal.on) fxRealEnd(); fxSyncUi(); return; }
     const fo = e.target.closest('[data-fx-font]');
     if (fo) { fxState.text.font = FX_FONTS.includes(fo.dataset.fxFont) ? fo.dataset.fxFont : 'kaisho'; fxSavePrefs(); fxFontEnsure(fxState.text.font); fxRestartText(); fxSyncUi(); return; }
     const tc = e.target.closest('[data-fx-tcolor]');
@@ -24492,8 +24615,8 @@ function fxSyncLive() {
       g[k] = Math.max(FX_GAIN_MIN, Math.min(FX_GAIN_MAX, fxSlToGain(e.target.value)));
       fxState.gains[fxState.pattern] = g;
       fxSavePrefs();
-      // 粒子の強さ・細かさは今の粒子に反映
-      if (fxPart.obj && fxPart.snap && fxIsPart()) {
+      // 散る・変形の強さ・細かさは、動いている点にすぐ反映
+      if (fxReal.on && fxPart.snap && fxIsPart()) {
         const P = FX_PATTERNS[fxState.pattern], S = fxPart.snap.box.S;
         fxPartUniforms.uPDist.value = (P.dist || 0.15) * S * g.amp;
         fxPartUniforms.uPFreq.value = 1 / Math.max(1e-3, (P.len || 1 / 6) * S / g.detail);
@@ -24519,7 +24642,7 @@ function fxSyncLive() {
       const all = fxMorphCandidates().filter(c => c.ok).map(c => c.key);
       fxState.morph.targets = keys.length === all.length ? null : keys;
       fxSavePrefs();
-      if ((fxState.pattern === 'morph' || fxState.pattern === 'mtext') && fxPart.obj) fxPartFree();
+      if ((fxState.pattern === 'morph' || fxState.pattern === 'mtext') && fxReal.on) fxRealEnd();
       fxSyncUi();
     }
   });
@@ -24527,7 +24650,7 @@ function fxSyncLive() {
   $('fx-gain-reset').addEventListener('click', () => {
     delete fxState.gains[fxState.pattern]; delete fxState.fronts[fxState.pattern];
     if (fxState.pattern === 'text' || fxState.pattern === 'mtext') fxSetText(bmCurId() ?? '', '');
-    fxSavePrefs(); if (fxPart.obj) fxPartFree(); fxSyncUi();
+    fxSavePrefs(); if (fxReal.on) fxRealEnd(); fxSyncUi();
   });
   // 今のモデルの文字(モデルごとに覚える。空ならタイトル)
   const ta = $('fx-text');
@@ -24586,8 +24709,8 @@ document.addEventListener('input', (e) => {
 });
 cutLookSyncUi();
 testHooks.look = { state: cutLook, set: cutLookSet, hist: fxSH };
-testHooks.fx = { state: fxState, part: fxPart, morph: fxMorph, targets: fxTargets, views: () => [...fxViews.values()].map(v => ({ key: v.key, ready: v.ready, pts: v.pts, vis: v.obj.visible, root: v.root, mode: v.mat.uniforms.uFxMode.value })), saveLv: fxSaveLv, viewMap: fxViews, play: fxPlay, pause: fxPause, stop: fxStop, setPattern: fxSetPattern, demo: fxDemoStart, next: fxNext,
-  uniforms: () => ({ mode: cubeUniforms.uFxMode.value, cutOn: cubeUniforms.uFxCutOn.value, cutP: cubeUniforms.uFxCutP.value.toArray(), histN: cubeUniforms.uFxHN.value, seg: fxPartUniforms.uPSeg.value.toArray(), pt: fxPartUniforms.uPT.value }),
+testHooks.fx = { state: fxState, part: fxPart, real: fxReal, frame: () => datasetFrame, morph: fxMorph, targets: fxTargets, views: () => [...fxViews.values()].map(v => ({ key: v.key, ready: v.ready, pts: v.pts, vis: v.obj.visible, root: v.root, mode: v.mat.uniforms.uFxMode.value })), saveLv: fxSaveLv, viewMap: fxViews, play: fxPlay, pause: fxPause, stop: fxStop, setPattern: fxSetPattern, demo: fxDemoStart, next: fxNext,
+  uniforms: () => ({ mode: cubeUniforms.uFxMode.value, cutOn: cubeUniforms.uFxCutOn.value, cutP: cubeUniforms.uFxCutP.value.toArray(), histN: cubeUniforms.uFxHN.value, seg: cubeUniforms.uPSeg.value.toArray(), pt: cubeUniforms.uPT.value, holder: fxMorph.holder, mainHidden: fxReal.mainHidden, frozen: fxReal.frozen, steps: cubeUniforms.uPSteps.value }),
   textShape: fxTextShape, capture: fxCaptureState, apply: fxApplyCaptured, rec: recState, recStart, recStop, loadDataset: fxLoadDataset, bmGo, bmCapture, vrButtons: fxVrButtons };
 
 let _renderPausedForChooser = false;
@@ -24812,10 +24935,10 @@ renderer.setAnimationLoop(() => {
     }
 
     // tiles.update() の直前に、cameraの行列が最新であることを保証する
-    // (VR時はworldを直接書いた値、非VR時は階層から計算された値)
-    tiles.update();
+    // (VR時はworldを直接書いた値、非VR時は階層から計算された値)。演出で元の点群を動かしている間は読み込み・出し入れを止める
+    if (!fxFreezeMain()) tiles.update();
   }
-  if (!topdownState.active) { overlayTick(camera); fxViewTick(camera); }
+  if (!topdownState.active) { if (!fxFreezeMain()) overlayTick(camera); fxViewTick(camera); }
 
   // ロード進捗UIの更新(rendering⇄ready 判定もここで行う)
   updateLoadProgress();
@@ -24849,15 +24972,15 @@ renderer.setAnimationLoop(() => {
       tiles.setResolutionFromRenderer(orthoCamera, renderer);
       _orthoCameraRegistered = true;
     }
-    if (tiles) {
+    if (tiles && !fxFreezeMain()) {
       tiles.setResolutionFromRenderer(orthoCamera, renderer);
       orthoCamera.updateMatrixWorld(true);
       tiles.update();
     }
-    overlayTick(orthoCamera);
+    if (!fxFreezeMain()) overlayTick(orthoCamera);
     fxViewTick(orthoCamera);
-    if (localInstances.size) { orthoCamera.updateMatrixWorld(true); localUpdate(orthoCamera); }
-    pcTick();
+    if (localInstances.size && !fxFreezeMain()) { orthoCamera.updateMatrixWorld(true); localUpdate(orthoCamera); }
+    if (!fxFreezeMain()) pcTick();
     renderScene(orthoCamera);
   } else {
     // 真俯瞰から戻った直後、ortho 登録を解除して通常カメラ評価に戻す
@@ -24866,8 +24989,8 @@ renderer.setAnimationLoop(() => {
       _orthoCameraRegistered = false;
       _tilesCameraRegistered = false; // 通常カメラを再登録させる
     }
-    if (localInstances.size) localUpdate(camera);
-    pcTick();
+    if (localInstances.size && !fxFreezeMain()) localUpdate(camera);
+    if (!fxFreezeMain()) pcTick();
     renderScene(camera);
   }
 

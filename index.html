@@ -1642,12 +1642,11 @@
     #topdown-bar > .tdb-head { flex: none; cursor: pointer; }
     #topdown-bar > .tdb-body { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
     #topdown-bar > #info-topdown { flex: 0 1 auto; min-height: 0; }
-    #topdown-bar.td-fold > .tdb-body, #topdown-bar.td-fold > #info-topdown { display: none !important; }
+    #topdown-bar.td-fold > .tdb-body { display: none !important; }
     .tdb-fold {
-      flex: none; width: 30px; height: 30px; padding: 0; background: transparent; color: #00c8ff;
-      border: 1px solid rgba(0,200,255,0.45); border-radius: 4px; font-size: 13px; line-height: 1; cursor: pointer;
+      flex: none; padding: 4px 2px 4px 6px; background: transparent; border: none; color: var(--acc, #00c8ff);
+      font: bold 12px sans-serif; line-height: 1; cursor: pointer; touch-action: manipulation;
     }
-    #topdown-bar.td-fold .tdb-fold { transform: rotate(-90deg); }
     .tdb-head { display: flex; align-items: center; gap: 10px; }
     body #topdown-bar #topdown-compass {
       position: static; width: 40px; height: 40px; flex: none; cursor: pointer; filter: none;
@@ -1655,19 +1654,14 @@
     #topdown-bar #topdown-compass svg { width: 40px; height: 40px; display: block; }
     .tdb-titlebox { flex: 1; min-width: 0; }
     .tdb-title { font-weight: bold; color: #00c8ff; letter-spacing: 1px; font-size: 13px; }
-    .tdb-hint { color: rgba(200,221,232,0.75); font-size: 11px; line-height: 1.4; }
     .tdb-x {
       flex: none; width: 34px; height: 30px; padding: 0; background: transparent; color: #00c8ff;
       border: 1px solid rgba(0,200,255,0.45); border-radius: 4px; font-size: 18px; line-height: 1; cursor: pointer;
     }
     .tdb-body { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 8px; }
-    .tdb-range, .tdb-slice { display: flex; align-items: center; gap: 6px; flex: 1 1 260px; min-width: 0; }
-    .tdb-range input[type="range"], .tdb-slice input[type="range"] { flex: 1; min-width: 80px; accent-color: #00c8ff; }
+    .tdb-slice { display: flex; align-items: center; gap: 6px; flex: 1 1 260px; min-width: 0; }
+    .tdb-slice input[type="range"] { flex: 1; min-width: 80px; accent-color: #00c8ff; }
     .tdb-lab { white-space: nowrap; color: #c8e0ec; }
-    #topdown-range-num {
-      width: 64px; font-family: monospace; background: rgba(0,0,0,0.4); color: #00c8ff;
-      border: 1px solid rgba(0,200,255,0.4); border-radius: 3px; padding: 2px 4px;
-    }
     .tdb-unit, .tdb-val { white-space: nowrap; font-family: monospace; color: #c8e0ec; }
     .tdb-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
     .tdb-btn {
@@ -1683,11 +1677,6 @@
     #topdown-bar .tdb-btn[aria-pressed="true"] { background: rgba(0,200,255,0.3); color: #fff; border-color: #00c8ff; }
     .tdb-btn[hidden] { display: none; }
     .tdb-export { display: inline-flex; align-items: center; gap: 4px; }
-    #export-scale {
-      font: bold 12px sans-serif; background: transparent; color: #00c8ff;
-      border: 1px solid rgba(0,200,255,0.45); border-radius: 4px; padding: 5px 6px; cursor: pointer;
-    }
-    #export-scale option { background: #0b1016; color: #dcebf2; }
     .tdb-slice { flex-basis: 100%; }
     .tdb-slice[hidden] { display: none; }
     /* 真俯瞰図の間は、VRの説明・VRボタン・▲▼・スティックの案内は出さない */
@@ -1697,7 +1686,6 @@
     /* スマホ・タブレット: 画面の下(クレジット行の上)。右のボタン列とは重ねない */
     body.touch #topdown-bar { left: 8px; right: var(--rail-space, 62px); max-width: none; margin: 0; }
     body.touch.touch-wide #topdown-bar { right: var(--rail-space, 62px); max-width: 640px; }
-    body.touch:not(.touch-wide) .tdb-hint { font-size: 10px; }
     @media (orientation: landscape) and (max-height: 500px) {
       body.touch #topdown-bar { padding: 6px 8px 8px; }
       body.touch #topdown-bar .tdb-body { margin-top: 4px; }
@@ -2178,6 +2166,9 @@
     body:not(.touch) [data-nav-mode="orbit"], body:not(.touch) [data-nav-mode="walk"] { display: none !important; }
     #fps-mon { position: fixed; top: 2px; right: 6px; z-index: 1150; pointer-events: none; font: bold 11px ui-monospace, monospace; color: #9fe8ff; text-shadow: 0 0 3px #000, 0 0 3px #000; }
     #fps-mon[hidden] { display: none; }
+    #pts-mon { position: fixed; top: 2px; right: 6px; z-index: 1150; pointer-events: none; font: bold 11px ui-monospace, monospace; color: #9fe8ff; text-shadow: 0 0 3px #000, 0 0 3px #000; }
+    #pts-mon.below-fps { top: 16px; }
+    #pts-mon[hidden] { display: none; }
     /* 初期値に戻す(ホームの右隣) */
     #reset-quick-btn {
       position: fixed; top: 16px; left: 144px; z-index: 110; width: 40px; height: 37px; padding: 0;
@@ -2229,12 +2220,12 @@
     body.touch #cp-toolbar .cp-info-all { white-space: normal; }
     body.touch #cp-toolbar .cp-info-all { font-size: 11px; }
     /* 表示するもの: 外形の枠と寸法・目盛りと格子(ほかの表示/非表示ボタンと同じ見た目) */
-    #struct-box-toggle, #struct-grid-toggle, #fps-toggle, #quick-bar-toggle {
+    #struct-box-toggle, #struct-grid-toggle, #fps-toggle, #pts-toggle, #quick-bar-toggle {
       background: transparent; border: 1px solid rgba(0,200,255,0.6); color: #00c8ff;
       font-family: inherit; font-weight: bold; border-radius: 3px; cursor: pointer;
     }
-    #struct-box-toggle[aria-pressed="true"], #struct-grid-toggle[aria-pressed="true"], #fps-toggle[aria-pressed="true"], #quick-bar-toggle[aria-pressed="true"] { background: rgba(0,200,255,0.12); border-color: #00c8ff; color: #00c8ff; }
-    #struct-box-toggle[aria-pressed="false"], #struct-grid-toggle[aria-pressed="false"], #fps-toggle[aria-pressed="false"], #quick-bar-toggle[aria-pressed="false"] { background: transparent; border-color: rgba(160,180,195,0.5); color: rgba(160,180,195,0.8); }
+    #struct-box-toggle[aria-pressed="true"], #struct-grid-toggle[aria-pressed="true"], #fps-toggle[aria-pressed="true"], #pts-toggle[aria-pressed="true"], #quick-bar-toggle[aria-pressed="true"] { background: rgba(0,200,255,0.12); border-color: #00c8ff; color: #00c8ff; }
+    #struct-box-toggle[aria-pressed="false"], #struct-grid-toggle[aria-pressed="false"], #fps-toggle[aria-pressed="false"], #pts-toggle[aria-pressed="false"], #quick-bar-toggle[aria-pressed="false"] { background: transparent; border-color: rgba(160,180,195,0.5); color: rgba(160,180,195,0.8); }
     /* 見え方 */
     .look-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
     .look-grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; margin-top: 4px; }
@@ -2365,9 +2356,9 @@
     /* ── ボタンの文字の太さ(役割でそろえる) ──
        太字: 右の列・画面上のボタン(切り替え)と、主な操作(.btn-main・再生/止める・開く・体験を開始・切っている/いない)。
        普通: 選ぶボタン(向き・色分け・速さ・計測の種類など)・オン / オフ・その他の操作。切るパネルと真上・正対のバーの向きのボタンも普通 */
-    .dbg-btn, .tdb-btn, #topdown-bar .tdb-btn, #export-scale, .m-tool, .cut-b, .cut-b.nudge,
+    .dbg-btn, .tdb-btn, #topdown-bar .tdb-btn, .m-tool, .cut-b, .cut-b.nudge,
     #annotation-toggle, #topdown-toggle, #gsi-toggle, #gsi-solid-toggle, #model-toggle, #td-gsi-solid-toggle,
-    #struct-box-toggle, #struct-grid-toggle, #fps-toggle, #quick-bar-toggle { font-weight: normal; }
+    #struct-box-toggle, #struct-grid-toggle, #fps-toggle, #pts-toggle, #quick-bar-toggle { font-weight: normal; }
     .dbg-btn.btn-main, .cut-b.btn-main, .btn-main { font-weight: bold; }
   
     /* 遊覧: 経路を直接直す */
@@ -2637,7 +2628,7 @@
     <button type="button" id="controls-toggle" aria-label="設定を閉じる" title="設定を閉じる">×</button>
   </div>
   <div id="cp-toolbar" role="group" aria-label="まとめて開閉">
-    <button type="button" id="sec-all-btn" class="cp-info-all" aria-pressed="false" title="表示・移動・視点・データ・作業用と「個別に調整」を、まとめて開く・たたむ">▼ すべて開く</button>
+    <button type="button" id="sec-all-btn" class="cp-info-all" aria-pressed="false" title="表示・移動・視点・データ・作業用と「個別に調整」を、まとめて開く・たたむ">＋ すべて開く</button>
     <button type="button" id="info-all-btn" class="cp-info-all" aria-pressed="false" title="この設定パネルの ⓘ の説明を、まとめて開く・閉じる">ⓘ すべて開く</button>
   </div>
 
@@ -2827,6 +2818,7 @@
         <div class="show-item"><span class="show-cap">外形の枠と<wbr>寸法</span><button type="button" id="struct-box-toggle" aria-pressed="false">非表示</button></div>
         <div class="show-item"><span class="show-cap">目盛りと<wbr>格子</span><button type="button" id="struct-grid-toggle" aria-pressed="false">非表示</button></div>
         <div class="show-item"><span class="show-cap">フレーム<wbr>レート</span><button type="button" id="fps-toggle" aria-pressed="false">非表示</button></div>
+        <div class="show-item"><span class="show-cap">描いた点<wbr>の数</span><button type="button" id="pts-toggle" aria-pressed="false">非表示</button></div>
         <div class="show-item"><span class="show-cap">よく使う<wbr>ボタン</span><button type="button" id="quick-bar-toggle" aria-pressed="true">表示中</button></div>
       </div>
       <div id="gsi-options" hidden>
@@ -2847,6 +2839,7 @@
         <b>外形の枠と寸法</b>: データの範囲を囲む枠と、東西・南北・高さの長さ(地理の向きが分からない端末の3Dデータは X・Z)。<br>
         <b>目盛りと格子</b>: モデルの下端の高さに、切りのよい間隔の格子(太線は5本おき)と、角に高さの目盛り(下端からの高さ)。<br>
         <b>フレームレート</b>: 1 秒あたりに描いている画面の数(fps)を、右上に整数で出します。<br>
+        <b>描いた点の数</b>: いま画面に描いた点の数を、右上(フレームレートを出している時はその下)に万点の単位(四捨五入)で出します。1万点に足りない時は「1万点未満」です。<br>
         <b>よく使うボタン</b>: 画面の下(出典の上)に、範囲(切り抜き)・断面 の オン/オフ と、遊覧・演出 の ▶/❚❚・■ を出します。今の状態も分かります。
       </div>
     </div>
@@ -2874,7 +2867,7 @@
       <div id="info-nav" class="ctrl-info-body" hidden>
         <b>歩く</b>: 一人称で歩き回ります。建物の中や街並みを見るのに向いています。<br>
         <b>回す</b>: つかんだ所を中心に、模型を手に取って回すようにモデルを回して見ます。全体を見るのに向いています(最初はこちら)。<br>
-        <b>真上</b>: 真上から見下ろした地図のような表示(真俯瞰図)。切り替えるとモデル全体が入るように表示します。表示範囲・全体・断面の高さ・画像保存などは画面下のバーで操作します。VR 中は使えません。<br>
+        <b>真上</b>: 真上から見下ろした地図のような表示(真俯瞰図)。切り替えるとモデル全体が入るように表示します。全体・断面の高さ・画像保存などは真上・正対のパネルで操作します(拡大・縮小はピンチ・ホイール)。VR 中は使えません。<br>
         <b>正対</b>: 今向いている方角を、真横から遠近なしで見る図(立面図)。下のバーの「断面の位置」で、その向きの縦の面で切れます(切るパネルの切り口で東西の面・南北の面・今の方角を切っている時は、その断面のまま)。2本指のひねり(PC は右ドラッグ・← →)で向きが回ります。VR 中は使えません。<br>
         断面を切っている時は、真上は水平の断面の時だけ、正対は東西の面・南北の面・今の方角の断面の時だけ選べます。<br>
         <b>移動の速さ</b>(歩く): 右端の列の速さのボタンで 遅く→ふつう→速く を切り替えます。ふつうは、モデル全体を囲む箱の対角線を 20 秒で横切る速さです(大きいモデルは速く、小さいモデルはゆっくり)。<br>
@@ -3026,8 +3019,9 @@
   <span class="qb-g qb-auto"><span class="qb-k">遊覧</span><button type="button" class="qb-b qb-i" id="qb-auto-play" aria-pressed="false" title="遊覧の 再生 / 一時停止">▶</button><button type="button" class="qb-b qb-i" id="qb-auto-stop" title="遊覧を止める">■</button></span>
   <span class="qb-g qb-fx"><span class="qb-k">演出</span><button type="button" class="qb-b qb-i" id="qb-fx-play" aria-pressed="false" title="演出の 再生 / 一時停止">▶</button><button type="button" class="qb-b qb-i" id="qb-fx-stop" title="演出を止める">■</button></span>
 </div>
-<!-- フレームレート(右上。設定の「表示するもの」で出す) -->
+<!-- フレームレートと描いた点の数(右上。設定の「表示するもの」で出す) -->
 <div id="fps-mon" hidden aria-hidden="true"></div>
+<div id="pts-mon" hidden aria-hidden="true"></div>
 <!-- 初期値に戻す(確認あり。何も消さない) -->
 <button type="button" id="reset-quick-btn" aria-label="初期値に戻す" title="初期値に戻す(設定・道具の値をすべて初期値に。確認あり)">↺</button>
 <!-- 目線を水平に戻す(見上げ・見下ろしている時だけ) -->
@@ -3042,7 +3036,7 @@
 
 
 <!-- 真俯瞰図(真上から見る)の間だけ出すバー。ボタン列の「真上」で入り、× か「歩く」「回る」で元の視点に戻る。
-     コンパス(押すと 北が上 ⇔ 向いていた方向が上)・縮尺・表示範囲・断面・地図の立体/平面・画像保存をまとめる。 -->
+     コンパス(押すと 北が上 ⇔ 向いていた方向が上)・縮尺・断面・地図の立体/平面・画像保存をまとめる。 -->
 <div id="topdown-bar" hidden role="region" aria-label="真俯瞰図">
   <div class="tdb-head">
     <div id="topdown-compass" hidden role="button" tabindex="0" title="押すと 北が上 / 向いていた方向が上 を切り替え" aria-label="北が上と向いていた方向が上を切り替え">
@@ -3058,45 +3052,44 @@
     </div>
     <div class="tdb-titlebox">
       <div class="tdb-title-row"><span class="tdb-title">真俯瞰図</span><button type="button" class="ctrl-info tdb-info" aria-expanded="false" aria-controls="info-topdown" aria-label="真俯瞰図の説明">ⓘ</button></div>
-      <div class="tdb-hint" id="tdb-hint"></div>
     </div>
     <div id="topdown-scalebar" hidden>
       <div id="scalebar-label">100 m</div>
       <div id="scalebar-line"></div>
     </div>
-    <button type="button" class="tdb-fold" id="tdb-fold" aria-expanded="true" title="たたむ / 開く(見出しを押しても)" aria-label="真上・正対のパネルをたたむ・開く">▼</button>
+    <button type="button" class="tdb-fold" id="tdb-fold" aria-expanded="false" title="たたむ / 開く(見出しの行を押しても)" aria-label="真上・正対のパネルをたたむ・開く">▸</button>
     <button type="button" class="tdb-x" id="tdb-close" title="元の視点に戻る" aria-label="真俯瞰図を終えて元の視点に戻る">×</button>
   </div>
   <div id="info-topdown" class="ctrl-info-body tool-info" hidden>
     <div data-td-info="top">
-      <b>見出しの行</b>(▼): 押すと中身をたたむ・開く。入りきらない時はパネルの中でスクロールします(スマホでスティックを出している時は、スティックの上に出ます)。<br>
+      <b>操作</b>: <span data-td-ops="top"></span><br>
+      <b>見出しの行</b>(▸ ▾): 押すと中身をたたむ・開く(初めはたたんでいます)。入りきらない時はパネルの中でスクロールします(スマホでスティックを出している時は、スティックの上に出ます)。<br>
       真上から遠近なしで見下ろした図(真俯瞰図)です。地図のように、どこでも同じ縮尺で見られます(縮尺は画面の下の中央の線)。<br>
-      <b>表示範囲</b>: 画面の短い辺に入る長さ(m)。スライダーか数字で。<b>全体</b>: モデル全体が入るように戻します。<br>
+      <b>全体</b>: モデル全体が入るように戻します(拡大・縮小は操作のとおり)。<br>
       <b>北を上に</b>: 北を画面の上に(OFF: 真上にした時に向いていた方向が上)。左の方位磁針を押しても切り替わります。<br>
       <b>断面の高さ</b>: スライダーを右の端(一番上)から左へ動かすと、その高さより下だけを表示します(切るパネルの切り口と同じ断面。PC は切っている時 ↑↓ キーでも)。
       右の端に戻すと切りません。水平に切っている時は、その断面のまま始まり、ここで動かした高さは「回す」「歩く」に戻っても残ります。
       それ以外(切っていない時・ほかの向きの時)は切らない状態から始まり、閉じると入る前の断面に戻ります(ここで切った断面は消えます)。<br>
       <b>地図: 平面 / 立体</b>: 地図を重ねている時の起伏の有無。<br>
-      <b>2倍 / 4倍・画像保存</b>: 今の図を PNG 画像で保存します。2倍・4倍は画像の精細さで、画面の縦横それぞれ2倍・4倍の画素数で描きます
-      (例: 1280×720 の画面なら 4倍で 5120×2880)。4倍は細部まで拡大して見られますが、保存に時間とメモリがかかります。縮尺・方位・出典も入ります。<br>
-      <b>連続保存</b>: 断面を「m おき」の間隔で端から端まで動かしながら、画像をまとめて1つの ZIP で保存します(各階の平面図・断面図をまとめて作る時に)。断面の切り方(片側を消す / 薄く切る)は切るパネルのまま。精細さは 2倍まで(4倍を選んでいても 2倍)で、200 枚までです。切り抜いている時は、切り抜いた範囲の端から端までです。
+      <b>画像保存</b>: 今の図を PNG 画像で保存します。画面の縦横それぞれ4倍の画素数で描くので(例: 1280×720 の画面なら 5120×2880)、細部まで拡大して見られます(保存に少し時間とメモリがかかります)。縮尺・方位・出典も入ります。<br>
+      <b>連続保存</b>: 断面を「m おき」の間隔で端から端まで動かしながら、画像をまとめて1つの ZIP で保存します(各階の平面図・断面図をまとめて作る時に)。断面の切り方(片側を消す / 薄く切る)は切るパネルのまま。枚数が多いので画面の縦横それぞれ2倍の画素数で、200 枚までです。演出の再生中は、保存する間だけ止めて元の形で写し、終わったら続きから再生します。切り抜いている時は、切り抜いた範囲の端から端までです。
       今の拡大・位置に関わらず、モデル全体と外形の枠(寸法は枠の外側)が入るように合わせ、ZIP の中の画像はすべて同じ画素数・縮尺・位置です(重ねて比べられます)。切り口の面にデータが無い位置(読み込んである点も 3D モデルの面も無い)は除き、出ている枚数どおりに保存します。
       ZIP はいつもダウンロード(共有の保存先がフォルダの時はそのフォルダ)へ保存します。<br>
       計測もできます。× か「回す」「歩く」で元の視点に戻ります。VR 中は使えません。<br>
       真上・正対の間も、右の列の「切る」でパネルを開けます(範囲・階・見せ方・点の書き出し。真上で多角形も描けます)。切り口の項目は押せません(断面はこのバーのスライダーで)。
     </div>
     <div data-td-info="face" hidden>
-      <b>見出しの行</b>(▼): 押すと中身をたたむ・開く。入りきらない時はパネルの中でスクロールします(スマホでスティックを出している時は、スティックの上に出ます)。<br>
+      <b>操作</b>: <span data-td-ops="face"></span><br>
+      <b>見出しの行</b>(▸ ▾): 押すと中身をたたむ・開く(初めはたたんでいます)。入りきらない時はパネルの中でスクロールします(スマホでスティックを出している時は、スティックの上に出ます)。<br>
       真横から遠近なしで見た図(立面図)です。初めは今向いている方角を見ます。<br>
       <b>方位磁針</b>: 見ている方角(上が見ている向き)。押すと裏側から見ます(片側を消す断面の時は、反対側の半分の切り口)。<br>
-      <b>表示範囲・全体</b>: 真俯瞰図と同じです(縮尺は画面の下の中央の線)。<br>
+      <b>全体</b>: 真俯瞰図と同じです(縮尺は画面の下の中央の線)。<br>
       <b>東西の面 / 南北の面 / 今の方角</b>: 見る向きを選び直します(東西の面 = 東西に伸びる面を正面から)。2本指をひねる(PC は右ドラッグ・← →)と、画面の中央を中心に向きが回ります。<br>
       <b>断面の位置</b>: スライダーを右の端(一番手前)から左へ動かすと、見ている向きの縦の面でその位置より手前を消して切り口を見ます(切るパネルの切り口と同じ断面。PC は切っている時 ↑↓ キーでも)。
       右の端に戻すと切りません。東西の面・南北の面・今の方角を切っている時は、その断面のまま始まり、ここで動かした位置は「回す」「歩く」に戻っても残ります。
       それ以外(切っていない時・水平などの時)は切らない状態から始まり、閉じると入る前の断面に戻ります(ここで切った断面は消えます)。<br>
-      <b>2倍 / 4倍・画像保存</b>: 今の図を PNG 画像で保存します。2倍・4倍は画像の精細さで、画面の縦横それぞれ2倍・4倍の画素数で描きます
-      (例: 1280×720 の画面なら 4倍で 5120×2880)。4倍は細部まで拡大して見られますが、保存に時間とメモリがかかります。縮尺・方位・出典も入ります。<br>
-      <b>連続保存</b>: 断面を「m おき」の間隔で端から端まで動かしながら、画像をまとめて1つの ZIP で保存します(各階の平面図・断面図をまとめて作る時に)。断面の切り方(片側を消す / 薄く切る)は切るパネルのまま。精細さは 2倍まで(4倍を選んでいても 2倍)で、200 枚までです。切り抜いている時は、切り抜いた範囲の端から端までです。
+      <b>画像保存</b>: 今の図を PNG 画像で保存します。画面の縦横それぞれ4倍の画素数で描くので(例: 1280×720 の画面なら 5120×2880)、細部まで拡大して見られます(保存に少し時間とメモリがかかります)。縮尺・方位・出典も入ります。<br>
+      <b>連続保存</b>: 断面を「m おき」の間隔で端から端まで動かしながら、画像をまとめて1つの ZIP で保存します(各階の平面図・断面図をまとめて作る時に)。断面の切り方(片側を消す / 薄く切る)は切るパネルのまま。枚数が多いので画面の縦横それぞれ2倍の画素数で、200 枚までです。演出の再生中は、保存する間だけ止めて元の形で写し、終わったら続きから再生します。切り抜いている時は、切り抜いた範囲の端から端までです。
       今の拡大・位置に関わらず、モデル全体と外形の枠(寸法は枠の外側)が入るように合わせ、ZIP の中の画像はすべて同じ画素数・縮尺・位置です(重ねて比べられます)。切り口の面にデータが無い位置(読み込んである点も 3D モデルの面も無い)は除き、出ている枚数どおりに保存します。
       ZIP はいつもダウンロード(共有の保存先がフォルダの時はそのフォルダ)へ保存します。<br>
       計測もできます。× か「回す」「歩く」で元の視点に戻ります。「真上」で真俯瞰図に切り替わります。<br>
@@ -3104,11 +3097,6 @@
     </div>
   </div>
   <div class="tdb-body">
-    <div class="tdb-range">
-      <span class="tdb-lab">表示範囲</span>
-      <input id="topdown-range-num" type="number" min="1" max="100000" step="1" value="25" aria-label="表示範囲(m)"><span class="tdb-unit">m</span>
-      <span class="sl-line"><input id="topdown-range-slider" type="range" min="0" max="1000" step="1" value="380" aria-label="表示範囲"></span>
-    </div>
     <div class="tdb-btns">
       <button type="button" class="tdb-btn" id="td-fit" title="モデル全体が入るように戻す">全体</button>
       <button type="button" class="tdb-btn" id="td-north" aria-pressed="false" title="北を画面の上にする(OFF: 向いていた方向が上)">北を上に</button>
@@ -3119,7 +3107,6 @@
       </span>
       <button type="button" class="tdb-btn" id="td-gsi-solid-toggle" aria-pressed="false" hidden title="地図の起伏の有無">地図: 平面</button>
       <span class="tdb-export">
-        <select id="export-scale" aria-label="保存する画像の精細さ"><option value="2">2倍</option><option value="4" selected>4倍</option></select>
         <button type="button" class="tdb-btn" id="export-png-btn" title="今の真俯瞰図を高解像度のPNG画像で保存(縮尺・方位・出典入り)">画像保存</button>
         <button type="button" class="tdb-btn" id="batch-toggle" aria-expanded="false" title="断面を決まった間隔で動かしながら、画像をまとめて保存(ZIP)">連続保存</button>
       </span>
@@ -3451,7 +3438,7 @@
     <button type="button" class="m-x" id="cut-close" aria-label="切るパネルを閉じる(切り抜き・断面は残る)" title="パネルを閉じる(切り抜き・断面は残る)">×</button>
   </div>
   <div class="psec-tools" role="group" aria-label="まとめて開く・閉じる">
-    <button type="button" class="psec-all" data-psec-all aria-pressed="false" title="下の項目をまとめて開く・たたむ">▼ すべて開く</button>
+    <button type="button" class="psec-all" data-psec-all aria-pressed="false" title="下の項目をまとめて開く・たたむ">＋ すべて開く</button>
     <button type="button" class="psec-all" data-info-all aria-pressed="false" title="このパネルの説明(ⓘ)をまとめて開く・閉じる">ⓘ すべて開く</button>
   </div>
   <div class="tp-tabs" role="tablist" aria-label="切るパネルの項目" data-tabs="cut">
@@ -3468,7 +3455,7 @@
     モデルを切って、中や切り口を見ます。上のタブで <b>範囲 / 切り口 / 共通</b> を切り替えます(オンの時はタブに「オン」)。<b>範囲(切り抜き)</b> = 箱・楕円(円)・多角形の柱で、残す所を決めます。<b>切り口(断面)</b> = 残った所を1枚の面で切って、中を見ます。
     どちらか一方だけでも、両方一緒にも使えます(両方の時は、切り抜いた範囲の中で断面を切ります)。<br>
     パネルを × で閉じても、切り抜き・断面は残ります(右の列の「切る」が光ります)。<b>見せ方</b>(切り口を表示・切り口を強調・切る時に舞う)は切り口(断面)だけ。範囲(切り抜き)は「外枠を表示」で枠を出します。<b>点の書き出し</b>は両方で残った点です。<br>
-    <b>▼ すべて開く / ⓘ すべて開く</b>: 下の項目と説明を、まとめて開く・閉じる(開閉はこの端末に残ります)。<br>
+    <b>＋ すべて開く / ⓘ すべて開く</b>: 下の項目と説明を、まとめて開く・閉じる(開閉はこの端末に残ります)。<br>
     <b>真上・正対</b>: 右の列の「真上」「正対」で、遠近なしの図にします(いつでも押せます)。水平に切っている時は真上に、東西の面・南北の面・今の方角を切っている時は正対に、断面を引き継ぎます。
     それ以外の断面は、その間だけ切らずに始め(下のバーで切れます)、閉じると入る前の断面に戻します(その間にバーで切った断面は消えます)。
     真上・正対の間は、切り口の項目は押せません(切るのは下のバーで)。範囲・階・見せ方・点の書き出しは使えます(真上で多角形を描くなど)。<br>
@@ -3806,7 +3793,7 @@
     <button type="button" class="m-x" id="fx-close" aria-label="演出のパネルを閉じる(演出は続く)" title="パネルを閉じる(演出は続く)">×</button>
   </div>
   <div class="psec-tools" role="group" aria-label="まとめて開く・閉じる">
-    <button type="button" class="psec-all" data-psec-all aria-pressed="false" title="下の項目をまとめて開く・たたむ">▼ すべて開く</button>
+    <button type="button" class="psec-all" data-psec-all aria-pressed="false" title="下の項目をまとめて開く・たたむ">＋ すべて開く</button>
     <button type="button" class="psec-all" data-info-all aria-pressed="false" title="このパネルの説明(ⓘ)をまとめて開く・閉じる">ⓘ すべて開く</button>
   </div>
   <div class="tp-tabs" role="tablist" aria-label="演出パネルの項目" data-tabs="fx">
@@ -3933,7 +3920,7 @@
     <button type="button" class="m-x" id="share-close" aria-label="共有のパネルを閉じる" title="パネルを閉じる(録画は続く)">×</button>
   </div>
   <div class="psec-tools" role="group" aria-label="まとめて開く・閉じる">
-    <button type="button" class="psec-all" data-psec-all aria-pressed="false" title="下の項目をまとめて開く・たたむ">▼ すべて開く</button>
+    <button type="button" class="psec-all" data-psec-all aria-pressed="false" title="下の項目をまとめて開く・たたむ">＋ すべて開く</button>
     <button type="button" class="psec-all" data-info-all aria-pressed="false" title="このパネルの説明(ⓘ)をまとめて開く・閉じる">ⓘ すべて開く</button>
   </div>
   <div class="tp-tabs" role="tablist" aria-label="共有パネルの項目" data-tabs="share">
@@ -3988,7 +3975,7 @@
       今の画面の 3D の絵を PNG 画像で保存します(ボタンやパネルは映りません)。データ名・日時・断面・切り抜きを左上、出典を左下に入れ、計測の値も入ります。P キーでも保存します。<br>
       <b>画質</b>: すぐ保存 = 今読み込まれている点で、すぐに描きます。高画質 = 保存する解像度で描き直し、細かい段階の読み込みを待ってから写します(待つのは 20 秒まで。その間は操作できません。上の印を押すと中止)。<br>
       <b>解像度</b>: 画面のまま(今の画面の画素数) / フル HD(長い辺 1920) / 4K(長い辺 3840) / 8K(長い辺 7680。PC で、端末が対応していれば)。縦横の比は画面のままです。大きいほど保存に時間とメモリがかかります。<br>
-      真上・正対の間は、バーの精細さ(2倍・4倍)で図(縮尺・方位入り)を保存します。保存先は下の「保存先」で選んだ所です。VR 中は保存できません。
+      真上・正対の間は、画面の4倍の画素数で図(縮尺・方位入り)を保存します。保存先は下の「保存先」で選んだ所です。VR 中は保存できません。
     </div>
     <div class="psec-b">
       <div class="cut-row"><span class="cut-k">画質</span>
@@ -4067,7 +4054,7 @@
     <button type="button" class="m-x" id="auto-close" aria-label="遊覧のパネルを閉じる(動きは続く)" title="パネルを閉じる(動きは続く)">×</button>
   </div>
   <div class="psec-tools" role="group" aria-label="まとめて開く・閉じる">
-    <button type="button" class="psec-all" data-psec-all aria-pressed="false" title="下の項目をまとめて開く・たたむ">▼ すべて開く</button>
+    <button type="button" class="psec-all" data-psec-all aria-pressed="false" title="下の項目をまとめて開く・たたむ">＋ すべて開く</button>
     <button type="button" class="psec-all" data-info-all aria-pressed="false" title="このパネルの説明(ⓘ)をまとめて開く・閉じる">ⓘ すべて開く</button>
   </div>
   <div class="tp-tabs" role="tablist" aria-label="遊覧パネルの項目" data-tabs="auto">
@@ -4093,7 +4080,7 @@
     再生中に経路・視線・大きさなどを変えると、今の視点から新しい経路へ滑らかに移ります。パネルを × で閉じても動き続けます(右の列の「遊覧」が光ります)。<br>
     真上(真俯瞰図)・正対の間は止まります。VR 中は位置だけが動きます(「表示とVR」)。<br>
     <b>タブ</b>: 経路・視線 / 切り口(切るパネルの切り口と同じ設定) / 速さ・再生(速さ・再生の仕方・表示とVR) を切り替えて、その中の項目だけを出します。<br>
-    <b>▼ すべて開く / ⓘ すべて開く</b>: 下の項目(経路・視線・速さ・再生の仕方・表示とVR)と説明を、まとめて開く・閉じる。
+    <b>＋ すべて開く / ⓘ すべて開く</b>: 下の項目(経路・視線・速さ・再生の仕方・表示とVR)と説明を、まとめて開く・閉じる。
   </div>
   <div class="auto-status" id="auto-status">止まっています。▶ 再生で動き出します</div>
   <div class="cut-row sl-row"><div class="sl-head"><span class="cut-k">位置</span><span class="cut-val" id="auto-pos-val">-</span></div><div class="sl-line"><input id="auto-pos" type="range" min="0" max="1000" step="1" value="0" aria-label="経路の上の位置(動かすとそこへ)"></div></div>
@@ -4333,7 +4320,7 @@
     <button type="button" class="m-x" id="m-close" aria-label="計測を閉じる" title="計測を閉じる">×</button>
   </div>
   <div class="psec-tools" role="group" aria-label="まとめて開く・閉じる">
-    <button type="button" class="psec-all" data-psec-all aria-pressed="false" title="下の項目をまとめて開く・たたむ">▼ すべて開く</button>
+    <button type="button" class="psec-all" data-psec-all aria-pressed="false" title="下の項目をまとめて開く・たたむ">＋ すべて開く</button>
     <button type="button" class="psec-all" data-info-all aria-pressed="false" title="このパネルの説明(ⓘ)をまとめて開く・閉じる">ⓘ すべて開く</button>
   </div>
   </div>
@@ -4342,7 +4329,7 @@
   </div>
   <div id="info-measure" class="ctrl-info-body tool-info" hidden>
     点群の上の点をクリック(タップ)して測ります。「種類」を選んでから、点を選びます。<br>
-    <b>▼ すべて開く / ⓘ すべて開く</b>: 下の項目(種類・結果)と説明を、まとめて開く・閉じる。<br>
+    <b>＋ すべて開く / ⓘ すべて開く</b>: 下の項目(種類・結果)と説明を、まとめて開く・閉じる。<br>
     真上(真俯瞰図)・正対の図でも測れます。VR 中は使えません。
   </div>
   <section class="psec" data-sec="tool">
@@ -5203,7 +5190,7 @@ function saveSetting(k, v) {
 
 // ── たためる中見出し(計測・切り抜き・断面・遊覧・演出・配置の調整・アノテーション配置) ──
 // 見出し(名前・今の値・▸/▾)を押すと開閉、ⓘ は説明。開閉はこの端末に保存(遊覧は遊覧の設定と一緒)。
-// パネルの上の「▼ すべて開く」「ⓘ すべて開く」(設定パネルと同じ)で、そのパネルの中見出し・説明をまとめて開く・閉じる
+// パネルの上の「＋ すべて開く」「ⓘ すべて開く」(設定パネルと同じ)で、そのパネルの中見出し・説明をまとめて開く・閉じる
 const _psecSaved = Object.assign({}, savedSettings.panelSecs || {});
 const psecStore = {
   get: (k) => (k in _psecSaved ? !!_psecSaved[k] : true),
@@ -5233,7 +5220,7 @@ function psecSync(panel, store) {
   const all = panel.querySelector('[data-psec-all]');
   if (all) {
     const vis = secs.filter(s => !s.hidden), on = vis.length > 0 && vis.every(s => store.get(s.dataset.sec));
-    setTextIf(all, on ? '▶ すべてたたむ' : '▼ すべて開く'); setAttrIf(all, 'aria-pressed', on ? 'true' : 'false');
+    setTextIf(all, on ? '− すべてたたむ' : '＋ すべて開く'); setAttrIf(all, 'aria-pressed', on ? 'true' : 'false');
   }
   const ia = panel.querySelector('[data-info-all]');
   if (ia) {
@@ -6062,7 +6049,6 @@ function topdownFit() {
   orthoCamera.far = Math.max(5000, (topdownState.view === 'face' ? topdownState.faceDist : topdownState.camHeight - box.min.y) + size * 2 + 500);
   updateTopdownFrustum();
   placeTopdownCamera();
-  syncTopdownRangeUi();
   return true;
 }
 const _Y_UP = new THREE.Vector3(0, 1, 0);
@@ -6108,7 +6094,6 @@ function enterTopdown(view = 'top') {
       rebuildGsiMesh(); // 再取得不要でも真俯瞰用に平面化
     }
   }
-  syncTopdownRangeUi();
   syncNavUi();
 }
 
@@ -13004,7 +12989,6 @@ function navDoubleAt(cx, cy) {
     topdownState.center.copy(hit.point);
     placeTopdownCamera();
     setTopdownRange(topdownState.rangeM * 0.6);
-    syncTopdownRangeUi();
     return;
   }
   if (topdownState.active) {
@@ -13014,7 +12998,6 @@ function navDoubleAt(cx, cy) {
     const up = new THREE.Vector3(-Math.sin(upYaw), 0, -Math.cos(upYaw)), left = new THREE.Vector3(-Math.cos(upYaw), 0, Math.sin(upYaw));
     moveTopdownCenter(v.dot(left), v.dot(up));
     setTopdownRange(topdownState.rangeM * 0.6);
-    syncTopdownRangeUi();
     return;
   }
   const cam = _navTmp.setFromMatrixPosition(camera.matrixWorld).clone();
@@ -13179,7 +13162,6 @@ const navDrag = { id: null, mode: null, x0: 0, y0: 0, x: 0, y: 0, moved: false, 
     const dy = e.deltaMode === 1 ? e.deltaY * 33 : e.deltaY;
     if (topdownState.active) {
       setTopdownRange(topdownState.rangeM * Math.pow(1.15, Math.max(-4, Math.min(4, dy / 100))));
-      syncTopdownRangeUi();
       return;
     }
     if (autoEditActive()) { autoEditScale(Math.pow(1.08, -Math.max(-4, Math.min(4, dy / 100)))); return; } // 経路を直接直す: 大きさ
@@ -13291,7 +13273,6 @@ function gestState() {
     } else if (topdownState.active) {
       if (Math.abs(ratio - 1) > 0.002) {
         setTopdownRange(topdownState.rangeM / ratio);
-        syncTopdownRangeUi();
       }
       const mPerPx = topdownState.rangeM / Math.min(window.innerWidth, window.innerHeight);
       if (sdx || sdy) moveTopdownCenter(sdx * mPerPx, sdy * mPerPx);
@@ -13401,8 +13382,11 @@ function gestState() {
 // ── 歩く/回る の切替・速さボタン ──
 // 視点モードのボタン(歩く/回る/真上)・画面の表示を今の状態にそろえる
 // 真上・正対のバーの案内(端末別)
-function tdbHintText() {
-  const face = topdownState.view === 'face';
+// 操作の案内(真上・正対の ⓘ の説明の中)
+function tdbHintSync() {
+  document.querySelectorAll('[data-td-ops]').forEach(el => setTextIf(el, tdbHintText(el.dataset.tdOps === 'face')));
+}
+function tdbHintText(face = topdownState.view === 'face') {
   if (isTouchDevice) { const mv = stickFixedOn() ? 'スティック・なぞる: 移動' : 'なぞる: 移動'; return face ? `${mv} · 2本指: 拡大縮小・ひねると向きを回す · ダブルタップ: 寄る` : `${mv} · 2本指: 拡大縮小・回転 · ダブルタップ: 寄る`; }
   return face ? 'ドラッグ/W A S D: 移動 · ホイール: 拡大縮小 · 右ドラッグ/← →: 向きを回す · ↑↓: 断面を前後(切っている時) · ダブルクリック: 寄る'
     : 'ドラッグ/W A S D: 移動 · ホイール: 拡大縮小 · 右ドラッグ/← →: 回転 · ダブルクリック: 寄る';
@@ -13436,8 +13420,7 @@ function syncNavUi() {
     const ib = bar.querySelector('.tdb-info');
     if (ib) ib.setAttribute('aria-label', face ? '正対の説明' : '真俯瞰図の説明');
     bar.querySelectorAll('[data-td-info]').forEach(el => { el.hidden = el.dataset.tdInfo !== (face ? 'face' : 'top'); });
-    const h = document.getElementById('tdb-hint');
-    if (h) h.textContent = tdbHintText();
+    tdbHintSync();
     const tn = document.getElementById('td-north'); if (tn) tn.hidden = face;
     const tdd = document.getElementById('td-dirs'); if (tdd) tdd.hidden = !face;
     const cp = document.getElementById('topdown-compass');
@@ -13497,7 +13480,7 @@ document.querySelectorAll('[data-nav-mode]').forEach(b => b.addEventListener('cl
   if (b.dataset.navMode !== 'top' && b.dataset.navMode !== 'face') saveSetting('navModeUser', navState.mode); // 自分で選んだ操作は次回も
   const rest = topdownState.active && sliceSusp && sliceSusp.on ? '(切っていた断面は、閉じると戻ります)' : '';
   showToast(topdownState.active && topdownState.view === 'face' ? `正対: 真横から遠近なしで見ています。${isTouchDevice ? '2本指をひねる' : '右ドラッグ・← →'}と向きが回ります。下のバーの「断面の位置」で切れます${rest}`
-    : topdownState.active ? `真上: モデル全体が入るように真上から見下ろします。表示範囲・全体・断面の高さ・画像保存は下のバーで${rest}`
+    : topdownState.active ? `真上: モデル全体が入るように真上から見下ろします。全体・断面の高さ・画像保存は真上・正対のパネルで${rest}`
     : navState.mode === 'orbit' ? '回す: なぞると触った所を中心にモデルを回します' : '歩く: 一人称で移動します');
 }));
 setNavMode(navState.mode);
@@ -13657,7 +13640,7 @@ function showToast(text, ms = 2200) {
     <dt>右ドラッグ / ← →</dt><dd>向きを回す</dd>
     <dt>ダブルクリック</dt><dd>その地点を中心に拡大</dd>
     <dt>↑ ↓</dt><dd>水平の断面の高さ(断面が ON の時)</dd>
-    <dt>画面下のバー</dt><dd>表示範囲・断面の高さ(右の端から動かすと切る)・画像の保存</dd></dl>
+    <dt>真上・正対のパネル</dt><dd>全体・断面の高さ(右の端から動かすと切る)・画像の保存</dd></dl>
     <h3>正対</h3>
     <dl><dt>正対ボタン</dt><dd>今向いている方角を、真横から遠近なしで見る(立面図)。バーの「断面の位置」を右の端から動かすと、その向きの縦の面で切る</dd>
     <dt>右ドラッグ / ← →</dt><dd>見る向き(断面の向き)を、画面の中央を中心に回す</dd>
@@ -13688,7 +13671,7 @@ function showToast(text, ms = 2200) {
     <dt>ピンチ</dt><dd>拡大・縮小</dd>
     <dt>ひねる</dt><dd>向きを回す</dd>
     <dt>ダブルタップ</dt><dd>その地点を中心に拡大</dd>
-    <dt>画面下のバー</dt><dd>表示範囲・断面の高さ(右の端から動かすと切る)・画像の保存</dd></dl>
+    <dt>真上・正対のパネル</dt><dd>全体・断面の高さ(右の端から動かすと切る)・画像の保存</dd></dl>
     <h3>正対</h3>
     <dl><dt>正対ボタン</dt><dd>今向いている方角を、真横から遠近なしで見る(立面図)。バーの「断面の位置」を右の端から動かすと、その向きの縦の面で切る</dd>
     <dt>2本指をひねる</dt><dd>見る向き(断面の向き)を、画面の中央を中心に回す</dd>
@@ -13707,7 +13690,7 @@ function showToast(text, ms = 2200) {
     <dt>レベルNで保存 / 完全保存</dt><dd>データの一覧で、そのレベルで見る分 / すべてのタイルを端末に保存(完全保存はオフラインでも全部見られる)。保存中もデータを開けます</dd>
     <dt>色分け</dt><dd>設定の「表示」で、元の色 / 高さ / 白色(切り替えると点の形も、元の色は立方体・高さと白色は丸に)</dd>
     <dt>外形の枠・目盛り</dt><dd>設定の「表示するもの」で、モデルの外形の枠と寸法、高さの目盛りと格子</dd>
-    <dt>設定の上のボタン</dt><dd>▼ すべて開く / ▶ すべてたたむ(項目と「個別に調整」をまとめて)・ⓘ(説明)をすべて開く</dd>
+    <dt>設定の上のボタン</dt><dd>＋ すべて開く / − すべてたたむ(項目と「個別に調整」をまとめて)・ⓘ(説明)をすべて開く</dd>
     <dt>パネルの ⓘ</dt><dd>計測・切り抜き・断面・遊覧・演出のパネルと真俯瞰図のバーの見出しの ⓘ で、その説明を開く・閉じる(遊覧・切り抜き・演出は項目ごとにも)</dd></dl>`;
   const workHtml = () => (!devModes.place && !devModes.annotate) ? '' : `
     <h3>作業用(作業モード中)</h3>
@@ -15271,6 +15254,7 @@ function resetSettingsToDefaults(o = {}) {
   press('struct-box-toggle', false);
   press('struct-grid-toggle', false);
   setFpsShow(false);
+  setPtsShow(false);
   setQuickBarShow(true);
   setStickFixed(true);
   setDevMode('place', false);
@@ -15359,7 +15343,7 @@ function resetAllToDefaults(del = {}) {
   resetRecToDefaults();
   setPlaceNudge('normal'); setAnnNudge('normal');
   panelTabsReset(); // 切る・遊覧・演出・共有のタブ
-  setTdFold(false);
+  setTdFold(true);
   // 道具のパネル・配置の調整・アノテーション配置の中見出しの開閉と ⓘ を初めの状態に(設定パネルの見出しはそのまま)
   for (const k of Object.keys(_psecSaved)) if (k.includes('.')) delete _psecSaved[k];
   const ps = Object.assign({}, savedSettings.panelSecs || {});
@@ -15390,7 +15374,7 @@ function resetTopdownToDefaults() {
   const row = document.getElementById('batch-row'), tog = document.getElementById('batch-toggle');
   if (row) row.hidden = true;
   if (tog) tog.setAttribute('aria-expanded', 'false');
-  const sc = document.getElementById('export-scale'); if (sc) sc.value = '4';
+
   const st = document.getElementById('batch-step'); if (st) st.value = '1';
   batchSyncUi();
   if (topdownState.active) { placeTopdownCamera(); updateCompass(); }
@@ -16132,7 +16116,7 @@ function sliderAddSteps(line) {
 }
 document.querySelectorAll('.sl-line').forEach(sliderAddSteps);
 // ── スライダーをつまみやすく: 線の上下も含めて、どこを触っても そこへ飛ばずに、今の位置から指(マウス)の動いた分だけ動かす ──
-// 横は線の幅を端から端までの値に当てる。触っただけ(動かさない)では変えない。キー操作はこれまでどおり
+// 横は線の幅を端から端までの値に当てる。触っただけ(動かさない)では変えない。キー操作はブラウザの標準のまま
 (function setupSliderDrag() {
   let drag = null;
   const snap = (inp, v) => {
@@ -18668,6 +18652,18 @@ function setFpsShow(on) {
 }
 document.getElementById('fps-toggle')?.addEventListener('click', () => setFpsShow(!fpsShow));
 setFpsShow(fpsShow);
+// いま描いた点の数(万点・四捨五入。1万点未満はそう出す)。フレームレートを出している時はその下
+let ptsShow = savedSettings.ptsShow === true;
+function setPtsShow(on) {
+  ptsShow = !!on;
+  saveSetting('ptsShow', ptsShow);
+  setHiddenIf(document.getElementById('pts-mon'), !ptsShow);
+  const b = document.getElementById('pts-toggle');
+  if (b) { setAttrIf(b, 'aria-pressed', ptsShow ? 'true' : 'false'); setTextIf(b, ptsShow ? '表示中' : '非表示'); }
+}
+function fmtMan(n) { return n < 10000 ? '1万点未満' : `${Math.round(n / 10000)}万点`; }
+document.getElementById('pts-toggle')?.addEventListener('click', () => setPtsShow(!ptsShow));
+setPtsShow(ptsShow);
 (function setupStruct() {
   document.getElementById('struct-box-toggle')?.addEventListener('click', () => { structState.box = !structState.box; saveSetting('structBox', structState.box); _structKey = ''; syncStructUi(); });
   document.getElementById('struct-grid-toggle')?.addEventListener('click', () => { structState.grid = !structState.grid; saveSetting('structGrid', structState.grid); _structKey = ''; syncStructUi(); });
@@ -18767,8 +18763,7 @@ function bmGo(b, { instant = false } = {}) {
       topdownState.center.fromArray(b.top.center);
       if (b.nav === 'top') { topdownState.heading = b.top.heading; topdownState.northUp = !!b.top.northUp; document.getElementById('td-north')?.setAttribute('aria-pressed', topdownState.northUp ? 'true' : 'false'); }
       setTopdownRange(b.top.range);
-      placeTopdownCamera(); updateCompass(); syncTopdownRangeUi();
-    }
+      placeTopdownCamera(); updateCompass();    }
     syncNavUi(); sliceSyncUi();
     return;
   }
@@ -18899,7 +18894,7 @@ function addBookmarkButton() {
   };
   const sync = () => {
     const all = allOpen();
-    const t = all ? '▶ すべてたたむ' : '▼ すべて開く';
+    const t = all ? '− すべてたたむ' : '＋ すべて開く';
     if (btn.textContent !== t) btn.textContent = t;
     btn.setAttribute('aria-pressed', all ? 'true' : 'false');
   };
@@ -21270,22 +21265,7 @@ testHooks.pc = { setBudget: (n) => setPointBudget(n), density: () => pointDensit
 
 
 // ── 真俯瞰図(真上から見る): 画面下のバー ──
-// ボタン列・設定パネルの「真上」で入る(setNavMode('top'))。× か「歩く」「回る」で元の視点へ。
-// 表示範囲のスライダーは対数目盛り(2 m 〜 20 km)。数値入力は 1 〜 100000 m。
-function tdRangeToSlider(m) {
-  return String(Math.max(0, Math.min(1000, Math.round(Math.log10(Math.max(2, m) / 2) / 4 * 1000))));
-}
-function tdSliderToRange(v) {
-  const m = 2 * Math.pow(10, (Math.max(0, Math.min(1000, v)) / 1000) * 4);
-  return m < 20 ? Math.round(m * 2) / 2 : m < 200 ? Math.round(m) : Math.round(m / 10) * 10;
-}
-function tdFmtRange(m) { return String(m < 20 ? Math.round(m * 10) / 10 : Math.round(m)); }
-// 表示範囲の表示(スライダー・数値)を今の値にそろえる(ホイール・ピンチ・ダブルクリック後など)
-function syncTopdownRangeUi() {
-  const rs = document.getElementById('topdown-range-slider'), rn = document.getElementById('topdown-range-num');
-  if (rs) rs.value = tdRangeToSlider(topdownState.rangeM);
-  if (rn && document.activeElement !== rn) rn.value = tdFmtRange(topdownState.rangeM);
-}
+// ボタン列・設定パネルの「真上」で入る(setNavMode('top'))。× か「歩く」「回る」で元の視点へ。拡大縮小はピンチ・ホイール・全体
 // バーの位置: 下のクレジット行(と地図の出典)の上。計測パネルはバーにかからない高さまで
 // 真上・正対のバーの、ふだんの下の位置(画面の下から px): 出典・地図の出典の上
 function tdBarDefaultBottom() {
@@ -21340,49 +21320,31 @@ function layoutTopdownBar() {
   if (window.__layoutReady) layoutBottomUi(); // 道具・作業のパネルをバーの上まで
 }
 
-// 真上・正対のバーをたたむ(見出しの行だけ)
-let tdFold = savedSettings.tdFold === true;
+// 真上・正対のバーをたたむ(見出しの行だけ。初めはたたむ)
+let tdFold = savedSettings.tdFoldV === 2 ? savedSettings.tdFold !== false : true;
 function setTdFold(on, save = true) {
   tdFold = !!on;
   const bar = document.getElementById('topdown-bar');
   if (bar) bar.classList.toggle('td-fold', tdFold);
-  setAttrIf(document.getElementById('tdb-fold'), 'aria-expanded', tdFold ? 'false' : 'true');
-  if (save) saveSetting('tdFold', tdFold);
+  const fb = document.getElementById('tdb-fold');
+  setAttrIf(fb, 'aria-expanded', tdFold ? 'false' : 'true');
+  setTextIf(fb, tdFold ? '▸' : '▾');
+  if (save) { saveSetting('tdFold', tdFold); saveSetting('tdFoldV', 2); }
   if (window.__layoutReady) layoutTopdownBar();
 }
 (function setupTopdown() {
   const bar = document.getElementById('topdown-bar');
-  const slider = document.getElementById('topdown-range-slider');
-  const num = document.getElementById('topdown-range-num');
   const compass = document.getElementById('topdown-compass');
-  if (!bar || !slider || !num) return;
+  if (!bar) return;
 
-  // 操作の案内(端末別。真上と正対で変わる)
-  const hint = document.getElementById('tdb-hint');
-  if (hint) hint.textContent = tdbHintText();
+  // 操作の案内(端末別。真上と正対で変わる)は ⓘ の説明の中に
+  tdbHintSync();
   // 見出しの行(方位・説明・閉じるの他)を押すと、たたむ・開く
   bar.querySelector('.tdb-head')?.addEventListener('click', (e) => {
     if (e.target.closest('#topdown-compass, .tdb-info, #tdb-close, #topdown-scalebar')) return;
     setTdFold(!tdFold);
   });
   setTdFold(tdFold, false);
-
-  syncTopdownRangeUi();
-  slider.addEventListener('input', () => {
-    const m = tdSliderToRange(parseInt(slider.value, 10));
-    setTopdownRange(m);
-    num.value = tdFmtRange(m);
-  });
-  num.addEventListener('input', () => {
-    const m = parseFloat(num.value);
-    if (Number.isFinite(m) && m >= 1) { setTopdownRange(Math.min(100000, m)); slider.value = tdRangeToSlider(topdownState.rangeM); }
-  });
-  num.addEventListener('change', () => {
-    const m = Math.max(1, Math.min(100000, parseFloat(num.value) || 1));
-    setTopdownRange(m);
-    num.value = tdFmtRange(m);
-    slider.value = tdRangeToSlider(m);
-  });
 
   // 北が上 ⇔ 向いていた方向が上(コンパスを押しても同じ)
   const north = () => (topdownState.active && topdownState.view === 'face' ? faceFlipSide() : toggleTopdownNorthUp());
@@ -21433,8 +21395,7 @@ function setTdFold(on, save = true) {
   // 高解像度PNGで保存(縮尺・方位・出典入り)
   document.getElementById('export-png-btn')?.addEventListener('click', () => {
     if (!topdownState.active) return;
-    const scaleSel = document.getElementById('export-scale');
-    exportTopdownPNG(scaleSel ? parseInt(scaleSel.value, 10) : 4);
+    exportTopdownPNG(4);
   });
 
   // × で元の視点(歩く/回る)へ
@@ -21707,6 +21668,7 @@ function perfTick() {
   perf.worst = 0;
   perf.lastUpdate = now;
   if (fpsShow) setTextIf(document.getElementById('fps-mon'), String(Math.round(fps)));
+  if (ptsShow) { const pm = document.getElementById('pts-mon'); setTextIf(pm, fmtMan(perf.points)); if (pm) pm.classList.toggle('below-fps', fpsShow); }
   // パネルが折りたたまれている等で見えない時は DOM を触らない
   if (!perfEl || perfEl.offsetParent === null) return;
   const t = tiles;
@@ -21996,7 +21958,7 @@ async function exportViewPNG() {
   if (renderer.xr.isPresenting) { showToast('VR 中は画像を保存できません'); return; }
   if (gate.active || imgHq.on) return;
   if (recState.on) { showToast('動画を保存している間は、画像は保存できません'); return; }
-  if (topdownState.active) { exportTopdownPNG(Math.max(2, Number(document.getElementById('export-scale')?.value) || 4)); return; }
+  if (topdownState.active) { exportTopdownPNG(4); return; }
   const f = shareImgFactor(sharePrefs.imgRes);
   const c = sharePrefs.imgQ === 'hq' ? await shareImgHq(f) : renderViewCanvas(f);
   if (!c) return;
@@ -22259,11 +22221,14 @@ async function batchRun() {
   const plan = batchPlanGet(step);
   if (!plan.list.length) { showToast(plan.all ? '連続保存: 切り口にデータのある位置がありません' : '連続保存: 間隔が範囲より大きいため、1枚もできません'); return; }
   const saved = { on: sliceState.on, dir: sliceState.dir, mode: sliceState.mode, flip: sliceState.flip, pos: sliceState.pos, viewYaw: sliceState.viewYaw, viewPitch: sliceState.viewPitch, faceBack: topdownState.faceBack };
+  // 演出の再生中(止めている時も)は、元の形で写す。点の組を止めるのもやめて、断面の位置ごとに読み込めるように。終わったら続きから
+  saved.fx = fxState.status !== 'idle' ? { status: fxState.status, by: fxState.pausedBy } : null;
+  if (saved.fx) { fxState.status = 'pause'; fxState.pausedBy = 'batch'; fxShowOriginal(); fxUnfreezeAll(); fxSyncUi(); }
   if (!sliceState.on) {
     if (face) faceSliceOn();
     else { sliceState.dir = 'h'; sliceSetOn(true); }
   }
-  if (!sliceState.on) { showToast('連続保存: 断面を切れませんでした'); return; }
+  if (!sliceState.on) { showToast('連続保存: 断面を切れませんでした'); batchFxResume(saved.fx); return; }
   sliceState.auto = false;
   const r = sliceRange();
   let list = plan.list.slice();
@@ -22282,8 +22247,8 @@ async function batchRun() {
   }
   if (batchState.stop) { batchState.running = false; batchRestore(saved); batchSyncUi(); return; }
   if (list.length > BATCH_MAX) { list = list.slice(0, BATCH_MAX); showToast(`連続保存: ${BATCH_MAX} 枚までにします`); }
-  const sel = document.getElementById('export-scale');
-  const factor = Math.min(2, sel ? parseInt(sel.value, 10) || 2 : 2);
+  // 連続保存は枚数が多いので、画面の 2 倍の画素数で(画像保存は 4 倍)
+  const factor = 2;
   const sign = sliceBarSign();
   batchState.running = true; batchState.stop = false;
   batchSyncUi();
@@ -22316,8 +22281,18 @@ async function batchRun() {
     if (r === 'download') showToast(`連続保存: ${files.length} 枚を ZIP で保存しました${batchState.stop ? '(中止したところまで)' : ''}`, 3500);
   }
 }
+// 連続保存の後、演出を元の状態に戻す(視点を戻して点が読み込まれてから)
+function batchFxResume(fx) {
+  if (!fx) return;
+  setTimeout(() => {
+    if (fxState.status !== 'pause' || fxState.pausedBy !== 'batch') return;
+    if (fx.status === 'play') fxPlay();
+    else { fxState.pausedBy = fx.by; fxSyncUi(); }
+  }, 700);
+}
 function batchRestore(s) {
-  if (s.td) { topdownState.center.copy(s.td.center); topdownState.camHeight = s.td.camHeight; topdownState.faceDist = s.td.faceDist; setTopdownRange(s.td.rangeM); syncTopdownRangeUi(); }
+  batchFxResume(s.fx);
+  if (s.td) { topdownState.center.copy(s.td.center); topdownState.camHeight = s.td.camHeight; topdownState.faceDist = s.td.faceDist; setTopdownRange(s.td.rangeM); }
   if (!s.on) { if (sliceState.on) sliceSetOn(false); }
   else Object.assign(sliceState, { dir: s.dir, mode: s.mode, flip: s.flip, pos: s.pos, viewYaw: s.viewYaw, viewPitch: s.viewPitch });
   topdownState.faceBack = s.faceBack;
@@ -22530,7 +22505,7 @@ function fxFontFamily(font) {
   return font === 'mincho' ? '"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",serif'
     : '"Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Noto Sans JP","Noto Sans CJK JP",Meiryo,sans-serif';
 }
-// Web フォントを、使う文字の分だけ読み込む。読み込めたら文字の形を作り直す
+// Web フォントを、使う文字の分だけ読み込む(文字を使う演出は、始める前に使う文字をすべて読み込んで待つ。再生中に読めても始めには戻らない)
 function fxFontEnsure(font, text = '') {
   const fam = FX_WEB_FONTS[font];
   if (!fam) return;
@@ -22550,14 +22525,13 @@ function fxFontEnsure(font, text = '') {
     _fxFontState.loading.delete(key);
     if (!faces.length) { showToast(`書体「${fam}」を読み込めませんでした(明朝で出します)`, 3000); _fxFontState.ready.add(key); return; }
     _fxFontState.ready.add(key);
-    if (fxState.text.font === font) fxRestartText();
   }).catch(() => { _fxFontState.loading.delete(key); _fxFontState.ready.add(key); });
   tryLoad();
 }
 const fxState = {
   pattern: _fxSaved.patV === 2 && FX_PATTERNS[_fxSaved.pattern] ? _fxSaved.pattern : 'scatter',
   status: 'idle',            // 'idle' | 'play' | 'pause'
-  pausedBy: null,            // 'user' | 'measure'
+  pausedBy: null,            // 'user' | 'measure' | 'batch'(連続保存の間)
   t: 0,                      // うねる・光る: 経過時間(秒。速さを掛けたもの)
   seg: 0, segT: 0,           // 散る・変形: 区間の番号と、その中の時間(秒。速さを掛けたもの)
   waiting: '',               // 変形: 相手を読み込み中の名前
@@ -23370,6 +23344,17 @@ function fxRealRefill(p) {
 function fxRealStart(p, { demo = false } = {}) {
   const { n: N, steps } = fxBudget();
   const now = performance.now();
+  // 文字を使う種類: 使う文字の書体を先に読み込む(8 秒まで。読めなければ明朝)
+  const P = FX_PATTERNS[p];
+  if ((P.kind === 'text' || P.kind === 'mtext') && FX_WEB_FONTS[fxState.text.font]) {
+    const ids = [String(bmCurId() ?? '')];
+    if (P.kind === 'mtext') for (const c of fxMorphTargets()) ids.push(fxKeyId(c.key));
+    const chars = [...new Set(ids.map(id => fxTextFor(id)).join('').replace(/\s/g, ''))].join('');
+    const key = `${fxState.text.font}:${chars}`;
+    fxFontEnsure(fxState.text.font, chars);
+    if (!_fxFontState.ready.has(key) && now - (fxState.fontWaitAt || (fxState.fontWaitAt = now)) < 8000) { fxState.status2 = '文字の書体を読み込んでいます…'; return null; }
+  }
+  fxState.fontWaitAt = 0;
   // 開いた直後(共有リンク・★など)は、点が読み込まれるのを少し待つ
   const early = now - (fxState.waitAt || 0) < 15000;
   if (early && now < (fxState.retryAt || 0)) return null;
@@ -23379,7 +23364,6 @@ function fxRealStart(p, { demo = false } = {}) {
     if (!snap) { showToast('演出: 見えている点がありません(演出は点群に付きます)'); return false; }
   }
   fxState.status2 = '';
-  const P = FX_PATTERNS[p];
   const { right } = fxCamW();
   fxState.dirW.copy(right);
   fxRealEnd();
@@ -23825,9 +23809,11 @@ function fxShowOriginal() {
 function fxTick(dt) {
   const u = cubeUniforms;
   const st = fxState.status;
-  if (st === 'idle' || (st === 'pause' && fxState.pausedBy === 'measure')) { fxShowOriginal(); return; }
+  if (st === 'idle' || (st === 'pause' && (fxState.pausedBy === 'measure' || fxState.pausedBy === 'batch'))) { fxShowOriginal(); return; }
   const p = fxState.pattern, P = FX_PATTERNS[p], g = fxGain(p);
   const run = st === 'play';
+  // 連続保存の後は点の組を止めるのをやめているので、今の点で止め直す
+  if (fxReal.on && P.kind !== 'live' && !fxReal.frozenMain) fxFreezeMainOn();
   const mul = (fxState.demo ? fxState.demoMul : 1) * g.speed;
   // 見本を順に再生: 8 秒ずつ次の種類へ
   if (run && fxState.demo) {
@@ -24010,7 +23996,7 @@ function fxPause(by = 'user') {
   fxSyncUi();
 }
 function fxStop() {
-  fxState.status = 'idle'; fxState.pausedBy = null; fxState.demo = false; fxState.waiting = '';
+  fxState.status = 'idle'; fxState.pausedBy = null; fxState.demo = false; fxState.waiting = ''; fxState.fontWaitAt = 0;
   fxRealEnd();
   fxViewDisposeAll();
   fxPart.snap = null; fxPart.front = null;
@@ -24716,7 +24702,7 @@ const fxSlToGain = (s) => Math.round(Math.pow(4, Number(s) / 500 - 1) * 100) / 1
 function fxStatusText() {
   const P = FX_PATTERNS[fxState.pattern];
   if (fxState.status === 'idle') return `止まっています。種類を選んで ▶ 再生(${fxState.demo ? '見本' : P.label})`;
-  if (fxState.status === 'pause') return fxState.pausedBy === 'measure' ? '計測の間は止めて、元の形にしています' : `一時停止中: ${P.label}`;
+  if (fxState.status === 'pause') return fxState.pausedBy === 'measure' ? '計測の間は止めて、元の形にしています' : fxState.pausedBy === 'batch' ? '連続保存の間は止めて、元の形にしています' : `一時停止中: ${P.label}`;
   let s = `${fxState.demo ? `見本 ${fxState.demoIdx + 1}/${FX_DEMO.length}: ` : ''}${P.label}`;
   if (fxState.waiting) s += ` · 「${fxState.waiting}」を読み込んでいます…`;
   else if (fxIsMorph()) { if (fxMorph.label) s += ` · ${fxMorph.label}`; }

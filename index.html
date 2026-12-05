@@ -3847,8 +3847,10 @@
       どれも「前線」(下から・上から・中心から・手前から・1階ずつ など)が通った所から順に動きます。<br>
       <b>光る</b>: スキャン波(輪)は押した所(初めはモデルの中心の地面)から光の輪が広がり、点群を押すとそこから広がります。スキャン波(面)は光る水平の面が下から上へ走ります。<br>
       <b>変形</b>: 文字に(モデルごとに指定した文字に変わり、戻る) / モデルを順に(データの一覧のほかのデータの形へ順に変わり、戻る) / モデルと文字を順に(モデル→その文字→次のモデル→その文字… と順に変わり、今のモデルに戻る)。<br>
+      変形では、下から順に前線が進み、前線が来た所から今の本物の点が消えて粒子が動き出し、着いた所から行き先の本物の点が現れます。文字は粒子だけで見せます。
+      粒子の数は PC 60万・スマホとタブレット 20万・VR 15万点(表示レベル3以下は6割)。<br>
       <b>点の数</b>: 設定の「描く点の上限・下限」に合わせます。始める時は今のモデルの点が、切り替える時は相手のモデルの点が、その範囲に入るまで待ちます(どちらも5秒まで)。
-      相手の点は、前のモデルを見せている間に整えておきます。文字や相手の形も、描いている点と同じ数の点で作ります(PC 300万・スマホとタブレット 100万・VR 60万点まで)。<br>
+      相手の点は、前のモデルを見せている間に整えておきます。変形で動いている間と文字の間は、粒子の数なので下限を割ることがあります。<br>
       「切る時に舞う」は、切るパネルの「見せ方」にあります(演出と一緒に効きます)。
     </div>
     <div class="psec-b">
@@ -3887,8 +3889,9 @@
     <div class="psec-top"><button type="button" class="psec-h" aria-expanded="true">変形の相手<span class="psec-v" id="fx-sum-morph"></span></button><button type="button" class="ctrl-info psec-i" aria-expanded="false" aria-controls="info-fx-morph" aria-label="変形の相手の説明">ⓘ</button></div>
     <div id="info-fx-morph" class="ctrl-info-body tool-info" hidden>
       チェックを入れたデータへ、一覧の順に変わり、最後に今のデータへ戻ります(1つにつき 変わる 4 秒 + 見せる 3 秒)。
-      変わる間は、今の形の点は相手の形へ、相手の本物(表示レベルどおりの点群)の点は今の形から自分の位置へ、一緒に動きます。動いている間に全体で少しずつ今の点が消えて相手の点が現れるので、点の数は少しずつ相手の数になり、着いた時は相手の本物だけになります。次へ変わる時は、その本物の点がそのまま動きます。
-      Web のデータと端末の点群(LAS・LAZ・PLY・COPC など)が相手の時です。変わり始める時に相手を読み込み中なら、読めるまで今の形で待ちます(20 秒まで。過ぎたら今の点だけで動かし、読めた時に入れ替えます)。文字や端末の3Dモデル(面)の相手は、着いた点のままで見せます。<br>
+      変わる間は、下から順に前線が進み、前線が来た所から今の本物の点が消えて、その所の粒子が相手の形へ動き出します。粒子が着いた所から、相手の本物(表示レベルどおりの点群)の点が現れ、着き終えると相手の本物だけになります。
+      Web のデータと端末の点群(LAS・LAZ・PLY・COPC など)が相手の時です。変わり始める時に相手を読み込み中なら、読めるまで今の形で待ちます(20 秒まで。過ぎたら粒子だけで動かし、読めた時に入れ替えます)。文字や端末の3Dモデル(面)の相手は、粒子のままで見せます。<br>
+      <b>相手の見せ方</b>: 本物のモデル(初め)は上のとおり。粒子だけ は、相手を本物で開かず粒子だけで見せます(軽い。重さを比べる時に)。変えると、演出を初めからやり直します。<br>
       <b>相手を読み込む</b>: チェックした Web のデータを、今の表示レベルで見る分だけ先にこの端末に保存します(データの一覧の「レベルNで保存」と同じ。保存した分は通信しません)。
       「レベルNで保存」「完全保存」で今のレベル以上を保存済みのものは読みません(行の右に保存の状態)。保存は裏で進み、データの一覧の上の印でも進み具合が分かります。
       「モデルと文字を順に」では、それぞれの相手の文字もここで指定できます(この端末にモデルごとに覚えます。空ならタイトル。↺ でタイトルに戻す)。
@@ -3903,6 +3906,12 @@
         <div class="cut-seg" role="group" aria-label="置き方">
           <button type="button" class="cut-b" data-fx-align="fit" aria-pressed="true">大きさをそろえる</button>
           <button type="button" class="cut-b" data-fx-align="real" aria-pressed="false">本来の大きさ</button>
+        </div>
+      </div>
+      <div class="cut-row"><span class="cut-k">相手の見せ方</span>
+        <div class="cut-seg" role="group" aria-label="相手の見せ方">
+          <button type="button" class="cut-b" data-fx-preal="real" aria-pressed="true">本物のモデル</button>
+          <button type="button" class="cut-b" data-fx-preal="ptc" aria-pressed="false">粒子だけ</button>
         </div>
       </div>
     </div>
@@ -7276,7 +7285,12 @@ const FX_NOISE_GLSL = /* glsl */`
 `;
 // ── 演出(今の点群をそのまま動かすもの): うねる・光る。と、断面・切抜の見せ方の 切る時に舞う ──
 // 散る・変形: 本物の点そのものを動かす(点ごとの位置・乱数・前線から、毎フレーム描く位置を決める。W系で計算)
+// 変形の前線: 区間の長さ T のうち、動き出すのは 0〜DEP×T(今の形の高さの順)、着くのは ARR0×T〜(ARR0+ARRW)×T(行き先の形の高さの順)
+const FX_FRONT_CONST = /* glsl */`
+  const float FX_DEP = 0.4, FX_ARR0 = 0.55, FX_ARRW = 0.4;
+`;
 const FX_REAL_GLSL = /* glsl */`
+  ${FX_FRONT_CONST}
   uniform float uPMode;    // 1=舞い散る / 2=風に流れる / 3=崩れる / 4=組み上がる / 5=変形
   uniform vec4  uPSeg;     // x=区間の長さ y=1点が動く時間 z=向き(1=散る・変わる / -1=戻る / 0=止まっている) w=止まっている時の量(0 か 1)
   uniform float uPT;       // 区間の始まりからの時間
@@ -7291,14 +7305,7 @@ const FX_REAL_GLSL = /* glsl */`
   uniform vec2  uPNear;    // 動かさない距離・弱め終わる距離(W系)
   uniform vec2  uPFront;   // x=1 なら前線を使わず ばらばらに / y=1 なら前線を逆に
   uniform vec4  uPO;       // W系: xyz=原点(ワールド) w=縮尺(ワールド = 原点 + 縮尺 × W)
-  uniform highp sampler2D uMFrom; // 変形: 今の形の点(Z 曲線の順。xyz=W系 w=色と漂う印)
-  uniform highp sampler2D uMTo;   // 変形: 行き先の形の点(同じ)
-  uniform highp sampler2D uMCdf;  // 変形: 動かす点群の分布(箱を区切ったセルごとの、Z 曲線の順番の範囲 0〜1)
-  uniform vec4  uMA;       // 変形: x=1 なら今の形は uMFrom(0 なら自分の位置) y=その点の数 z=行き先の点の数(0 なら自分の位置へ戻る) w=1 なら行き先でも自分の色
-  uniform vec4  uMW;       // 変形: x=uMFrom の幅 y=uMTo の幅 z=重なる点を散らす量(W系) w=セルの数(1辺)
-  uniform vec4  uMBoxA;    // 変形: 分布の箱(W系) xyz=最小
-  uniform vec4  uMBoxB;    // 変形: xyz=1 ÷ 箱の大きさ
-  uniform vec4  uMFr;      // 変形の動き出す順(高さ): x=下端 y=1 ÷ 高さの幅 z=1 なら行き先の高さで w=1 なら今の形でも自分の色
+  uniform vec4  uFxThin;   // 変形の本物の点を前線で消す・出す: x=0 なし / 1 消す(動き出す所から) / 2 出す(粒子が着いた所から) y=箱の下端(W系) z=1÷箱の高さ w=消し始めを早める秒
   // この点の進み(0〜1): 前線が通った所から順に動き出す
   float fxRealProgress(float f, float h) {
     if (uPSeg.z == 0.0) return uPSeg.w;
@@ -7319,59 +7326,28 @@ const FX_REAL_GLSL = /* glsl */`
     }
     return x;
   }
-  // 変形: この点の順番(0〜1)。分布の箱のセルの範囲の中で、点ごとの乱数で決める
-  float fxMRank(vec3 p, float h) {
-    float g = uMW.w;
-    vec3 c = clamp(floor((p - uMBoxA.xyz) * uMBoxB.xyz * g), 0.0, g - 1.0);
-    float id = c.x + g * (c.y + g * c.z);
-    float w = float(textureSize(uMCdf, 0).x);
-    vec2 r = texelFetch(uMCdf, ivec2(int(mod(id, w)), int(floor(id / w))), 0).rg;
-    return mix(r.x, r.y, h);
-  }
-  vec4 fxMAt(highp sampler2D tx, float rank, float n, float w) {
-    float i = min(floor(rank * n), n - 1.0);
-    return texelFetch(tx, ivec2(int(mod(i, w)), int(floor(i / w))), 0);
-  }
-  vec3 fxMRgb(float v) { float c = abs(v) - 1.0; return vec3(floor(c / 65536.0), mod(floor(c / 256.0), 256.0), mod(c, 256.0)) / 255.0; }
-  // pw: ワールドの位置 / h・h2: 点ごとの乱数 / dust: 文字のまわりを漂う量。戻り値: 描く位置(ワールド)。変形では色(vColor)も変える
-  vec3 fxRealMove(vec3 pw, float h, float h2, inout float dust) {
+  // pw: ワールドの位置 / h: 点ごとの乱数。戻り値: 描く位置(ワールド)
+  vec3 fxRealMove(vec3 pw, float h) {
     vec3 p0 = (pw - uPO.xyz) / uPO.w;
     float att = uPEye.w > 0.5 ? smoothstep(uPNear.x, uPNear.y, distance(p0, uPEye.xyz)) : 1.0;
     float S = uPBox.z;
     vec3 q = p0;
-    if (uPMode > 4.5) {
-      float rk = fxMRank(p0, h2);
-      vec3 jit = (vec3(fract(h2 * 197.3), fract(h2 * 71.7), fract(h2 * 13.1)) - 0.5) * uMW.z;
-      vec3 a = p0, b = p0, ca = vColor, cb = vColor;
-      float da = 0.0, db = 0.0;
-      if (uMA.x > 0.5) { vec4 tx = fxMAt(uMFrom, rk, uMA.y, uMW.x); a = tx.xyz + jit; if (uMFr.w < 0.5) ca = fxMRgb(tx.w); da = tx.w < 0.0 ? 1.0 : 0.0; }
-      if (uMA.z > 0.5) { vec4 tx = fxMAt(uMTo, rk, uMA.z, uMW.y); b = tx.xyz + jit; if (uMA.w < 0.5) cb = fxMRgb(tx.w); db = tx.w < 0.0 ? 1.0 : 0.0; }
-      float f = clamp(((uMFr.z > 0.5 ? b.y : a.y) - uMFr.x) * uMFr.y, 0.0, 1.0);
-      float e = fxRealProgress(f, h);
-      q = mix(a, b, e);
-      float mid = sin(3.14159265 * e);
-      if (mid > 0.001) q += fxCurl(q * uPFreq + vec3(0.0, uPTime * 0.05, 0.0)) * (uPDist * mid * att);
-      vColor = mix(ca, cb, e);
-      dust = mix(da, db, e);
-      if (dust > 0.0) q += fxCurl(q * uPFreq * 1.7 + vec3(uPTime * 0.12, 0.0, 0.0)) * (S * 0.02 * dust);
-    } else {
-      float e = fxRealProgress(fxFrontF(pw, h), h);
-      if (e > 0.0) {
-        if (uPMode < 1.5) q = fxRealFlow(p0, vec3(0.0, 0.25, 0.0), uPDist * e * att);
-        else if (uPMode < 2.5) q = fxRealFlow(p0, uPWind * 1.6, uPDist * e * att);
-        else if (uPMode < 3.5) {
-          float ground = uPBox.w;
-          vec3 c = fxCurl(p0 * uPFreq);
-          vec2 o2 = (p0.xz - uPC.xz) * 0.18 * e + c.xz * uPDist * e;
-          float y = mix(p0.y, ground + (p0.y - ground) * 0.03 + h * S * 0.004, e * e);
-          q = mix(p0, vec3(p0.x + o2.x, y, p0.z + o2.y), att);
-        } else {
-          vec2 r = p0.xz - uPC.xz;
-          vec2 dirOut = r / max(length(r), 1e-3);
-          vec3 c = fxCurl(p0 * uPFreq + vec3(0.0, uPTime * 0.05, 0.0));
-          vec3 sc = vec3(p0.x + dirOut.x * uPDist, uPBox.w + h * S * 0.08, p0.z + dirOut.y * uPDist) + c * S * 0.1;
-          q = mix(p0, sc, e * att) + vec3(0.0, sin(3.14159265 * e) * S * 0.15 * att, 0.0);
-        }
+    float e = fxRealProgress(fxFrontF(pw, h), h);
+    if (e > 0.0) {
+      if (uPMode < 1.5) q = fxRealFlow(p0, vec3(0.0, 0.25, 0.0), uPDist * e * att);
+      else if (uPMode < 2.5) q = fxRealFlow(p0, uPWind * 1.6, uPDist * e * att);
+      else if (uPMode < 3.5) {
+        float ground = uPBox.w;
+        vec3 c = fxCurl(p0 * uPFreq);
+        vec2 o2 = (p0.xz - uPC.xz) * 0.18 * e + c.xz * uPDist * e;
+        float y = mix(p0.y, ground + (p0.y - ground) * 0.03 + h * S * 0.004, e * e);
+        q = mix(p0, vec3(p0.x + o2.x, y, p0.z + o2.y), att);
+      } else {
+        vec2 r = p0.xz - uPC.xz;
+        vec2 dirOut = r / max(length(r), 1e-3);
+        vec3 c = fxCurl(p0 * uPFreq + vec3(0.0, uPTime * 0.05, 0.0));
+        vec3 sc = vec3(p0.x + dirOut.x * uPDist, uPBox.w + h * S * 0.08, p0.z + dirOut.y * uPDist) + c * S * 0.1;
+        q = mix(p0, sc, e * att) + vec3(0.0, sin(3.14159265 * e) * S * 0.15 * att, 0.0);
       }
     }
     return uPO.xyz + q * uPO.w;
@@ -7577,6 +7553,14 @@ const CUBE_VERT = /* glsl */`
       return;
     }
 
+    // 変形: 前線が来た所から本物の点を消す / 粒子が着いた所から出す(高さの順。点ごとの乱数で少しばらつかせる)
+    if (uFxThin.x > 0.5) {
+      vec4 tw = modelMatrix * vec4(position, 1.0);
+      float g = clamp(((tw.y - uPO.y) / uPO.w - uFxThin.y) * uFxThin.z, 0.0, 1.0) * 0.85 + hash13(position * 1.37 + 17.1) * 0.15;
+      bool off = uFxThin.x < 1.5 ? uPT >= g * FX_DEP * uPSeg.x - uFxThin.w : uPT < (FX_ARR0 + g * FX_ARRW) * uPSeg.x;
+      if (off) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); gl_PointSize = 0.0; return; }
+    }
+
     // 切り抜き・断面・色分けの高さ・演出(どれもワールド座標を使う)
     float sizeK = 1.0;
     bool cutFx = uFxCutOn > 0.5; // 切る時に舞う
@@ -7628,9 +7612,7 @@ const CUBE_VERT = /* glsl */`
       if (glow > 0.0) { vColor = mix(vColor, vec3(1.0, 0.97, 0.85), glow); sizeK *= 1.0 + 0.6 * glow; }
       // 演出: 描く位置をずらす(切り抜き・断面は元の位置で決める)。散る・変形は点そのものを動かす(色分けの高さは動かした所で)
       if (uFxMode > 6.5) {
-        float dust = 0.0;
-        worldPos.xyz = fxRealMove(worldPos.xyz, hash13(position * 1.37 + 17.1), hash13(position * 2.11 + 3.7), dust);
-        if (dust > 0.0) sizeK *= 1.0 - 0.4 * dust;
+        worldPos.xyz = fxRealMove(worldPos.xyz, hash13(position * 1.37 + 17.1));
         if (uColorMode > 0.5 && uColorMode < 1.5) {
           float t = clamp((worldPos.y - uHeightRange.x) / max(1e-6, uHeightRange.y - uHeightRange.x), 0.0, 1.0);
           vColor = heightRamp(t);
@@ -7652,6 +7634,71 @@ const CUBE_VERT = /* glsl */`
     if (sizeK < 1.0) { if (sizeK <= 0.02) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); gl_PointSize = 0.0; return; } sz *= sizeK; }
     gl_PointSize = clamp(sz * uPxScale, 1.0, uMaxPx);
     gl_Position = projectionMatrix * mvPos;
+  }
+`;
+
+// ── 変形の粒子: 決まった数の粒子が、今の形の点から行き先の形の点へ動く(形はどちらも Z 曲線の順に並べた見本。粒子 i は同じ順番の所を結ぶ) ──
+// 今の形が本物の時は、その所の前線が来るまで粒子は出さない(本物の点を見せる)。行き先が本物の時は、着いたら粒子を消す(本物の点が現れる)
+const FX_PTC_VERT = /* glsl */`
+  uniform float uSizePx, uPxScale, uMaxPx, uColorMode;
+  uniform vec2  uHeightRange;
+  uniform vec4  uPSeg;     // x=区間の長さ
+  uniform float uPT, uPTime, uPDist, uPFreq;
+  uniform vec4  uPBox, uPO, uPEye;
+  uniform vec2  uPNear;
+  uniform highp usampler2D uMFrom; // 今の形(xyz=箱の中の位置 0〜65535、w=色 5bit×3 と漂う印)
+  uniform highp usampler2D uMTo;   // 行き先の形
+  uniform vec4  uQ;    // x=1 今の形は本物を見せている / y=1 行き先は本物を見せる / z=0 変わる間・1 今の形で止める・2 行き先の形で止める / w=粒子の数
+  uniform vec4  uQn;   // x=今の形の点の数 y=行き先の形の点の数 z=重なりを散らす量(W系)
+  uniform vec4  uQA0, uQA1, uQB0, uQB1; // 今の形・行き先の形の箱(W系): 0=最小 1=大きさ
+  uniform vec4  uQF;   // 動き出す順(高さ。W系): x=今の形の下端 y=1÷高さ z=行き先の形の下端 w=1÷高さ
+  varying vec3 vColor;
+  varying float vEdge;
+  ${FX_NOISE_GLSL}
+  ${FX_FRONT_CONST}
+  vec3 ptcRamp(float t) {
+    vec3 c0 = vec3(0.15, 0.25, 0.95), c1 = vec3(0.0, 0.85, 0.95), c2 = vec3(0.2, 0.9, 0.2), c3 = vec3(1.0, 0.9, 0.1), c4 = vec3(0.95, 0.2, 0.1);
+    float x = t * 4.0;
+    if (x < 1.0) return mix(c0, c1, x);
+    if (x < 2.0) return mix(c1, c2, x - 1.0);
+    if (x < 3.0) return mix(c2, c3, x - 2.0);
+    return mix(c3, c4, x - 3.0);
+  }
+  vec3 ptcAt(highp usampler2D tx, float i, vec4 b0, vec4 b1, out vec3 col, out float dust) {
+    float w = float(textureSize(tx, 0).x);
+    uvec4 c = texelFetch(tx, ivec2(int(mod(i, w)), int(floor(i / w))), 0);
+    dust = float((c.w >> 15u) & 1u);
+    col = vec3(float((c.w >> 10u) & 31u), float((c.w >> 5u) & 31u), float(c.w & 31u)) / 31.0;
+    return b0.xyz + vec3(c.xyz) / 65535.0 * b1.xyz;
+  }
+  void main() {
+    vEdge = 0.0;
+    float rk = (position.x + 0.5) / max(uQ.w, 1.0), h = position.y, h2 = position.z;
+    vec3 ca, cb;
+    float da, db;
+    vec3 jit = (vec3(fract(h2 * 197.3), fract(h2 * 71.7), fract(h2 * 13.1)) - 0.5) * uQn.z;
+    vec3 a = ptcAt(uMFrom, min(floor(rk * uQn.x), uQn.x - 1.0), uQA0, uQA1, ca, da) + jit;
+    vec3 b = ptcAt(uMTo, min(floor(rk * uQn.y), uQn.y - 1.0), uQB0, uQB1, cb, db) + jit;
+    float e;
+    if (uQ.z < 0.5) {
+      float T = uPSeg.x;
+      float s0 = (clamp((a.y - uQF.x) * uQF.y, 0.0, 1.0) * 0.85 + h * 0.15) * FX_DEP * T;
+      float s1 = (FX_ARR0 + (clamp((b.y - uQF.z) * uQF.w, 0.0, 1.0) * 0.85 + h2 * 0.15) * FX_ARRW) * T;
+      if ((uQ.x > 0.5 && uPT < s0) || (uQ.y > 0.5 && uPT >= s1)) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); gl_PointSize = 0.0; return; }
+      e = clamp((uPT - s0) / max(s1 - s0, 1e-3), 0.0, 1.0);
+      e = e * e * (3.0 - 2.0 * e);
+    } else e = uQ.z < 1.5 ? 0.0 : 1.0;
+    vec3 q = mix(a, b, e);
+    float att = uPEye.w > 0.5 ? smoothstep(uPNear.x, uPNear.y, distance(q, uPEye.xyz)) : 1.0;
+    float mid = sin(3.14159265 * e);
+    if (mid > 0.001) q += fxCurl(q * uPFreq + vec3(0.0, uPTime * 0.05, 0.0)) * (uPDist * mid * att);
+    float dust = mix(da, db, e);
+    if (dust > 0.0) q += fxCurl(q * uPFreq * 1.7 + vec3(uPTime * 0.12, 0.0, 0.0)) * (uPBox.z * 0.02 * dust);
+    vec3 wp = uPO.xyz + q * uPO.w;
+    vColor = mix(ca, cb, e);
+    if (uColorMode > 0.5 && uColorMode < 1.5) vColor = ptcRamp(clamp((wp.y - uHeightRange.x) / max(1e-6, uHeightRange.y - uHeightRange.x), 0.0, 1.0));
+    gl_PointSize = clamp(uSizePx * uPxScale * (1.0 - 0.4 * dust), 1.0, uMaxPx);
+    gl_Position = projectionMatrix * (viewMatrix * vec4(wp, 1.0));
   }
 `;
 
@@ -7710,8 +7757,8 @@ const CUBE_FRAG = /* glsl */`
 `;
 
 // uniform(点サイズ・密度間引き・断面)。全 Points で共有
-// 使わない時のテクスチャ(変形の形・分布)
-const FX_TEX0 = (() => { const x = new THREE.DataTexture(new Float32Array(4), 1, 1, THREE.RGBAFormat, THREE.FloatType); x.needsUpdate = true; return x; })();
+// 使わない時のテクスチャ(変形の形)
+const FX_TEX0 = (() => { const x = new THREE.DataTexture(new Uint16Array(4), 1, 1, THREE.RGBAIntegerFormat, THREE.UnsignedShortType); x.internalFormat = 'RGBA16UI'; x.needsUpdate = true; return x; })();
 const cubeUniforms = {
   uSizePx:  { value: 2.0 },   // 点の大きさ(CSS px)
   uPxScale: { value: 1.0 },   // CSS px → 描画バッファ px(毎フレーム updatePointUniforms で設定)
@@ -7773,9 +7820,7 @@ const cubeUniforms = {
   uPBox: { value: new THREE.Vector4(0, 1, 1, 0) }, uPC: { value: new THREE.Vector3() }, uPSteps: { value: 4 },
   uPEye: { value: new THREE.Vector4() }, uPNear: { value: new THREE.Vector2(1, 3) }, uPFront: { value: new THREE.Vector2() },
   uPO: { value: new THREE.Vector4(0, 0, 0, 1) },
-  uMFrom: { value: FX_TEX0 }, uMTo: { value: FX_TEX0 }, uMCdf: { value: FX_TEX0 },
-  uMA: { value: new THREE.Vector4() }, uMW: { value: new THREE.Vector4(1, 1, 0, 32) },
-  uMBoxA: { value: new THREE.Vector4() }, uMBoxB: { value: new THREE.Vector4(1, 1, 1, 0) }, uMFr: { value: new THREE.Vector4(0, 1, 0, 0) },
+  uFxThin: { value: new THREE.Vector4() },
 
   uShape:   { value: 0.0 },   // 点の形(0=立方体 / 1=丸)
 };
@@ -7799,7 +7844,7 @@ let pointShape = 'cube';     // 点の形('cube' 立方体 | 'round' 丸)
 // 点のマテリアルは全タイルで共有なので、タイルごとの値(描く割合)は描く直前に入れる。
 // 値が前のタイルと同じなら送り直さない
 // 画面に描く時は、間引いた分を除いた点の数も足していく(描いた点の数: drawnPts)
-const drawnPts = { on: false, acc: 0, last: 0 };
+const drawnPts = { on: false, acc: 0, last: 0, accMain: 0, lastMain: 0 };
 function pointsBeforeRender(r, scene, cam, geometry, material) {
   const u = material.uniforms;
   if (!u || !u.uTileDens) return;
@@ -7807,7 +7852,11 @@ function pointsBeforeRender(r, scene, cam, geometry, material) {
   if (u.uTileDens.value !== d) { u.uTileDens.value = d; material.uniformsNeedUpdate = true; }
   if (drawnPts.on) {
     const pa = geometry.attributes.position;
-    if (pa) drawnPts.acc += Math.min(geometry.drawRange.count, pa.count) * Math.min(1, Math.max(0, u.uDensity.value * d));
+    if (pa) {
+      const n = Math.min(geometry.drawRange.count, pa.count) * Math.min(1, Math.max(0, u.uDensity.value * d));
+      drawnPts.acc += n * (u.__cntK ?? 1);
+      if (material === sharedCubeMaterial) drawnPts.accMain += n;
+    }
   }
 }
 // 点群の Points: 描く直前の値を入れる
@@ -12420,7 +12469,8 @@ function lodMinTick() {
   if (_lmPos.distanceTo(lodMin.pos) > diag * 0.02 || _lmDir.dot(lodMin.dir) < 0.999 || Math.abs(zoom - lodMin.zoom) > zoom * 0.03) {
     lodMin.pos.copy(_lmPos); lodMin.dir.copy(_lmDir); lodMin.zoom = zoom; lodMin.stall = 0; lodMin.ceil = Infinity;
   }
-  const min = minPtsEff(), pts = drawnPts.last;
+  if (fxReal.mainHidden) return; // 演出で元の点群を描いていない間は、そのまま
+  const min = minPtsEff(), pts = drawnPts.lastMain; // 元の点群だけ(変形の前線で消した分も数える)
   const total = Math.max(pts, pcVis.stats.total || 0); // 間引く前の、見えている点
   let mul = lodMin.mul;
   // 粗くしたら下限を割った: 戻し、視点が動くまでその粗さへは上げない(段階が飛ぶので点の数が大きく減ることがある)
@@ -13793,7 +13843,7 @@ function showToast(text, ms = 2200) {
     <dt>光る</dt><dd>スキャン波(輪): 点群を${touch ? 'タップ' : 'クリック'}した所から光の輪が広がる / スキャン波(面): 光る水平の面が下から上へ</dd>
     <dt>変形</dt><dd>文字に(モデルごとに指定した文字に変わり、戻る。3行まで・書体(明朝・ゴシック)・色) / モデルを順に(データの一覧のほかのデータの形へ順に変わり、戻る。大きさをそろえる / 本来の大きさ) / モデルと文字を順に(モデル→その文字→次のモデル→その文字…)</dd>
     <dt>文字</dt><dd>モデルごとにこの端末に覚える。空ならタイトル。「タイトルに戻す」、相手の一覧の ↺ でタイトルに。「すべて初期値に戻す」ではすべてのモデルの文字がタイトルに戻る</dd>
-    <dt>点の動かし方</dt><dd>どの種類も、表示している点(表示レベルどおり。描く点の上限・下限の範囲に入るまで、始めるのを5秒まで待つ)をそのまま動かす(点は減らない)。散る・変形の再生中は、タイルの読み込み・出し入れを止める(点の組は始めた時のまま)。モデルを順に・モデルと文字を順に では、今の点と相手の本物(Web のデータ・端末の点群)の点を一緒に動かし、全体で少しずつ入れ替えて点の数を相手の数に近づける(相手の点も描く点の上限・下限に整えておく)(相手が読めるまでは待つ。Web のデータは「相手を読み込む」で先に端末に保存しておくと、すぐ変わる)</dd>
+    <dt>点の動かし方</dt><dd>散るは、表示している点(表示レベルどおり。描く点の上限・下限の範囲に入るまで、始めるのを5秒まで待つ)をそのまま動かす(点は減らない。再生中はタイルの読み込み・出し入れを止める)。変形は、前線の順に、動いている所だけ粒子(PC 60万・スマホとタブレット 20万・VR 15万点)にし、止まっている所は本物の点のまま(読み込みも続ける)。文字は粒子だけ。モデルを順に・モデルと文字を順に では、粒子が着いた所から相手の本物(Web のデータ・端末の点群。点の数は描く点の上限・下限に整えておく)が現れる(相手の見せ方を「粒子だけ」にすると、相手は粒子のまま。相手が読めるまでは待つ。Web のデータは「相手を読み込む」で先に端末に保存しておくと、すぐ変わる)</dd>
     <dt>調整</dt><dd>種類ごとに 強さ・速さ・細かさ(1/4〜4倍)。量はモデル(切り抜いている時は その範囲)の大きさに合わせる</dd>
     <dt>動画で保存</dt><dd>画面の 3D の絵を録画して保存(10〜120 秒。MP4。出典・データ名などを焼き込む)。右の列の「共有」${touch ? '' : '・V キー'}から。録画中は上に「● 録画中」が出て、押すと止めて保存(高画質の録画中は、共有パネルの「止めて保存」も押せる)</dd>
     <dt>ほかの機能と</dt><dd>断面・切抜で見えていない点は動かない(見えない)まま。計測を使う間は止めて元の形に。★ と共有リンクには演出も記録される</dd></dl>`;
@@ -18503,7 +18553,7 @@ function pickOpaqueEnd(s) {
 // 画面に描く
 // 描く(変形で相手の本物を見せている間は、元の点群を描かない)
 function renderScene(cam) {
-  drawnPts.acc = 0; drawnPts.on = true;
+  drawnPts.acc = 0; drawnPts.accMain = 0; drawnPts.on = true;
   try {
     if (!fxReal.mainHidden) { renderer.render(scene, cam); return; }
     const roots = fxMainRoots(), vis = roots.map(o => o.visible);
@@ -18513,7 +18563,8 @@ function renderScene(cam) {
     drawnPts.on = false;
     // VR は両目で2回描くので、1回分に
     const eyes = renderer.xr.isPresenting ? Math.max(1, renderer.xr.getCamera().cameras.length) : 1;
-    drawnPts.last = Math.round(drawnPts.acc / eyes);
+    drawnPts.last = Math.round((drawnPts.acc + (fxPtc.obj && fxPtc.obj.visible ? fxPtc.cnt * eyes : 0)) / eyes);
+    drawnPts.lastMain = Math.round(drawnPts.accMain / eyes);
   }
 }
 // 点の出し方(オン / オフ)・細かく読む距離
@@ -21881,6 +21932,7 @@ function perfTick() {
     `読み込む細かさ ${qualityFromErrorTarget(lodErrorTarget)}/20(画面上の粗さ ${lodErrorTarget}px まで${lodMin.mul < 1 ? ` · 下限に届くよう ${+lodEt().toFixed(1)}px まで細かく` : ''})`,
     `描く点の上限   ${fmtPoints(pcVis.budget)} · いま描いた点 ${fmtInt(perf.points)}点(間引く前 ${fmtInt(perf.sent || 0)}点) · 描画の回数 ${fmtInt(perf.calls)}`,
     `描く点の下限   ${minPtsEff() ? fmtPoints(minPtsEff()) : 'なし'}${lodMin.short ? '(データの一番細かい所まで読んでも足りない)' : ''}`,
+    ...(fxReal.on && fxPtc.obj ? [`演出の変形     ${fxReal.lap}周目 · 粒子 ${fmtInt(fxPtc.n)} · 形 ${fxReal.shapes.size}件 · 相手の本物 ${fxViews.size}件 · GPU のデータ ${renderer.info.memory.geometries}/${renderer.info.memory.textures}`] : []),
     ...(pcVis.budget ? [`  上限で描かない ${pcVis.stats.hiddenTiles}タイル(${fmtInt(pcVis.stats.hiddenPoints)}点)` +
       (pointDensity < 1 ? ` · 間引き ${Math.round(pointDensity * 100)}%` : '')] : []),
     `点の出し方     ${PT_FX_KEYS.filter(k => ptFx[k]).map(k => ({ near: `手前を細かく(${nearFxM.toFixed(1)} m・探す ${nearConeDeg.toFixed(1)}°・点 最大 ${nearFxSz.toFixed(1)}倍・角度 ${nearLodAng}°)`, fade: '少しずつ出し入れ', hyst: '長く保つ' })[k]).join('・') || 'すべてオフ'}` +
@@ -22651,8 +22703,9 @@ testHooks.tools = { measureState, measureClearAll, measureSetTool, measureCsv, m
 
 // ═══════════════ 演出 ═══════════════
 // うねる(ゆらぎ・波・呼吸・ねじれ)・光る(スキャン波) は、今の点群をそのまま点群シェーダでずらす(FX_LIVE_GLSL)。
-// 散る(舞い散る・風に流れる・崩れる・組み上がる)・変形(文字に・モデルを順に・モデルと文字を順に)も、表示している点そのものを点群シェーダで動かす(FX_REAL_GLSL)。
-// 点ごとの位置・乱数・前線から、毎フレームの位置を W系(データセット座標)で決める(再生中は、点群のタイルの読み込み・出し入れを止める)。
+// 散る(舞い散る・風に流れる・崩れる・組み上がる)は、表示している点そのものを点群シェーダで動かす(FX_REAL_GLSL。再生中は、点群のタイルの読み込み・出し入れを止める)。
+// 変形(文字に・モデルを順に・モデルと文字を順に)は、前線の順に、動いている所だけ決まった数の粒子にする(FX_PTC_VERT。本物の点は前線で消す・出すだけ)。
+// どちらも、点ごとの位置・乱数・前線から、毎フレームの位置を W系(データセット座標)で決める。
 // 大きさの基準 S = モデル(切り抜いている時は切り抜いた範囲)のいちばん長い辺。強さ・速さ・細かさは種類ごとに 1/4〜4倍。
 const FX_PATTERNS = {
   sway:     { label: 'ゆらぎ', kind: 'live', mode: 1, amp: 0.01, len: 0.2, period: 8, desc: 'ノイズの向きにゆらぐ' },
@@ -22721,7 +22774,7 @@ const fxState = {
   texts: fxCleanTexts(_fxSaved.texts),   // モデルごとの文字 { データの id: 文字 }。無いモデルはタイトル
   dsMesh: (_fxSaved.dsMesh && typeof _fxSaved.dsMesh === 'object') ? Object.assign({}, _fxSaved.dsMesh) : {}, // 点群でないと分かった Web のデータセット { id: true }
   pre: 0,                    // 始める前に元の点群を見せる残りの時間(秒)
-  morph: { targets: Array.isArray(_fxSaved.morph?.targets) ? _fxSaved.morph.targets.map(String) : null, align: _fxSaved.morph?.align === 'real' ? 'real' : 'fit' },
+  morph: { targets: Array.isArray(_fxSaved.morph?.targets) ? _fxSaved.morph.targets.map(String) : null, align: _fxSaved.morph?.align === 'real' ? 'real' : 'fit', real: _fxSaved.morph?.real !== false },
   recLen: Number.isFinite(_fxSaved.recLen) ? Math.max(10, Math.min(120, _fxSaved.recLen)) : 30,
   ringW: null,               // スキャン波(輪)の中心(W系)
   dirW: new THREE.Vector3(1, 0, 0), // 波・風の向き(始めた時の画面の左→右。W系の水平)
@@ -22755,11 +22808,13 @@ function fxSetText(id, v) {
   else fxState.texts[id] = v;
   fxSavePrefs();
 }
-// ── 散る・変形: 表示している点そのもの(表示レベルどおり)を動かす。写しは作らないので、動いている間も点は減らない ──
+// ── 散る: 表示している点そのもの(表示レベルどおり)を動かす / 変形: 動いている所だけ粒子 ──
 const FX_WAIT_PRE = 0.8;    // 始める前に元の点群を見せる時間(秒)
-// 点の分布の見本の数(大きさ・動き出す順番・変形の対応に使う)と、流す回数(表示レベルが低い時は減らす)
+// 点の分布の見本の数・変形の粒子の数(大きさ・動き出す順番・形に使う)と、流す回数(表示レベルが低い時は減らす)
+// 変形の相手のタイルを覚える量(MB): 形を読む時(1つずつ) / 本物を見せる時(相手ごと)
+const FX_LOAD_MB = isTouchDevice || isVRBrowser ? 250 : 600;
+const FX_VIEW_MB = isTouchDevice || isVRBrowser ? 200 : 500;
 const FX_BAND_WAIT_MS = 5000; // 点の数を下限〜上限に整えるのを待つ長さ(始める時・相手に切り替える時)
-const FX_SHAPE_CAP = { pc: 3_000_000, touch: 1_000_000, vr: 600_000 }; // 変形の形を作る点の数の限り(メモリのため)
 function fxBudget() {
   let n = renderer.xr.isPresenting ? 150000 : isTouchDevice ? 200000 : 600000;
   let steps = renderer.xr.isPresenting || isTouchDevice ? 2 : 4;
@@ -22776,81 +22831,51 @@ const fxPart = {
   n: 0,                 // 見本の数
   front: null,          // 動き出す順番の式(散る)
 };
-const FX_CDF_G = 32;    // 変形の対応: 分布の箱を1辺 32 に区切る
 const fxReal = {
   on: false,
-  frozenMain: false,    // 再生中: 元の点群のタイルの読み込み・出し入れを止めている(相手の本物は v.frozen)
+  frozenMain: false,    // 散るの再生中: 元の点群のタイルの読み込み・出し入れを止めている
   objs: new Map(),      // 止めている点群の点の物 → 止める前の { vis: 描くか, cull: 画面の外で描かないか }
   mainHidden: false,    // 元の点群を描かない(相手の本物を見せている間)
   thaw: false,          // 形が止まっている間に視点を動かしたので、点の組を止めずに視点に合わせて読み直している
-  txtPre: null,         // 次に変わる文字の形(止まって見せている間に作っておく) { key, at, box, s }
-  shapes: new Map(),    // 形の key → { tex, n, w, box, colOwn, label, pos }
-  cdfs: new Map(),      // 点群の key('main'・相手の key) → { tex, min, inv }
+  lap: 1, lapLog: [],   // 変形の周(周ごとの GPU のデータの数など。メモリが増え続けていないかを見る)
+  txtPre: null,         // 次に変わる文字の形(止まって見せている間に作っておく) { key, at, from, s }
+  shapes: new Map(),    // 形の key → { tex, n, w, box, label, c5 }
   ft: 0, stepAt: 0,     // 重い時に流す回数を減らす
 };
 // 形の点を Z 曲線の順に並べてテクスチャにする(xyz = W系、w = ±(1 + 色)。負は文字のまわりを漂う点)
-function fxShapeTex(pos, col, n, dust, colOwn, label) {
+function fxShapeTex(pos, col, n, dust, colFrom, label) {
   const ord = fxOrder(pos, n);
   const w = Math.max(1, Math.ceil(Math.sqrt(n))), h = Math.max(1, Math.ceil(n / w));
-  const d = new Float32Array(w * h * 4);
-  const min = new THREE.Vector3(Infinity, Infinity, Infinity), max = new THREE.Vector3(-Infinity, -Infinity, -Infinity);
-  for (let k = 0; k < n; k++) {
-    const i = ord[k], x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2];
-    d[k * 4] = x; d[k * 4 + 1] = y; d[k * 4 + 2] = z;
-    const c = col ? col[i * 3] * 65536 + col[i * 3 + 1] * 256 + col[i * 3 + 2] : 0xc8c8c8;
-    d[k * 4 + 3] = (dust && dust[i] > 0 ? -1 : 1) * (1 + c);
-    if (x < min.x) min.x = x; if (y < min.y) min.y = y; if (z < min.z) min.z = z;
-    if (x > max.x) max.x = x; if (y > max.y) max.y = y; if (z > max.z) max.z = z;
-  }
-  const tex = new THREE.DataTexture(d, w, h, THREE.RGBAFormat, THREE.FloatType);
-  tex.minFilter = tex.magFilter = THREE.NearestFilter; tex.generateMipmaps = false; tex.needsUpdate = true;
-  const C = min.clone().add(max).multiplyScalar(0.5);
-  return { tex, n, w, box: { min, max, C }, colOwn: !!colOwn, label, pos };
-}
-// 点群の分布: 箱を区切ったセルごとに、Z 曲線の順で数えた範囲(0〜1)。シェーダで点の順番を決める(相手の Z 曲線の同じ順番の所へ移る)
-let _fxCdfOrder = null;
-function fxCdfTex(pos, n) {
-  const G = FX_CDF_G, NC = G * G * G;
-  if (!_fxCdfOrder) {
-    const keys = new Float64Array(NC);
-    for (let z = 0; z < G; z++) for (let y = 0; y < G; y++) for (let x = 0; x < G; x++) {
-      const id = x + G * (y + G * z);
-      keys[id] = ((fxMorton(x) | (fxMorton(y) << 1) | (fxMorton(z) << 2)) >>> 0) * NC + id;
-    }
-    keys.sort();
-    _fxCdfOrder = new Uint32Array(NC);
-    for (let i = 0; i < NC; i++) _fxCdfOrder[i] = keys[i] % NC;
-  }
   const min = new THREE.Vector3(Infinity, Infinity, Infinity), max = new THREE.Vector3(-Infinity, -Infinity, -Infinity);
   for (let i = 0; i < n; i++) {
     const x = pos[i * 3], y = pos[i * 3 + 1], z = pos[i * 3 + 2];
     if (x < min.x) min.x = x; if (y < min.y) min.y = y; if (z < min.z) min.z = z;
     if (x > max.x) max.x = x; if (y > max.y) max.y = y; if (z > max.z) max.z = z;
   }
-  const inv = new THREE.Vector3(1 / Math.max(1e-6, max.x - min.x), 1 / Math.max(1e-6, max.y - min.y), 1 / Math.max(1e-6, max.z - min.z));
-  const cnt = new Uint32Array(NC);
-  for (let i = 0; i < n; i++) {
-    const cx = Math.min(G - 1, Math.max(0, Math.floor((pos[i * 3] - min.x) * inv.x * G)));
-    const cy = Math.min(G - 1, Math.max(0, Math.floor((pos[i * 3 + 1] - min.y) * inv.y * G)));
-    const cz = Math.min(G - 1, Math.max(0, Math.floor((pos[i * 3 + 2] - min.z) * inv.z * G)));
-    cnt[cx + G * (cy + G * cz)]++;
+  const size = new THREE.Vector3(Math.max(1e-6, max.x - min.x), Math.max(1e-6, max.y - min.y), Math.max(1e-6, max.z - min.z));
+  const kx = 65535 / size.x, ky = 65535 / size.y, kz = 65535 / size.z;
+  const d = new Uint16Array(w * h * 4), c5 = new Uint16Array(n);
+  const c555 = (r, g, b) => ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3);
+  const cDef = c555(200, 200, 200);
+  for (let k = 0; k < n; k++) {
+    const i = ord[k];
+    d[k * 4] = Math.round((pos[i * 3] - min.x) * kx);
+    d[k * 4 + 1] = Math.round((pos[i * 3 + 1] - min.y) * ky);
+    d[k * 4 + 2] = Math.round((pos[i * 3 + 2] - min.z) * kz);
+    // 色: 今の形の同じ順番の所の色を引き継ぐ(文字の「元の色」) / 点の色 / 灰色
+    const c = colFrom ? colFrom.c5[Math.min(colFrom.n - 1, Math.floor((k + 0.5) / n * colFrom.n))] : col ? c555(col[i * 3], col[i * 3 + 1], col[i * 3 + 2]) : cDef;
+    c5[k] = c;
+    d[k * 4 + 3] = c | (dust && dust[i] > 0 ? 0x8000 : 0);
   }
-  const W = 256, H = NC / W, d = new Float32Array(NC * 4);
-  let cum = 0;
-  for (let k = 0; k < NC; k++) { const id = _fxCdfOrder[k]; d[id * 4] = cum / Math.max(1, n); cum += cnt[id]; d[id * 4 + 1] = cum / Math.max(1, n); }
-  const tex = new THREE.DataTexture(d, W, H, THREE.RGBAFormat, THREE.FloatType);
+  const tex = new THREE.DataTexture(d, w, h, THREE.RGBAIntegerFormat, THREE.UnsignedShortType);
+  tex.internalFormat = 'RGBA16UI';
   tex.minFilter = tex.magFilter = THREE.NearestFilter; tex.generateMipmaps = false; tex.needsUpdate = true;
-  return { tex, min, inv };
+  tex.onUpdate = () => { tex.image.data = null; };
+  const C = min.clone().add(max).multiplyScalar(0.5);
+  return { tex, n, w, box: { min, max, C, size }, label, c5 };
 }
-// 動かす点群の分布(元の点群は見本から、相手の本物は相手の点から)
-function fxCdfFor(holder) {
-  let c = fxReal.cdfs.get(holder);
-  if (c) return c;
-  if (holder === 'main') c = fxCdfTex(fxPart.snap.pos, fxPart.snap.n);
-  else { const s = fxReal.shapes.get(holder); if (!s) return null; c = fxCdfTex(s.pos, s.n); }
-  fxReal.cdfs.set(holder, c);
-  return c;
-}
+// 点群の分布: 箱を区切ったセルごとに、Z 曲線の順で数えた範囲(0〜1)。シェーダで点の順番を決める(相手の Z 曲線の同じ順番の所へ移る)
+let _fxCdfOrder = null;
 // 元の点群(重ねたデータ・端末の点群も)の入れ物と、その点の物
 function fxMainRoots() {
   const a = allTileRenderers().map(tr => tr.group);
@@ -22878,17 +22903,10 @@ function fxFreezeMainOn() {
   fxReal.mainObjs = fxPointsUnder(fxMainRoots());
   fxFreezeObjs(fxReal.mainObjs);
 }
-function fxViewFreeze(v) {
-  if (v.frozen) return;
-  v.frozen = true;
-  v.objs = fxPointsUnder([v.obj]);
-  fxFreezeObjs(v.objs);
-}
 function fxUnfreezeAll() {
   for (const [o, s] of fxReal.objs) { o.visible = s.vis; o.frustumCulled = s.cull; delete o.userData.fxDens; }
   fxReal.objs.clear();
   fxReal.frozenMain = false; fxReal.mainObjs = null;
-  for (const v of fxViews.values()) { v.frozen = false; v.objs = null; }
 }
 function fxFreezeMain() { return fxReal.frozenMain; }
 // ── 演出で形が止まっている間(一時停止中も)に視点を動かしたら、点の組を止めるのをやめ、視点や距離に合わせて読み直す ──
@@ -22916,36 +22934,91 @@ function fxThawUpdate(still, now = performance.now()) {
   if (want) fxUnfreezeAll();
   else fxFreezeMainOn();
 }
-// 変わる間: 今の点群(a)を全体で少しずつ消し、行き先の本物(b)を全体で少しずつ出す(p: 0〜1。着く少し前、区間の 92% で入れ替え終える)。
-// どちらも点ごとに一様に薄く・濃くするので、描く点の数は今の数から行き先の数へまっすぐ変わる(両方が下限〜上限に入っていれば、途中もその中)
-function fxHandoff(a, b, p) {
-  const s = Math.max(0, Math.min(1, p / 0.92));
-  const put = (o, f) => { const st = fxReal.objs.get(o); if (!st || !st.vis) return; o.userData.fxDens = f; o.visible = f > 0; };
-  for (const o of fxCloudObjs(a)) put(o, 1 - s);
-  for (const o of fxCloudObjs(b)) put(o, s);
-}
-function fxHandoffEnd(a, b) {
-  for (const key of [a, b]) for (const o of fxCloudObjs(key)) { const s = fxReal.objs.get(o); if (!s) continue; o.visible = s.vis; delete o.userData.fxDens; }
-}
 // どの点群を、どう描くか: mode 0 = そのまま / 7 = 動かす。描くのは holder(と、変わる間は行き先の本物 partner)だけ。元の点群がどちらでもなければ描かない
-function fxRealShow(holder, mode, partner = null) {
-  if (holder !== 'main' && !fxViews.get(holder)) holder = fxMorph.holder = 'main';
-  if (partner && partner !== 'main' && !fxViews.get(partner)) partner = null;
-  const mainOn = holder === 'main' || partner === 'main';
-  cubeUniforms.uFxMode.value = mainOn ? mode : 0;
-  fxReal.mainHidden = !mainOn;
-  for (const v of fxViews.values()) {
-    const on = v.key === holder || v.key === partner;
-    v.obj.visible = on;
-    v.mat.uniforms.uFxMode.value = on ? mode : 0;
-    if (on && !fxReal.thaw) fxViewFreeze(v);
-  }
+// ── 変形の粒子(1つの点の物。数は端末ごとに決まった数) ──
+const fxPtc = { obj: null, mat: null, n: 0, cnt: 0 };
+function fxPtcEnsure(n) {
+  if (fxPtc.obj && fxPtc.n === n) return;
+  fxPtcDispose();
+  const pos = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { pos[i * 3] = i; pos[i * 3 + 1] = Math.random(); pos[i * 3 + 2] = Math.random(); }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e12);
+  const U = cubeUniforms;
+  const mat = new THREE.ShaderMaterial({
+    uniforms: {
+      uSizePx: U.uSizePx, uPxScale: U.uPxScale, uMaxPx: U.uMaxPx, uColorMode: U.uColorMode, uHeightRange: U.uHeightRange, uShape: U.uShape,
+      uPSeg: U.uPSeg, uPT: U.uPT, uPTime: U.uPTime, uPDist: U.uPDist, uPFreq: U.uPFreq, uPBox: U.uPBox, uPO: U.uPO, uPEye: U.uPEye, uPNear: U.uPNear,
+      uMFrom: { value: FX_TEX0 }, uMTo: { value: FX_TEX0 },
+      uQ: { value: new THREE.Vector4(0, 0, 3, n) }, uQn: { value: new THREE.Vector4(1, 1, 0, 0) },
+      uQA0: { value: new THREE.Vector4() }, uQA1: { value: new THREE.Vector4(1, 1, 1, 0) },
+      uQB0: { value: new THREE.Vector4() }, uQB1: { value: new THREE.Vector4(1, 1, 1, 0) },
+      uQF: { value: new THREE.Vector4(0, 1, 0, 1) },
+    },
+    vertexShader: FX_PTC_VERT, fragmentShader: CUBE_FRAG, depthWrite: true, alphaToCoverage: true,
+  });
+  const o = new THREE.Points(g, mat);
+  o.frustumCulled = false; o.visible = false;
+  scene.add(o);
+  Object.assign(fxPtc, { obj: o, mat, n, cnt: 0 });
 }
-// 点群ごとの、変形の動かし方の uniform(元の点群は共通の値、相手の本物はその材質の値)
-function fxCloudU(key) {
-  if (key === 'main') return cubeUniforms;
-  const v = fxViews.get(key);
-  return v ? v.mat.uniforms : null;
+function fxPtcDispose() {
+  if (!fxPtc.obj) return;
+  fxPtc.obj.removeFromParent();
+  fxPtc.obj.geometry.dispose(); fxPtc.mat.dispose();
+  Object.assign(fxPtc, { obj: null, mat: null, n: 0, cnt: 0 });
+}
+// 粒子が結ぶ2つの形(fromReal・toReal: その形を本物の点で見せているか)
+function fxPtcSet(shA, shB, fromReal, toReal) {
+  const u = fxPtc.mat.uniforms, A = shA.box, B = shB.box;
+  u.uMFrom.value = shA.tex; u.uMTo.value = shB.tex;
+  u.uQ.value.set(fromReal ? 1 : 0, toReal ? 1 : 0, 0, fxPtc.n);
+  u.uQn.value.set(shA.n, shB.n, 0.0015 * fxPart.snap.box.S, 0);
+  u.uQA0.value.set(A.min.x, A.min.y, A.min.z, 0); u.uQA1.value.set(A.size.x, A.size.y, A.size.z, 0);
+  u.uQB0.value.set(B.min.x, B.min.y, B.min.z, 0); u.uQB1.value.set(B.size.x, B.size.y, B.size.z, 0);
+  u.uQF.value.set(A.min.y, 1 / A.size.y, B.min.y, 1 / B.size.y);
+}
+// 散る: 元の点群を動かす(変形は fxMorphShow)
+function fxRealShow(holder, mode) {
+  cubeUniforms.uFxMode.value = mode;
+  cubeUniforms.uFxThin.value.x = 0;
+  fxReal.mainHidden = false;
+  for (const v of fxViews.values()) v.obj.visible = false;
+  if (fxPtc.obj) fxPtc.obj.visible = false;
+}
+// 変形: 本物の点群(holder・partner)と粒子をどう見せるか。phase: 0 = 変わる間 / 1 = 今の形で止める / 2 = 行き先の形で止める / 3 = 粒子を出さない
+// 変わる間は、今の本物(holder)を前線で消し、行き先の本物(partner)を粒子が着いた所から出す。止まっている間は本物をそのまま
+const FX_THIN_LEAD = 0.08;
+function fxCloudUniforms(key) { return key === 'main' ? cubeUniforms : fxViews.get(key)?.mat.uniforms || null; }
+function fxMorphShow(holder, partner, phase) {
+  if (holder && holder !== 'main' && !fxViews.get(holder)) holder = null;
+  if (partner && partner !== 'main' && !fxViews.get(partner)) partner = null;
+  const moving = phase === 0;
+  const mainOn = holder === 'main' || partner === 'main';
+  cubeUniforms.uFxMode.value = 0;
+  fxReal.mainHidden = !mainOn;
+  for (const v of fxViews.values()) v.obj.visible = v.key === holder || v.key === partner;
+  // 描いた点の数の見積もり(高さの順がほぼ一様として): 消えた割合・着いた割合
+  const T = Math.max(1e-3, cubeUniforms.uPSeg.value.x), tt = cubeUniforms.uPT.value;
+  const cl = (x) => Math.max(0, Math.min(1, x));
+  const gone = moving ? cl((tt + FX_THIN_LEAD) / (0.4 * T)) : 0, left = moving ? cl(tt / (0.4 * T)) : 0, arrived = moving ? cl((tt - 0.55 * T) / (0.4 * T)) : 1;
+  const setThin = (key, mode, box) => {
+    const u = fxCloudUniforms(key);
+    if (!u) return;
+    if (mode) u.uFxThin.value.set(mode, box.min.y, 1 / Math.max(1e-6, box.max.y - box.min.y), mode === 1 ? FX_THIN_LEAD : 0);
+    else u.uFxThin.value.x = 0;
+    u.__cntK = mode === 1 ? 1 - gone : mode === 2 ? arrived : 1;
+  };
+  if (holder) setThin(holder, moving ? 1 : 0, fxMorph.boxA);
+  if (partner && moving) setThin(partner, 2, fxMorph.boxB);
+  if (fxPtc.obj) {
+    const show = phase !== 3 && !!fxPtc.mat.uniforms.uMFrom.value && fxPtc.mat.uniforms.uMFrom.value !== FX_TEX0;
+    fxPtc.obj.visible = show;
+    fxPtc.mat.uniforms.uQ.value.z = phase;
+    const q = fxPtc.mat.uniforms.uQ.value;
+    fxPtc.cnt = !show ? 0 : moving ? fxPtc.n * Math.max(0, (q.x > 0.5 ? left : 1) - (q.y > 0.5 ? arrived : 0)) : fxPtc.n;
+  }
 }
 // やめる(次のフレームで始めからやり直す時も)
 function fxRealEnd() {
@@ -22953,13 +23026,12 @@ function fxRealEnd() {
   fxReal.on = false; fxReal.mainHidden = false; fxReal.thaw = false;
   if (fxReal.txtPre) { fxReal.txtPre.s.tex.dispose(); fxReal.txtPre = null; }
   cubeUniforms.uFxMode.value = 0;
+  cubeUniforms.uFxThin.value.x = 0; cubeUniforms.__cntK = 1;
   for (const s of fxReal.shapes.values()) s.tex.dispose();
   fxReal.shapes.clear();
-  for (const c of fxReal.cdfs.values()) c.tex.dispose();
-  fxReal.cdfs.clear();
-  cubeUniforms.uMFrom.value = cubeUniforms.uMTo.value = cubeUniforms.uMCdf.value = FX_TEX0;
-  for (const v of fxViews.values()) { v.obj.visible = false; v.mat.uniforms.uFxMode.value = 0; }
-  fxMorph.holder = 'main'; fxMorph.partner = null; fxMorph.prepared = -1; fxMorph.waitAt = 0; fxMorph.warmed = null; fxMorph.bandWaitAt = 0;
+  if (fxPtc.obj) { fxPtc.obj.visible = false; fxPtc.mat.uniforms.uMFrom.value = fxPtc.mat.uniforms.uMTo.value = FX_TEX0; }
+  for (const v of fxViews.values()) { v.obj.visible = false; v.mat.uniforms.uFxMode.value = 0; v.mat.uniforms.uFxThin.value.x = 0; v.mat.uniforms.__cntK = 1; }
+  fxMorph.holder = 'main'; fxMorph.partner = null; fxMorph.prepared = -1; fxMorph.waitAt = 0; fxMorph.warmed = null; fxMorph.bandWaitAt = 0; fxMorph.arrived = true;
 }
 // 毎フレーム: W系の原点・縮尺と、動き出す順番の式(表示倍率を変えても合うように)
 function fxRealFrame() {
@@ -23106,7 +23178,7 @@ function fxOrder(pos, n) {
 }
 
 // ── 変形の相手: ほかのデータセット(Web)・端末の点群・文字 ──
-const fxTargets = { cache: new Map(), loading: new Map() };
+const fxTargets = { cache: new Map(), loading: new Map(), chain: Promise.resolve() };
 // 相手の点を、その データの「上が +Y・北が今のデータの北」の向きで、底面の中心を原点に置いた形で返す
 function fxCloudNormalize(pos, col, n, label) {
   const box = fxRobustBox(pos, n);
@@ -23127,7 +23199,7 @@ function fxLoadDataset(id, want) {
     for (const q of [t.downloadQueue, t.parseQueue, t.processNodeQueue]) if (q && typeof q.schedulingCallback === 'function') q.schedulingCallback = (cb) => setTimeout(cb, 0);
     t.errorTarget = 10;
     // 細かい段階まで読めるように、覚えておくタイルを多めに
-    if (t.lruCache) { t.lruCache.maxSize = 20000; t.lruCache.minSize = 16000; if ('maxBytesSize' in t.lruCache) { t.lruCache.maxBytesSize = 1.5e9; t.lruCache.minBytesSize = 1.2e9; } }
+    if (t.lruCache) { t.lruCache.maxSize = 20000; t.lruCache.minSize = 16000; if ('maxBytesSize' in t.lruCache) { t.lruCache.maxBytesSize = FX_LOAD_MB * 1e6; t.lruCache.minBytesSize = FX_LOAD_MB * 0.8e6; } }
     const cam = new THREE.PerspectiveCamera(50, 1, 0.1, 1e8);
     t.setCamera(cam);
     t.setResolution(cam, 1600, 1600);
@@ -23379,10 +23451,14 @@ function fxTargetGet(key, want) {
   const c = fxTargets.cache.get(key);
   if (c && c.n >= Math.min(want, c.want || want)) return Promise.resolve(c);
   if (fxTargets.loading.has(key)) return fxTargets.loading.get(key);
-  let p;
-  if (key.startsWith('ds:')) p = fxLoadDataset(key.slice(3), want);
-  else if (key.startsWith('local:')) { const it = localItems.get(key.slice(6)); p = it ? fxLoadLocal(it, want) : Promise.reject(new Error('見つかりません')); }
-  else p = Promise.reject(new Error('相手が分かりません'));
+  // 相手の形は1つずつ読む(同時に読むとメモリが重なるため)
+  const run = () => {
+    if (key.startsWith('ds:')) return fxLoadDataset(key.slice(3), want);
+    if (key.startsWith('local:')) { const it = localItems.get(key.slice(6)); return it ? fxLoadLocal(it, want) : Promise.reject(new Error('見つかりません')); }
+    return Promise.reject(new Error('相手が分かりません'));
+  };
+  let p = fxTargets.chain.then(run);
+  fxTargets.chain = p.catch(() => {});
   p = p.then(r => {
     r.want = want; fxTargets.cache.set(key, r); fxTargets.loading.delete(key);
     if (r.n < want * 0.9) showToast(`${fxTargetLabel(key)}: 形の点 ${fmtPoints(r.n)} / ${fmtPoints(want)} まで読めました(${Math.round(FX_MORPH_LOAD_MS / 1000)} 秒まで読んだ分の形へ変形します)`, 4500);
@@ -23528,24 +23604,15 @@ function fxRealSetup(p, snap, steps) {
 // 元の点群を見せている間に、断面・切り抜き・データが変わっていたら、見本を取り直す(散るだけ)
 function fxRealRefill(p) {
   if (!fxPart.snap || fxPart.snap.key === fxSnapKey() || FX_PATTERNS[p].kind !== 'part') return;
-  const snap = fxTakeSnapshot(fxPart.n || fxShapeN());
+  const snap = fxTakeSnapshot(fxPart.n || fxBudget().n);
   if (!snap) return;
   fxPart.snap = snap; fxPart.n = snap.n;
   fxRealSetup(p, snap, 0);
 }
 // 描いている点が下限〜上限に入っているか(データに足りない時は入っていることにする)
 function fxBandOkMain() {
-  const min = minPtsEff(), bud = pcVis.budget, d = drawnPts.last;
+  const min = minPtsEff(), bud = pcVis.budget, d = drawnPts.lastMain;
   return (!min || d >= min * 0.95 || lodMin.short) && (!bud || d <= bud * 1.05);
-}
-// 変形の形を作る点の数: 描いている点の数に合わせる(下限〜上限の中)。メモリのため、端末ごとの限りまで
-function fxShapeN() {
-  const cap = renderer.xr.isPresenting ? FX_SHAPE_CAP.vr : isTouchDevice ? FX_SHAPE_CAP.touch : FX_SHAPE_CAP.pc;
-  let n = drawnPts.last || fxBudget().n;
-  const lo = minPtsEff(), hi = pcVis.budget;
-  if (hi) n = Math.min(n, hi);
-  if (lo && !lodMin.short) n = Math.max(n, lo);
-  return Math.max(50_000, Math.min(cap, Math.round(n)));
 }
 function fxRealStart(p, { demo = false } = {}) {
   const now = performance.now();
@@ -23555,7 +23622,7 @@ function fxRealStart(p, { demo = false } = {}) {
     if (now - fxState.bandWaitAt < FX_BAND_WAIT_MS) { fxState.status2 = '点の数を下限〜上限に整えています…'; return null; }
   }
   fxState.bandWaitAt = 0;
-  const N = fxShapeN(), { steps } = fxBudget();
+  const { n: N, steps } = fxBudget();
   const P = FX_PATTERNS[p];
   // 開いた直後(共有リンク・★など)は、点が読み込まれるのを少し待つ
   const early = now - (fxState.waitAt || 0) < 15000;
@@ -23571,7 +23638,8 @@ function fxRealStart(p, { demo = false } = {}) {
   fxRealEnd();
   fxPart.snap = snap; fxPart.n = snap.n;
   fxRealSetup(p, snap, steps);
-  fxFreezeMainOn();
+  if (P.kind === 'part') fxFreezeMainOn();
+  else { fxPtcEnsure(N); fxShapeFor('cur', null); fxMorph.arrived = true; }
   cubeUniforms.uPTime.value = 0;
   fxState.seg = 0;
   fxState.segT = 0;
@@ -23598,11 +23666,13 @@ function fxRealStart(p, { demo = false } = {}) {
   fxReal.on = true;
   return true;
 }
-// ── 変形の相手を、相手の形で止まっている間は本物のデータで見せる(表示レベルどおり) ──
+// ── 変形の相手を、本物のデータで見せる(表示レベルどおり。相手の見せ方が「本物のモデル」の時) ──
 // Web のデータの相手は、別にタイルセットを開いて相手の形と同じ所・向き・大きさに置き、今の視点・表示レベルで読み込む。
-// 点が全部着いてから、一度に本物へ入れ替える(次へ変わる時は、その本物の点を動かす)。読み込みが間に合わない間は、着いた点のまま。
+// 粒子が着いた所から本物の点を出す。読み込みが間に合わない間は、着いた粒子のまま。
 // 開いておくのは、変わる間は前と次の相手、止まっている間は今の相手とその次だけ
 const fxViews = new Map(); // key → { key, id, tiles, mat, cam, root, failed, pts, ptsAt, ready }
+// 相手を本物のモデルで見せるか(オフ = 粒子だけ。重さを比べられるように)
+function fxPartnerReal() { return fxState.morph.real !== false; }
 function fxViewable(k) {
   if (typeof k !== 'string' || !(fxTargets.cache.get(k) || {}).frame) return false;
   if (k.startsWith('ds:')) return true;
@@ -23614,9 +23684,7 @@ function fxViewMaterial() {
   const u = Object.assign({}, cubeUniforms, {
     uFxMode: { value: 0 }, uSliceMode: { value: 0 }, uClipMode: { value: 0 }, uFxCutOn: { value: 0 },
     uDensity: { value: 1 }, // 相手の本物の点の数は、相手ごとに下限〜上限へ(fxViewBand)
-    uMFrom: { value: FX_TEX0 }, uMTo: { value: FX_TEX0 }, uMCdf: { value: FX_TEX0 },
-    uMA: { value: new THREE.Vector4() }, uMW: { value: new THREE.Vector4(1, 1, 0, FX_CDF_G) },
-    uMBoxA: { value: new THREE.Vector4() }, uMBoxB: { value: new THREE.Vector4(1, 1, 1, 0) }, uMFr: { value: new THREE.Vector4(0, 1, 0, 0) },
+    uFxThin: { value: new THREE.Vector4() },
   });
   return new THREE.ShaderMaterial({ uniforms: u, vertexShader: CUBE_VERT, fragmentShader: CUBE_FRAG, vertexColors: true, depthWrite: true, alphaToCoverage: true });
 }
@@ -23633,6 +23701,7 @@ function fxViewEnsure(k) {
   } catch { return null; }
   for (const q of [t.downloadQueue, t.parseQueue, t.processNodeQueue]) if (q && typeof q.schedulingCallback === 'function') q.schedulingCallback = (cb) => setTimeout(cb, 0);
   if (t.downloadQueue) t.downloadQueue.maxJobs = Math.max(2, Math.round(DOWNLOAD_MAX_JOBS / 2));
+  if (t.lruCache && 'maxBytesSize' in t.lruCache) { t.lruCache.maxBytesSize = FX_VIEW_MB * 1e6; t.lruCache.minBytesSize = FX_VIEW_MB * 0.8e6; }
   const mat = fxViewMaterial();
   v = { key: k, id, tiles: t, obj: t.group, mat, cam: null, root: false, failed: false, pts: 0, ptsAt: 0, ready: false, mul: 1, bandOk: false, short: false };
   t.addEventListener('load-model', ({ scene: ts }) => {
@@ -23703,17 +23772,16 @@ function fxViewTick(cam) {
   const now = performance.now();
   const qn = (pq) => (pq?.items?.length ?? 0) + (pq?.currJobs ?? 0);
   for (const v of fxViews.values()) {
-    const frozen = !!v.frozen;
     if (v.local) {
-      if (v.pc && !frozen) { v.obj.updateMatrixWorld(true); v.pc.update(cam); }
+      if (v.pc) { v.obj.updateMatrixWorld(true); v.pc.update(cam); }
       if (now - v.ptsAt > 250) {
         v.ptsAt = now;
         let n = 0;
         v.obj.traverse(o => { if (o.isPoints && o.visible) n += o.geometry?.attributes?.position?.count || 0; });
         v.pts = n;
-        v.ready = !v.failed && !!v.pc && n > 0 && (frozen || v.pc.isIdle());
+        v.ready = !v.failed && !!v.pc && n > 0 && v.pc.isIdle();
       }
-      if (!frozen) fxViewBand(v, now);
+      fxViewBand(v, now);
       continue;
     }
     const t = v.tiles;
@@ -23722,20 +23790,20 @@ function fxViewTick(cam) {
     const baseLayer = (cam === camera && renderer.xr.isPresenting) ? renderer.xr.getSession()?.renderState?.baseLayer : null;
     if (baseLayer) t.setResolution(cam, baseLayer.framebufferWidth / 2, baseLayer.framebufferHeight);
     else t.setResolutionFromRenderer(cam, renderer);
-    if (!frozen) t.update();
+    t.update();
     if (now - v.ptsAt > 250) {
       v.ptsAt = now;
       let n = 0;
       t.group.traverse(o => { if (o.isPoints && o.visible) n += o.geometry?.attributes?.position?.count || 0; });
       v.pts = n;
       const idle = qn(t.downloadQueue) + qn(t.parseQueue) + qn(t.processNodeQueue) === 0;
-      v.ready = !v.failed && v.root && n > 0 && (frozen || idle);
+      v.ready = !v.failed && v.root && n > 0 && idle;
     }
-    if (!frozen) fxViewBand(v, now);
+    fxViewBand(v, now);
   }
 }
 // ── 相手の本物の点の数も、描く点の下限〜上限に: 読み込む細かさ(倍率 mul)と、間引く割合(uDensity)を相手ごとに ──
-// 前のモデルを見せている間に整えておく(相手は隠したまま読み込む)。見せている間は点の組を止めるので変えない
+// 前のモデルを見せている間に整えておく(相手は隠したまま読み込む)。見せている間も読み込みは続ける
 function fxViewEt(v) { return Math.max(Math.min(lodErrorTarget, LODMIN_ET_FLOOR), lodErrorTarget * (v.mul ?? 1)); }
 function fxViewBusy(v) {
   if (v.local) return !(v.pc && v.pc.isIdle());
@@ -23781,23 +23849,36 @@ function fxViewBand(v, now) {
 // 行き先が文字・3Dモデル(面)の時は、今の点だけで動かし、着いた点のまま見せる
 function fxMorphFrame(s) {
   const L = fxMorph.list;
-  if (L.length < 2) { fxViewDisposeAll(); fxRealShow('main', 0); return; }
+  if (L.length < 2) { fxViewDisposeAll(); fxMorphShow('main', null, 3); return; }
   const from = L[fxMorph.idx], to = L[(fxMorph.idx + 1) % L.length], after = L[(fxMorph.idx + 2) % L.length];
-  fxMorphKeepViews(s.k === 'hold' ? [to, after] : [from, to]);
-  if (s.k === 'change') {
-    fxRealShow(fxMorph.holder, 7, fxMorph.partner);
-    if (fxMorph.partner) fxHandoff(fxMorph.holder, fxMorph.partner, fxState.segT / Math.max(1e-3, s.T));
-    return;
+  if (fxPartnerReal()) fxMorphKeepViews(s.k === 'hold' ? [to, after] : [from, to]); else fxViewDisposeAll();
+  if (s.k === 'change') { fxMorphShow(fxMorph.holder, fxMorph.partner, 0); return; }
+  // 着いた: 行き先の本物(なければ粒子)で見せる
+  if (!fxMorph.arrived) { fxMorph.arrived = true; fxMorph.holder = fxMorph.partner; fxMorph.partner = null; fxMorph.boxA = fxMorph.boxB; }
+  // 待ちきれずに粒子のまま着いた時: 行き先の本物が読めたら、一度に入れ替える(元のモデルはいつでも)
+  if (!fxMorph.holder) {
+    const want = to === 'cur' ? 'main' : (fxPartnerReal() && fxViewable(to) && fxViews.get(to)?.ready ? to : null);
+    if (want) fxMorph.holder = want;
   }
-  // 着いた: 一緒に動かした行き先の本物だけにする
-  if (fxMorph.partner) {
-    fxHandoffEnd(fxMorph.holder, fxMorph.partner);
-    fxMorph.holder = fxMorph.partner; fxMorph.partner = null;
-  }
-  // 待ちきれずに今の点だけで動かした時: 行き先の本物が読めたら、一度に入れ替える(元のモデルはいつでも)
-  const want = to === 'cur' ? 'main' : (fxViewable(to) && fxViews.get(to)?.ready ? to : null);
-  if (want && want !== fxMorph.holder) fxMorph.holder = want;
-  fxRealShow(fxMorph.holder, fxHolderKey() === to ? 0 : 7);
+  fxMorphShow(fxMorph.holder, null, fxMorph.holder ? 3 : 2);
+  if (fxMorph.holder === 'main' && to === 'cur') fxCurRefreshSoon();
+}
+// 元のモデルに戻って止まっている間: 始めた時より点が読めていたら(開いた直後に始めた時など)、元のモデルの形の見本を取り直す
+let _fxCurRefreshAt = 0;
+function fxCurRefreshSoon() {
+  const now = performance.now(), snap = fxPart.snap;
+  if (!snap || now - _fxCurRefreshAt < 10000 || snap.n >= fxBudget().n * 0.9 || drawnPts.lastMain < snap.n * 1.5) return;
+  _fxCurRefreshAt = now;
+  setTimeout(() => {
+    if (!fxReal.on || fxMorph.holder !== 'main') return;
+    const s = fxTakeSnapshot(fxBudget().n);
+    if (!s || s.n <= snap.n) return;
+    fxPart.snap = s; fxPart.n = s.n;
+    fxRealSetup(fxState.pattern, s, 0);
+    const o = fxReal.shapes.get('cur');
+    if (o) { o.tex.dispose(); fxReal.shapes.delete('cur'); }
+    fxShapeFor('cur', null);
+  }, 0);
 }
 // 開いておく相手(と、今 動かしている相手の本物)
 function fxMorphKeepViews(keys) {
@@ -23808,9 +23889,8 @@ function fxMorphKeepViews(keys) {
 }
 // 相手を読み込んでいる間: 今の形のまま止めておく
 function fxMorphShowHeld() {
-  cubeUniforms.uPSeg.value.set(1, 1, 0, 1);
   cubeUniforms.uPT.value = 0;
-  fxRealShow(fxMorph.holder, fxHolderKey() === fxMorph.list[fxMorph.idx] ? 0 : 7);
+  fxMorphShow(fxMorph.holder, null, fxMorph.holder ? 3 : 2);
 }
 // ── 変形の相手を先に読み込む(今の表示レベルで見る分を、この端末に保存。データの一覧の「レベルNで保存」と同じ) ──
 const fxSaveLv = new Map(); // データ id → 保存済みのレベル(記録)
@@ -23853,15 +23933,16 @@ function fxMorphSaveStart() {
   fxMorphSaveSync();
 }
 // 変形: 次の形を用意する(用意できたら true)。holder = 今 動かしている点群('main' か 相手の本物の key)・partner = 変わる間に一緒に動かす行き先の本物
-const fxMorph = { list: [], idx: 0, ready: false, prepared: -1, holder: 'main', partner: null, waitAt: 0, err: '', skipped: [], warmed: null, warmPending: false };
+// holder: 今の形を本物で見せている点群('main' / 相手の key / null = 粒子) partner: 変わる間に、粒子が着いた所から出す行き先の本物
+// boxA・boxB: 今の形・行き先の形の箱(前線の高さ) arrived: 変わり終えて行き先を新しい今にした
+const fxMorph = { list: [], idx: 0, ready: false, prepared: -1, holder: 'main', partner: null, waitAt: 0, err: '', skipped: [], warmed: null, warmPending: false, boxA: null, boxB: null, arrived: true };
 const FX_MORPH_WAIT_MS = 20000; // 変わり始める時に、行き先の本物が読めるまで待つ時間の上限
 // 形と分布の見本は、今・行き先・その次の分だけ残す(形の点が多い時のメモリのため。消した分は要る時に作り直す)
 function fxShapesTrim() {
   const L = fxMorph.list, n = L.length, i = fxMorph.idx;
-  const keep = new Set(['cur', 'main', fxMorph.holder, fxMorph.partner]);
+  const keep = new Set(['cur']);
   for (let k = 0; k < Math.min(3, n); k++) keep.add(L[(i + k) % n]);
   for (const [k, s] of fxReal.shapes) if (!keep.has(k)) { s.tex.dispose(); fxReal.shapes.delete(k); }
-  for (const [k, c] of fxReal.cdfs) if (!keep.has(k)) { c.tex.dispose(); fxReal.cdfs.delete(k); }
 }
 // ── 次の変わり目の用意を先に: 止まって見せている間に、行き先の形と分布の見本を作り、GPU へ送っておく(変わり始めに引っかからないように) ──
 // ahead: 0 = 今の番号から次へ(始める前・待っている間)、1 = 次の番号から その次へ(着いて止まっている間)
@@ -23877,24 +23958,23 @@ function fxMorphPrewarm(ahead) {
   const L = fxMorph.list;
   const fi = (fxMorph.idx + ahead) % L.length, tag = String(fi);
   if (fxMorph.warmed === tag) return;
-  const from = L[fi], next = L[(fi + 1) % L.length], own = fxHolderKey();
-  if (next === own || next === 'cur') { fxMorph.warmed = tag; return; }
+  const from = L[fi], next = L[(fi + 1) % L.length];
+  if (next === 'cur') { fxMorph.warmed = tag; return; }
+  const fromSh = fxReal.shapes.get(from);
+  if (!fromSh) return;
   if (next.startsWith('txt:')) {
-    const shFrom = own === from ? null : fxReal.shapes.get(from);
-    const refBox = shFrom ? shFrom.box : fxHolderBox();
-    const tt = fxTextTarget(fxPart.n, fxTextFor(next.slice(4)), refBox);
+    const tt = fxTextTarget(fxPart.n, fxTextFor(next.slice(4)), fromSh.box);
     if (tt) {
-      const s = fxShapeTex(tt.pos, tt.col, tt.n, tt.dust, tt.colorOrig, tt.label);
+      const s = fxShapeTex(tt.pos, tt.col, tt.n, tt.dust, tt.colorOrig ? fromSh : null, tt.label);
       if (fxReal.txtPre) fxReal.txtPre.s.tex.dispose();
-      fxReal.txtPre = { key: next, at: performance.now(), box: refBox, s };
+      fxReal.txtPre = { key: next, at: performance.now(), from: fromSh, s };
       fxTexWarm(s.tex);
     }
   } else {
     if (!fxTargets.cache.has(next)) { fxMorphLoad(next); return; } // 読めたら、もう一度
-    const s = fxShapeFor(next, null);
+    const s = fxShapeFor(next, fromSh);
     if (!s) return;
     fxTexWarm(s.tex);
-    if (fxViewable(next)) { const c = fxCdfFor(next); if (c) fxTexWarm(c.tex); }
   }
   fxMorph.warmed = tag;
 }
@@ -23911,7 +23991,7 @@ function fxMorphWarmTargetsSoon() {
 // 相手の読み込みを始める(読めなかった相手は、その文字と一緒に順番から外す)
 function fxMorphLoad(key) {
   if (fxTargets.cache.has(key) || fxTargets.loading.has(key)) return;
-  fxTargetGet(key, fxPart.n || fxShapeN()).catch(e => fxMorphDrop(key, e));
+  fxTargetGet(key, fxPart.n || fxBudget().n).catch(e => fxMorphDrop(key, e));
 }
 function fxMorphDrop(key, e) {
   const L = fxMorph.list;
@@ -23936,25 +24016,18 @@ function fxShapeBox(pos, n) {
   for (let i = 0; i < n; i += st) { v.set(pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]); min.min(v); max.max(v); }
   return { min, max, C: min.clone().add(max).multiplyScalar(0.5) };
 }
-// 動かす点群が、自分の本来の形で表す key('cur' か 相手の key)と、その形の箱
-function fxHolderKey() { return fxMorph.holder === 'main' ? 'cur' : fxMorph.holder; }
-function fxHolderBox() {
-  if (fxMorph.holder === 'main') return fxPart.snap.box;
-  const s = fxReal.shapes.get(fxMorph.holder);
-  return s ? s.box : fxPart.snap.box;
-}
 // 形(相手の点の並び)を用意する。null = 読み込み中 / false = 作れない
-function fxShapeFor(key, refBox) {
+function fxShapeFor(key, fromSh) {
   const snap = fxPart.snap, box = snap.box;
   const put = (s) => { const o = fxReal.shapes.get(key); if (o && o !== s) o.tex.dispose(); fxReal.shapes.set(key, s); return s; };
-  if (key === 'cur') return fxReal.shapes.get(key) || put(fxShapeTex(snap.pos, snap.col, snap.n, null, false, fxModelTitle(bmCurId())));
+  if (key === 'cur') return fxReal.shapes.get(key) || put(fxShapeTex(snap.pos, snap.col, snap.n, null, null, fxModelTitle(bmCurId())));
   if (key.startsWith('txt:')) {
     // 文字は、そのたびに今の形の場所・幅と見ている向きに合わせて作る(止まって見せている間に作っておいた形は、その後に視点を動かしていなければ使う)
     const pre = fxReal.txtPre;
-    if (pre && pre.key === key && pre.box === refBox && pre.at > _fxCam.movedAt) { fxReal.txtPre = null; return put(pre.s); }
-    const tt = fxTextTarget(fxPart.n, fxTextFor(key.slice(4)), refBox);
+    if (pre && pre.key === key && pre.from === fromSh && pre.at > _fxCam.movedAt) { fxReal.txtPre = null; return put(pre.s); }
+    const tt = fxTextTarget(fxPart.n, fxTextFor(key.slice(4)), fromSh ? fromSh.box : box);
     if (!tt) return false;
-    return put(fxShapeTex(tt.pos, tt.col, tt.n, tt.dust, tt.colorOrig, tt.label));
+    return put(fxShapeTex(tt.pos, tt.col, tt.n, tt.dust, tt.colorOrig ? fromSh : null, tt.label));
   }
   const c = fxTargets.cache.get(key);
   if (!c) { fxState.waiting = fxTargetLabel(key); fxMorphLoad(key); return null; }
@@ -23968,7 +24041,7 @@ function fxShapeFor(key, refBox) {
     tp[i * 3 + 1] = box.ground + c.pos[i * 3 + 1] * scale;
     tp[i * 3 + 2] = box.C.z + c.pos[i * 3 + 2] * scale;
   }
-  return put(fxShapeTex(tp, c.col, c.n, null, false, `${c.label}${fxState.morph.align === 'real' ? '(本来の大きさ)' : `(大きさ ×${scale < 0.1 ? scale.toFixed(3) : scale.toFixed(2)})`}`));
+  return put(fxShapeTex(tp, c.col, c.n, null, null, `${c.label}${fxState.morph.align === 'real' ? '(本来の大きさ)' : `(大きさ ×${scale < 0.1 ? scale.toFixed(3) : scale.toFixed(2)})`}`));
 }
 // 次へ変わる用意: 今の形(動かす点群が本来の形でなければ、その形の点)から、行き先の形(動かす点群の本来の形なら、自分の位置)へ。
 // 行き先に本物がある時は、その点も今の形から自分の位置へ一緒に動かす
@@ -23976,67 +24049,34 @@ function fxMorphPrepare() {
   if (fxMorph.prepared === fxMorph.idx) return true;
   const L = fxMorph.list;
   const from = L[fxMorph.idx], next = L[(fxMorph.idx + 1) % L.length];
-  const own = fxHolderKey();
-  const shFrom = own === from ? null : fxReal.shapes.get(from);
-  const refBox = shFrom ? shFrom.box : fxHolderBox();
-  let shTo = null;
-  if (next !== own) {
-    shTo = fxShapeFor(next, refBox);
-    if (shTo === null) return false;
-    if (shTo === false) { fxMorph.err = '文字を点にできませんでした'; return false; }
-  }
-  // 行き先の本物(元のモデル・相手の本物)。相手の本物は読み込みが終わるまで待つ(20 秒まで。過ぎたら今の点だけで動かす)
+  const shFrom = fxReal.shapes.get(from) || fxShapeFor(from, null);
+  if (!shFrom) return false;
+  const shTo = fxShapeFor(next, shFrom);
+  if (shTo === null) return false;
+  if (shTo === false) { fxMorph.err = '文字を点にできませんでした'; return false; }
+  // 行き先の本物(元のモデル・相手の本物)。相手の本物は読み込みが終わるまで待つ(20 秒まで。過ぎたら粒子だけで動かす)
   let partner = null;
-  if (next !== own) {
-    if (next === 'cur') partner = 'main';
-    else if (fxViewable(next)) {
-      fxMorphKeepViews([from, next]);
-      const v = fxViews.get(next), now = performance.now();
-      if (v && v.ready && !v.bandOk) {
-        if (!fxMorph.bandWaitAt) fxMorph.bandWaitAt = now;
-        if (now - fxMorph.bandWaitAt < FX_BAND_WAIT_MS) { fxState.status2 = `「${fxTargetLabel(next)}」の点の数を整えています…`; return false; }
-      }
-      if (v && v.ready) partner = next;
-      else {
-        if (!fxMorph.waitAt) fxMorph.waitAt = now;
-        if (now - fxMorph.waitAt < FX_MORPH_WAIT_MS && !(v && v.failed)) { fxState.waiting = fxTargetLabel(next); return false; }
-      }
+  if (next === 'cur') partner = 'main';
+  else if (fxPartnerReal() && fxViewable(next)) {
+    fxMorphKeepViews([from, next]);
+    const v = fxViews.get(next), now = performance.now();
+    if (v && v.ready && !v.bandOk) {
+      if (!fxMorph.bandWaitAt) fxMorph.bandWaitAt = now;
+      if (now - fxMorph.bandWaitAt < FX_BAND_WAIT_MS) { fxState.status2 = `「${fxTargetLabel(next)}」の点の数を整えています…`; return false; }
+    }
+    if (v && v.ready) partner = next;
+    else {
+      if (!fxMorph.waitAt) fxMorph.waitAt = now;
+      if (now - fxMorph.waitAt < FX_MORPH_WAIT_MS && !(v && v.failed)) { fxState.waiting = fxTargetLabel(next); return false; }
     }
   }
-  const shCur = partner ? (fxReal.shapes.get(from) || (from === 'cur' ? fxShapeFor('cur', refBox) : null)) : null;
-  if (partner && !shCur) partner = null;
-  const cdA = fxCdfFor(fxMorph.holder), cdB = partner ? fxCdfFor(partner) : null;
-  if (!cdA || (partner && !cdB)) return false;
   fxMorph.waitAt = 0; fxState.waiting = '';
   if (fxMorph.bandWaitAt) { fxMorph.bandWaitAt = 0; fxState.status2 = ''; }
-  const jit = 0.0015 * fxPart.snap.box.S;
-  // 今の点群: 今の形(本来の形なら自分の位置)から、行き先の形(自分の本来の形なら自分の位置)へ
-  const u = fxCloudU(fxMorph.holder);
-  u.uMCdf.value = cdA.tex;
-  u.uMBoxA.value.set(cdA.min.x, cdA.min.y, cdA.min.z, 0);
-  u.uMBoxB.value.set(cdA.inv.x, cdA.inv.y, cdA.inv.z, 0);
-  u.uMFrom.value = shFrom ? shFrom.tex : FX_TEX0;
-  u.uMTo.value = shTo ? shTo.tex : FX_TEX0;
-  u.uMA.value.set(shFrom ? 1 : 0, shFrom ? shFrom.n : 0, shTo ? shTo.n : 0, shTo && shTo.colOwn ? 1 : 0);
-  u.uMW.value.set(shFrom ? shFrom.w : 1, shTo ? shTo.w : 1, jit, FX_CDF_G);
-  // 動き出す順(高さ): 本来の形(元のモデル・相手の本物)へ着く時は行き先の高さ、本来の形から離れる時は今の高さで
-  const toReal = next === 'cur' || next === own || fxViewable(next);
-  const hb = toReal ? (shTo ? shTo.box : fxHolderBox()) : (shFrom ? shFrom.box : fxHolderBox());
-  u.uMFr.value.set(hb.min.y, 1 / Math.max(1e-6, hb.max.y - hb.min.y), toReal ? 1 : 0, shFrom && shFrom.colOwn ? 1 : 0);
-  // 行き先の本物: 今の形から、自分の位置へ(着く順は自分の高さで)
-  if (partner) {
-    const ub = fxCloudU(partner), bb = partner === 'main' ? fxPart.snap.box : shTo.box;
-    ub.uMCdf.value = cdB.tex;
-    ub.uMBoxA.value.set(cdB.min.x, cdB.min.y, cdB.min.z, 0);
-    ub.uMBoxB.value.set(cdB.inv.x, cdB.inv.y, cdB.inv.z, 0);
-    ub.uMFrom.value = shCur.tex;
-    ub.uMTo.value = FX_TEX0;
-    ub.uMA.value.set(1, shCur.n, 0, 0);
-    ub.uMW.value.set(shCur.w, 1, jit, FX_CDF_G);
-    ub.uMFr.value.set(bb.min.y, 1 / Math.max(1e-6, bb.max.y - bb.min.y), 1, shCur.colOwn ? 1 : 0);
-  }
-  fxMorph.partner = partner;
-  fxMorph.label = shTo ? shTo.label : (next === 'cur' ? fxModelTitle(bmCurId()) : fxTargetLabel(next));
+  if (fxMorph.holder && fxMorph.holder !== 'main' && !fxViews.get(fxMorph.holder)) fxMorph.holder = null;
+  fxPtcSet(shFrom, shTo, !!fxMorph.holder, !!partner);
+  fxMorph.boxA = shFrom.box; fxMorph.boxB = shTo.box;
+  fxMorph.partner = partner; fxMorph.arrived = false;
+  fxMorph.label = shTo.label;
   fxMorph.prepared = fxMorph.idx;
   fxMorph.warmed = null;
   fxShapesTrim();
@@ -24045,6 +24085,12 @@ function fxMorphPrepare() {
 // 変形が終わって見せ終えた: 行き先を新しい「今」にする
 function fxMorphNext() {
   fxMorph.idx = (fxMorph.idx + 1) % fxMorph.list.length;
+  if (fxMorph.idx === 0) {
+    const m = renderer.info.memory;
+    fxReal.lap = (fxReal.lap || 1) + 1;
+    fxReal.lapLog.push({ lap: fxReal.lap, geo: m.geometries, tex: m.textures, shapes: fxReal.shapes.size, views: fxViews.size, targets: fxTargets.cache.size });
+    if (fxReal.lapLog.length > 6) fxReal.lapLog.shift();
+  }
   // 次と その次の相手を先に読み込んでおく
   const L = fxMorph.list;
   for (const d of [1, 2]) { const k = L[(fxMorph.idx + d) % L.length]; if (k && (k.startsWith('ds:') || k.startsWith('local:'))) fxMorphLoad(k); }
@@ -24111,8 +24157,10 @@ const _efBox = new THREE.Box3(), _efC = new THREE.Vector3(), _efV = new THREE.Ve
 function fxShowOriginal() {
   const u = cubeUniforms;
   if (u.uFxMode.value !== 0) u.uFxMode.value = 0;
+  u.uFxThin.value.x = 0; u.__cntK = 1;
   fxReal.mainHidden = false;
   for (const v of fxViews.values()) v.obj.visible = false;
+  if (fxPtc.obj) fxPtc.obj.visible = false;
   for (const [o, s] of fxReal.objs) if (o.userData.fxDens !== undefined) { o.visible = s.vis; delete o.userData.fxDens; }
 }
 function fxTick(dt) {
@@ -24121,8 +24169,8 @@ function fxTick(dt) {
   if (st === 'idle' || (st === 'pause' && (fxState.pausedBy === 'measure' || fxState.pausedBy === 'batch'))) { fxShowOriginal(); return; }
   const p = fxState.pattern, P = FX_PATTERNS[p], g = fxGain(p);
   const run = st === 'play';
-  // 連続保存の後などは点の組を止めるのをやめているので、今の点で止め直す(形が止まっている間に視点を動かしている時は止めない)
-  if (fxReal.on && P.kind !== 'live' && !fxReal.frozenMain && !fxReal.thaw) fxFreezeMainOn();
+  // 散る: 連続保存の後などは点の組を止めるのをやめているので、今の点で止め直す(形が止まっている間に視点を動かしている時は止めない)
+  if (fxReal.on && P.kind === 'part' && !fxReal.frozenMain && !fxReal.thaw) fxFreezeMainOn();
   if (fxReal.on) fxCamWatch(performance.now());
   const mul = (fxState.demo ? fxState.demoMul : 1) * g.speed;
   // 見本を順に再生: 8 秒ずつ次の種類へ
@@ -24171,7 +24219,7 @@ function fxTick(dt) {
     }
     return;
   }
-  // 散る・変形: 表示している点そのものを動かす
+  // 散る: 表示している点そのものを動かす / 変形: 動いている所だけ粒子
   if (!fxReal.on) {
     const r = fxRealStart(p, { demo: fxState.demo });
     if (r === false) { fxStop(); return; }
@@ -24185,12 +24233,16 @@ function fxTick(dt) {
   // 始める前: 少し元の点群を見せる
   if (fxState.pre > 0) {
     if (run) fxState.pre = Math.max(0, fxState.pre - dt * mul);
-    if (fxState.pre > 0) { fxThawUpdate(true); if (morph) fxMorphPrewarmSoon(0); u.uPSeg.value.set(1, 1, 0, 0); u.uPT.value = 0; fxRealShow('main', 0); return; }
+    if (fxState.pre > 0) {
+      u.uPSeg.value.set(1, 1, 0, 0); u.uPT.value = 0;
+      if (morph) { fxMorphPrewarmSoon(0); fxMorphShow('main', null, 3); } else { fxThawUpdate(true); fxRealShow('main', 0); }
+      return;
+    }
   }
   let s = cyc[fxState.seg % cyc.length];
   if (morph && s.k === 'change' && fxState.segT === 0) {
     // 相手を用意できるまで待つ(読み込み中)
-    if (!fxMorphPrepare()) { fxThawUpdate(true); fxMorphShowHeld(); return; }
+    if (!fxMorphPrepare()) { fxMorphShowHeld(); return; }
   }
   if (run) fxState.segT += dt * mul;
   while (fxState.segT >= s.T) {
@@ -24198,7 +24250,7 @@ function fxTick(dt) {
     if (morph && s.k === 'hold') fxMorphNext();
     fxState.seg = (fxState.seg + 1) % cyc.length;
     s = cyc[fxState.seg];
-    if (morph && s.k === 'change') { if (!fxMorphPrepare()) { fxState.segT = 0; fxThawUpdate(true); fxMorphShowHeld(); return; } }
+    if (morph && s.k === 'change') { if (!fxMorphPrepare()) { fxState.segT = 0; fxMorphShowHeld(); return; } }
   }
   const T = s.T;
   u.uPT.value = fxState.segT;
@@ -24212,7 +24264,7 @@ function fxTick(dt) {
     u.uPSeg.value.y = Math.min(u.uPSeg.value.y, T / (clipState.floors.floors.length + 0.5));
   }
   const moving = s.k === 'out' || s.k === 'back' || s.k === 'change';
-  fxThawUpdate(!(run && moving) && !(morph && s.k === 'change' && fxMorph.partner));
+  if (!morph) fxThawUpdate(!(run && moving));
   if (morph && s.k === 'hold' && fxState.segT > Math.min(0.6, T * 0.25)) fxMorphPrewarmSoon(1);
   if (!morph) {
     // 散る: 離れ始める時、元の点群を見せている間に断面・切り抜きが変わっていたら、見本を取り直す
@@ -25066,6 +25118,7 @@ function fxSyncUi() {
   setHiddenIf(document.getElementById('fx-mt-note'), useList || useText);
   if (useList) { fxRenderMorphList(); fxMorphSaveSync(); }
   panel.querySelectorAll('[data-fx-align]').forEach(b => setAttrIf(b, 'aria-pressed', b.dataset.fxAlign === fxState.morph.align ? 'true' : 'false'));
+  panel.querySelectorAll('[data-fx-preal]').forEach(b => setAttrIf(b, 'aria-pressed', (b.dataset.fxPreal === 'real') === fxPartnerReal() ? 'true' : 'false'));
   const ta = $('fx-text'), curId = String(bmCurId() ?? '');
   // 入力中でなければ(または別のモデルに切り替わったら)、このモデルの文字を出す
   if (ta && (document.activeElement !== ta || ta.dataset.model !== curId)) { const v = fxTextFor(curId); if (ta.value !== v) ta.value = v; ta.dataset.model = curId; }
@@ -25141,6 +25194,8 @@ function fxSyncLive() {
     const fb = e.target.closest('[data-fx-front]');
     if (fb) { fxState.fronts[fxState.pattern] = fb.dataset.fxFront; fxSavePrefs(); if (fxReal.on) fxRealEnd(); fxState.status2 = ''; fxSyncUi(); return; }
     if (e.target.closest('#fx-morph-load')) { fxMorphSaveStart(); return; }
+    const pr = e.target.closest('[data-fx-preal]');
+    if (pr) { fxState.morph.real = pr.dataset.fxPreal !== 'ptc'; fxSavePrefs(); if ((fxState.pattern === 'morph' || fxState.pattern === 'mtext') && fxReal.on) { fxRealEnd(); fxViewDisposeAll(); } fxSyncUi(); return; }
     const ab = e.target.closest('[data-fx-align]');
     if (ab) { fxState.morph.align = ab.dataset.fxAlign === 'real' ? 'real' : 'fit'; fxSavePrefs(); if ((fxState.pattern === 'morph' || fxState.pattern === 'mtext') && fxReal.on) fxRealEnd(); fxSyncUi(); return; }
     const fo = e.target.closest('[data-fx-font]');
@@ -25258,7 +25313,7 @@ document.addEventListener('input', (e) => {
 });
 cutLookSyncUi();
 testHooks.look = { state: cutLook, set: cutLookSet, hist: fxSH };
-testHooks.fx = { state: fxState, part: fxPart, real: fxReal, shapeN: () => fxShapeN(), viewsMap: fxViews, frame: () => datasetFrame, morph: fxMorph, targets: fxTargets, views: () => [...fxViews.values()].map(v => ({ key: v.key, ready: v.ready, pts: v.pts, vis: v.obj.visible, root: v.root, mode: v.mat.uniforms.uFxMode.value })), saveLv: fxSaveLv, viewMap: fxViews, play: fxPlay, pause: fxPause, stop: fxStop, setPattern: fxSetPattern, demo: fxDemoStart, next: fxNext,
+testHooks.fx = { state: fxState, part: fxPart, real: fxReal, viewsMap: fxViews, ptc: fxPtc, frame: () => datasetFrame, morph: fxMorph, targets: fxTargets, views: () => [...fxViews.values()].map(v => ({ key: v.key, ready: v.ready, pts: v.pts, vis: v.obj.visible, root: v.root, mode: v.mat.uniforms.uFxMode.value })), saveLv: fxSaveLv, viewMap: fxViews, play: fxPlay, pause: fxPause, stop: fxStop, setPattern: fxSetPattern, demo: fxDemoStart, next: fxNext,
   uniforms: () => ({ mode: cubeUniforms.uFxMode.value, cutOn: cubeUniforms.uFxCutOn.value, cutP: cubeUniforms.uFxCutP.value.toArray(), histN: cubeUniforms.uFxHN.value, seg: cubeUniforms.uPSeg.value.toArray(), pt: cubeUniforms.uPT.value, holder: fxMorph.holder, partner: fxMorph.partner, mainHidden: fxReal.mainHidden, frozen: fxReal.frozenMain, steps: cubeUniforms.uPSteps.value }),
   textShape: fxTextShape, capture: fxCaptureState, apply: fxApplyCaptured, rec: recState, recStart, recStop, loadDataset: fxLoadDataset, bmGo, bmCapture, vrButtons: fxVrButtons };
 

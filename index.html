@@ -2157,13 +2157,14 @@
     #quick-bar .qb-fx.on { border-color: #ffa94d; }
     #quick-bar .qb-fx .qb-b[aria-pressed="true"] { color: #ffa94d; }
     body.touch #quick-bar .qb-b { height: 32px; }
-    /* スティックをいつも出す(スマホ・タブレットの 歩く・真上・正対)。出さない時は ▲▼ も出さない(上下は2本指でなぞる) */
-    body.touch.stick-fixed.nav-walk #joystick-base.touch-ui, body.touch.stick-fixed.topdown-open #joystick-base.touch-ui { display: block !important; }
+    /* スティックをいつも出す(スマホ・タブレットと、指で触った後のタッチ対応 PC の「歩く」)。出さない時は ▲▼ も出さない(上下は2本指でなぞる) */
+    body.touch.stick-fixed.nav-walk #joystick-base.touch-ui, body.touch-pc.touch-used.stick-fixed.nav-walk #joystick-base.touch-ui { display: block !important; }
+    body.touch-pc.touch-used #joystick-base.touch-ui.active { display: block !important; }
     body.touch.stick-float #tool-rail .tr-vert { display: none !important; }
     body.touch.stick-fixed #stick-hint { display: none !important; }
-    body:not(.touch) .stick-opt { display: none; }
-    /* PC は回す・歩くの区別がないので、そのボタンを出さない */
-    body:not(.touch) [data-nav-mode="orbit"], body:not(.touch) [data-nav-mode="walk"] { display: none !important; }
+    body:not(.touch):not(.touch-pc) .stick-opt { display: none; }
+    /* タッチに対応しない PC は回す・歩くの区別がないので、そのボタンを出さない */
+    body:not(.touch):not(.touch-pc) [data-nav-mode="orbit"], body:not(.touch):not(.touch-pc) [data-nav-mode="walk"] { display: none !important; }
     #fps-mon { position: fixed; top: 2px; right: 6px; z-index: 1150; pointer-events: none; font: bold 11px ui-monospace, monospace; color: #9fe8ff; text-shadow: 0 0 3px #000, 0 0 3px #000; }
     #fps-mon[hidden] { display: none; }
     #pts-mon { position: fixed; top: 2px; right: 6px; z-index: 1150; pointer-events: none; font: bold 11px ui-monospace, monospace; color: #9fe8ff; text-shadow: 0 0 3px #000, 0 0 3px #000; }
@@ -2431,7 +2432,7 @@
     /* ══ スライダーの −/＋(右横)。押すと目盛り1つ分、長押しで続けて ══ */
     .sl-line { display: flex; align-items: center; gap: 4px; min-width: 0; }
     .sl-line > input[type="range"] { flex: 1 1 auto; min-width: 40px; width: auto !important; margin: 0; }
-    /* スライダー: つまみの見た目はそのままで、線の上下も広く触れるようにし、どこを触っても今の位置から指の動いた分だけ動かす(setupSliderDrag) */
+    /* スライダー: つまみの見た目はそのままで、線の上下も広く触れるようにし、つまみ以外を触ったらそこへ移し、そこから指の動いた分だけ動かす(setupSliderDrag) */
     .sl-line { min-height: 30px; touch-action: pan-y; }
     body.touch .sl-line { min-height: 38px; }
     .sl-line > input[type="range"] { pointer-events: none; }
@@ -2670,7 +2671,7 @@
       <button type="button" class="lv-more" id="lv-more" aria-expanded="false">細かさ・点の上限などを個別に調整 ▶</button>
     </div>
     <div id="lv-advanced" hidden>
-      <div class="cp-note">読み込む細かさ・描く点の上限を変えると、表示レベルは「カスタム」になり、自動調整は止まります。メモリに残す量は、表示レベルを選び直すとその標準に戻ります。描画解像度は表示レベルで決まります。</div>
+      <div class="cp-note">読み込む細かさ・描く点の上限を変えると、表示レベルは「カスタム」になり、自動調整は止まります(描く点の下限は変わりません)。メモリに残す量は、表示レベルを選び直すとその標準に戻ります。描画解像度は表示レベルで決まります。</div>
       <!-- 読み込む細かさ(内部の errorTarget 8〜80 を 1〜20 の段階で表示。値↑=細かい) -->
       <div class="ctrl-group">
         <div class="ctrl-label">
@@ -2699,6 +2700,20 @@
           その外の点をあなたから遠い順に減らします。
           読み込んだデータは残るので、上限を上げるとすぐ元に戻ります。
           通信量とメモリは変わらず、描画の重さだけが減ります。表示レベルごとに標準の上限があり、自動の時はレベルに合わせて変わります。
+        </div>
+      </div>
+      <!-- 描く点の下限。描いた点が少ない時は細かく読んで近づける(上限の8割まで) -->
+      <div class="ctrl-group">
+        <div class="ctrl-label">
+          <span>描く点の下限</span>
+          <button type="button" class="ctrl-info" aria-expanded="false" aria-controls="info-minpts" aria-label="描く点の下限の説明">ⓘ</button>
+        </div>
+        <div class="sl-line"><input id="minpts-slider" type="range" min="0" max="6" step="1" value="3" style="accent-color:#00c8ff;" aria-label="描く点の下限"></div>
+        <div class="cp-valrow"><span id="minpts-val">100万点</span><span id="minpts-now" class="cp-hint"></span></div>
+        <div id="info-minpts" class="ctrl-info-body" hidden>
+          描いた点がこの数より少ない時は、遠くから全体を見ている時なども細かいデータを読み込んで、この数に近づけます(データにある分まで。細かくしても増えない時は、そこで止めます)。
+          細かく読む分、通信量とメモリは増えます。下限は上限の8割までで、上限をそれより下げると、上限の8割が下限になります(例: 上限60万点なら48万点)。
+          なし・30万〜300万点。初めは100万点です。変えても表示レベルは「カスタム」になりません。演出で点の組を止めている間は変えません。
         </div>
       </div>
       <!-- メモリに残す量(容量だけ。タイルの枚数の上限は自動) -->
@@ -2863,19 +2878,20 @@
         <button type="button" class="dbg-btn" data-nav-mode="top" aria-pressed="false">真上</button>
         <button type="button" class="dbg-btn" data-nav-mode="face" aria-pressed="false">正対</button>
       </div>
-      <label class="stick-opt cp-check"><input type="checkbox" id="stick-fixed"> スティックをいつも出す(歩く・真上・正対。左下)</label>
+      <label class="stick-opt cp-check"><input type="checkbox" id="stick-fixed"> スティックをいつも出す(歩く。左下)</label>
       <div id="info-nav" class="ctrl-info-body" hidden>
         <b>歩く</b>: 一人称で歩き回ります。建物の中や街並みを見るのに向いています。<br>
         <b>回す</b>: つかんだ所を中心に、模型を手に取って回すようにモデルを回して見ます。全体を見るのに向いています(最初はこちら)。<br>
         <b>真上</b>: 真上から見下ろした地図のような表示(真俯瞰図)。切り替えるとモデル全体が入るように表示します。全体・断面の高さ・画像保存などは真上・正対のパネルで操作します(拡大・縮小はピンチ・ホイール)。VR 中は使えません。<br>
-        <b>正対</b>: 今向いている方角を、真横から遠近なしで見る図(立面図)。下のバーの「断面の位置」で、その向きの縦の面で切れます(切るパネルの切り口で東西の面・南北の面・今の方角を切っている時は、その断面のまま)。2本指のひねり(PC は右ドラッグ・← →)で向きが回ります。VR 中は使えません。<br>
+        <b>正対</b>: 今向いている方角を、真横から遠近なしで見る図(立面図)。真上・正対のパネルの「断面の位置」で、その向きの縦の面で切れます(切るパネルの切り口で東西の面・南北の面・今の方角を切っている時は、その断面のまま)。2本指のひねり(PC は右ドラッグ・← →)で向きが回ります。VR 中は使えません。<br>
         断面を切っている時は、真上は水平の断面の時だけ、正対は東西の面・南北の面・今の方角の断面の時だけ選べます。<br>
         <b>移動の速さ</b>(歩く): 右端の列の速さのボタンで 遅く→ふつう→速く を切り替えます。ふつうは、モデル全体を囲む箱の対角線を 20 秒で横切る速さです(大きいモデルは速く、小さいモデルはゆっくり)。<br>
         <b>▲ ▼</b>(歩く): 速さのボタンの下。「歩く」の時だけ押せます(PC はいつも)。押している間、上昇・下降します。<br>
-        <b>スティックをいつも出す</b>(スマホ・タブレット): オン(初め)は 歩く・真上・正対 の間、左下にスティックをいつも出し、その円を触って動かします(左側のほかの所は見回す。真上・正対では平行移動で、なぞって動かすこともできます)。
-        パネルはスティックの上までの高さにし、入りきらない分はパネルの中でスクロールします。
+        <b>スティックをいつも出す</b>(スマホ・タブレット。タッチ対応の PC は指で画面を触った後): オン(初め)は「歩く」の間、左下にスティックをいつも出し、その円を触って動かします(左側のほかの所は見回す)。
+        真上・正対ではスティックを出さず、なぞって動かします。パネルはスティックの上までの高さにし、入りきらない分はパネルの中でスクロールします。
         オフは、左側を触った時だけ その場所にスティックが出ます。オフの時は ▲ ▼ も出さず、上下は2本指でなぞって動きます。<br>
-        PC は回す・歩くの区別がなく、左ドラッグで回す・Alt(option)+左ドラッグで見回す・右ドラッグで平行移動です。<br>
+        タッチに対応しない PC は回す・歩くの区別がなく、左ドラッグで回す・Alt(option)+左ドラッグで見回す・右ドラッグで平行移動です。
+        タッチ対応の PC は「回す」「歩く」を出します(指の操作はタブレットと同じ。マウスでは「歩く」の時、左ドラッグで見回します)。<br>
         見上げ・見下ろしている時は、左上の「水平」で目線を水平に戻せます(水平な時は押せません)。<br>
         どちらもダブルクリック(ダブルタップ)でその地点へ移動します。キーや指の操作は「操作ガイド」をご覧ください。
       </div>
@@ -2979,7 +2995,7 @@
     </div>
     <pre id="perf-mon">計測中…</pre>
     <div id="info-perf" class="ctrl-info-body" hidden>
-      設定パネルと同じ並び・名前で、<b>表示</b>(表示レベル・フレームレート・読み込む細かさ・描く点の上限・メモリに残す量・描画解像度)、
+      設定パネルと同じ並び・名前で、<b>表示</b>(表示レベル・フレームレート・読み込む細かさ・描く点の上限と下限・メモリに残す量・描画解像度)、
       <b>移動・視点</b>(操作・移動の速さ)、<b>読み込み</b>(タイルの数・待ち・回数・取得元)、<b>端末</b>(GPU・JS のメモリ)の順に出します。<br>
       <b>読み直し</b>は一度読み込んだタイルをもう一度読み込んだ回数で、少ないほど移動中の欠けや待ちが減ります。
     </div>
@@ -3896,8 +3912,7 @@
       <textarea id="fx-text" class="fx-text" rows="3" maxlength="92" aria-label="今のモデルの文字"></textarea>
       <div class="cut-row"><span class="cut-k">書体</span>
         <div class="cut-seg" role="group" aria-label="書体">
-          <button type="button" class="cut-b" data-fx-font="kaisho" aria-pressed="true" title="毛筆の楷書(Web フォント「Yuji Syuku」。初めて使う時に読み込む)">楷書</button>
-          <button type="button" class="cut-b" data-fx-font="mincho" aria-pressed="false">明朝</button>
+          <button type="button" class="cut-b" data-fx-font="mincho" aria-pressed="true">明朝</button>
           <button type="button" class="cut-b" data-fx-font="gothic" aria-pressed="false">ゴシック</button>
         </div>
       </div>
@@ -5359,6 +5374,8 @@ function handlePCInput(dt) {
   if (keys.back)    targetVel.addScaledVector(forward, -move);
   if (keys.right)   targetVel.addScaledVector(right,    move);
   if (keys.left)    targetVel.addScaledVector(right,   -move);
+  // タッチ対応の PC: 「歩く」のスティック
+  if (touchStick.x || touchStick.y) { targetVel.addScaledVector(forward, -touchStick.y * move); targetVel.addScaledVector(right, touchStick.x * move); }
 
   if (keys.yawLeft)  targetYawVel += turn;
   if (keys.yawRight) targetYawVel -= turn;
@@ -5383,6 +5400,9 @@ const isTouchDevice =
   isSmallScreen &&
   window.matchMedia('(pointer: coarse)').matches &&
   ('ontouchstart' in window);
+// タッチに対応した PC(画面が大きい・マウスやキーボードもある): 「回す」「歩く」を出し、指で触った後は「歩く」のスティックも出す
+const isTouchPC = !isTouchDevice && !isVRBrowser && ((navigator.maxTouchPoints || 0) > 0 || window.matchMedia('(any-pointer: coarse)').matches);
+let touchUsed = false;
 
 // ── スマホでのページ拡大操作を全面禁止 ──
 // (ダブルタップズーム / ピンチズーム / iOSのgesture系)
@@ -5431,6 +5451,15 @@ if (isTouchDevice) {
   }).observe(document.body, { childList: true });
 }
 
+if (isTouchPC) {
+  document.body.classList.add('touch-pc');
+  document.addEventListener('pointerdown', (e) => {
+    if (touchUsed || e.pointerType !== 'touch') return;
+    touchUsed = true;
+    document.body.classList.add('touch-used');
+    if (window.__layoutReady) requestAnimationFrame(layoutBottomUi);
+  }, true);
+}
 if (isTouchDevice) {
   document.body.classList.add('touch');
 
@@ -6742,7 +6771,7 @@ for (let i = 0; i < 2; i++) {
 let DOWNLOAD_MAX_JOBS = 16;
 function applyActiveTilesSettings() {
   for (const t of allTileRenderers()) {
-    t.errorTarget = lodErrorTarget;
+    t.errorTarget = lodEt();
     if (t.downloadQueue) t.downloadQueue.maxJobs = t === tiles ? DOWNLOAD_MAX_JOBS : Math.max(2, Math.round(DOWNLOAD_MAX_JOBS / 2));
   }
 }
@@ -10671,7 +10700,7 @@ class LocalPointCloud {
     // 1m が画面上で何px か(透視: 距離1mあたり / 正射: そのまま)。投影行列から求めるので VR の視野にも対応
     const k = H * 0.5 * cam.projectionMatrix.elements[5];
     const budget = pcVis.budget > 0 ? pcVis.budget : LOCAL_POINT_BUDGET_DEFAULT;
-    const target = lodErrorTarget * LOCAL_SSE_PER_TARGET;
+    const target = lodEt() * LOCAL_SSE_PER_TARGET;
     const near = !isOrtho && lodNearOn();
     _lpInv.copy(mw).invert();
     _lpCamL.copy(_lpCam).applyMatrix4(_lpInv); // カメラの位置(このデータの座標)
@@ -12295,6 +12324,71 @@ document.querySelectorAll('#profile-btns .dbg-btn').forEach(b => {
 });
 { const forced = _params.get('profile'); if (forced && PROFILES[forced]) profileSelection = forced; }
 
+// ── 描く点の下限: 描いた点がこれより少ない時は、細かいデータを読んで近づける(データにある分まで)。上限の8割まで ──
+const MINPTS_STEPS = [0, 300_000, 500_000, 1_000_000, 1_500_000, 2_000_000, 3_000_000];
+const MINPTS_DEFAULT = 1_000_000;
+let minPtsSet = MINPTS_STEPS.includes(savedSettings.minPts) ? savedSettings.minPts : MINPTS_DEFAULT;
+function minPtsEff() {
+  if (!minPtsSet) return 0;
+  return pcVis.budget > 0 ? Math.min(minPtsSet, Math.round(pcVis.budget * 0.8)) : minPtsSet;
+}
+// 下限に届かない時に、読み込む細かさ(errorTarget)に掛ける倍率(1 = そのまま。小さいほど細かく読む)
+const LODMIN_MUL_FLOOR = 0.15, LODMIN_ET_FLOOR = 1.5;
+const lodMin = { mul: 1, at: 0, lastPts: 0, lowered: false, stall: 0, pos: new THREE.Vector3(), dir: new THREE.Vector3(), zoom: 0 };
+function lodEt() { return lodMin.mul >= 1 ? lodErrorTarget : Math.max(Math.min(lodErrorTarget, LODMIN_ET_FLOOR), lodErrorTarget * lodMin.mul); }
+function minPtsSync() {
+  const sl = document.getElementById('minpts-slider');
+  if (sl && document.activeElement !== sl) sl.value = String(Math.max(0, MINPTS_STEPS.indexOf(minPtsSet)));
+  setTextIf(document.getElementById('minpts-val'), minPtsSet ? fmtPoints(minPtsSet) : 'なし');
+  const eff = minPtsEff();
+  setTextIf(document.getElementById('minpts-now'), minPtsSet && eff < minPtsSet ? `いまは上限の8割の ${fmtPoints(eff)}` : '');
+}
+function setMinPts(n, save = true) {
+  minPtsSet = MINPTS_STEPS.includes(n) ? n : MINPTS_DEFAULT;
+  if (save) saveSetting('minPts', minPtsSet);
+  lodMin.stall = 0;
+  minPtsSync();
+  if (typeof renderLevelUi === 'function') renderLevelUi();
+}
+document.getElementById('minpts-slider')?.addEventListener('input', (e) => setMinPts(MINPTS_STEPS[parseInt(e.target.value, 10)] ?? MINPTS_DEFAULT));
+function lodTilesBusy() {
+  for (const t of allTileRenderers()) { const s = t.stats; if (s && ((s.queued || 0) + (s.downloading || 0) + (s.parsing || 0)) > 0) return true; }
+  for (const inst of localInstances.values()) if (inst.pc && !inst.pc.isIdle()) return true;
+  return false;
+}
+// 0.45 秒ごと: 描いた点が下限より少なければ細かく、下限の1.5倍を超えたら元の細かさへ戻していく
+const _lmPos = new THREE.Vector3(), _lmDir = new THREE.Vector3();
+function lodMinTick() {
+  const now = performance.now();
+  if (now - lodMin.at < 450) return;
+  lodMin.at = now;
+  if (!tiles || gate.active || fxFreezeMain() || imgHq.on || (recState.on && recState.hq)) return;
+  // 視点が動いたら、細かくしても増えなかった記録を消す
+  const cam = topdownState.active ? orthoCamera : camera;
+  cam.getWorldPosition(_lmPos); cam.getWorldDirection(_lmDir);
+  const zoom = topdownState.active ? topdownState.rangeM : 0;
+  const diag = Math.max(1e-3, navModelDiag() || 10);
+  if (_lmPos.distanceTo(lodMin.pos) > diag * 0.02 || _lmDir.dot(lodMin.dir) < 0.999 || Math.abs(zoom - lodMin.zoom) > zoom * 0.03) {
+    lodMin.pos.copy(_lmPos); lodMin.dir.copy(_lmDir); lodMin.zoom = zoom; lodMin.stall = 0;
+  }
+  const min = minPtsEff(), pts = perf.points;
+  let mul = lodMin.mul;
+  if (min && pts < min * 0.97) {
+    if (lodTilesBusy()) return; // 読み込み中は待つ
+    if (lodMin.lowered) {
+      lodMin.lowered = false;
+      // 細かくしても増えない(データの一番細かい所まで読んだ等)が2回続いたら、その2段を戻して止める
+      if (pts <= lodMin.lastPts * 1.04) { if (++lodMin.stall >= 2) mul = Math.min(1, mul / 0.64); }
+      else lodMin.stall = 0;
+    }
+    if (lodMin.stall < 2 && mul > LODMIN_MUL_FLOOR && lodEt() > LODMIN_ET_FLOOR) { mul = Math.max(LODMIN_MUL_FLOOR, mul * 0.8); lodMin.lowered = true; lodMin.lastPts = pts; }
+  } else {
+    lodMin.lowered = false;
+    if (mul < 1 && (!min || pts > min * 1.5)) mul = Math.min(1, mul * 1.15);
+  }
+  if (mul !== lodMin.mul) { lodMin.mul = mul >= 0.999 ? 1 : mul; applyActiveTilesSettings(); }
+}
+
 // ── ポイント予算(デバッグ欄) ──
 // 描く点の上限の段階(レベル1〜10の標準値と無制限)
 const BUDGET_STEPS = [600_000, 1_000_000, 1_500_000, 2_000_000, 3_000_000, 4_000_000, 6_000_000, 8_000_000, 12_000_000, 16_000_000, 0];
@@ -12310,6 +12404,7 @@ function setPointBudget(pts) {
   if (sl && document.activeElement !== sl) sl.value = String(budgetStepIndex(pcVis.budget));
   const v = document.getElementById('budget-val');
   if (v) v.textContent = fmtPoints(pcVis.budget);
+  minPtsSync();
 }
 document.getElementById('budget-slider')?.addEventListener('input', (e) => {
   setPointBudget(BUDGET_STEPS[parseInt(e.target.value, 10)] ?? 0);
@@ -12472,7 +12567,8 @@ function renderLevelUi() {
   const det = document.getElementById('lv-detail');
   if (det) {
     const dpr = renderer.xr.isPresenting ? null : renderer.getPixelRatio();
-    det.textContent = `描く点 ${fmtPoints(pcVis.budget)}まで · 読み込む細かさ ${qualityFromErrorTarget(lodErrorTarget)}/20` +
+    const mn = minPtsEff();
+    det.textContent = `描く点 ${mn ? `${fmtPoints(mn)}〜` : ''}${fmtPoints(pcVis.budget)}まで · 読み込む細かさ ${qualityFromErrorTarget(lodErrorTarget)}/20` +
       (dpr ? ` · 解像度 ${dpr.toFixed(dpr % 1 ? 2 : 1)}倍` : '');
   }
   for (const fn of _lvListeners) { try { fn(); } catch (e) { console.warn(e); } }
@@ -12608,7 +12704,7 @@ function latLonToJprcs(lat, lon, zone) {
 //   回る: 触った点(クリック・タップした所の点群)を中心にモデルの周りを回る。ピンチ・ホイールで寄る/離れる。
 //   共通: ダブルクリック/ダブルタップでその地点へ移動。ホイールはカーソル位置へ前進・後退。右ドラッグ/2本指で平行移動。
 const navState = {
-  mode: isTouchDevice && savedSettings.navModeUser === 'walk' ? 'walk' : 'orbit', // 既定は「回す」。自分で選んだ時だけ次回も引き継ぐ(PC は回す・歩くの区別なし)
+  mode: (isTouchDevice || isTouchPC) && savedSettings.navModeUser === 'walk' ? 'walk' : 'orbit', // 既定は「回す」。自分で選んだ時だけ次回も引き継ぐ(タッチに対応しない PC は回す・歩くの区別なし)
   pivot: new THREE.Vector3(),
   hasPivot: false,
   near: 4,          // 周囲の点群までの距離(平滑化後)。移動の速さの基準
@@ -13199,7 +13295,7 @@ const STICK_RADIUS = 60;
 // スティックをいつも出す時の位置(layoutBottomUi で決める)
 const stickFixedPos = { x: 84, y: 400 };
 let stickFixed = savedSettings.stickFixed !== false;
-function stickFixedOn() { return isTouchDevice && stickFixed; }
+function stickFixedOn() { return (isTouchDevice || (isTouchPC && touchUsed)) && stickFixed; }
 let stickHintShown = true;
 const gest = { active: false, d0: 0, cx: 0, cy: 0, ang: 0, ref: 10, hit: null };
 let _lastTap = { t: 0, x: 0, y: 0 };
@@ -13311,11 +13407,7 @@ function gestState() {
       p.role = 'ignore'; touchPtrs.set(p.id, p);
     } else {
       const hasStick = others.some(o => o.role === 'stick');
-      if (topdownState.active) {
-        // 真上・正対: いつも出すスティックに触れたら平行移動、ほかはなぞって移動
-        if (!hasStick && stickFixedOn() && Math.hypot(e.clientX - stickFixedPos.x, e.clientY - stickFixedPos.y) < STICK_RADIUS + 28) { p.role = 'stick'; stickStart(p); }
-        else p.role = 'map';
-      }
+      if (topdownState.active) p.role = 'map'; // 真上・正対: なぞって移動(スティックは出さない)
       else if (autoEditActive()) p.role = 'apmove'; // 経路を直接直す: 前後左右
       else if (navState.mode === 'walk' && !hasStick && stickFixedOn() && Math.hypot(e.clientX - stickFixedPos.x, e.clientY - stickFixedPos.y) < STICK_RADIUS + 28) { p.role = 'stick'; stickStart(p); }
       else if (navState.mode === 'walk' && !hasStick && !stickFixedOn() && e.clientX < window.innerWidth * 0.45) { p.role = 'stick'; stickStart(p); }
@@ -13387,7 +13479,7 @@ function tdbHintSync() {
   document.querySelectorAll('[data-td-ops]').forEach(el => setTextIf(el, tdbHintText(el.dataset.tdOps === 'face')));
 }
 function tdbHintText(face = topdownState.view === 'face') {
-  if (isTouchDevice) { const mv = stickFixedOn() ? 'スティック・なぞる: 移動' : 'なぞる: 移動'; return face ? `${mv} · 2本指: 拡大縮小・ひねると向きを回す · ダブルタップ: 寄る` : `${mv} · 2本指: 拡大縮小・回転 · ダブルタップ: 寄る`; }
+  if (isTouchDevice) { const mv = 'なぞる: 移動'; return face ? `${mv} · 2本指: 拡大縮小・ひねると向きを回す · ダブルタップ: 寄る` : `${mv} · 2本指: 拡大縮小・回転 · ダブルタップ: 寄る`; }
   return face ? 'ドラッグ/W A S D: 移動 · ホイール: 拡大縮小 · 右ドラッグ/← →: 向きを回す · ↑↓: 断面を前後(切っている時) · ダブルクリック: 寄る'
     : 'ドラッグ/W A S D: 移動 · ホイール: 拡大縮小 · 右ドラッグ/← →: 回転 · ダブルクリック: 寄る';
 }
@@ -13468,11 +13560,11 @@ function setNavMode(mode) {
   }
   if (topdownState.active) exitTopdown();
   if (window.__sliceReady) sliceLeaveView();
-  navState.mode = mode === 'orbit' || !isTouchDevice ? 'orbit' : 'walk'; // PC は回す・歩くの区別なし
+  navState.mode = mode === 'orbit' || !(isTouchDevice || isTouchPC) ? 'orbit' : 'walk'; // タッチに対応しない PC は回す・歩くの区別なし
   syncNavUi();
 }
 document.querySelectorAll('[data-nav-mode]').forEach(b => b.addEventListener('click', () => {
-  // PC: 真上・正対のボタンは、もう一度押すと終える(回す・歩くのボタンが無いため)
+  // PC: 真上・正対のボタンは、もう一度押すと終える(タッチに対応しない PC は回す・歩くのボタンが無いため)
   if (!isTouchDevice && topdownState.active && (b.dataset.navMode === 'top' ? topdownState.view !== 'face' : b.dataset.navMode === 'face' && topdownState.view === 'face')) {
     setNavMode('orbit'); showToast(`${b.dataset.navMode === 'top' ? '真上' : '正対'}を終えました`); return;
   }
@@ -13618,14 +13710,14 @@ function showToast(text, ms = 2200) {
     <dt>うねる</dt><dd>ゆらぎ / 波(一方向へ進む) / 呼吸(膨らんで縮む) / ねじれ(上ほど回る)</dd>
     <dt>散る</dt><dd>舞い散る / 風に流れる(画面の左から右へ) / 崩れる(落ちて積もり、組み直る) / 組み上がる。「前線」(下から・上から・中心から・手前から・1階ずつ など)が通った所から順に動く</dd>
     <dt>光る</dt><dd>スキャン波(輪): 点群を${touch ? 'タップ' : 'クリック'}した所から光の輪が広がる / スキャン波(面): 光る水平の面が下から上へ</dd>
-    <dt>変形</dt><dd>文字に(モデルごとに指定した文字に変わり、戻る。3行まで・書体(楷書・明朝・ゴシック)・色) / モデルを順に(データの一覧のほかのデータの形へ順に変わり、戻る。大きさをそろえる / 本来の大きさ) / モデルと文字を順に(モデル→その文字→次のモデル→その文字…)</dd>
+    <dt>変形</dt><dd>文字に(モデルごとに指定した文字に変わり、戻る。3行まで・書体(明朝・ゴシック)・色) / モデルを順に(データの一覧のほかのデータの形へ順に変わり、戻る。大きさをそろえる / 本来の大きさ) / モデルと文字を順に(モデル→その文字→次のモデル→その文字…)</dd>
     <dt>文字</dt><dd>モデルごとにこの端末に覚える。空ならタイトル。「タイトルに戻す」、相手の一覧の ↺ でタイトルに。「すべて初期値に戻す」ではすべてのモデルの文字がタイトルに戻る</dd>
     <dt>点の動かし方</dt><dd>どの種類も、表示している点(表示レベルどおり)をそのまま動かす(点は減らない)。散る・変形の再生中は、タイルの読み込み・出し入れを止める(点の組は始めた時のまま)。モデルを順に・モデルと文字を順に では、今の点と相手の本物(Web のデータ・端末の点群)の点を一緒に動かし、少しずつ入れ替えて点の数を相手の数に近づける(相手が読めるまでは待つ。Web のデータは「相手を読み込む」で先に端末に保存しておくと、すぐ変わる)</dd>
     <dt>調整</dt><dd>種類ごとに 強さ・速さ・細かさ(1/4〜4倍)。量はモデル(切り抜いている時は その範囲)の大きさに合わせる</dd>
     <dt>動画で保存</dt><dd>画面の 3D の絵を録画して保存(10〜120 秒。MP4。出典・データ名などを焼き込む)。右の列の「共有」${touch ? '' : '・V キー'}から。録画中は上に「● 録画中」が出て、押すと止めて保存(高画質の録画中は、共有パネルの「止めて保存」も押せる)</dd>
     <dt>ほかの機能と</dt><dd>断面・切抜で見えていない点は動かない(見えない)まま。計測を使う間は止めて元の形に。★ と共有リンクには演出も記録される</dd></dl>`;
   const pcHtml = `
-    <h3>視点の操作(PC は回す・歩くの区別なし)</h3>
+    <h3>視点の操作(タッチに対応しない PC は回す・歩くの区別なし)</h3>
     <dl><dt>左ドラッグ</dt><dd>つかんだ所を中心にモデルを回す</dd>
     <dt>Alt(Mac は option)+左ドラッグ / ← →</dt><dd>その場で見回す</dd>
     <dt>ホイール</dt><dd>カーソルの所へ寄る・離れる</dd>
@@ -14941,28 +15033,23 @@ function layoutBottomUi() {
   if (cr) {
     const r = cr.getBoundingClientRect();
     crRect = r.height ? r : null;
-    // よく使うボタンは出典のすぐ上(真上・正対のバーと横に重なる時は、その上。スティックを出す時は、バーはスティックの上へ)
+    // よく使うボタンは出典のすぐ上。真上・正対のバーは、よく使うボタンと横に重なる時はその上(重ならなければ出典の上)
     let topRef = crRect ? r.top : window.innerHeight - 30;
     const qb = document.getElementById('quick-bar');
     const tb = document.getElementById('topdown-bar');
     const tbOn = !!(tb && !tb.hidden && topdownState.active);
-    let tbAbove = false;
-    if (tbOn) {
-      const b = tb.getBoundingClientRect();
-      tbAbove = stickShown() && b.width > 0 && b.right > 24 - 8 && b.left < 24 + 2 * STICK_RADIUS + 8;
-      if (!tbAbove) setStyleIfChanged(tb, 'bottom', `${tdBarDefaultBottom()}px`);
-    }
+    let tbBottom = tbOn ? tdBarDefaultBottom() : 0; // 位置は一度だけ入れる(このパネルの style の変化でも、ここが呼ばれるため)
     if (qb && !qb.hidden) {
       setStyleIfChanged(qb, 'bottom', `${Math.round(window.innerHeight - topRef + 6)}px`);
-      let q = qb.getBoundingClientRect();
-      const t = tbOn && !tbAbove ? tb.getBoundingClientRect() : null;
-      if (t && t.height && q.right > t.left && q.left < t.right && q.bottom > t.top) {
-        setStyleIfChanged(qb, 'bottom', `${Math.round(window.innerHeight - t.top + 6)}px`);
-        q = qb.getBoundingClientRect();
+      const q = qb.getBoundingClientRect();
+      if (q.height) {
+        topRef = Math.min(topRef, q.top);
+        const t = tbOn ? tb.getBoundingClientRect() : null;
+        if (t && t.width && q.right > t.left && q.left < t.right) tbBottom = Math.round(window.innerHeight - q.top + 6);
       }
-      if (q.height) topRef = Math.min(topRef, q.top);
     }
-    // いつも出すスティック(歩く・真上・正対)は、その上の左
+    if (tbOn) setStyleIfChanged(tb, 'bottom', `${tbBottom}px`);
+    // いつも出すスティック(歩く)は、その上の左
     stickFixedPos.x = 24 + STICK_RADIUS;
     stickFixedPos.y = Math.round(topRef - 10 - STICK_RADIUS);
     stickCapY = stickShown() ? stickFixedPos.y - STICK_RADIUS - 10 : Infinity;
@@ -14970,9 +15057,8 @@ function layoutBottomUi() {
     if (base && stickFixedOn() && !base.classList.contains('active')) { setStyleIfChanged(base, 'left', `${stickFixedPos.x}px`); setStyleIfChanged(base, 'top', `${stickFixedPos.y}px`); }
     const h = Math.round(window.innerHeight - topRef + 6);
     document.documentElement.style.setProperty('--credit-h', `${Math.max(24, h)}px`);
-    // 真上・正対のバー: スティックの上に置き、高さは上の帯まで(入りきらない分は中でスクロール)
+    // 真上・正対のバー: 高さは上の帯まで(入りきらない分は中でスクロール)
     if (tbOn) {
-      if (tbAbove) setStyleIfChanged(tb, 'bottom', `${Math.round(window.innerHeight - (stickFixedPos.y - STICK_RADIUS - 10))}px`);
       const bottomPx = parseFloat(tb.style.bottom) || 34;
       setStyleIfChanged(tb, 'maxHeight', `${Math.max(60, Math.round(window.innerHeight - bottomPx - topUiBottom()))}px`);
       noteTopdownBarTop();
@@ -14990,9 +15076,9 @@ function layoutBottomUi() {
   layoutControlsAboveStick();
   if (topdownState.active) layoutScaleBar();
 }
-// いつも出すスティックが出ている(歩く・真上・正対)時は、左のパネルの下端をスティックの上で止める(はみ出す分はパネルの中でスクロール)
+// いつも出すスティックが出ている(歩く)時は、左のパネルの下端をスティックの上で止める(はみ出す分はパネルの中でスクロール)
 let stickCapY = Infinity;
-function stickShown() { return stickFixedOn() && document.body.classList.contains('touch') && (topdownState.active || navState.mode === 'walk'); }
+function stickShown() { return stickFixedOn() && !topdownState.active && navState.mode === 'walk'; }
 function stickCapFor(rect) {
   if (!Number.isFinite(stickCapY) || !rect || !rect.width) return Infinity;
   const l = stickFixedPos.x - STICK_RADIUS - 8, r = stickFixedPos.x + STICK_RADIUS + 8;
@@ -15255,6 +15341,7 @@ function resetSettingsToDefaults(o = {}) {
   press('struct-grid-toggle', false);
   setFpsShow(false);
   setPtsShow(false);
+  setMinPts(MINPTS_DEFAULT);
   setQuickBarShow(true);
   setStickFixed(true);
   setDevMode('place', false);
@@ -16115,8 +16202,8 @@ function sliderAddSteps(line) {
   new MutationObserver(sync).observe(inp, { attributes: true, attributeFilter: ['disabled'] });
 }
 document.querySelectorAll('.sl-line').forEach(sliderAddSteps);
-// ── スライダーをつまみやすく: 線の上下も含めて、どこを触っても そこへ飛ばずに、今の位置から指(マウス)の動いた分だけ動かす ──
-// 横は線の幅を端から端までの値に当てる。触っただけ(動かさない)では変えない。キー操作はブラウザの標準のまま
+// ── スライダーをつまみやすく: 線の上下も含めて触れる。つまみ以外を触ったら、つまみをそこへ移して値を取り、
+// そのまま動かすと、その値から指(マウス)の動いた分だけ増減する。つまみを触った時は飛ばずに今の値から。キー操作はブラウザの標準のまま
 (function setupSliderDrag() {
   let drag = null;
   const snap = (inp, v) => {
@@ -16136,7 +16223,17 @@ document.querySelectorAll('.sl-line').forEach(sliderAddSteps);
     if (!inp || inp.disabled) return;
     const r = inp.getBoundingClientRect();
     if (!r.width || e.clientX < r.left - 20 || e.clientX > r.right + 20) return;
-    drag = { id: e.pointerId, line, inp, x0: e.clientX, v0: Number(inp.value), w: Math.max(30, r.width - 16), moved: false };
+    // つまみの中心(幅 16px として)。そこから外れた所なら、触った所の値にする
+    const min = Number(inp.min || 0), max = Number(inp.max || 100), w = Math.max(30, r.width - 16);
+    const thumbX = r.left + 8 + (max > min ? (Number(inp.value) - min) / (max - min) : 0) * w;
+    const tol = e.pointerType === 'mouse' ? 9 : 14;
+    let jumped = false;
+    const vOrig = inp.value;
+    if (Math.abs(e.clientX - thumbX) > tol && max > min) {
+      const v = snap(inp, min + (e.clientX - r.left - 8) / w * (max - min));
+      if (String(v) !== inp.value) { inp.value = String(v); inp.dispatchEvent(new Event('input', { bubbles: true })); jumped = true; }
+    }
+    drag = { id: e.pointerId, line, inp, x0: e.clientX, v0: Number(inp.value), w, moved: jumped, jumped, vOrig, slid: false };
     try { line.setPointerCapture(e.pointerId); } catch { /* 取れない */ }
     line.classList.add('sl-drag');
     if (e.pointerType === 'mouse') e.preventDefault();
@@ -16144,8 +16241,8 @@ document.querySelectorAll('.sl-line').forEach(sliderAddSteps);
   document.addEventListener('pointermove', (e) => {
     if (!drag || e.pointerId !== drag.id) return;
     const dx = e.clientX - drag.x0;
-    if (!drag.moved && Math.abs(dx) < 3) return;
-    drag.moved = true;
+    if (!drag.slid && Math.abs(dx) < 3) return;
+    drag.moved = drag.slid = true;
     const inp = drag.inp, min = Number(inp.min || 0), max = Number(inp.max || 100);
     const v = snap(inp, drag.v0 + dx / drag.w * (max - min));
     if (String(v) !== inp.value) { inp.value = String(v); inp.dispatchEvent(new Event('input', { bubbles: true })); }
@@ -16157,6 +16254,8 @@ document.querySelectorAll('.sl-line').forEach(sliderAddSteps);
     drag = null;
     d.line.classList.remove('sl-drag');
     try { d.line.releasePointerCapture(e.pointerId); } catch { /* 外し済み */ }
+    // 横に動かす前にパネルのスクロールになった時は、飛ばした値を元に戻す
+    if (e.type === 'pointercancel' && d.jumped && !d.slid) { d.inp.value = d.vOrig; d.inp.dispatchEvent(new Event('input', { bubbles: true })); return; }
     if (d.moved) d.inp.dispatchEvent(new Event('change', { bubbles: true }));
   };
   document.addEventListener('pointerup', end, true);
@@ -18562,7 +18661,7 @@ function syncStructUi() {
     if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = on ? '表示中' : '非表示'; }
   }
 }
-// ── スティックをいつも出す(スマホ・タブレットの 歩く・真上・正対。初めはオン) ──
+// ── スティックをいつも出す(スマホ・タブレット・指で触った後のタッチ対応 PC の「歩く」。初めはオン) ──
 function setStickFixed(on) {
   stickFixed = !!on;
   saveSetting('stickFixed', stickFixed);
@@ -21158,7 +21257,7 @@ testHooks.view = { sliceState, sliceRange, sliceSetOn, sliceSetDir, sliceSetPos,
 testHooks.nudge = { placeNudge: () => placeNudgeKey, annNudge: () => annNudgeKey, NUDGE_STEPS, annOrig, annDeletedOrig };
 testHooks.gate = { csvSrcLoad, workChangesCount, csvSourceUsed, vrHudTexts: () => vrLoadHud.texts(), gateActive: () => gate.active, current: () => currentDataset };
 testHooks.csv = { buildAnnotationsCsv, buildDatasetsCsv, annLoadStore, placeLoadStore, annList, removed: () => REMOVED_DATASETS, datasets: () => DATASETS };
-testHooks.pc = { setBudget: (n) => setPointBudget(n), density: () => pointDensity, pcStats: () => pcVis.stats, placeLoadStore, placeIsDirty, buildDatasetsCsv, datasets: () => DATASETS };
+testHooks.pc = { setBudget: (n) => setPointBudget(n), setMinPts, minPtsEff, lodMin, lodEt, density: () => pointDensity, pcStats: () => pcVis.stats, placeLoadStore, placeIsDirty, buildDatasetsCsv, datasets: () => DATASETS };
 
 // ── 説明パネル表示トグル ──
 (function setupAnnotationToggle() {
@@ -21315,9 +21414,9 @@ function layoutTopdownBar() {
     if (typeof layoutBottomUi === 'function' && window.__layoutReady) layoutBottomUi();
     return;
   }
-  bar.style.bottom = `${tdBarDefaultBottom()}px`;
+  if (window.__layoutReady) layoutBottomUi(); // 位置(よく使うボタンの上)と、道具・作業のパネルをバーの上まで
+  else setStyleIfChanged(bar, 'bottom', `${tdBarDefaultBottom()}px`);
   noteTopdownBarTop();
-  if (window.__layoutReady) layoutBottomUi(); // 道具・作業のパネルをバーの上まで
 }
 
 // 真上・正対のバーをたたむ(見出しの行だけ。初めはたたむ)
@@ -21685,8 +21784,9 @@ function perfTick() {
     '― 表示 ―',
     `表示レベル     ${lvName}(${lvMode}) · 起動画面で選んだレベル ${levelState.level}`,
     `フレームレート ${fps.toFixed(1)} fps(目標 ${levelTargetFps()} fps · いちばん遅いコマ ${worst.toFixed(1)} ms)`,
-    `読み込む細かさ ${qualityFromErrorTarget(lodErrorTarget)}/20(画面上の粗さ ${lodErrorTarget}px まで)`,
+    `読み込む細かさ ${qualityFromErrorTarget(lodErrorTarget)}/20(画面上の粗さ ${lodErrorTarget}px まで${lodMin.mul < 1 ? ` · 下限に届くよう ${+lodEt().toFixed(1)}px まで細かく` : ''})`,
     `描く点の上限   ${fmtPoints(pcVis.budget)} · いま描いた点 ${fmtInt(perf.points)}点 · 描画の回数 ${fmtInt(perf.calls)}`,
+    `描く点の下限   ${minPtsEff() ? fmtPoints(minPtsEff()) : 'なし'}`,
     ...(pcVis.budget ? [`  上限で描かない ${pcVis.stats.hiddenTiles}タイル(${fmtInt(pcVis.stats.hiddenPoints)}点)` +
       (pointDensity < 1 ? ` · 間引き ${Math.round(pointDensity * 100)}%` : '')] : []),
     `点の出し方     ${PT_FX_KEYS.filter(k => ptFx[k]).map(k => ({ near: `手前を細かく(${nearFxM.toFixed(1)} m・探す ${nearConeDeg.toFixed(1)}°・点 最大 ${nearFxSz.toFixed(1)}倍・角度 ${nearLodAng}°)`, fade: '少しずつ出し入れ', hyst: '長く保つ' })[k]).join('・') || 'すべてオフ'}` +
@@ -22496,38 +22596,21 @@ function fxCleanTexts(o) {
   return out;
 }
 const fxGainDef = () => ({ amp: 1, speed: 1, detail: 1 });
-// 文字の書体: 楷書は Web フォント(毛筆。初めて使う時に読み込む)、明朝・ゴシックは端末の書体
-const FX_FONTS = ['kaisho', 'mincho', 'gothic'];
-const FX_WEB_FONTS = { kaisho: 'Yuji Syuku' };
-const _fxFontState = { link: false, ready: new Set(), loading: new Set() };
+// 文字の書体: 明朝・ゴシック(端末の書体)
+const FX_FONTS = ['mincho', 'gothic'];
 function fxFontFamily(font) {
-  if (FX_WEB_FONTS[font]) return `"${FX_WEB_FONTS[font]}","Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif`;
-  return font === 'mincho' ? '"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",serif'
-    : '"Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Noto Sans JP","Noto Sans CJK JP",Meiryo,sans-serif';
+  return font === 'gothic' ? '"Hiragino Kaku Gothic ProN","Yu Gothic","YuGothic","Noto Sans JP","Noto Sans CJK JP",Meiryo,sans-serif'
+    : '"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP","Noto Serif CJK JP",serif';
 }
-// Web フォントを、使う文字の分だけ読み込む(文字を使う演出は、始める前に使う文字をすべて読み込んで待つ。再生中に読めても始めには戻らない)
-function fxFontEnsure(font, text = '') {
-  const fam = FX_WEB_FONTS[font];
-  if (!fam) return;
-  const key = `${font}:${text}`;
-  if (_fxFontState.ready.has(key) || _fxFontState.loading.has(key)) return;
-  if (!_fxFontState.link) {
-    _fxFontState.link = true;
-    const l = document.createElement('link');
-    l.rel = 'stylesheet';
-    l.href = 'https://fonts.googleapis.com/css2?family=Yuji+Syuku&display=swap';
-    document.head.appendChild(l);
-  }
-  _fxFontState.loading.add(key);
-  const t0 = performance.now();
-  const tryLoad = () => document.fonts.load(`160px "${fam}"`, text || '永あ漢字').then((faces) => {
-    if (!faces.length && performance.now() - t0 < 8000) { setTimeout(tryLoad, 400); return; } // 書体の定義がまだ届いていない
-    _fxFontState.loading.delete(key);
-    if (!faces.length) { showToast(`書体「${fam}」を読み込めませんでした(明朝で出します)`, 3000); _fxFontState.ready.add(key); return; }
-    _fxFontState.ready.add(key);
-  }).catch(() => { _fxFontState.loading.delete(key); _fxFontState.ready.add(key); });
-  tryLoad();
+// 文字の書体を、使う前に一度描いておく(端末の書体を探す時間で、初めての文字の演出が引っかからないように)
+function fxFontWarm() {
+  try {
+    const c = document.createElement('canvas'); c.width = c.height = 16;
+    const x = c.getContext('2d');
+    for (const f of FX_FONTS) { x.font = `${f === 'gothic' ? 'bold ' : ''}160px ${fxFontFamily(f)}`; x.measureText('永あア漢字3D'); x.fillText('永あア漢字3D', 0, 12); }
+  } catch { /* 描けない時は使う時に */ }
 }
+setTimeout(() => { if (window.requestIdleCallback) requestIdleCallback(fxFontWarm, { timeout: 3000 }); else fxFontWarm(); }, 2500);
 const fxState = {
   pattern: _fxSaved.patV === 2 && FX_PATTERNS[_fxSaved.pattern] ? _fxSaved.pattern : 'scatter',
   status: 'idle',            // 'idle' | 'play' | 'pause'
@@ -22539,8 +22622,8 @@ const fxState = {
   gains: Object.assign({}, _fxSaved.gains || {}),
   fronts: Object.assign({}, _fxSaved.fronts || {}),
   // 文字の書体・色(すべてのモデルで共通)。文字そのものはモデルごと(texts)
-  text: _fxSaved.textV === 2 ? { font: FX_FONTS.includes(_fxSaved.text?.font) ? _fxSaved.text.font : 'kaisho',
-          color: ['orig', 'one', 'height'].includes(_fxSaved.text?.color) ? _fxSaved.text.color : 'height' } : { font: 'kaisho', color: 'height' },
+  text: _fxSaved.textV === 2 ? { font: FX_FONTS.includes(_fxSaved.text?.font) ? _fxSaved.text.font : 'mincho',
+          color: ['orig', 'one', 'height'].includes(_fxSaved.text?.color) ? _fxSaved.text.color : 'height' } : { font: 'mincho', color: 'height' },
   texts: fxCleanTexts(_fxSaved.texts),   // モデルごとの文字 { データの id: 文字 }。無いモデルはタイトル
   dsMesh: (_fxSaved.dsMesh && typeof _fxSaved.dsMesh === 'object') ? Object.assign({}, _fxSaved.dsMesh) : {}, // 点群でないと分かった Web のデータセット { id: true }
   pre: 0,                    // 始める前に元の点群を見せる残りの時間(秒)
@@ -22603,6 +22686,8 @@ const fxReal = {
   frozenMain: false,    // 再生中: 元の点群のタイルの読み込み・出し入れを止めている(相手の本物は v.frozen)
   objs: new Map(),      // 止めている点群の点の物 → 止める前の { vis: 描くか, cull: 画面の外で描かないか }
   mainHidden: false,    // 元の点群を描かない(相手の本物を見せている間)
+  thaw: false,          // 形が止まっている間に視点を動かしたので、点の組を止めずに視点に合わせて読み直している
+  txtPre: null,         // 次に変わる文字の形(止まって見せている間に作っておく) { key, at, box, s }
   shapes: new Map(),    // 形の key → { tex, n, w, box, colOwn, label, pos }
   cdfs: new Map(),      // 点群の key('main'・相手の key) → { tex, min, inv }
   ft: 0, stepAt: 0,     // 重い時に流す回数を減らす
@@ -22712,6 +22797,31 @@ function fxUnfreezeAll() {
   for (const v of fxViews.values()) { v.frozen = false; v.objs = null; }
 }
 function fxFreezeMain() { return fxReal.frozenMain; }
+// ── 演出で形が止まっている間(一時停止中も)に視点を動かしたら、点の組を止めるのをやめ、視点や距離に合わせて読み直す ──
+// 視点が止まって 0.6 秒たち、読み込みが済んだら(止まってから 4 秒まで)、その点で止め直す。視点を変えずに見ている間は止めたまま
+const FX_THAW_STILL = 600, FX_THAW_MAX = 4000;
+const _fxCam = { pos: new THREE.Vector3(), dir: new THREE.Vector3(), zoom: 0, movedAt: -1e9, init: false };
+const _fxCamP = new THREE.Vector3(), _fxCamD = new THREE.Vector3();
+function fxCamWatch(now) {
+  const cam = topdownState.active ? orthoCamera : camera;
+  cam.getWorldPosition(_fxCamP); cam.getWorldDirection(_fxCamD);
+  const zoom = topdownState.active ? topdownState.rangeM : 0;
+  const diag = Math.max(1e-3, navModelDiag() || 10);
+  const c = _fxCam;
+  if (!c.init || _fxCamP.distanceTo(c.pos) > diag * 0.01 || _fxCamD.dot(c.dir) < Math.cos(THREE.MathUtils.degToRad(1.5)) || Math.abs(zoom - c.zoom) > c.zoom * 0.01) {
+    if (c.init) c.movedAt = now;
+    c.init = true; c.pos.copy(_fxCamP); c.dir.copy(_fxCamD); c.zoom = zoom;
+  }
+}
+// still: 形が止まっている(一時停止中・止まって見せている区間)。行き先の本物と入れ替えている途中は止めたまま
+function fxThawUpdate(still, now = performance.now()) {
+  const since = now - _fxCam.movedAt;
+  const want = still && (since < FX_THAW_STILL || (fxReal.thaw && since < FX_THAW_STILL + FX_THAW_MAX && lodTilesBusy()));
+  if (want === fxReal.thaw) return;
+  fxReal.thaw = want;
+  if (want) fxUnfreezeAll();
+  else fxFreezeMainOn();
+}
 // 変わる間: 今の点群(a)を少しずつ消し、行き先の本物(b)を少しずつ出す(タイルごとに、決まった順番で薄く・濃く。p: 0〜1)
 const FX_HANDOFF_W = 0.12;
 function fxObjRand(o) { const x = Math.sin(o.id * 12.9898 + 78.233) * 43758.5453; return x - Math.floor(x); }
@@ -22746,7 +22856,7 @@ function fxRealShow(holder, mode, partner = null) {
     const on = v.key === holder || v.key === partner;
     v.obj.visible = on;
     v.mat.uniforms.uFxMode.value = on ? mode : 0;
-    if (on) fxViewFreeze(v);
+    if (on && !fxReal.thaw) fxViewFreeze(v);
   }
 }
 // 点群ごとの、変形の動かし方の uniform(元の点群は共通の値、相手の本物はその材質の値)
@@ -22758,7 +22868,8 @@ function fxCloudU(key) {
 // やめる(次のフレームで始めからやり直す時も)
 function fxRealEnd() {
   fxUnfreezeAll();
-  fxReal.on = false; fxReal.mainHidden = false;
+  fxReal.on = false; fxReal.mainHidden = false; fxReal.thaw = false;
+  if (fxReal.txtPre) { fxReal.txtPre.s.tex.dispose(); fxReal.txtPre = null; }
   cubeUniforms.uFxMode.value = 0;
   for (const s of fxReal.shapes.values()) s.tex.dispose();
   fxReal.shapes.clear();
@@ -22766,7 +22877,7 @@ function fxRealEnd() {
   fxReal.cdfs.clear();
   cubeUniforms.uMFrom.value = cubeUniforms.uMTo.value = cubeUniforms.uMCdf.value = FX_TEX0;
   for (const v of fxViews.values()) { v.obj.visible = false; v.mat.uniforms.uFxMode.value = 0; }
-  fxMorph.holder = 'main'; fxMorph.partner = null; fxMorph.prepared = -1; fxMorph.waitAt = 0;
+  fxMorph.holder = 'main'; fxMorph.partner = null; fxMorph.prepared = -1; fxMorph.waitAt = 0; fxMorph.warmed = null;
 }
 // 毎フレーム: W系の原点・縮尺と、動き出す順番の式(表示倍率を変えても合うように)
 function fxRealFrame() {
@@ -23242,7 +23353,6 @@ function fxTextShape(str, font) {
   if (!lines.length) return null;
   const px = 160;
   const fam = fxFontFamily(font);
-  if (FX_WEB_FONTS[font]) fxFontEnsure(font, lines.join(''));
   const c = document.createElement('canvas'), ctx = c.getContext('2d', { willReadFrequently: true });
   const f = `${font === 'gothic' ? 'bold ' : ''}${px}px ${fam}`;
   ctx.font = f;
@@ -23344,17 +23454,7 @@ function fxRealRefill(p) {
 function fxRealStart(p, { demo = false } = {}) {
   const { n: N, steps } = fxBudget();
   const now = performance.now();
-  // 文字を使う種類: 使う文字の書体を先に読み込む(8 秒まで。読めなければ明朝)
   const P = FX_PATTERNS[p];
-  if ((P.kind === 'text' || P.kind === 'mtext') && FX_WEB_FONTS[fxState.text.font]) {
-    const ids = [String(bmCurId() ?? '')];
-    if (P.kind === 'mtext') for (const c of fxMorphTargets()) ids.push(fxKeyId(c.key));
-    const chars = [...new Set(ids.map(id => fxTextFor(id)).join('').replace(/\s/g, ''))].join('');
-    const key = `${fxState.text.font}:${chars}`;
-    fxFontEnsure(fxState.text.font, chars);
-    if (!_fxFontState.ready.has(key) && now - (fxState.fontWaitAt || (fxState.fontWaitAt = now)) < 8000) { fxState.status2 = '文字の書体を読み込んでいます…'; return null; }
-  }
-  fxState.fontWaitAt = 0;
   // 開いた直後(共有リンク・★など)は、点が読み込まれるのを少し待つ
   const early = now - (fxState.waitAt || 0) < 15000;
   if (early && now < (fxState.retryAt || 0)) return null;
@@ -23606,8 +23706,53 @@ function fxMorphSaveStart() {
   fxMorphSaveSync();
 }
 // 変形: 次の形を用意する(用意できたら true)。holder = 今 動かしている点群('main' か 相手の本物の key)・partner = 変わる間に一緒に動かす行き先の本物
-const fxMorph = { list: [], idx: 0, ready: false, prepared: -1, holder: 'main', partner: null, waitAt: 0, err: '', skipped: [] };
+const fxMorph = { list: [], idx: 0, ready: false, prepared: -1, holder: 'main', partner: null, waitAt: 0, err: '', skipped: [], warmed: null, warmPending: false };
 const FX_MORPH_WAIT_MS = 20000; // 変わり始める時に、行き先の本物が読めるまで待つ時間の上限
+// ── 次の変わり目の用意を先に: 止まって見せている間に、行き先の形と分布の見本を作り、GPU へ送っておく(変わり始めに引っかからないように) ──
+// ahead: 0 = 今の番号から次へ(始める前・待っている間)、1 = 次の番号から その次へ(着いて止まっている間)
+function fxTexWarm(tex) { try { renderer.initTexture(tex); } catch { /* 送れない時は使う時に送る */ } }
+function fxMorphPrewarmSoon(ahead) {
+  if (fxMorph.warmPending) return;
+  const L = fxMorph.list;
+  if (L.length < 2 || fxMorph.warmed === `${(fxMorph.idx + ahead) % L.length}`) return;
+  fxMorph.warmPending = true;
+  setTimeout(() => { fxMorph.warmPending = false; if (fxReal.on && fxMorph.list === L) fxMorphPrewarm(ahead); }, 0);
+}
+function fxMorphPrewarm(ahead) {
+  const L = fxMorph.list;
+  const fi = (fxMorph.idx + ahead) % L.length, tag = String(fi);
+  if (fxMorph.warmed === tag) return;
+  const from = L[fi], next = L[(fi + 1) % L.length], own = fxHolderKey();
+  if (next === own || next === 'cur') { fxMorph.warmed = tag; return; }
+  if (next.startsWith('txt:')) {
+    const shFrom = own === from ? null : fxReal.shapes.get(from);
+    const refBox = shFrom ? shFrom.box : fxHolderBox();
+    const tt = fxTextTarget(fxPart.n, fxTextFor(next.slice(4)), refBox);
+    if (tt) {
+      const s = fxShapeTex(tt.pos, tt.col, tt.n, tt.dust, tt.colorOrig, tt.label);
+      if (fxReal.txtPre) fxReal.txtPre.s.tex.dispose();
+      fxReal.txtPre = { key: next, at: performance.now(), box: refBox, s };
+      fxTexWarm(s.tex);
+    }
+  } else {
+    if (!fxTargets.cache.has(next)) { fxMorphLoad(next); return; } // 読めたら、もう一度
+    const s = fxShapeFor(next, null);
+    if (!s) return;
+    fxTexWarm(s.tex);
+    if (fxViewable(next)) { const c = fxCdfFor(next); if (c) fxTexWarm(c.tex); }
+  }
+  fxMorph.warmed = tag;
+}
+// 「モデルを順に」などを選んだ時(再生の前): 初めの相手を先に読み込んでおく
+let _fxWarmTargetsTimer = 0;
+function fxMorphWarmTargetsSoon() {
+  clearTimeout(_fxWarmTargetsTimer);
+  _fxWarmTargetsTimer = setTimeout(() => {
+    const P = FX_PATTERNS[fxState.pattern];
+    if (!P || (P.kind !== 'morph' && P.kind !== 'mtext') || fxState.status !== 'idle' || gate.active) return;
+    for (const c of fxMorphTargets().slice(0, 2)) fxMorphLoad(c.key);
+  }, 1500);
+}
 // 相手の読み込みを始める(読めなかった相手は、その文字と一緒に順番から外す)
 function fxMorphLoad(key) {
   if (fxTargets.cache.has(key) || fxTargets.loading.has(key)) return;
@@ -23649,7 +23794,9 @@ function fxShapeFor(key, refBox) {
   const put = (s) => { const o = fxReal.shapes.get(key); if (o && o !== s) o.tex.dispose(); fxReal.shapes.set(key, s); return s; };
   if (key === 'cur') return fxReal.shapes.get(key) || put(fxShapeTex(snap.pos, snap.col, snap.n, null, false, fxModelTitle(bmCurId())));
   if (key.startsWith('txt:')) {
-    // 文字は、そのたびに今の形の場所・幅と見ている向きに合わせて作る
+    // 文字は、そのたびに今の形の場所・幅と見ている向きに合わせて作る(止まって見せている間に作っておいた形は、その後に視点を動かしていなければ使う)
+    const pre = fxReal.txtPre;
+    if (pre && pre.key === key && pre.box === refBox && pre.at > _fxCam.movedAt) { fxReal.txtPre = null; return put(pre.s); }
     const tt = fxTextTarget(fxPart.n, fxTextFor(key.slice(4)), refBox);
     if (!tt) return false;
     return put(fxShapeTex(tt.pos, tt.col, tt.n, tt.dust, tt.colorOrig, tt.label));
@@ -23731,6 +23878,7 @@ function fxMorphPrepare() {
   fxMorph.partner = partner;
   fxMorph.label = shTo ? shTo.label : (next === 'cur' ? fxModelTitle(bmCurId()) : fxTargetLabel(next));
   fxMorph.prepared = fxMorph.idx;
+  fxMorph.warmed = null;
   return true;
 }
 // 変形が終わって見せ終えた: 行き先を新しい「今」にする
@@ -23812,8 +23960,9 @@ function fxTick(dt) {
   if (st === 'idle' || (st === 'pause' && (fxState.pausedBy === 'measure' || fxState.pausedBy === 'batch'))) { fxShowOriginal(); return; }
   const p = fxState.pattern, P = FX_PATTERNS[p], g = fxGain(p);
   const run = st === 'play';
-  // 連続保存の後は点の組を止めるのをやめているので、今の点で止め直す
-  if (fxReal.on && P.kind !== 'live' && !fxReal.frozenMain) fxFreezeMainOn();
+  // 連続保存の後などは点の組を止めるのをやめているので、今の点で止め直す(形が止まっている間に視点を動かしている時は止めない)
+  if (fxReal.on && P.kind !== 'live' && !fxReal.frozenMain && !fxReal.thaw) fxFreezeMainOn();
+  if (fxReal.on) fxCamWatch(performance.now());
   const mul = (fxState.demo ? fxState.demoMul : 1) * g.speed;
   // 見本を順に再生: 8 秒ずつ次の種類へ
   if (run && fxState.demo) {
@@ -23875,12 +24024,12 @@ function fxTick(dt) {
   // 始める前: 少し元の点群を見せる
   if (fxState.pre > 0) {
     if (run) fxState.pre = Math.max(0, fxState.pre - dt * mul);
-    if (fxState.pre > 0) { u.uPSeg.value.set(1, 1, 0, 0); u.uPT.value = 0; fxRealShow('main', 0); return; }
+    if (fxState.pre > 0) { fxThawUpdate(true); if (morph) fxMorphPrewarmSoon(0); u.uPSeg.value.set(1, 1, 0, 0); u.uPT.value = 0; fxRealShow('main', 0); return; }
   }
   let s = cyc[fxState.seg % cyc.length];
   if (morph && s.k === 'change' && fxState.segT === 0) {
     // 相手を用意できるまで待つ(読み込み中)
-    if (!fxMorphPrepare()) { fxMorphShowHeld(); return; }
+    if (!fxMorphPrepare()) { fxThawUpdate(true); fxMorphShowHeld(); return; }
   }
   if (run) fxState.segT += dt * mul;
   while (fxState.segT >= s.T) {
@@ -23888,7 +24037,7 @@ function fxTick(dt) {
     if (morph && s.k === 'hold') fxMorphNext();
     fxState.seg = (fxState.seg + 1) % cyc.length;
     s = cyc[fxState.seg];
-    if (morph && s.k === 'change') { if (!fxMorphPrepare()) { fxState.segT = 0; fxMorphShowHeld(); return; } }
+    if (morph && s.k === 'change') { if (!fxMorphPrepare()) { fxState.segT = 0; fxThawUpdate(true); fxMorphShowHeld(); return; } }
   }
   const T = s.T;
   u.uPT.value = fxState.segT;
@@ -23902,6 +24051,8 @@ function fxTick(dt) {
     u.uPSeg.value.y = Math.min(u.uPSeg.value.y, T / (clipState.floors.floors.length + 0.5));
   }
   const moving = s.k === 'out' || s.k === 'back' || s.k === 'change';
+  fxThawUpdate(!(run && moving) && !(morph && s.k === 'change' && fxMorph.partner));
+  if (morph && s.k === 'hold' && fxState.segT > Math.min(0.6, T * 0.25)) fxMorphPrewarmSoon(1);
   if (!morph) {
     // 散る: 離れ始める時、元の点群を見せている間に断面・切り抜きが変わっていたら、見本を取り直す
     if (s.k === 'out' && !fxState.thin) fxRealRefill(p);
@@ -23996,7 +24147,7 @@ function fxPause(by = 'user') {
   fxSyncUi();
 }
 function fxStop() {
-  fxState.status = 'idle'; fxState.pausedBy = null; fxState.demo = false; fxState.waiting = ''; fxState.fontWaitAt = 0;
+  fxState.status = 'idle'; fxState.pausedBy = null; fxState.demo = false; fxState.waiting = '';
   fxRealEnd();
   fxViewDisposeAll();
   fxPart.snap = null; fxPart.front = null;
@@ -24017,6 +24168,7 @@ function fxSetPattern(p, { demo = false } = {}) {
   { const { right } = fxCamW(); fxState.dirW.copy(right); }
   fxState.demoMul = demo && fxIsPart(p) ? Math.max(1, fxCycleLen(p) / FX_DEMO_SEC) : 1;
   fxSyncUi();
+  if (!demo) fxMorphWarmTargetsSoon();
 }
 function fxDemoStart() {
   fxState.demo = true; fxState.demoIdx = 0; fxState.demoT = 0;
@@ -24078,7 +24230,7 @@ function fxApplyCaptured(o) {
   }
   if (o.f) fxState.fronts[o.p] = o.f;
   if (o.text && typeof o.text === 'object') {
-    Object.assign(fxState.text, { font: FX_FONTS.includes(o.text.font) ? o.text.font : 'kaisho', color: ['orig', 'one', 'height'].includes(o.text.color) ? o.text.color : 'height' });
+    Object.assign(fxState.text, { font: FX_FONTS.includes(o.text.font) ? o.text.font : 'mincho', color: ['orig', 'one', 'height'].includes(o.text.color) ? o.text.color : 'height' });
     // 文字そのものだけを持つ記録は、今のモデルの文字にする
     if (typeof o.text.str === 'string' && o.text.str.trim() && !o.texts) fxState.texts[String(bmCurId() ?? '')] = fxCleanText(o.text.str);
   }
@@ -24094,7 +24246,7 @@ function resetFxToDefaults(clearText = false) {
   if (recState.on) recStop();
   fxStop();
   fxState.pattern = 'scatter'; fxState.gains = {}; fxState.fronts = {};
-  fxState.text = { font: 'kaisho', color: 'height' };
+  fxState.text = { font: 'mincho', color: 'height' };
   if (clearText) { const id = bmCurId(); if (id != null) delete fxState.texts[String(id)]; }
   fxState.morph = { targets: null, align: 'fit' };
   fxState.recLen = 30;
@@ -24831,7 +24983,7 @@ function fxSyncLive() {
     const ab = e.target.closest('[data-fx-align]');
     if (ab) { fxState.morph.align = ab.dataset.fxAlign === 'real' ? 'real' : 'fit'; fxSavePrefs(); if ((fxState.pattern === 'morph' || fxState.pattern === 'mtext') && fxReal.on) fxRealEnd(); fxSyncUi(); return; }
     const fo = e.target.closest('[data-fx-font]');
-    if (fo) { fxState.text.font = FX_FONTS.includes(fo.dataset.fxFont) ? fo.dataset.fxFont : 'kaisho'; fxSavePrefs(); fxFontEnsure(fxState.text.font); fxRestartText(); fxSyncUi(); return; }
+    if (fo) { fxState.text.font = FX_FONTS.includes(fo.dataset.fxFont) ? fo.dataset.fxFont : 'mincho'; fxSavePrefs(); fxRestartText(); fxSyncUi(); return; }
     const tc = e.target.closest('[data-fx-tcolor]');
     if (tc) { fxState.text.color = tc.dataset.fxTcolor; fxSavePrefs(); fxRestartText(); fxSyncUi(); return; }
     const mtt = e.target.closest('[data-fx-mtitle]');
@@ -24876,6 +25028,7 @@ function fxSyncLive() {
       const keys = [...panel.querySelectorAll('[data-fx-mt]')].filter(c => c.checked).map(c => c.dataset.fxMt);
       const all = fxMorphCandidates().filter(c => c.ok).map(c => c.key);
       fxState.morph.targets = keys.length === all.length ? null : keys;
+      fxMorphWarmTargetsSoon();
       fxSavePrefs();
       if ((fxState.pattern === 'morph' || fxState.pattern === 'mtext') && fxReal.on) fxRealEnd();
       fxSyncUi();
@@ -25019,12 +25172,6 @@ renderer.setAnimationLoop(() => {
     if (keys.right)   dx -= panSpeed * dt; // D=画面左へ(直感に合わせ反転)
     if (keys.left)    dx += panSpeed * dt; // A=画面右へ(直感に合わせ反転)
 
-    // スマホ: ジョイスティックで地図スクロール(キーと同じ向き・速度)。
-    // touchStick.y: 上=-1(前/画面上へ), touchStick.x: 右=+1
-    if (isTouchDevice) {
-      dy += (-touchStick.y) * panSpeed * dt; // 上倒し=画面上へ
-      dx += (-touchStick.x) * panSpeed * dt; // 右倒し=画面左へ(キーのD反転に合わせる)
-    }
     if (dx !== 0 || dy !== 0) moveTopdownCenter(dx, dy);
 
     // ←→で向き回転。スマホは右スワイプ横方向で回転。
@@ -25233,6 +25380,8 @@ renderer.setAnimationLoop(() => {
   recFrame();
   // 性能モニタ(描画直後に renderer.info を読む)
   perfTick();
+  // 描く点の下限
+  lodMinTick();
   // 表示レベルの自動調整・速さの表示
   levelAutoTick(dt);
   renderSpeedReadout();

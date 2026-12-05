@@ -2157,9 +2157,9 @@
     #quick-bar .qb-fx.on { border-color: #ffa94d; }
     #quick-bar .qb-fx .qb-b[aria-pressed="true"] { color: #ffa94d; }
     body.touch #quick-bar .qb-b { height: 32px; }
-    /* スティックをいつも出す(スマホ・タブレットと、指で触った後のタッチ対応 PC の「歩く」)。出さない時は ▲▼ も出さない(上下は2本指でなぞる) */
-    body.touch.stick-fixed.nav-walk #joystick-base.touch-ui, body.touch-pc.touch-used.stick-fixed.nav-walk #joystick-base.touch-ui { display: block !important; }
-    body.touch-pc.touch-used #joystick-base.touch-ui.active { display: block !important; }
+    /* スティックをいつも出す(スマホ・タブレット・タッチ対応 PC の「歩く」)。出さない時は ▲▼ も出さない(上下は2本指でなぞる) */
+    body.touch.stick-fixed.nav-walk #joystick-base.touch-ui, body.touch-pc.stick-fixed.nav-walk #joystick-base.touch-ui { display: block !important; }
+    body.touch-pc #joystick-base.touch-ui.active { display: block !important; }
     body.touch.stick-float #tool-rail .tr-vert { display: none !important; }
     body.touch.stick-fixed #stick-hint { display: none !important; }
     body:not(.touch):not(.touch-pc) .stick-opt { display: none; }
@@ -2665,13 +2665,14 @@
         <b>見た目・重さ</b>: そのレベルのきめ細かさと、描画の負担の目安(10段階)。<br>
         <b>自動</b>: 動きの滑らかさを見てレベルを上下させます(目標 PC 60fps・スマホ/タブレット 30fps・VR 72fps)。
         移動している間は変えず、止まってから判断します(動くたびにタイルを読み直さないように)。<br>
-        <b>いま</b>: 実際に描いている点の数とフレームレート。<br>
+        <b>描く点</b>: そのレベルの下限〜上限(下限は上限の8割)。<br>
+        <b>いま</b>: 実際に描いている点の数(間引いた点は数えない)とフレームレート。<br>
         起動画面で選んだレベルが、先読みする範囲と自動調整の出発点になります。
       </div>
       <button type="button" class="lv-more" id="lv-more" aria-expanded="false">細かさ・点の上限などを個別に調整 ▶</button>
     </div>
     <div id="lv-advanced" hidden>
-      <div class="cp-note">読み込む細かさ・描く点の上限を変えると、表示レベルは「カスタム」になり、自動調整は止まります(描く点の下限は変わりません)。メモリに残す量は、表示レベルを選び直すとその標準に戻ります。描画解像度は表示レベルで決まります。</div>
+      <div class="cp-note">読み込む細かさ・描く点の上限・下限を変えると、表示レベルは「カスタム」になり、自動調整は止まります。メモリに残す量は、表示レベルを選び直すとその標準に戻ります。描画解像度は表示レベルで決まります。</div>
       <!-- 読み込む細かさ(内部の errorTarget 8〜80 を 1〜20 の段階で表示。値↑=細かい) -->
       <div class="ctrl-group">
         <div class="ctrl-label">
@@ -2692,7 +2693,7 @@
           <span>描く点の上限</span>
           <button type="button" class="ctrl-info" aria-expanded="false" aria-controls="info-budget" aria-label="描く点の上限の説明">ⓘ</button>
         </div>
-        <div class="sl-line"><input id="budget-slider" type="range" min="0" max="10" step="1" value="4" style="accent-color:#00c8ff;" aria-label="描く点の上限"></div>
+        <div class="sl-line"><input id="budget-slider" type="range" min="0" max="20" step="1" value="9" style="accent-color:#00c8ff;" aria-label="描く点の上限"></div>
         <div class="cp-valrow"><span id="budget-val">300万点</span><span id="budget-now" class="cp-hint"></span></div>
         <div id="info-budget" class="ctrl-info-body" hidden>
           1回の描画で描く点の数の上限です(ポイント予算)。見えている点が上限を超えると、まず全体を均一に間引き(最大で半分まで)、
@@ -2700,20 +2701,23 @@
           その外の点をあなたから遠い順に減らします。
           読み込んだデータは残るので、上限を上げるとすぐ元に戻ります。
           通信量とメモリは変わらず、描画の重さだけが減ります。表示レベルごとに標準の上限があり、自動の時はレベルに合わせて変わります。
+          下限と同じ数まで下げると、下限も一緒に下がります。48万〜1600万点・無制限。
         </div>
       </div>
-      <!-- 描く点の下限。描いた点が少ない時は細かく読んで近づける(上限の8割まで) -->
+      <!-- 描く点の下限。描いた点が少ない時は細かく読んで近づける(上限と連動) -->
       <div class="ctrl-group">
         <div class="ctrl-label">
           <span>描く点の下限</span>
           <button type="button" class="ctrl-info" aria-expanded="false" aria-controls="info-minpts" aria-label="描く点の下限の説明">ⓘ</button>
         </div>
-        <div class="sl-line"><input id="minpts-slider" type="range" min="0" max="6" step="1" value="3" style="accent-color:#00c8ff;" aria-label="描く点の下限"></div>
-        <div class="cp-valrow"><span id="minpts-val">100万点</span><span id="minpts-now" class="cp-hint"></span></div>
+        <div class="sl-line"><input id="minpts-slider" type="range" min="0" max="20" step="1" value="8" style="accent-color:#00c8ff;" aria-label="描く点の下限"></div>
+        <div class="cp-valrow"><span id="minpts-val">160万点</span><span id="minpts-now" class="cp-hint"></span></div>
         <div id="info-minpts" class="ctrl-info-body" hidden>
-          描いた点がこの数より少ない時は、遠くから全体を見ている時なども細かいデータを読み込んで、この数に近づけます(データにある分まで。細かくしても増えない時は、そこで止めます)。
-          細かく読む分、通信量とメモリは増えます。下限は上限の8割までで、上限をそれより下げると、上限の8割が下限になります(例: 上限60万点なら48万点)。
-          なし・30万〜300万点。初めは100万点です。変えても表示レベルは「カスタム」になりません。演出で点の組を止めている間は変えません。
+          描いた点がこの数より少ない時は、遠くから全体を見ている時なども細かいデータを読み込んで、この数まで増やします。
+          データの一番細かい所まで読んでも足りない時(近づいて一部だけ見ている時など)は、データにある分だけ描き、右上の描いた点の数に「(データの点まで)」と添えます。
+          細かく読む分、通信量とメモリは増えます。表示レベルを選ぶと、そのレベルの上限の8割になります(自動の時も同じ)。
+          上限と同じ数まで上げると、上限も一緒に上がります。上限と同じ時は、描く点をその数の ±5% に収めます。
+          なし・48万〜1600万点。変えると表示レベルは「カスタム」になり、自動調整は止まります。演出で点の組を止めている間は変えません。
         </div>
       </div>
       <!-- メモリに残す量(容量だけ。タイルの枚数の上限は自動) -->
@@ -2854,7 +2858,7 @@
         <b>外形の枠と寸法</b>: データの範囲を囲む枠と、東西・南北・高さの長さ(地理の向きが分からない端末の3Dデータは X・Z)。<br>
         <b>目盛りと格子</b>: モデルの下端の高さに、切りのよい間隔の格子(太線は5本おき)と、角に高さの目盛り(下端からの高さ)。<br>
         <b>フレームレート</b>: 1 秒あたりに描いている画面の数(fps)を、右上に整数で出します。<br>
-        <b>描いた点の数</b>: いま画面に描いた点の数を、右上(フレームレートを出している時はその下)に万点の単位(四捨五入)で出します。1万点に足りない時は「1万点未満」です。<br>
+        <b>描いた点の数</b>: いま画面に描いた点の数(上限で間引いた点は数えない)を、右上(フレームレートを出している時はその下)に万点の単位(四捨五入)で出します。1万点に足りない時は「1万点未満」です。描く点の下限まで細かく読んでもデータの点が足りない時は「(データの点まで)」と添えます。<br>
         <b>よく使うボタン</b>: 画面の下(出典の上)に、範囲(切り抜き)・断面 の オン/オフ と、遊覧・演出 の ▶/❚❚・■ を出します。今の状態も分かります。
       </div>
     </div>
@@ -2887,7 +2891,7 @@
         断面を切っている時は、真上は水平の断面の時だけ、正対は東西の面・南北の面・今の方角の断面の時だけ選べます。<br>
         <b>移動の速さ</b>(歩く): 右端の列の速さのボタンで 遅く→ふつう→速く を切り替えます。ふつうは、モデル全体を囲む箱の対角線を 20 秒で横切る速さです(大きいモデルは速く、小さいモデルはゆっくり)。<br>
         <b>▲ ▼</b>(歩く): 速さのボタンの下。「歩く」の時だけ押せます(PC はいつも)。押している間、上昇・下降します。<br>
-        <b>スティックをいつも出す</b>(スマホ・タブレット。タッチ対応の PC は指で画面を触った後): オン(初め)は「歩く」の間、左下にスティックをいつも出し、その円を触って動かします(左側のほかの所は見回す)。
+        <b>スティックをいつも出す</b>(スマホ・タブレット・タッチ対応の PC): オン(初め)は「歩く」の間、左下にスティックをいつも出し、その円を触って動かします(左側のほかの所は見回す)。
         真上・正対ではスティックを出さず、なぞって動かします。パネルはスティックの上までの高さにし、入りきらない分はパネルの中でスクロールします。
         オフは、左側を触った時だけ その場所にスティックが出ます。オフの時は ▲ ▼ も出さず、上下は2本指でなぞって動きます。<br>
         タッチに対応しない PC は回す・歩くの区別がなく、左ドラッグで回す・Alt(option)+左ドラッグで見回す・右ドラッグで平行移動です。
@@ -5400,9 +5404,8 @@ const isTouchDevice =
   isSmallScreen &&
   window.matchMedia('(pointer: coarse)').matches &&
   ('ontouchstart' in window);
-// タッチに対応した PC(画面が大きい・マウスやキーボードもある): 「回す」「歩く」を出し、指で触った後は「歩く」のスティックも出す
+// タッチに対応した PC(画面が大きい・マウスやキーボードもある): 「回す」「歩く」と、「歩く」のスティックを出す
 const isTouchPC = !isTouchDevice && !isVRBrowser && ((navigator.maxTouchPoints || 0) > 0 || window.matchMedia('(any-pointer: coarse)').matches);
-let touchUsed = false;
 
 // ── スマホでのページ拡大操作を全面禁止 ──
 // (ダブルタップズーム / ピンチズーム / iOSのgesture系)
@@ -5451,15 +5454,7 @@ if (isTouchDevice) {
   }).observe(document.body, { childList: true });
 }
 
-if (isTouchPC) {
-  document.body.classList.add('touch-pc');
-  document.addEventListener('pointerdown', (e) => {
-    if (touchUsed || e.pointerType !== 'touch') return;
-    touchUsed = true;
-    document.body.classList.add('touch-used');
-    if (window.__layoutReady) requestAnimationFrame(layoutBottomUi);
-  }, true);
-}
+if (isTouchPC) document.body.classList.add('touch-pc');
 if (isTouchDevice) {
   document.body.classList.add('touch');
 
@@ -6875,7 +6870,7 @@ function applyDensityDelta(delta) {
   const i = pcVis.budget ? budgetStepIndex(pcVis.budget) : max;
   const ni = Math.max(0, Math.min(max, i + (delta > 0 ? 1 : -1)));
   if (pcVis.budget && ni === i) return;
-  setPointBudget(BUDGET_STEPS[ni]);
+  setBudgetLinked(BUDGET_STEPS[ni]);
   markLevelCustom();
 }
 
@@ -7800,11 +7795,17 @@ renderer.xr.addEventListener('sessionend', applyRenderScale);
 let pointShape = 'cube';     // 点の形('cube' 立方体 | 'round' 丸)
 // 点のマテリアルは全タイルで共有なので、タイルごとの値(描く割合)は描く直前に入れる。
 // 値が前のタイルと同じなら送り直さない
+// 画面に描く時は、間引いた分を除いた点の数も足していく(描いた点の数: drawnPts)
+const drawnPts = { on: false, acc: 0, last: 0 };
 function pointsBeforeRender(r, scene, cam, geometry, material) {
   const u = material.uniforms;
   if (!u || !u.uTileDens) return;
   const d = (this.userData.tileDens ?? 1) * (this.userData.fxDens ?? 1);
   if (u.uTileDens.value !== d) { u.uTileDens.value = d; material.uniformsNeedUpdate = true; }
+  if (drawnPts.on) {
+    const pa = geometry.attributes.position;
+    if (pa) drawnPts.acc += Math.min(geometry.drawRange.count, pa.count) * Math.min(1, Math.max(0, u.uDensity.value * d));
+  }
 }
 // 点群の Points: 描く直前の値を入れる
 function pointsHook(o) { o.onBeforeRender = pointsBeforeRender; }
@@ -8065,8 +8066,8 @@ function pcNodeFrame() {
 }
 
 // 描く点の上限: 見えている点が上限を超えたら、まず全体を均一に間引く(最大で半分まで)。
-// 間引きの割合は 5% 刻み。増やす時は少し余裕ができてから(上限の境目で点がちらつかないように)。
-const AUTO_DENS_FLOOR = 0.5, AUTO_DENS_STEP = 0.05;
+// 間引きの割合は 1% 刻み(上限と下限が同じ時も ±5% に収まるように)。増やす時は少し余裕ができてから(上限の境目で点がちらつかないように)。
+const AUTO_DENS_FLOOR = 0.5, AUTO_DENS_STEP = 0.01;
 function setAutoDensity(raw, force = false) {
   let d;
   if (force) d = Math.min(1, raw);
@@ -8098,7 +8099,7 @@ function pcHideOver(order, limit) {
 }
 function pcApplyBudget() {
   const st = pcVis.stats;
-  st.hiddenTiles = 0; st.hiddenPoints = 0; st.shownPoints = 0; st.farCut = 0;
+  st.hiddenTiles = 0; st.hiddenPoints = 0; st.shownPoints = 0; st.farCut = 0; st.total = 0;
   const ortho = topdownState.active;
   const act = !ortho && ptFx.near && nearFx.active; // 見ている所に近づいている
   // 今フレーム表示するタイルと、近づいた所(範囲の中)か
@@ -8119,6 +8120,7 @@ function pcApplyBudget() {
       if (it.fx) inside += it.pts;
     }
   }
+  st.total = total;
   const budget = pcVis.budget;
   if (act) {
     // 近づいている間: 全体は均一に間引かない(近づき始めた時は、それまでの間引きの割合から少しずつ戻す)
@@ -8146,15 +8148,18 @@ function pcApplyBudget() {
       _pcOrder.length = 0;
     }
   } else {
-    // 近づいていない時: 全体を均一に間引き、それでも超える分は 粗い階層 → 画面上の誤差が大きい順 に並べ、細かいタイルから描かない
-    if (budget && total > 0) setAutoDensity(budget / total); else setAutoDensity(1, true);
-    if (budget) {
+    // 近づいていない時: 均一に半分まで間引いても超える分は、粗い階層 → 画面上の誤差が大きい順 に並べ、細かいタイルから描かない。
+    // 残ったタイルの点に合わせて、全体を均一に間引く割合を決める(上限ちょうど付近になるように)
+    if (budget && total > 0) {
       _pcOrder.length = 0;
       for (let i = 0; i < _lodItemN; i++) _pcOrder.push(_lodItems[i]);
       _pcOrder.sort((a, b) => (a.tile.internal.depth - b.tile.internal.depth) || ((b.tile.traversal.error || 0) - (a.tile.traversal.error || 0)));
-      pcHideOver(_pcOrder, budget / Math.max(AUTO_DENS_FLOOR, pointDensity));
+      pcHideOver(_pcOrder, budget / AUTO_DENS_FLOOR);
+      let kept = 0;
+      for (const it of _pcOrder) if (!it.bh) kept += it.pts;
       _pcOrder.length = 0;
-    }
+      setAutoDensity(kept > 0 ? budget / kept : 1);
+    } else setAutoDensity(1, true);
   }
   _pcNearAct = act;
   for (let i = 0; i < _lodItemN; i++) {
@@ -12324,39 +12329,80 @@ document.querySelectorAll('#profile-btns .dbg-btn').forEach(b => {
 });
 { const forced = _params.get('profile'); if (forced && PROFILES[forced]) profileSelection = forced; }
 
-// ── 描く点の下限: 描いた点がこれより少ない時は、細かいデータを読んで近づける(データにある分まで)。上限の8割まで ──
-const MINPTS_STEPS = [0, 300_000, 500_000, 1_000_000, 1_500_000, 2_000_000, 3_000_000];
-const MINPTS_DEFAULT = 1_000_000;
-let minPtsSet = MINPTS_STEPS.includes(savedSettings.minPts) ? savedSettings.minPts : MINPTS_DEFAULT;
+// ── 描く点の下限: 描いた点がこれより少ない時は、細かいデータを読んで増やす(データにある分まで) ──
+// 表示レベルを選ぶと、その上限の8割。下限を上限より上げたら上限も同じ数で上がる。同じ時は描く点をその数の ±5% に収める
+const MINPTS_STEPS = [0, 480_000, 600_000, 800_000, 1_000_000, 1_200_000, 1_500_000, 1_600_000, 2_000_000, 2_400_000, 3_000_000, 3_200_000,
+  4_000_000, 4_800_000, 6_000_000, 6_400_000, 8_000_000, 9_600_000, 12_000_000, 12_800_000, 16_000_000];
+let minPtsSet = 1_600_000;
 function minPtsEff() {
   if (!minPtsSet) return 0;
-  return pcVis.budget > 0 ? Math.min(minPtsSet, Math.round(pcVis.budget * 0.8)) : minPtsSet;
+  return pcVis.budget > 0 ? Math.min(minPtsSet, pcVis.budget) : minPtsSet;
+}
+function minPtsStep(n) {
+  if (!n) return 0;
+  let best = MINPTS_STEPS[1], bd = Infinity;
+  for (const v of MINPTS_STEPS) if (v) { const d = Math.abs(Math.log(v / n)); if (d < bd) { bd = d; best = v; } }
+  return best;
 }
 // 下限に届かない時に、読み込む細かさ(errorTarget)に掛ける倍率(1 = そのまま。小さいほど細かく読む)
-const LODMIN_MUL_FLOOR = 0.15, LODMIN_ET_FLOOR = 1.5;
-const lodMin = { mul: 1, at: 0, lastPts: 0, lowered: false, stall: 0, pos: new THREE.Vector3(), dir: new THREE.Vector3(), zoom: 0 };
+const LODMIN_MUL_FLOOR = 0.02, LODMIN_ET_FLOOR = 0.5;
+const lodMin = { mul: 1, at: 0, lastPts: 0, lowered: false, stall: 0, short: false, raisedFrom: 0, ceil: Infinity, pos: new THREE.Vector3(), dir: new THREE.Vector3(), zoom: 0 };
 function lodEt() { return lodMin.mul >= 1 ? lodErrorTarget : Math.max(Math.min(lodErrorTarget, LODMIN_ET_FLOOR), lodErrorTarget * lodMin.mul); }
 function minPtsSync() {
   const sl = document.getElementById('minpts-slider');
   if (sl && document.activeElement !== sl) sl.value = String(Math.max(0, MINPTS_STEPS.indexOf(minPtsSet)));
   setTextIf(document.getElementById('minpts-val'), minPtsSet ? fmtPoints(minPtsSet) : 'なし');
-  const eff = minPtsEff();
-  setTextIf(document.getElementById('minpts-now'), minPtsSet && eff < minPtsSet ? `いまは上限の8割の ${fmtPoints(eff)}` : '');
+  setTextIf(document.getElementById('minpts-now'), minPtsSet && minPtsSet === pcVis.budget ? '上限と同じ(±5%)' : '');
 }
-function setMinPts(n, save = true) {
-  minPtsSet = MINPTS_STEPS.includes(n) ? n : MINPTS_DEFAULT;
-  if (save) saveSetting('minPts', minPtsSet);
+function setMinPts(n) {
+  minPtsSet = minPtsStep(n);
   lodMin.stall = 0;
   minPtsSync();
   if (typeof renderLevelUi === 'function') renderLevelUi();
 }
-document.getElementById('minpts-slider')?.addEventListener('input', (e) => setMinPts(MINPTS_STEPS[parseInt(e.target.value, 10)] ?? MINPTS_DEFAULT));
+// 下限を上限より上げたら、上限も同じ数で上がる
+function setMinPtsLinked(m) {
+  setMinPts(m);
+  if (minPtsSet && pcVis.budget && minPtsSet > pcVis.budget) setPointBudget(minPtsSet);
+}
+document.getElementById('minpts-slider')?.addEventListener('input', (e) => {
+  setMinPtsLinked(MINPTS_STEPS[parseInt(e.target.value, 10)] ?? 0);
+  if (e.isTrusted) markLevelCustom();
+  renderLevelUi();
+});
 function lodTilesBusy() {
   for (const t of allTileRenderers()) { const s = t.stats; if (s && ((s.queued || 0) + (s.downloading || 0) + (s.parsing || 0)) > 0) return true; }
   for (const inst of localInstances.values()) if (inst.pc && !inst.pc.isIdle()) return true;
   return false;
 }
-// 0.45 秒ごと: 描いた点が下限より少なければ細かく、下限の1.5倍を超えたら元の細かさへ戻していく
+// 細かくすれば増える所があるか: 見えているタイルのうち、細かい段階(子)があるのに 細かさが足りて止めているもの
+// 戻り値: 0 = タイルがない、-1 = どれも一番細かい所まで読んでいる、正の数 = そのうち画面上の粗さがいちばん大きいタイルの値(これより細かくすれば増える)
+function lodCanRefine() {
+  let any = false, best = 0;
+  for (const tr of allTileRenderers()) {
+    for (const tile of tr.visibleTiles) {
+      any = true;
+      const ch = tile.children, e = tile.traversal.error;
+      if (!ch || !ch.length || !tile.traversal.inFrustum || !(e > 0)) continue;
+      if (e <= tr.errorTarget && e > best) best = e;
+    }
+  }
+  return best > 0 ? best : any ? -1 : 0;
+}
+// 粗くした時に残る点の見積もり: 見えているタイルのうち、先祖がどれもその粗さより粗い(細かくしたまま)もの。タイルがなければ -1
+function lodPredictTotal(etNew) {
+  let sum = 0, any = false;
+  for (const tr of allTileRenderers()) {
+    for (const tile of tr.visibleTiles) {
+      any = true;
+      let ok = true;
+      for (let pa = tile.parent; pa; pa = pa.parent) if (pa.traversal.error <= etNew) { ok = false; break; }
+      if (ok) sum += tile.engineData?.scene?.userData?.pointCount || 0;
+    }
+  }
+  return any ? sum : -1;
+}
+// 0.45 秒ごと: 描いた点が下限より少なければ細かく(データの一番細かい所まで)、見えている点が下限の1.45倍を超えたら元の細かさへ戻していく
 const _lmPos = new THREE.Vector3(), _lmDir = new THREE.Vector3();
 function lodMinTick() {
   const now = performance.now();
@@ -12369,29 +12415,53 @@ function lodMinTick() {
   const zoom = topdownState.active ? topdownState.rangeM : 0;
   const diag = Math.max(1e-3, navModelDiag() || 10);
   if (_lmPos.distanceTo(lodMin.pos) > diag * 0.02 || _lmDir.dot(lodMin.dir) < 0.999 || Math.abs(zoom - lodMin.zoom) > zoom * 0.03) {
-    lodMin.pos.copy(_lmPos); lodMin.dir.copy(_lmDir); lodMin.zoom = zoom; lodMin.stall = 0;
+    lodMin.pos.copy(_lmPos); lodMin.dir.copy(_lmDir); lodMin.zoom = zoom; lodMin.stall = 0; lodMin.ceil = Infinity;
   }
-  const min = minPtsEff(), pts = perf.points;
+  const min = minPtsEff(), pts = drawnPts.last;
+  const total = Math.max(pts, pcVis.stats.total || 0); // 間引く前の、見えている点
   let mul = lodMin.mul;
+  // 粗くしたら下限を割った: 戻し、視点が動くまでその粗さへは上げない(段階が飛ぶので点の数が大きく減ることがある)
+  if (lodMin.raisedFrom && min && pts < min * 0.97) {
+    lodMin.ceil = mul; mul = lodMin.raisedFrom; lodMin.raisedFrom = 0;
+    lodMin.mul = mul; applyActiveTilesSettings(); return;
+  }
+  if (lodMin.raisedFrom && !lodTilesBusy()) lodMin.raisedFrom = 0;
   if (min && pts < min * 0.97) {
     if (lodTilesBusy()) return; // 読み込み中は待つ
     if (lodMin.lowered) {
       lodMin.lowered = false;
-      // 細かくしても増えない(データの一番細かい所まで読んだ等)が2回続いたら、その2段を戻して止める
-      if (pts <= lodMin.lastPts * 1.04) { if (++lodMin.stall >= 2) mul = Math.min(1, mul / 0.64); }
-      else lodMin.stall = 0;
+      if (pts <= lodMin.lastPts * 1.02) lodMin.stall++; else lodMin.stall = 0;
     }
-    if (lodMin.stall < 2 && mul > LODMIN_MUL_FLOOR && lodEt() > LODMIN_ET_FLOOR) { mul = Math.max(LODMIN_MUL_FLOOR, mul * 0.8); lodMin.lowered = true; lodMin.lastPts = pts; }
+    const can = lodCanRefine();
+    const atFloor = mul <= LODMIN_MUL_FLOOR || lodEt() <= LODMIN_ET_FLOOR;
+    lodMin.short = pts < min * 0.95 && (can < 0 || lodMin.stall >= 4 || atFloor);
+    if (!lodMin.short && !atFloor && can !== -1) {
+      // 点の数は細かさの2乗にほぼ反比例するので、足りない割合に合わせて一度に細かくする。
+      // 少なくとも、止めているタイルのうち いちばん粗いものが細かくなる所まで
+      const f = Math.max(0.5, Math.min(0.85, Math.sqrt(Math.max(pts, 1) / min)));
+      let et = lodEt() * f;
+      if (can > 0) et = Math.min(et, can * 0.9);
+      mul = Math.max(LODMIN_MUL_FLOOR, et / Math.max(1e-6, lodErrorTarget)); lodMin.lowered = true; lodMin.lastPts = pts;
+    }
   } else {
-    lodMin.lowered = false;
-    if (mul < 1 && (!min || pts > min * 1.5)) mul = Math.min(1, mul * 1.15);
+    lodMin.lowered = false; lodMin.short = false; lodMin.stall = 0;
+    if (mul < 1 && !lodMin.raisedFrom && (!min || total > min * 1.45) && mul * 1.15 < lodMin.ceil * 0.999 && !lodTilesBusy()) {
+      // 粗くしても下限を割らない時だけ(段階が飛んで点の数が大きく減らないか、残るタイルで見積もる)
+      const nm = Math.min(1, mul * 1.15);
+      const pred = min ? lodPredictTotal(Math.max(Math.min(lodErrorTarget, LODMIN_ET_FLOOR), lodErrorTarget * nm)) : -1;
+      if (pred < 0 || pred >= min * 1.05) { lodMin.raisedFrom = mul; mul = nm; }
+      else lodMin.ceil = nm;
+    }
   }
   if (mul !== lodMin.mul) { lodMin.mul = mul >= 0.999 ? 1 : mul; applyActiveTilesSettings(); }
 }
 
 // ── ポイント予算(デバッグ欄) ──
 // 描く点の上限の段階(レベル1〜10の標準値と無制限)
-const BUDGET_STEPS = [600_000, 1_000_000, 1_500_000, 2_000_000, 3_000_000, 4_000_000, 6_000_000, 8_000_000, 12_000_000, 16_000_000, 0];
+// 上限・下限の共通の刻み: 表示レベルの上限と、その8割(下限の初めの値)を並べたもの。上限の端は無制限(0)、下限の端はなし(0)
+const PTS_STEPS = [480_000, 600_000, 800_000, 1_000_000, 1_200_000, 1_500_000, 1_600_000, 2_000_000, 2_400_000, 3_000_000, 3_200_000,
+  4_000_000, 4_800_000, 6_000_000, 6_400_000, 8_000_000, 9_600_000, 12_000_000, 12_800_000, 16_000_000];
+const BUDGET_STEPS = [...PTS_STEPS, 0];
 function budgetStepIndex(pts) {
   if (!pts) return BUDGET_STEPS.length - 1;
   let best = 0, bd = Infinity;
@@ -12406,9 +12476,15 @@ function setPointBudget(pts) {
   if (v) v.textContent = fmtPoints(pcVis.budget);
   minPtsSync();
 }
+// 上限を下限より下げたら、下限も同じ数で下がる
+function setBudgetLinked(b) {
+  setPointBudget(b);
+  if (b && minPtsSet && minPtsSet > b) setMinPts(b);
+}
 document.getElementById('budget-slider')?.addEventListener('input', (e) => {
-  setPointBudget(BUDGET_STEPS[parseInt(e.target.value, 10)] ?? 0);
+  setBudgetLinked(BUDGET_STEPS[parseInt(e.target.value, 10)] ?? 0);
   if (e.isTrusted) markLevelCustom();
+  renderLevelUi();
 });
 setPointBudget(0);
 
@@ -12471,8 +12547,9 @@ function applyLevelRuntime(L) {
   lodSlider.value = String(qualityFromErrorTarget(p.et));
   lodVal.textContent = lodSlider.value;
   applyActiveTilesSettings();
-  // 上限を超えた時の減らし方は pcApplyBudget(遠くの細かい段階の点から)
+  // 上限を超えた時の減らし方は pcApplyBudget(遠くの細かい段階の点から)。下限は上限の8割
   setPointBudget(p.budget);
+  setMinPts(Math.round(p.budget * 0.8));
 }
 // それ以外(手でレベルを選んだ時だけ変える)
 function applyLevelStatic(L) {
@@ -12568,7 +12645,8 @@ function renderLevelUi() {
   if (det) {
     const dpr = renderer.xr.isPresenting ? null : renderer.getPixelRatio();
     const mn = minPtsEff();
-    det.textContent = `描く点 ${mn ? `${fmtPoints(mn)}〜` : ''}${fmtPoints(pcVis.budget)}まで · 読み込む細かさ ${qualityFromErrorTarget(lodErrorTarget)}/20` +
+    const bu = pcVis.budget, pr = mn && mn === bu ? `${fmtPoints(bu)}(±5%)` : bu ? `${mn ? `${fmtPoints(mn)}〜` : ''}${fmtPoints(bu)}まで` : `${mn ? `${fmtPoints(mn)}〜` : ''}無制限`;
+    det.textContent = `描く点 ${pr} · 読み込む細かさ ${qualityFromErrorTarget(lodErrorTarget)}/20` +
       (dpr ? ` · 解像度 ${dpr.toFixed(dpr % 1 ? 2 : 1)}倍` : '');
   }
   for (const fn of _lvListeners) { try { fn(); } catch (e) { console.warn(e); } }
@@ -12598,7 +12676,7 @@ function renderLevelNow() {
 function levelAutoTick(dt) {
   if ((recState.on && recState.hq) || imgHq.on) return; // 高画質の録画中・画像の準備中は fps で表示レベルを変えない
   trackMotion();
-  levelState.points = renderer.info.render.points;
+  levelState.points = drawnPts.last;
   levelState.winFrames++;
   levelState.winTime += dt;
   if (levelState.winTime < 1.5) { renderLevelNow(); return; }
@@ -13295,7 +13373,7 @@ const STICK_RADIUS = 60;
 // スティックをいつも出す時の位置(layoutBottomUi で決める)
 const stickFixedPos = { x: 84, y: 400 };
 let stickFixed = savedSettings.stickFixed !== false;
-function stickFixedOn() { return (isTouchDevice || (isTouchPC && touchUsed)) && stickFixed; }
+function stickFixedOn() { return (isTouchDevice || isTouchPC) && stickFixed; }
 let stickHintShown = true;
 const gest = { active: false, d0: 0, cx: 0, cy: 0, ang: 0, ref: 10, hit: null };
 let _lastTap = { t: 0, x: 0, y: 0 };
@@ -13797,7 +13875,7 @@ function showToast(text, ms = 2200) {
     <dt>A / B</dt><dd>下降 / 上昇</dd>
     <dt>X / Y</dt><dd>点を小さく / 大きく</dd>
     <dt>右グリップ</dt><dd>握るほど速く(最大5倍)</dd>
-    <dt>左グリップ + X / Y</dt><dd>描く点の上限を下げる / 上げる</dd>
+    <dt>左グリップ + X / Y</dt><dd>描く点の上限を下げる / 上げる(下限より下げると、下限も一緒に下がる)</dd>
     <dt>右スティックを押し込む</dt><dd>遊覧の再生 / 一時停止(VR 中は位置だけ動き、向きは自由)</dd>
     <dt>左スティックを押し込む</dt><dd>演出の再生 / 一時停止。左グリップを握りながら押し込むと次の種類(目のすぐ近くは動きを弱める。録画は VR の外で)</dd>
     <dt>右トリガー(人差し指)</dt><dd>押している間、右手の向きに直角な面を手の少し先に置いて、手前を消す(断面。離すとその面のまま)。素早く2回押すと断面をやめる</dd>
@@ -15341,7 +15419,6 @@ function resetSettingsToDefaults(o = {}) {
   press('struct-grid-toggle', false);
   setFpsShow(false);
   setPtsShow(false);
-  setMinPts(MINPTS_DEFAULT);
   setQuickBarShow(true);
   setStickFixed(true);
   setDevMode('place', false);
@@ -18423,10 +18500,18 @@ function pickOpaqueEnd(s) {
 // 画面に描く
 // 描く(変形で相手の本物を見せている間は、元の点群を描かない)
 function renderScene(cam) {
-  if (!fxReal.mainHidden) { renderer.render(scene, cam); return; }
-  const roots = fxMainRoots(), vis = roots.map(o => o.visible);
-  for (const o of roots) o.visible = false;
-  try { renderer.render(scene, cam); } finally { roots.forEach((o, i) => { o.visible = vis[i]; }); }
+  drawnPts.acc = 0; drawnPts.on = true;
+  try {
+    if (!fxReal.mainHidden) { renderer.render(scene, cam); return; }
+    const roots = fxMainRoots(), vis = roots.map(o => o.visible);
+    for (const o of roots) o.visible = false;
+    try { renderer.render(scene, cam); } finally { roots.forEach((o, i) => { o.visible = vis[i]; }); }
+  } finally {
+    drawnPts.on = false;
+    // VR は両目で2回描くので、1回分に
+    const eyes = renderer.xr.isPresenting ? Math.max(1, renderer.xr.getCamera().cameras.length) : 1;
+    drawnPts.last = Math.round(drawnPts.acc / eyes);
+  }
 }
 // 点の出し方(オン / オフ)・細かく読む距離
 function setPtFx(key, on, save = true) {
@@ -18661,7 +18746,7 @@ function syncStructUi() {
     if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = on ? '表示中' : '非表示'; }
   }
 }
-// ── スティックをいつも出す(スマホ・タブレット・指で触った後のタッチ対応 PC の「歩く」。初めはオン) ──
+// ── スティックをいつも出す(スマホ・タブレット・タッチ対応 PC の「歩く」。初めはオン) ──
 function setStickFixed(on) {
   stickFixed = !!on;
   saveSetting('stickFixed', stickFixed);
@@ -21257,7 +21342,7 @@ testHooks.view = { sliceState, sliceRange, sliceSetOn, sliceSetDir, sliceSetPos,
 testHooks.nudge = { placeNudge: () => placeNudgeKey, annNudge: () => annNudgeKey, NUDGE_STEPS, annOrig, annDeletedOrig };
 testHooks.gate = { csvSrcLoad, workChangesCount, csvSourceUsed, vrHudTexts: () => vrLoadHud.texts(), gateActive: () => gate.active, current: () => currentDataset };
 testHooks.csv = { buildAnnotationsCsv, buildDatasetsCsv, annLoadStore, placeLoadStore, annList, removed: () => REMOVED_DATASETS, datasets: () => DATASETS };
-testHooks.pc = { setBudget: (n) => setPointBudget(n), setMinPts, minPtsEff, lodMin, lodEt, density: () => pointDensity, pcStats: () => pcVis.stats, placeLoadStore, placeIsDirty, buildDatasetsCsv, datasets: () => DATASETS };
+testHooks.pc = { setBudget: (n) => setPointBudget(n), drawn: () => drawnPts.last, setLevel: (L) => setLevel(L), setMinPts, minPtsEff, lodMin, lodEt, density: () => pointDensity, pcStats: () => pcVis.stats, placeLoadStore, placeIsDirty, buildDatasetsCsv, datasets: () => DATASETS };
 
 // ── 説明パネル表示トグル ──
 (function setupAnnotationToggle() {
@@ -21758,7 +21843,8 @@ function perfTick() {
   if (frameMs > perf.worst) perf.worst = frameMs;
   // renderer.info.render は render() ごとにリセットされるので描画直後に読む
   perf.calls = renderer.info.render.calls;
-  perf.points = renderer.info.render.points;
+  perf.points = drawnPts.last;
+  perf.sent = renderer.info.render.points;
   const elapsed = now - perf.lastUpdate;
   if (elapsed < 500) return;
   const fps = perf.frames * 1000 / elapsed;
@@ -21767,7 +21853,7 @@ function perfTick() {
   perf.worst = 0;
   perf.lastUpdate = now;
   if (fpsShow) setTextIf(document.getElementById('fps-mon'), String(Math.round(fps)));
-  if (ptsShow) { const pm = document.getElementById('pts-mon'); setTextIf(pm, fmtMan(perf.points)); if (pm) pm.classList.toggle('below-fps', fpsShow); }
+  if (ptsShow) { const pm = document.getElementById('pts-mon'); setTextIf(pm, fmtMan(perf.points) + (lodMin.short ? '(データの点まで)' : '')); if (pm) pm.classList.toggle('below-fps', fpsShow); }
   // パネルが折りたたまれている等で見えない時は DOM を触らない
   if (!perfEl || perfEl.offsetParent === null) return;
   const t = tiles;
@@ -21785,8 +21871,8 @@ function perfTick() {
     `表示レベル     ${lvName}(${lvMode}) · 起動画面で選んだレベル ${levelState.level}`,
     `フレームレート ${fps.toFixed(1)} fps(目標 ${levelTargetFps()} fps · いちばん遅いコマ ${worst.toFixed(1)} ms)`,
     `読み込む細かさ ${qualityFromErrorTarget(lodErrorTarget)}/20(画面上の粗さ ${lodErrorTarget}px まで${lodMin.mul < 1 ? ` · 下限に届くよう ${+lodEt().toFixed(1)}px まで細かく` : ''})`,
-    `描く点の上限   ${fmtPoints(pcVis.budget)} · いま描いた点 ${fmtInt(perf.points)}点 · 描画の回数 ${fmtInt(perf.calls)}`,
-    `描く点の下限   ${minPtsEff() ? fmtPoints(minPtsEff()) : 'なし'}`,
+    `描く点の上限   ${fmtPoints(pcVis.budget)} · いま描いた点 ${fmtInt(perf.points)}点(間引く前 ${fmtInt(perf.sent || 0)}点) · 描画の回数 ${fmtInt(perf.calls)}`,
+    `描く点の下限   ${minPtsEff() ? fmtPoints(minPtsEff()) : 'なし'}${lodMin.short ? '(データの一番細かい所まで読んでも足りない)' : ''}`,
     ...(pcVis.budget ? [`  上限で描かない ${pcVis.stats.hiddenTiles}タイル(${fmtInt(pcVis.stats.hiddenPoints)}点)` +
       (pointDensity < 1 ? ` · 間引き ${Math.round(pointDensity * 100)}%` : '')] : []),
     `点の出し方     ${PT_FX_KEYS.filter(k => ptFx[k]).map(k => ({ near: `手前を細かく(${nearFxM.toFixed(1)} m・探す ${nearConeDeg.toFixed(1)}°・点 最大 ${nearFxSz.toFixed(1)}倍・角度 ${nearLodAng}°)`, fade: '少しずつ出し入れ', hyst: '長く保つ' })[k]).join('・') || 'すべてオフ'}` +

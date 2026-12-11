@@ -178,13 +178,11 @@
     .touch-ui { display: none !important; }
     body.touch #swipe-area.touch-ui    { display: block !important; }
     body.touch #joystick-base.touch-ui { display: block !important; }
-    body.touch #vert-buttons.touch-ui  { display: flex  !important; }
-    body.touch #vr-help { display: none; }
 
     /* UIパネル類のピンチ拡大を阻止。スライダー類は縦スクロール想定なので pan-y、
        #dataset-switch はボタン横並びで pan-x。VRボタンは標準挙動に任せる。
        canvas は別途 touch-action: none を設定済み。 */
-    #controls, #vr-help, #credit, #dbg-panel {
+    #controls, #credit, #dbg-panel {
       touch-action: pan-y;
     }
     #dataset-switch {
@@ -222,71 +220,6 @@
       background: rgba(0,200,255,0.5);
       border: 2px solid #00c8ff;
       pointer-events: none;
-    }
-
-    /* 高速移動ボタン群(×10/×30)。PC・スマホ共通。
-       スマホ: 左下ジョイスティックの上。PC: 左下ヘルプパネルの上(左寄せ)。 */
-    #boost-group {
-      position: fixed;
-      left: 16px; bottom: 500px;  /* PC既定: 左下ヘルプパネルの上 */
-      display: flex;
-      gap: 6px;
-      z-index: 95;
-    }
-    /* スマホ時はジョイスティックの上に配置 */
-    body.touch #boost-group {
-      left: 24px; bottom: 156px;
-    }
-    .boost-btn {
-      width: 57px;
-      box-sizing: border-box;
-      padding: 8px 0;
-      text-align: center;
-      border-radius: 6px;
-      background: rgba(0,0,0,0.5);
-      border: 1px solid rgba(0,200,255,0.5);
-      color: #00c8ff;
-      font-family: sans-serif;
-      font-size: 13px;
-      font-weight: bold;
-      letter-spacing: 1px;
-      cursor: pointer;
-      touch-action: manipulation;
-      backdrop-filter: blur(6px);
-      user-select: none;
-      -webkit-user-select: none;
-    }
-    .boost-btn[aria-pressed="true"] {
-      background: rgba(0,200,255,0.3);
-      border-color: #00c8ff;
-      color: #ffffff;
-    }
-    /* PCでもスマホでも表示するので、touch依存の表示切替は不要 */
-
-    /* 右下：上昇/下降ボタン */
-    #vert-buttons {
-      position: fixed;
-      right: 24px; bottom: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      z-index: 90;
-    }
-    .vert-btn {
-      width: 64px; height: 64px;
-      border-radius: 50%;
-      background: rgba(0,0,0,0.35);
-      border: 2px solid rgba(0,200,255,0.4);
-      color: #00c8ff;
-      font-size: 28px; font-weight: bold;
-      display: flex; align-items: center; justify-content: center;
-      user-select: none;
-      -webkit-user-select: none;
-      touch-action: none;
-      backdrop-filter: blur(6px);
-    }
-    .vert-btn.active {
-      background: rgba(0,200,255,0.3);
     }
 
     /* ── #controls 折りたたみ機構（スマホ用）─────────────── */
@@ -332,7 +265,7 @@
     }
 
     /* 説明パネル表示トグルボタン。ON(表示中)はシアン枠、OFF(非表示)はグレー枠。 */
-    #annotation-toggle, #topdown-toggle, #gsi-toggle, #gsi-solid-toggle, #model-toggle, #td-gsi-solid-toggle {
+    #annotation-toggle, #gsi-toggle, #gsi-solid-toggle, #model-toggle, #td-gsi-solid-toggle {
       width: 260px;
       padding: 8px;
       background: transparent;
@@ -346,12 +279,12 @@
       cursor: pointer;
       transition: background 0.15s, border-color 0.15s, color 0.15s;
     }
-    #annotation-toggle[aria-pressed="true"], #topdown-toggle[aria-pressed="true"], #gsi-toggle[aria-pressed="true"], #gsi-solid-toggle[aria-pressed="true"], #model-toggle[aria-pressed="true"], #td-gsi-solid-toggle[aria-pressed="true"] {
+    #annotation-toggle[aria-pressed="true"], #gsi-toggle[aria-pressed="true"], #gsi-solid-toggle[aria-pressed="true"], #model-toggle[aria-pressed="true"], #td-gsi-solid-toggle[aria-pressed="true"] {
       background: rgba(0,200,255,0.12);
       border-color: #00c8ff;
       color: #00c8ff;
     }
-    #annotation-toggle[aria-pressed="false"], #topdown-toggle[aria-pressed="false"], #gsi-toggle[aria-pressed="false"], #gsi-solid-toggle[aria-pressed="false"], #model-toggle[aria-pressed="false"], #td-gsi-solid-toggle[aria-pressed="false"] {
+    #annotation-toggle[aria-pressed="false"], #gsi-toggle[aria-pressed="false"], #gsi-solid-toggle[aria-pressed="false"], #model-toggle[aria-pressed="false"], #td-gsi-solid-toggle[aria-pressed="false"] {
       background: transparent;
       border-color: rgba(160,180,195,0.5);
       color: rgba(160,180,195,0.8);
@@ -410,29 +343,6 @@
       padding: 10px 12px;
       line-height: 1.55;
     }
-    /* ミニPOINT SIZEスライダー（折りたたみ時も操作可） */
-    body.touch #size-mini {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      letter-spacing: 1px;
-      font-weight: bold;
-    }
-    body.touch #size-mini .lbl {
-      font-size: 11px;
-      opacity: 0.85;
-    }
-    body.touch #size-mini #size-mini-slider {
-      width: 80px;
-      accent-color: #00c8ff;
-      vertical-align: middle;
-    }
-    body.touch #size-mini #size-mini-val {
-      font-family: monospace;
-      font-size: 11px;
-      min-width: 18px;
-      text-align: right;
-    }
     /* 本体開閉トグル（タップ領域） */
     body.touch #controls-toggle {
       display: flex;
@@ -443,16 +353,6 @@
       font-weight: bold;
       border-left: 1px solid rgba(0,200,255,0.25);
     }
-    body.touch #controls-toggle .lbl {
-      font-size: 13px;
-    }
-    body.touch #controls-toggle .chev {
-      font-size: 9px;
-      transition: transform 0.2s ease;
-    }
-    body.touch #controls.collapsed #controls-toggle .chev {
-      transform: rotate(-90deg);
-    }
     body.touch #controls-body {
       padding: 0 12px 10px 12px;
       max-height: calc(100vh - 220px);
@@ -462,15 +362,12 @@
     body.touch #controls.collapsed #controls-body {
       display: none;
     }
-    /* 折りたたみ展開時は本体のサイズ項目も表示。ヘッダーのミニスライダーと重複するが、
-       本体側にⓘアイコンと説明文がある。双方のスライダーは双方向同期 (size-mini-slider ↔ size-slider) */
     /* スマホ時はスライダー幅も画面に合わせて縮める */
     body.touch #controls-body input[type="range"] {
       width: 140px;
       max-width: calc(100vw - 64px);
     }
     body.touch #controls-body #annotation-toggle,
-    body.touch #controls-body #topdown-toggle,
     body.touch #controls-body #gsi-toggle,
     body.touch #controls-body #gsi-solid-toggle,
     body.touch #controls-body #model-toggle,
@@ -576,7 +473,6 @@
       top: 4px;
     }
 
-
     /* 真俯瞰モード用コンパス(左上の初期位置ボタンの下)。クリックで北上/前方上を切替。 */
     #topdown-compass {
       position: fixed;
@@ -603,24 +499,6 @@
       transition: transform 0.15s ease-out;
     }
 
-    /* 地理院地図 出典表記(画面右下)。地図表示中のみ。規約対応で常時可視。 */
-    #gsi-attribution {
-      position: fixed;
-      right: 8px; bottom: 8px;
-      z-index: 105;
-      padding: 3px 8px;
-      background: rgba(0,0,0,0.6);
-      color: #e0e8ee;
-      font-family: sans-serif;
-      font-size: 11px;
-      border-radius: 3px;
-      pointer-events: none;
-      backdrop-filter: blur(4px);
-      max-width: min(90vw, 520px);
-      text-align: right;
-      line-height: 1.4;
-    }
-    #gsi-attribution[hidden] { display: none; }
 
     /* 真上・正対の縮尺: 画面の中央下(よく使うボタン・出典の上。ほかのボタン・パネルに重ならない所。位置は JS) */
     #topdown-scalebar {
@@ -635,25 +513,7 @@
     /* ボタンの文字は選択しない(矢印キー・続けて押した時に青く反転しないように) */
     button { -webkit-user-select: none; user-select: none; }
 
-    /* 断面表示のクリップ高さパネル(画面上部中央) */
-    #slice-panel {
-      position: fixed;
-      top: 12px; left: 50%;
-      transform: translateX(-50%);
-      z-index: 110;
-      background: rgba(0,0,0,0.7);
-      color: #fff;
-      font-family: sans-serif;
-      font-size: 13px;
-      text-align: center;
-      padding: 6px 14px;
-      border-radius: 4px;
-      border: 1px solid rgba(0,200,255,0.5);
-      pointer-events: none;
-      backdrop-filter: blur(4px);
-      line-height: 1.5;
-    }
-    #slice-panel[hidden] { display: none; }
+    /* 縮尺の文字と線 */
     #scalebar-label {
       color: #fff;
       font-family: sans-serif;
@@ -675,58 +535,7 @@
       opacity: 0.4;
       pointer-events: none;
     }
-    #gsi-attribution a {
-      color: #6cf;
-      text-decoration: underline;
-      pointer-events: auto;
-    }
 
-    /* モデル高さ調整モードのパネル(画面左下) */
-    #heightadjust-panel {
-      position: fixed;
-      left: 16px; bottom: 16px;
-      z-index: 200;
-      background: rgba(0,0,0,0.85);
-      color: #e0e8ee;
-      font-family: monospace;
-      font-size: 12px;
-      line-height: 1.5;
-      padding: 10px 14px;
-      border: 1px solid #ffd24a;
-      border-radius: 4px;
-      max-width: 320px;
-    }
-    #heightadjust-panel[hidden] { display: none; }
-
-    /* 真俯瞰モード中の操作説明パネル(画面左下)。モードに入っていることを示す。 */
-    #topdown-mode-panel {
-      position: fixed;
-      left: 16px; bottom: 16px;
-      z-index: 115;
-      max-width: 280px;
-      padding: 12px 16px;
-      background: rgba(0,40,60,0.85);
-      border: 1px solid #00c8ff;
-      border-radius: 6px;
-      color: #cdeef8;
-      font-family: sans-serif;
-      font-size: 13px;
-      line-height: 1.6;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 0 16px rgba(0,200,255,0.25);
-    }
-    #topdown-mode-panel[hidden] { display: none; }
-    #topdown-mode-panel .tmp-title {
-      font-weight: bold;
-      font-size: 14px;
-      color: #00d8ff;
-      letter-spacing: 1px;
-      margin-bottom: 6px;
-    }
-    #topdown-mode-panel .tmp-body b { color: #ff9a3c; }
-    /* スマホでは真俯瞰パネルを表示しない(左スティックと重なるため)。
-       タッチ用説明も不要。操作は左スティック/右スワイプ。 */
-    body.touch #topdown-mode-panel { display: none !important; }
     .dataset-btn.active {
       background: rgba(0,200,255,0.3);
       border-color: #00c8ff;
@@ -743,15 +552,6 @@
     }
     .dataset-btn.loading {
       animation: dataset-pulse 1s ease-in-out infinite;
-    }
-
-    /* CSV読込失敗時の警告メッセージ */
-    .dataset-error {
-      padding: 4px 8px;
-      color: #ff6b6b;
-      font-size: 12px;
-      letter-spacing: 0.5px;
-      white-space: nowrap;
     }
 
     /* ロード中はデータセットボタン全体を操作不可に */
@@ -796,10 +596,8 @@
     .cp-sublabel { margin: 8px 0 2px; color: #c8e0ec; font-size: 12px; }
     .cp-mono { font-family: monospace; color: #00c8ff; }
     .cp-note { width: 260px; margin: 2px 0 8px; font-size: 11px; line-height: 1.5; color: rgba(200,221,232,0.7); }
-    .cp-val { margin-left: auto; font-family: monospace; font-weight: normal; font-size: 12px; letter-spacing: 0; color: #c8e0ec; }
     .cp-wide { display: block; width: 260px; margin-bottom: 10px; padding: 8px 4px; }
     .cp-grid { margin-bottom: 2px; }
-    body.touch .cp-pc-only { display: none; }
     /* 表示するもの: 点群 / 説明パネル / 地図 を横に並べる */
     .show-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 260px; }
     .show-item { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-end; gap: 3px; min-width: 0; }
@@ -809,7 +607,7 @@
     #gsi-options[hidden] { display: none; }
     /* タッチ端末: パネル幅に合わせて各部品を横いっぱいに(スマホは幅を固定してすっきり) */
     body.touch:not(.touch-wide) #controls-body { width: 252px; max-width: calc(100vw - 8px); box-sizing: border-box; }
-    body.touch #controls-body .cp-body input[type="range"]:not(.dbg-range-row > input),
+    body.touch #controls-body .cp-body input[type="range"],
     body.touch #controls-body .cp-body .dbg-grid,
     body.touch #controls-body .cp-body .show-grid,
     body.touch #controls-body .cp-body .lv-row,
@@ -818,9 +616,7 @@
     body.touch #controls-body .cp-body .ctrl-label,
     body.touch #controls-body .cp-body .cp-wide,
     body.touch #controls-body .cp-body #perf-mon,
-    body.touch #controls-body .cp-body #preload-info,
     body.touch #controls-body .cp-body #gsi-solid-toggle,
-    body.touch #controls-body .cp-body #topdown-toggle,
     body.touch #controls-body .cp-body #td-gsi-solid-toggle,
     body.touch #controls-body .cp-body #export-png-btn {
       width: 100% !important; max-width: none !important; box-sizing: border-box;
@@ -1006,12 +802,6 @@
       padding-top: 12px;
       border-top: 1px dashed rgba(0,200,255,0.35);
     }
-    .dbg-sub {
-      margin: 12px 0 6px;
-      font-size: 11px;
-      letter-spacing: 1px;
-      color: rgba(200,221,232,0.7);
-    }
     .dbg-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1020,7 +810,6 @@
     }
     .dbg-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
     .dbg-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
-    .dbg-grid.cols-5 { grid-template-columns: repeat(5, 1fr); }
     .dbg-btn {
       padding: 7px 4px;
       background: transparent;
@@ -1048,8 +837,6 @@
     .dbg-btn .k { font-weight: normal; opacity: 0.65; }
     .dbg-btn.copied { border-color: #5fff8a; color: #5fff8a; }
     .dbg-btn.warn { border-color: rgba(255,120,120,0.7); color: #ff8a8a; }
-    .dbg-range-row { display: flex; align-items: center; gap: 8px; }
-    #controls .dbg-range-row input[type="range"] { width: 190px; accent-color: #00c8ff; }
     .dbg-val { font-family: monospace; font-size: 12px; white-space: nowrap; }
     #perf-mon {
       width: 260px;
@@ -1065,23 +852,11 @@
       white-space: pre;
       overflow-x: auto;
     }
-    #preload-info {
-      width: 260px;
-      margin-bottom: 6px;
-      white-space: pre-line;
-      font-family: monospace;
-      font-size: 11px;
-      line-height: 1.5;
-      color: #c8e0ec;
-      word-break: break-all;
-    }
     body.touch #controls-body .dbg-grid,
-    body.touch #perf-mon,
-    body.touch #preload-info {
+    body.touch #perf-mon {
       width: 220px;
       max-width: calc(100vw - 48px);
     }
-    body.touch #controls .dbg-range-row input[type="range"] { width: 130px; }
 
     /* ── 読込画面(起動時・データセット切替時) ──
        全画面を覆い、タイルの先読みと初期表示の準備が済むまで操作を止める。 */
@@ -1429,11 +1204,6 @@
       .ch-btn { flex: 1; min-width: 0; }
     }
 
-    /* ── 速さ(遅く/ふつう/速く) ── */
-    #boost-group { align-items: center; }
-    #boost-group .boost-btn { width: auto; padding: 8px 10px; }
-    #speed-readout { margin-left: 4px; font: 11px monospace; color: #c8e0ec; white-space: nowrap; text-shadow: 0 0 3px #000; }
-
     /* ── スマホ: 触った所に出るスティック ── */
     body.touch #joystick-base.touch-ui { display: none !important; }
     body.touch #joystick-base.touch-ui.active { display: block !important; }
@@ -1527,19 +1297,7 @@
     #nav-toast[hidden] { display: none; }
     .dataset-btn.list-btn { border-style: solid; background: rgba(0,200,255,0.12); }
 
-    /* スマホ・タブレット: 左下はスティックの場所なので速さボタンは右の道具に */
-    .tr-btn.touch-only { display: none; }
-    body.touch .tr-btn.touch-only { display: block; font-size: 11px; }
-    body.touch #boost-group { display: none; }
-    /* PC: 左下の操作説明は開閉できる */
-    #vr-help .vh-toggle { position: absolute; top: 6px; right: 8px; background: transparent; border: 1px solid rgba(0,200,255,0.4);
-      border-radius: 3px; color: #00c8ff; font-size: 11px; cursor: pointer; padding: 2px 6px; }
-    #vr-help.collapsed > div { display: none; }
-    #vr-help.collapsed { min-width: 0 !important; padding: 6px 8px !important; }
-    #vr-help.collapsed .vh-toggle { position: static; font-size: 12px; padding: 4px 8px; }
-    body.measure-open #vr-help { display: none; }
-
-    /* ══ 上の帯・設定パネル・▲▼・横向きの配置 ══ */
+    /* ══ 上の帯・設定パネル・横向きの配置 ══ */
     /* 上の帯: ⌂ と「今見ているデータ名」ボタン(押すとデータの一覧) */
     #dataset-switch { overflow: visible; }
     .dataset-btn.ds-current {
@@ -1590,13 +1348,6 @@
     /* 縦向き: スティックの案内がクレジット行(2行)にかからないように */
     body.touch:not(.touch-wide) #stick-hint { bottom: 64px; }
 
-    /* ▲▼: 歩くモードの時だけ、右のボタン列の左に(位置は JS で列の下端にそろえる) */
-    body.touch #vert-buttons { gap: 8px; }
-    .vert-btn { width: 48px; height: 48px; font-size: 22px; }
-    body.touch.nav-orbit #vert-buttons.touch-ui,
-    body.touch.measure-open #vert-buttons.touch-ui,
-    body.touch.panel-open #vert-buttons.touch-ui { display: none !important; }
-
     /* 計測パネルは上の帯のすぐ下から */
     body.touch #measure-panel { top: var(--top-ui, 56px); }
 
@@ -1608,7 +1359,6 @@
       body.touch .dataset-btn { padding: 5px 10px; }
       body.touch #tool-rail { top: var(--top-ui, 44px); transform: none; gap: 5px; }
       body.touch .tr-btn { padding: 6px 0; }
-      body.touch .vert-btn { width: 44px; height: 44px; font-size: 20px; }
       body.touch:not(.touch-wide) #controls-body { width: 300px; }
       body.touch #measure-panel { left: 8px; right: auto; width: min(400px, 48vw); max-height: calc(100vh - var(--top-ui, 44px) - 8px); }
       body.touch .m-tool, body.touch .m-act { padding: 4px 0; }
@@ -1668,9 +1418,7 @@
     .tdb-export { display: inline-flex; align-items: center; gap: 4px; }
     .tdb-slice { flex-basis: 100%; }
     .tdb-slice[hidden] { display: none; }
-    /* 真俯瞰図の間は、VRの説明・▲▼・スティックの案内は出さない(VR ボタンも) */
-    body.topdown-open #vr-help { display: none !important; }
-    body.touch.topdown-open #vert-buttons.touch-ui { display: none !important; }
+    /* 真俯瞰図の間は、スティックの案内は出さない */
     body.touch.topdown-open #stick-hint.touch-ui { display: none !important; }
     /* スマホ・タブレット: 画面の下(クレジット行の上)。右のボタン列とは重ねない */
     body.touch #topdown-bar { left: 8px; right: var(--rail-space, 62px); max-width: none; margin: 0; }
@@ -1741,12 +1489,6 @@
     .ch-btn[data-act^="save"].on { border-color: #ff9a9a; color: #ff9a9a; }
     .ch-actions .ch-btn { white-space: nowrap; }
     .fd-actions .fd-danger { background: rgba(255,90,90,0.22); color: #fff; border-color: #ff8a8a; }
-    /* 操作説明(左下): 端末にあるものだけ(VR は対応している時、PC は VR ヘッドセットのブラウザ以外) */
-    #vr-help .vh-vr { display: none; }
-    body.vr-ok #vr-help .vh-vr { display: block; }
-    body.vr-browser #vr-help .vh-pc { display: none; }
-    body:not(.vr-ok) #vr-help .vh-pc > div:first-child { margin-top: 0 !important; }
-    body.vr-browser:not(.vr-ok) #vr-help { display: none; }
     /* 描画中の表示: 画面の下(クレジットの上)。スマホは右下(左下はスティック。VR ボタンがある時はその左) */
     body:not(.touch) #load-progress { bottom: var(--credit-h, 34px); }
     body.touch.vr-ok:not(.topdown-open) #load-progress { right: 60px; }
@@ -1755,7 +1497,7 @@
       min-width: 0; width: min(260px, calc(100vw - 150px)); box-sizing: border-box;
     }
     body.topdown-open #load-progress { bottom: var(--td-bottom, 200px) !important; }
-    /* 作業モードのパネル(座標表示・アノテーション配置・モデル位置調整)は1か所にまとめて縦に並べる。
+    /* 作業モードのパネル(配置の調整・アノテーション配置)は1か所にまとめて縦に並べる。
        PC・タブレット: 左上に縦に並べる(位置は JS) / スマホ: 上の帯の下(ボタン列の左) */
     #work-panels {
       position: fixed; z-index: 200; top: 80px; left: 392px; right: 358px; max-width: 540px;
@@ -1777,9 +1519,6 @@
     .ra-checks label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
     .ra-checks input { accent-color: #ff8a8a; margin: 0; }
     body.touch #controls-body .cp-reset .dbg-btn, body.touch #controls-body .cp-reset .cp-note { width: 100% !important; box-sizing: border-box; }
-    #controls .cp-body .dbg-range-row { width: 260px; }
-    #controls .cp-body .dbg-range-row input[type="range"] { flex: 1; width: auto; min-width: 0; }
-    body.touch #controls .cp-body .dbg-range-row { width: 100%; }
     @media (max-width: 560px) {
       .ch-actions .ch-btn { flex: 1 0 auto; }
     }
@@ -1802,10 +1541,6 @@
     body:not(.touch) #controls.collapsed #controls-body { display: none; }
     body:not(.touch) #controls.collapsed #controls-header { margin: 0; padding: 0; border-bottom: 0; }
     body.pc-panel-closed #work-panels { right: 180px; }
-    /* 作業モード: 座標表示とアノテーション配置は別々に出す(両方の時は区切り線で並べる) */
-    #dbg-panel .dbg-h { font-weight: bold; margin-bottom: 2px; }
-    #dbg-coord-block:not([hidden]) + #dbg-annotate-block:not([hidden]) { margin-top: 8px; padding-top: 6px; border-top: 1px solid #0a0; }
-    #dbg-annotate-block .dbg-h { color: #ff0; }
 
     /* クレジット: 左下の1か所に、必ず出す表記だけを常に表示する(地理院は地図の表示中だけ)。
        項目ごとに行を分け、半透明の帯で読みやすくする。ライブラリ名などは ⓘ の中へ */
@@ -1860,18 +1595,13 @@
     #place-panel .pp-k { color: #9ab; }
     #place-panel details { margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(255,210,74,0.3); }
     #place-panel summary { cursor: pointer; color: #ffd24a; font-weight: bold; }
-    #place-panel .pp-grid button, #place-panel .pp-btns button, #place-panel .pp-add button { min-height: 30px; }
+    #place-panel .pp-grid button, #place-panel .pp-btns button { min-height: 30px; }
     #place-panel .pp-grid button { padding: 0; font-size: 16px; }
-    #place-panel .pp-v { font-family: monospace; color: #fff; text-align: right; }
     #place-panel .pp-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    #place-panel .pp-btns .dbg-btn, #place-panel .pp-add .dbg-btn { flex: 1 1 auto; white-space: nowrap; }
-    #place-panel .pp-pose { font-family: monospace; font-size: 11px; color: #cde; margin-top: 2px; }
+    #place-panel .pp-btns .dbg-btn { flex: 1 1 auto; white-space: nowrap; }
     #place-panel .pp-hint { color: #9ab; font-size: 11px; margin-top: 3px; }
     #place-panel .pp-warn { color: #ffb36b; font-size: 11px; margin-top: 3px; }
     #place-panel .pp-note { color: #cde; margin-top: 4px; }
-    #place-panel .pp-add { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-    #place-panel .pp-add input[id="pp-new-id"] { flex: 0 1 96px; }
-    #place-panel .pp-add input[id="pp-new-label"] { flex: 1 1 150px; }
     body.touch #place-panel .pp-pc { display: none; }
     .ch-badge.edit { background: #ffd24a; color: #111; border-color: #ffd24a; }
 
@@ -1899,18 +1629,13 @@
     #dbg-panel .pp-k { color: #9ab; }
     #dbg-panel details { margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(255,210,74,0.3); }
     #dbg-panel summary { cursor: pointer; color: #ffd24a; font-weight: bold; }
-    #dbg-panel .pp-grid button, #dbg-panel .pp-btns button, #dbg-panel .pp-add button { min-height: 30px; }
+    #dbg-panel .pp-grid button, #dbg-panel .pp-btns button { min-height: 30px; }
     #dbg-panel .pp-grid button { padding: 0; font-size: 16px; }
-    #dbg-panel .pp-v { font-family: monospace; color: #fff; text-align: right; }
     #dbg-panel .pp-btns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-    #dbg-panel .pp-btns .dbg-btn, #dbg-panel .pp-add .dbg-btn { flex: 1 1 auto; white-space: nowrap; }
-    #dbg-panel .pp-pose { font-family: monospace; font-size: 11px; color: #cde; margin-top: 2px; }
+    #dbg-panel .pp-btns .dbg-btn { flex: 1 1 auto; white-space: nowrap; }
     #dbg-panel .pp-hint { color: #9ab; font-size: 11px; margin-top: 3px; }
     #dbg-panel .pp-warn { color: #ffb36b; font-size: 11px; margin-top: 3px; }
     #dbg-panel .pp-note { color: #cde; margin-top: 4px; }
-    #dbg-panel .pp-add { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
-    #dbg-panel .pp-add input[id="pp-new-id"] { flex: 0 1 96px; }
-    #dbg-panel .pp-add input[id="pp-new-label"] { flex: 1 1 150px; }
     /* 表: datasets.csv / 初期位置(一時保存) / いま */
     .pp-tbl { border-collapse: collapse; margin-top: 4px; font-family: monospace; font-size: 11px; }
     .pp-tbl th { color: #9ab; font-weight: normal; padding: 0 6px 1px; text-align: right; font-family: sans-serif; }
@@ -1974,7 +1699,6 @@
     /* PC もスマホと同じ: 右端の縦列(⚙・回す・歩く・真上・計測・速さ・?)。設定パネルは ⚙ で開閉し、列の左に出す */
     body:not(.touch) #tool-rail { left: auto; right: 16px; top: 16px; }
     #tool-rail #speed-cycle { font-size: 11px; }
-    #boost-group, #vr-help { display: none !important; }
     body:not(.touch) #controls.collapsed { display: none !important; }
     body:not(.touch) #controls { max-height: calc(100vh - 16px - var(--ctl-gap, 16px)); }
     body:not(.touch) #controls-header { cursor: default; gap: 8px; }
@@ -2095,11 +1819,15 @@
     .auto-li .auto-li-sel { flex: 1 1 auto; text-align: left; display: flex; justify-content: space-between; gap: 6px; overflow: hidden; }
     .auto-li-sub { color: #9ab; font-family: monospace; font-size: 11px; }
     .auto-li .bm-input { flex: 1 1 auto; min-width: 0; }
+    /* 巡回: 説明を順に の止まる所 */
+    .auto-stop-pick { flex-wrap: nowrap; }
+    .auto-stop-pick .cut-b { flex: 0 0 auto; min-width: 34px; }
+    #auto-stop-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 12px sans-serif; color: #fff; text-align: center; }
+    #auto-stop-warn { color: #ffd24a; }
     /* スマホを横にした時: 右端の列が下の方まで届くので、描画中の表示はその左に置く */
     @media (orientation: landscape) and (max-height: 500px) {
       body.touch #load-progress { right: var(--rail-space, 62px); }
     }
-    /* 目線を水平に戻す(初期位置の右隣にいつも出し、傾いている時だけ押せる。データ名はその分右へ) */
     /* 切る・巡回のパネルの中のタブ(選んだタブの中だけ出す) */
     .tp-tabs { display: flex; gap: 4px; margin: 6px 0 0; }
     .tp-tab {
@@ -2214,7 +1942,6 @@
     #struct-box-toggle[aria-pressed="false"], #struct-grid-toggle[aria-pressed="false"], #fps-toggle[aria-pressed="false"], #pts-toggle[aria-pressed="false"], #quick-bar-toggle[aria-pressed="false"] { background: transparent; border-color: rgba(160,180,195,0.5); color: rgba(160,180,195,0.8); }
     /* 見え方 */
     .look-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
-    .look-grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; margin-top: 4px; }
     #controls .dbg-btn:disabled { opacity: 0.35; cursor: default; }
     #look-legend { margin-top: 6px; font-size: 11px; color: #cde; }
     #look-legend .lg-bar { height: 8px; border-radius: 2px; margin-bottom: 2px; background: linear-gradient(90deg, rgb(38,64,242), rgb(0,217,242), rgb(51,230,51), rgb(255,230,26), rgb(242,51,26)); }
@@ -2342,7 +2069,7 @@
        太字: 右の列・画面上のボタン(切り替え)と、主な操作(.btn-main・再生/止める・開く・体験を開始・切っている/いない)。
        普通: 選ぶボタン(向き・色分け・速さ・計測の種類など)・オン / オフ・その他の操作。切るパネルと真上・正対のバーの向きのボタンも普通 */
     .dbg-btn, .tdb-btn, #topdown-bar .tdb-btn, .m-tool, .cut-b, .cut-b.nudge,
-    #annotation-toggle, #topdown-toggle, #gsi-toggle, #gsi-solid-toggle, #model-toggle, #td-gsi-solid-toggle,
+    #annotation-toggle, #gsi-toggle, #gsi-solid-toggle, #model-toggle, #td-gsi-solid-toggle,
     #struct-box-toggle, #struct-grid-toggle, #fps-toggle, #pts-toggle, #quick-bar-toggle { font-weight: normal; }
     .dbg-btn.btn-main, .cut-b.btn-main, .btn-main { font-weight: bold; }
   
@@ -2359,10 +2086,6 @@
     #info-local .nw { white-space: nowrap; }
   
     .fx-sub-head.fx-sub-gap { margin-top: 6px; }
-  
-    .fx-mode-grid { grid-template-columns: 1fr 1fr; margin-top: 3px; }
-    .fx-sub.off .fx-mode-grid .dbg-btn { pointer-events: none; }
-  
   
     /* 右の列の ▲ ▼(歩くの時だけ押せる): 速さボタンと同じ大きさ(文字も同じ 11px)。押している間 上昇・下降 */
     #tool-rail .tr-btn.tr-vert { font-size: 11px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
@@ -2404,13 +2127,6 @@
     #reset-all-dialog .fd-card { width: min(440px, 100%); }
     #reset-all-dialog .fd-row { align-items: center; }
     #ra-rows:empty, #ra-rows:empty + .fd-note { display: none; }
-    .ra-seg { display: inline-flex; gap: 4px; }
-    .ra-seg button {
-      min-width: 64px; padding: 5px 10px; background: transparent; color: #00c8ff; border: 1px solid rgba(0,200,255,0.4);
-      border-radius: 3px; font: 12px sans-serif; cursor: pointer; touch-action: manipulation;
-    }
-    .ra-seg button[aria-pressed="true"] { background: rgba(0,200,255,0.3); color: #fff; border-color: #00c8ff; }
-    .ra-seg button[data-v="del"][aria-pressed="true"] { background: rgba(255,120,120,0.28); border-color: #ff9a9a; }
   
     /* 起動画面: 外したデータの「すべて一覧に戻す」 */
     .ch-rm-all { margin: 4px 0 6px; }
@@ -2451,8 +2167,8 @@
     body.touch #level-group .lv-ends { width: 220px; max-width: calc(100vw - 64px); }
     body.touch #controls-body .cp-body .lv-ends { width: 100% !important; }
     /* 真上・正対のバー・起動画面 */
-    .tdb-range, .tdb-slice { flex-wrap: wrap; row-gap: 3px; }
-    .tdb-range .sl-line, .tdb-slice .sl-line { flex: 1 1 100%; }
+    .tdb-slice { flex-wrap: wrap; row-gap: 3px; }
+    .tdb-slice .sl-line { flex: 1 1 100%; }
     .ch-level-row.sl-line { gap: 4px; }
     .ch-ends { margin-top: 2px; }
 
@@ -2615,8 +2331,6 @@
   backdrop-filter: blur(8px);
 ">
   <!-- ヘッダー: 「設定 ×」と、その下に まとめて開閉のボタン(すべて開く・ⓘ)。開くのは右端の列の ⚙(PC・スマホ共通)-->
-  <!-- 左: 「点のサイズ」のミニスライダー(タップ拡張時もそのまま操作可) -->
-  <!-- 右: 本体の開閉トグル -->
   <div id="controls-header">
     <span class="cp-panel-title">設定</span>
     <button type="button" id="controls-toggle" aria-label="設定を閉じる" title="設定を閉じる">×</button>
@@ -3156,9 +2870,7 @@
   </div>
 </div>
 
-<!-- 地理院地図 表示中の出典表記(規約対応: 出典明示+加工明記)。地図ON時のみ表示。 -->
-
-<!-- モデル位置調整モード(デバッグ欄 / ?heightadjust=1)のパネル。点群を動かしCSVの補正値を測る。 -->
+<!-- 作業モードのパネル(配置の調整・アノテーション配置)を縦に並べる入れ物 -->
 <div id="work-panels"></div>
 <!-- 作業モード「配置の調整」: モデルの位置(地図に合わせる)と、最初に見る場所・向きを決める。書き出しはデータの一覧で -->
 <div id="place-panel" hidden>
@@ -4164,7 +3876,7 @@
       <b>置き方</b>: 経路は、パネルを開いた時・経路を選んだ時の向き(今いる側・今の方角)で置き、モデルを回して確かめても動きません。▶ 再生はその経路で動きます。「今の向きに合わせ直す」で、今の向きで置き直します。<br>
       <b>★を順に</b>: ★(視点のブックマーク)を順に進みます(2件以上)。<b>★の進め方</b>は、★で止まる秒数ごとに自動で進むか、<b>次へで進む</b>(◀ 前へ・次へ ▶、よく使うボタンの ⏭、PageDown / PageUp キー、VR は右スティックを上・下)かを選べます。
       次へで進む時は、始めると今いる所に近い★へ行って止まり、次へを押すたびに次の★へ動いて止まります(繰り返し・往復・1回・逆向き は使いません)。VR の時は別に選べ、初めは 次へで進む です。<br>
-      <b>説明を順に</b>: 説明パネル(アノテーション。2件以上)を、今いる所に近いものから一覧の順に見て回ります。止まる所は、モデルの中心から見て説明の外側(4 m まで)の少し上から、球とパネルを見る所です。進め方・止まる秒数は ★を順に と同じです。説明パネルを非表示にしている時は、再生すると表示にします。<br>
+      <b>説明を順に</b>: 説明パネル(アノテーション。2件以上)を、今いる所に近いものから一覧の順に見て回ります。止まる所は、初めはモデルの中心から見て説明の外側(4 m まで)の少し上から、球とパネルを見る所です。説明ごとに見る向き・距離を下の「止まる所」で直せます。進め方・止まる秒数は ★を順に と同じです。説明パネルを非表示にしている時は、再生すると表示にします。<br>
       <b>記録</b>: 自分で動かした視点を記録して、そのまま再生します。<b>切り口を追う</b>: 断面を端から端へ動かしながら正面から見ます。
     </div>
     <div class="psec-b">
@@ -4259,6 +3971,41 @@
     </div>
   </section>
 
+  <section class="psec" data-sec="stop" data-tab-pane="route" id="auto-stop-sec" hidden>
+    <div class="psec-top"><button type="button" class="psec-h" aria-expanded="true">止まる所<span class="psec-v" id="auto-sum-stop"></span></button><button type="button" class="ctrl-info psec-i" aria-expanded="false" aria-controls="info-auto-stop" aria-label="止まる所の説明">ⓘ</button></div>
+    <div id="info-auto-stop" class="ctrl-info-body tool-info" hidden>
+      説明を順に で止まる所を、説明ごとに直します。止まる所では、いつも説明(球とパネルの間)の方を向きます。<br>
+      <b>◀ ▶</b>: 直す説明を選び、そこへ行きます(巡回が説明に止まると、その説明が選ばれます)。<b>見に行く</b>: 選んだ説明の止まる所へ行きます。<br>
+      <b>今の視点にする</b>: 好きな所へ動いてから押すと、今いる所から説明を見る向き・距離にします。<br>
+      <b>方位</b>: 説明を見る向き(度。datasets.csv の yawOffset と同じ向き)。<b>見下ろす角度</b>: 下を見る角度(度。負は見上げる)。<b>距離</b>: 説明までの距離(m)。
+      動かすと、その説明の止まる所へ行って確かめられます。決めていない値は「自動」です。<b>自動に戻す</b>: この説明の3つの値を自動に戻します。<br>
+      説明パネルは「開く距離」より近い時だけ開きます。距離がそれより遠いと黄色で知らせます。<br>
+      直した値はすぐこの端末に一時保存し(アノテーション配置と同じ作業中の変更)、<b>annotations.csv を書き出す</b> で viewYaw・viewDown・viewDist の列に書き出します(空欄は自動)。
+      <b>CSV を読み込む</b> は、データの一覧の「CSV を読み込む」と同じです(読み込んだ annotations.csv を元データにします)。
+    </div>
+    <div class="psec-b">
+      <div class="cut-row auto-stop-pick">
+        <button type="button" class="cut-b" id="auto-stop-prev" title="前の説明を選んで、そこへ行く" aria-label="前の説明">◀</button>
+        <span id="auto-stop-name">-</span>
+        <button type="button" class="cut-b" id="auto-stop-next" title="次の説明を選んで、そこへ行く" aria-label="次の説明">▶</button>
+      </div>
+      <div class="cut-row"><span class="cut-hint" id="auto-stop-state"></span></div>
+      <div class="cut-row">
+        <button type="button" class="cut-b" id="auto-stop-go" title="選んだ説明の止まる所へ行く">見に行く</button>
+        <button type="button" class="cut-b" id="auto-stop-cap" title="今いる所から説明を見る向き・距離を、この説明の止まる所にする">今の視点にする</button>
+        <button type="button" class="cut-b" id="auto-stop-auto" title="この説明の方位・見下ろす角度・距離を自動に戻す">自動に戻す</button>
+      </div>
+      <div class="cut-row sl-row"><div class="sl-head"><span class="cut-k">方位</span><span class="cut-val" id="auto-stop-yaw-val">-</span></div><div class="sl-line"><input id="auto-stop-yaw" type="range" min="-180" max="180" step="1" value="0" aria-label="説明を見る方位"></div></div>
+      <div class="cut-row sl-row"><div class="sl-head"><span class="cut-k">見下ろす角度</span><span class="cut-val" id="auto-stop-down-val">-</span></div><div class="sl-line"><input id="auto-stop-down" type="range" min="-45" max="85" step="1" value="11" aria-label="説明を見下ろす角度"></div></div>
+      <div class="cut-row sl-row"><div class="sl-head"><span class="cut-k">距離</span><span class="cut-val" id="auto-stop-dist-val">-</span></div><div class="sl-line"><input id="auto-stop-dist" type="range" min="0" max="100" step="1" value="0" aria-label="説明までの距離"></div></div>
+      <div class="cut-row" id="auto-stop-warn-row" hidden><span class="cut-hint" id="auto-stop-warn"></span></div>
+      <div class="cut-row">
+        <button type="button" class="cut-b" id="auto-stop-export" title="止まる所を含めた annotations.csv を書き出す(データの一覧の書き出しと同じ)">annotations.csv を書き出す</button>
+        <button type="button" class="cut-b" id="auto-stop-import" title="annotations.csv を読み込んで元データにする(データの一覧の「CSV を読み込む」と同じ)">CSV を読み込む</button>
+      </div>
+    </div>
+  </section>
+
   <section class="psec" data-sec="look" data-tab-pane="route">
     <div class="psec-top"><button type="button" class="psec-h" aria-expanded="true">視線<span class="psec-v" id="auto-sum-look"></span></button><button type="button" class="ctrl-info psec-i" aria-expanded="false" aria-controls="info-auto-look" aria-label="視線の説明">ⓘ</button></div>
     <div id="info-auto-look" class="ctrl-info-body tool-info" hidden>
@@ -4266,7 +4013,7 @@
       <b>水平</b>: モデル中央の方を、見上げ・見下ろしなしで。<b>進行方向の横</b>: 進む向きの左か右(電車の窓のように)。<br>
       <b>向きを固定</b>: 再生を始めた時の向きか、北向きのまま進みます。<b>真下</b>: 真下を見ます(進む向きが画面の上)。<br>
       <b>注目点</b>: 点群をクリック(タップ)して決めた点を見ます。複数なら「切り替え」の秒数ごとに順に。注目点はデータごとにこの端末に保存されます。<br>
-      <b>★の向き / 記録の向き</b>: ★を順に・記録の時に、記録した向きのまま。<br>
+      <b>★の向き / 説明の向き / 記録の向き</b>: ★を順に・説明を順に・記録の時に、★・止まる所・記録した向きのまま。<br>
       向きの変わり目は滑らかにつなぎます。往復の折り返しでは振り返らず、同じ向きのまま戻ります(後ろへ下がる)。<br>
       断面の動きを「視点に付く」にした時は「進行方向」にします(進む先を切り開くように見えます)。ほかの視線も選べます。付くのをやめた時、進行方向のままなら元の視線に戻ります。
     </div>
@@ -5053,9 +4800,6 @@ console.log('Three.js r' + THREE.REVISION + ' / 3D Tiles VR Viewer');
 const TILESET_BASE = 'https://gsvrg.ipri.aist.go.jp/3ddb_demo/3dtiles';
 const DATASETS_CSV_URL = './datasets.csv';
 const ANNOTATIONS_CSV_URL = './annotations.csv';
-// 動作確認用(自動テスト・開発者ツールのコンソールから状態を確かめる)。ここにまとめる
-const testHooks = {};
-window.__test = testHooks;
 
 // CSV読込後にここに入る。読込前/失敗時は空配列のまま。
 let DATASETS = [];
@@ -5069,7 +4813,8 @@ const FALLBACK_DATASETS = [
   { id: '1889', label: '蔵の辻',           xOffset:  3, yOffset: -7, zOffset:  0,  yawOffset: 180, heightAdjust: 0, xAdjust: 0, zAdjust: 0 },
   { id: '2339', label: '権現山',           xOffset:  0, yOffset:  0, zOffset:  0,  yawOffset: 180, heightAdjust: 0, xAdjust: 0, zAdjust: 0 },
 ];
-// アノテーション(説明パネル)定義。{datasetId, x, y, z, title, body, radius, dist} の配列。
+// アノテーション(説明パネル)定義。{datasetId, x, y, z, title, body, radius, dist, viewYaw, viewDown, viewDist} の配列。
+// viewYaw・viewDown・viewDist は「説明を順に」で止まる所(見る方位・見下ろす角度・距離)。null は自動
 let ANNOTATIONS = [];
 const tilesetUrl = (id) => `${TILESET_BASE}/${id}/tileset.json`;
 // 端末に取り込んだローカルデータも「データセット」と同じ形の情報を持つ(初期位置・座標表示などを共通化)
@@ -5113,15 +4858,10 @@ function parseDatasetsCSV(text) {
   }).filter(d => d.id);
 }
 
-// CSV読込結果のうち、ロード失敗/空の原因を保持する(UI表示用)
-// null: 成功 / 文字列: 失敗の理由
-let datasetsLoadError = null;
-
 async function loadDatasetsCSV() {
   // 外部CSVが読めない/空の場合は組み込みフォールバックを使う共通処理
   const useFallback = (reason) => {
     DATASETS = FALLBACK_DATASETS.slice();
-    datasetsLoadError = null; // フォールバックで動作するのでエラー表示はしない
     console.warn(`datasets.csv ${reason} → 組み込みデータ(${DATASETS.length}件)で表示します`);
   };
   await null; // (起動処理の途中から呼ばれるので、ページの読込が終わってから元データの設定を見る)
@@ -5139,7 +4879,6 @@ async function loadDatasetsCSV() {
     if (parsed.length > 0) {
       DATASETS = parsed;
       if (csvSourceUsed.datasets !== 'local') csvSourceUsed.datasets = 'server';
-      datasetsLoadError = null;
       console.log(`データセットCSV読込完了: ${parsed.length}件`);
     } else {
       useFallback('解析結果が空');
@@ -5184,6 +4923,7 @@ function parseAnnotationsCSV(text) {
   const idx = (name) => header.indexOf(name);
   const iDs = idx('datasetId'), iX = idx('x'), iY = idx('y'), iZ = idx('z');
   const iTitle = idx('title'), iBody = idx('body'), iR = idx('radius'), iDist = idx('dist');
+  const iVY = idx('viewYaw'), iVD = idx('viewDown'), iVL = idx('viewDist');
   if (iDs < 0 || iX < 0 || iY < 0 || iZ < 0) {
     console.warn('annotations.csv: 必須列(datasetId,x,y,z)が不足');
     return [];
@@ -5198,7 +4938,21 @@ function parseAnnotationsCSV(text) {
     body:  iBody  >= 0 ? (cols[iBody]  || '').trim() : '',
     radius: iR    >= 0 ? num(cols[iR], 0.25) : 0.25,  // 球半径(m) 既定0.25
     dist:   iDist >= 0 ? num(cols[iDist], 10) : 10,   // パネル表示距離(m) 既定10
+    viewYaw:  annViewNorm('viewYaw',  iVY >= 0 ? cols[iVY] : null),
+    viewDown: annViewNorm('viewDown', iVD >= 0 ? cols[iVD] : null),
+    viewDist: annViewNorm('viewDist', iVL >= 0 ? cols[iVL] : null),
   })).filter(a => a.datasetId);
+}
+// 止まる所の値をそろえる(空・数でない値は null = 自動)。
+// viewYaw: 見る方位(度。datasets.csv の yawOffset と同じ向き。-180〜180) / viewDown: 見下ろす角度(度。負は見上げる) / viewDist: 説明までの距離(m)
+const ANN_VIEW_RANGE = { viewYaw: [-180, 180], viewDown: [-45, 85], viewDist: [0.4, 1000] };
+function annViewNorm(k, v) {
+  if (v == null || (typeof v === 'string' && !v.trim())) return null;
+  let n = Number(v);
+  if (!Number.isFinite(n)) return null;
+  if (k === 'viewYaw') n = ((n + 180) % 360 + 360) % 360 - 180;
+  const [lo, hi] = ANN_VIEW_RANGE[k], r = k === 'viewDist' ? 100 : 10; // 角度は 0.1°・距離は 1 cm まで
+  return Math.round(Math.max(lo, Math.min(hi, n)) * r) / r;
 }
 
 async function loadAnnotationsCSV() {
@@ -5239,13 +4993,8 @@ const topdownState = {
   camHeight: 0,                  // カメラを置く高さ(中心の上方)
   heading: 0,                    // 画面の「上」が向くワールド方位(rad)。一人称のyawから引き継ぐ
   northUp: false,                // true=北が常に上 / false=headingが上(向いていた方向)
-  savedPointUI: null,            // 真俯瞰前の点サイズUI値(復帰用)
   northYaw: 0,                   // データから導出した真北の方位角(rad)。-Z基準。
   hasGeoNorth: false,            // 地理参照から北を取得できたか
-  sliceOn: false,                // 断面表示ON/OFF
-  sliceY: 0,                     // 断面クリップ高さ(ワールドY)
-  sliceTopY: 0,                  // 点群の上端Y(断面の上限)
-  sliceBottomY: 0,               // 点群の下端Y(断面の下限)
   eyeY: 0,                       // 真俯瞰に入る前の目線の高さ(断面の初期クリップ高さ)
   gsiSolid: false,               // 真俯瞰での地図立体表示(既定:平面)
   view: 'top',                   // 'top'=真上(真俯瞰図) / 'face'=正対(縦の断面を真正面から)
@@ -5272,9 +5021,6 @@ const psecStore = {
 };
 function psecFor(prefix) { return { get: (k) => psecStore.get(`${prefix}.${k}`), set: (k, v) => psecStore.set(`${prefix}.${k}`, v) }; }
 const KNIFE_SEC_DEF = { shape: true, range: true, dir: true, pos: true };
-// 前から使っている人(保存がある人)に1回だけ、切り抜き・断面が右の列の「切る」にあることを知らせる
-const knifeNoteDue = !savedSettings.knifeNote && Object.keys(savedSettings).some(k => k !== 'knifeNote');
-if (!savedSettings.knifeNote) saveSetting('knifeNote', 1);
 const knifeSecStore = {
   get: (k) => { const key = `knife.${k}`; return key in _psecSaved ? !!_psecSaved[key] : !!KNIFE_SEC_DEF[k]; },
   set: (k, v) => psecStore.set(`knife.${k}`, v),
@@ -5326,15 +5072,9 @@ scene.add(dolly);
 // 画面バッファの退避・復元が起きて重くなる。真俯瞰図のPNG保存は描画直後に同じ処理の中で
 // 読み取るので false でも動作する(exportTopdownPNG)。表示結果は変わらない。
 const renderer = new THREE.WebGLRenderer({ antialias: true });
-// 描画解像度の上限(任意・既定OFF): ONにすると端末の倍率(devicePixelRatio)が2を超える高解像度スマホ等で
-// 描画解像度を2倍に抑え、塗りつぶすピクセル数を減らす(3倍の端末で約56%減)。点サイズは同じ比率で補正するが、
-// 1ピクセル未満に縮む遠くの点は最小1ピクセルで描かれるため、遠景の点がやや大きく見える。
-// 見た目が変わるため既定はOFF。デバッグ欄の「描画解像度」で切替。
 const NATIVE_DPR = window.devicePixelRatio || 1;
-const RENDER_DPR_CAP = 2;
-let renderDprCapOn = false;
 let levelDprCap = Infinity; // 表示レベルによる上限
-const currentRenderDpr = () => (window.__recDpr ? window.__recDpr : Math.min(NATIVE_DPR, levelDprCap, renderDprCapOn ? RENDER_DPR_CAP : Infinity)); // 録画中は解像度の指定どおり
+const currentRenderDpr = () => (window.__recDpr ? window.__recDpr : Math.min(NATIVE_DPR, levelDprCap)); // 録画中は解像度の指定どおり
 renderer.setPixelRatio(currentRenderDpr());
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.xr.enabled = true;
@@ -5538,32 +5278,19 @@ if (isTouchDevice) {
   const panelBtn = document.getElementById('panel-toggle');
   const closeBtn = document.getElementById('controls-toggle');
   const datasetSwitchEl = document.getElementById('dataset-switch');
-  const railEl = document.getElementById('tool-rail');
-  const vertEl = document.getElementById('vert-buttons');
   function setTouchPanelOpen(open) {
     if (!controlsEl) return;
     controlsEl.classList.toggle('collapsed', !open);
-    document.body.classList.toggle('panel-open', open);
     if (panelBtn) panelBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
     placeTouchUi();
   }
-  // 上の帯(⌂・データ名)のすぐ下に設定パネル・計測パネル(・横向きではボタン列)を置き、
-  // ▲▼ は右のボタン列の左側で、列の下端にそろえる。画面回転・リサイズに追従
+  // 上の帯(⌂・データ名)のすぐ下に設定パネル・計測パネル(・横向きではボタン列)を置く。画面回転・リサイズに追従
   function placeTouchUi() {
     const top = Math.round((datasetSwitchEl ? datasetSwitchEl.getBoundingClientRect().bottom : 40) + 6);
     document.documentElement.style.setProperty('--top-ui', `${top}px`);
     if (controlsEl) {
       controlsEl.style.top = `${top}px`;
       controlsEl.style.maxHeight = `${Math.max(160, window.innerHeight - top - 8)}px`;
-    }
-    if (railEl && vertEl) {
-      const r = railEl.getBoundingClientRect();
-      const btn = vertEl.querySelector('.vert-btn');
-      const bs = btn ? (parseFloat(getComputedStyle(btn).height) || 48) : 48;
-      const h = bs * 2 + 8;
-      vertEl.style.bottom = 'auto';
-      vertEl.style.top = `${Math.max(top, Math.round(r.bottom - h))}px`;
-      vertEl.style.right = `${Math.round(window.innerWidth - r.left + 8)}px`;
     }
   }
   setTouchPanelOpen(false);
@@ -5574,7 +5301,6 @@ if (isTouchDevice) {
   if ('ResizeObserver' in window) {
     const ro = new ResizeObserver(placeTouchUi);
     if (datasetSwitchEl) ro.observe(datasetSwitchEl);
-    if (railEl) ro.observe(railEl);
   }
   requestAnimationFrame(placeTouchUi);
 }
@@ -5655,7 +5381,7 @@ datasetFrame.name = 'datasetFrame';
 scene.add(datasetFrame);
 // 表示中の地理的な枠組み(W系原点の地球中心座標など)。位置情報の無いローカル単独表示では null
 let currentGeoFrame = null;
-let annotationItems = []; // { group, panel, sphere, line, pos(Vector3), dist } の配列
+let annotationItems = []; // { group, panel, sphere, line, ann(元の定義), pos(Vector3), dist } の配列
 
 // タイトル+本文を Canvas に描画してテクスチャ化し、板メッシュに貼る。
 // 日本語も描画可能。点群と正しく前後し、VRでも見える。
@@ -5779,7 +5505,7 @@ function buildAnnotationObject(a) {
 
   // シーンへの追加は rebuildAnnotations 側で行う(事前構築してキャッシュするため)
   return {
-    group, panel, sphere, line,
+    group, panel, sphere, line, ann: a,
     pos: new THREE.Vector3(a.x, a.y, a.z),
     dist: a.dist,
     pulsePhase: Math.random() * Math.PI * 2, // 球ごとにバラバラな脈動位相
@@ -5789,7 +5515,7 @@ function buildAnnotationObject(a) {
 // ── アノテーションの事前構築キャッシュ ──
 // Canvas描画・テクスチャ生成は起動時(読込画面中)に全データセット分まとめて済ませ、
 // データセット切替時はシーンへの付け替えだけにする(体験中に Canvas 描画やGPU転送を走らせない)。
-// annotations.csv は実行中に変わらないので、破棄せず使い回して問題ない。
+// アノテーション配置で中身を変えた時は、そのデータセットの分だけ作り直す(annRebuild)。
 const annotationCache = new Map(); // datasetId -> items[]
 function getOrBuildAnnotations(datasetId) {
   let items = annotationCache.get(datasetId);
@@ -6169,8 +5895,6 @@ function enterTopdown(view = 'top') {
   grid.visible = false;
   const compass = document.getElementById('topdown-compass');
   if (compass) compass.hidden = false; // 正対では見ている方角を示す
-  const modePanel = document.getElementById('topdown-mode-panel');
-  if (modePanel) modePanel.removeAttribute('hidden');
   updateScaleBar(); // 縮尺バー表示
   updateSlicePanel();
   // 地図表示中なら、真俯瞰の表示範囲に応じた精細度で再取得(一人称より精細になりうる)
@@ -6217,14 +5941,8 @@ function exitTopdown() {
   topdownState.active = false;
   // 透視投影の点サイズ計算に戻す
   cubeUniforms.uOrtho.value = 0.0;
-  // 点サイズを一人称用の値に復元(入力欄の実値。スライダー上限超えも復帰)
-  if (topdownState.savedPointUI != null) {
-    topdownState.savedPointUI = null;
-  }
   const compass = document.getElementById('topdown-compass');
   if (compass) compass.setAttribute('hidden', '');
-  const modePanel = document.getElementById('topdown-mode-panel');
-  if (modePanel) modePanel.setAttribute('hidden', '');
   // 一人称に戻ったら基準格子を再表示
   grid.visible = true;
   const scalebar = document.getElementById('topdown-scalebar');
@@ -6804,8 +6522,7 @@ function setGsiVisible(v) {
 }
 
 
-// VRボタン(VR に対応していない端末では出さない: body.no-vr)。画面に出すのは右下の「VR」で、押すと three.js のボタンの処理で VR に入る
-if (isVRBrowser) document.body.classList.add('vr-browser');
+// VRボタン(VR に対応している端末だけ出す: body.vr-ok)。画面に出すのは右下の「VR」で、押すと three.js のボタンの処理で VR に入る
 const vrBtn = VRButton.createButton(renderer);
 vrBtn.className = 'three-vr';
 document.body.appendChild(vrBtn);
@@ -6814,7 +6531,7 @@ vrEnterBtn?.addEventListener('click', () => { if (!renderer.xr.isPresenting && !
 (async () => {
   let ok = false;
   try { ok = !!(navigator.xr && await navigator.xr.isSessionSupported('immersive-vr')); } catch { ok = false; }
-  document.body.classList.add(ok ? 'vr-ok' : 'no-vr');
+  if (ok) document.body.classList.add('vr-ok');
   if (ok) setTimeout(() => { try { layoutBottomUi(); } catch { /* 画面の準備前 */ } }, 0); // 右下の VR ボタンの位置・右の列
 })();
 
@@ -7227,7 +6944,6 @@ const CLIP_GLSL = /* glsl */`
   uniform vec4  uClipH;      // x=hu, y=hv(長方形の半分の幅), z=下端, w=上端(W系の高さ)
   uniform vec2  uClipPoly[${CLIP_POLY_MAX}]; // 多角形の頂点(-1〜1)
   uniform float uClipPolyN;  // 多角形の頂点の数
-  uniform float uClipEdgeW;  // 切り口を強調する幅(m。0=強調しない)
   uniform vec4  uClipB[4];   // 高さの帯(W系): (下端, 上端, 下端, 上端) × 4 = 8 本まで
   uniform float uClipBN;     // 高さの帯の数(0 = 下端・上端の 1 本だけ)
   float clipSD(vec3 wp) {
@@ -7635,7 +7351,6 @@ const CUBE_VERT = /* glsl */`
           gl_PointSize = 0.0;
           return;
         }
-        if (uClipEdgeW > 0.0) vEdge = 1.0 - smoothstep(0.0, uClipEdgeW, ck);
       }
       // 断面(切る時に舞う: 過去の断面と比べて、切り口をまたいだ点を動かす。やめた直後も、消えていた点が戻ってくる)
       bool sOn = uSliceMode > 0.5, sHist = cutFx && uFxHN > 0.5;
@@ -7899,7 +7614,6 @@ const cubeUniforms = {
   uClipH:       { value: new THREE.Vector4(1, 1, -1e9, 1e9) },
   uClipPoly:    { value: Array.from({ length: CLIP_POLY_MAX }, () => new THREE.Vector2()) },
   uClipPolyN:   { value: 0 },
-  uClipEdgeW:   { value: 0 },
   uClipB:       { value: [0, 1, 2, 3].map(() => new THREE.Vector4()) },
   uClipBN:      { value: 0 },
   // 演出(fxTick が毎フレーム設定)
@@ -8627,15 +8341,11 @@ function renderOverlayPanel() {
 // キャッシュ(メモリに残すタイルの量)は、主データと重ねたデータで分け合う
 function applyCacheAll() { for (const t of allTileRenderers()) applyCacheSettings(t); }
 function tilesShare() { return 1 / (1 + overlayState.list.length); }
-// テスト・確認用
-testHooks.overlay = { overlayState, overlayAdd, overlayRemove, overlayDistance, overlayCan, allTileRenderers, OVERLAY_MAX_M, main: () => tiles };
 
-// errorTarget: 小さいほど高詳細。プロファイル/スライダーで上書きされる前のフォールバック値
-// (画質=12 = profile 'high'相当を qualityToErrorTarget(12) で変換した値)。
+// errorTarget: 小さいほど高詳細。表示レベルで上書きされる前の値
 let lodErrorTarget = 21;
 
-// LRUキャッシュ上限(タイル数 + バイト数のどちらも上限として併用)。
-// プロファイル自動判定で上書きされる前のフォールバック値。
+// LRUキャッシュ上限(タイル数 + バイト数のどちらも上限として併用)。表示レベルで上書きされる前の値
 let cacheMaxTiles = 2000;    // タイル数の上限
 let cacheMaxBytesMB = 1536;  // バイト数の上限(MB)
 
@@ -9549,10 +9259,8 @@ function loadTileset(id, opts = {}) {
     tiles = null;
     pcResetAll();
     _tilesCameraRegistered = false;
-    _vrEyeCamerasRegistered = false;
-    _vrEyeCams.length = 0;
   }
-  // 旧データセットのアノテーションも破棄(新しいものは load-tile-set 完了時に構築)
+  // 前のデータセットのアノテーションも外す(新しいものは load-root-tileset で構築)
   clearAnnotations();
   // 地理院地図のメッシュは破棄(中心が変わるため)。ただし表示ON/OFF状態は維持し、
   // 新データセットの中心が定まったら load-tile-set 完了時に再構築する。
@@ -9774,14 +9482,6 @@ function buildDatasetButtons() {
   const fdChip = document.getElementById('fulldl-chip');
   if (fdChip && fdChip.parentNode === datasetSwitch) document.body.appendChild(fdChip);
   datasetSwitch.innerHTML = '';
-  if (datasetsLoadError) {
-    // CSV読込失敗時: エラーメッセージを #dataset-switch 内に赤系で表示
-    const errEl = document.createElement('div');
-    errEl.className = 'dataset-error';
-    errEl.textContent = `⚠ ${datasetsLoadError}`;
-    datasetSwitch.appendChild(errEl);
-    return;
-  }
   addChooserButton();
   addBookmarkButton();
   if (fdChip) datasetSwitch.appendChild(fdChip);
@@ -9804,9 +9504,6 @@ function updateDatasetButtons() {
     btn.dataset.id = id || '';
     btn.setAttribute('aria-label', `データの一覧を開く(表示中: ${name}${n ? ` ほか重ねて表示 ${n}件` : ''})`);
   }
-  // 先読みの再ダウンロードボタンもロード中は無効
-  const rbtn = document.getElementById('preload-redo-btn');
-  if (rbtn) rbtn.disabled = loading;
 }
 
 // ── 読込画面(ゲート) ─────────────────────────────
@@ -10018,8 +9715,6 @@ function gateClose() {
   swipeDelta.x = 0; swipeDelta.y = 0;
   // 「待たずに開始」した場合は、裏で続く先読みの小さな進捗表示を出す
   if (preloadState.job && preloadState.job.running) updatePreloadChip(preloadState.job);
-  // 前から使っている人に1回だけ: 切り抜き・断面は右の列の「切る」にある
-  if (knifeNoteDue && !gate.knifeNoted) { gate.knifeNoted = true; setTimeout(() => showToast('切抜と断面は、右の列の「切る」にまとめました(範囲 = 切り抜き・切り口 = 断面)', 6000), 600); }
 }
 
 gateEls.start.addEventListener('click', () => {
@@ -10058,45 +9753,7 @@ function hidePreloadChip() {
   preloadChipEl.hidden = true;
 }
 
-// ── デバッグ欄の「先読みデータ」表示 ──
-let _preloadInfoAt = 0;
-let _storageEstimate = null, _storageEstimateAt = -1e9;
-function updatePreloadInfo(force = false) {
-  const el = document.getElementById('preload-info');
-  if (!el) return;
-  const now = performance.now();
-  if (!force && now - _preloadInfoAt < 250) return;
-  _preloadInfoAt = now;
-  // 端末の保存使用量(5秒おきに更新)
-  if (navigator.storage && navigator.storage.estimate && now - _storageEstimateAt > 5000) {
-    _storageEstimateAt = now;
-    navigator.storage.estimate().then(e => { _storageEstimate = e; }).catch(() => {});
-  }
-  const job = preloadState.job;
-  if (!job) { el.textContent = '-'; return; }
-  const st = job.store;
-  const pct = job.total ? Math.floor((job.done + job.failed) / job.total * 100) : 0;
-  let status;
-  if (job.error) status = '取得失敗';
-  else if (job.cancelled) status = '中止';
-  else if (job.running) status = job.phase === 'download' ? `ダウンロード中 ${pct}%` : 'タイル一覧を取得中';
-  else if (job.fromCache) status = '保存済み(前回のデータを使用)';
-  else status = job.failed ? `完了(失敗 ${job.failed}件)` : '完了';
-  const lines = [
-    `${datasetLabel(job.datasetId)} (${job.datasetId})`,
-    `${job.done} / ${job.total} 件 · ${formatBytes(job.totalBytes)}`,
-    `状態: ${status}${job.offline ? ' · オフライン' : ''}${job.implicit ? ' · 暗黙タイリング有' : ''}`,
-    `保存先: ${st.mode === 'cache' ? 'Cache Storage(端末)' : 'HTTPキャッシュ'}${st.quotaExceeded ? ' ⚠容量不足' : ''}`,
-    `表示時の取得: 保存済み ${st.hits} / ネット ${st.misses}`,
-  ];
-  if (_storageEstimate && _storageEstimate.quota) {
-    lines.push(`端末の使用量: ${formatBytes(_storageEstimate.usage)} / ${formatBytes(_storageEstimate.quota)}`);
-  }
-  const text = lines.join('\n');
-  if (el.textContent !== text) el.textContent = text;
-}
-
-// 先読みの進捗 → 読込画面・チップ・デバッグ欄へ反映
+// 先読みの進捗 → 読込画面・チップへ反映
 onPreloadProgress((job) => {
   if (job !== preloadState.job) return;
   if (gate.active && job.datasetId === gate.datasetId) {
@@ -10132,7 +9789,6 @@ onPreloadProgress((job) => {
     }
   }
   updatePreloadChip(job);
-  updatePreloadInfo(job.phase === 'done');
 });
 
 // ── GPU の事前準備(シェーダコンパイル・テクスチャ転送) ──
@@ -11244,8 +10900,6 @@ function teardownCurrentScene() {
     tiles = null;
     pcResetAll();
     _tilesCameraRegistered = false;
-    _vrEyeCamerasRegistered = false;
-    _vrEyeCams.length = 0;
   }
   clearAnnotations();
   const keepGsiVisible = gsiState.visible;
@@ -11270,7 +10924,7 @@ function localAlignStart(id) {
   // スマホ: 設定パネルを畳み、その見出しの下にパネルを出す(見出しを覆わない)
   if (document.body.classList.contains('touch')) {
     const c = document.getElementById('controls');
-    if (c) { c.classList.add('collapsed'); document.body.classList.remove('panel-open'); document.getElementById('panel-toggle')?.setAttribute('aria-pressed', 'false'); }
+    if (c) { c.classList.add('collapsed'); document.getElementById('panel-toggle')?.setAttribute('aria-pressed', 'false'); }
     alignPanel.style.top = 'var(--top-ui, 56px)';
   }
   alignPanel.hidden = false;
@@ -11840,12 +11494,6 @@ function alert0(text) {
     if (list.length && DATASETS.length) { buildDatasetButtons(); updateDatasetButtons(); }
   }).catch(e => console.warn('ローカルデータ一覧の読み込みに失敗', e));
 })();
-testHooks.local = {
-  items: localItems, instances: localInstances, stats: localStats, align: localAlign,
-  matrixW: (id) => { const it = localItems.get(id); const m = it && itemMatrixW(it); return m ? m.toArray() : null; },
-  geoFrame: () => (currentGeoFrame ? { center: currentGeoFrame.centerEcef.toArray(), rot: currentGeoFrame.rotQuat.toArray(), base: currentGeoFrame.base.toArray() } : null),
-  standalone: () => localStandaloneId, current: () => currentDataset, open: (id) => openLocalItem(id),
-};
 
 // ── 起動シーケンス ──
 // CSV → (タイル取得を即開始) → 説明パネル構築 → シェーダ準備 → Dracoデコーダ準備
@@ -11899,13 +11547,11 @@ testHooks.local = {
   gateMaybeFinish();
 })();
 
-// ── ツールモード(デバッグ・作業用) ──
-// 設定パネルの「作業モード」のボタンで、実行中に ON/OFF できる(URL パラメータでも開く)。
-//   debug        : カメラ位置/向きを表示(datasets.csv 作成用)。R=初期位置, C=datasets行コピー
-//   annotate     : 黄色い立方体でアノテーション設置点を指定 + IJKL オービット(annotations.csv 作成用)。
-//                  座標表示パネルも合わせて出る。A=annotations行コピー
-//   heightadjust : モデル位置調整(datasets.csv の heightAdjust/xAdjust/zAdjust を測る)。Y=補正込み行コピー
-// URL パラメータ(?debug=1 等)は初期状態として引き続き有効。ボタン操作は URL にも反映する(再読込で維持)。
+// ── 作業モード ──
+// 設定パネルの「作業モード」のボタンで、実行中に ON/OFF できる(URL パラメータ ?place=1・?annotate=1 でも開く)。
+//   place    : 配置の調整(datasets.csv の位置・初期位置・名前)。?debug=1・?heightadjust=1 でも開く
+//   annotate : アノテーション配置(黄色い立方体の所に追加。A = 追加、IJKL = 立方体の周りを回る)
+// ボタン操作は URL にも反映する(再読込で維持)。
 const _params = new URLSearchParams(location.search);
 const devModes = {
   // 配置の調整(?debug=1・?heightadjust=1 でも開く)
@@ -12097,46 +11743,6 @@ const placeMarker = new THREE.Mesh(
 placeMarker.visible = false;
 scene.add(placeMarker);
 
-// CSV行テキスト
-function datasetsRowText() {
-  const o = currentCam();
-  if (o.id == null) return null;
-  const ds = getDataset(o.id);
-  const label = ds ? ds.label : '';
-  return `${o.id},${label},${o.x.toFixed(2)},${o.y.toFixed(2)},${o.z.toFixed(2)},${o.yawDeg.toFixed(1)}`;
-}
-function annotationRowText() {
-  const id = currentDataset ?? loadingDataset;
-  if (id == null) return null;
-  const p = (devModes.annotate && orbitState.active) ? orbitState.target : annotationPlacePoint();
-  return `${id},${p.x.toFixed(2)},${p.y.toFixed(2)},${p.z.toFixed(2)},タイトル,本文,0.25,10`;
-}
-function adjustRowText() {
-  const id = currentDataset ?? loadingDataset;
-  const ds = id != null ? getDataset(id) : null;
-  if (!ds) return null;
-  return `${ds.id},${ds.label},${ds.xOffset},${ds.yOffset},${ds.zOffset},${ds.yawOffset},` +
-    `${currentHeightAdjust.toFixed(2)},${currentXAdjust.toFixed(2)},${currentZAdjust.toFixed(2)}`;
-}
-function copyDatasetsRow(btn) {
-  const line = datasetsRowText();
-  if (!line) return;
-  copyText(line, btn);
-  console.log('datasets.csv行をコピー:', line);
-}
-function copyAnnotationRow(btn) {
-  const line = annotationRowText();
-  if (!line) return;
-  copyText(line, btn);
-  console.log('annotations.csv行をコピー(title/bodyを編集してください):', line);
-}
-function copyAdjustRow(btn) {
-  const line = adjustRowText();
-  if (!line) return;
-  copyText(line, btn);
-  console.log('datasets.csv行をコピー(補正込み):', line);
-}
-
 const _dbgMarkerTmp = new THREE.Vector3();
 function refreshDebug() {
   if (devModes.annotate) {
@@ -12273,12 +11879,11 @@ function tickAnnotateOrbit(dt) {
 }
 window.__tickAnnotateOrbit = tickAnnotateOrbit;
 
-// A = annotations行コピー(配置モード中のみ。左移動の A と同じキーなので、他モードでは働かせない)
+// アノテーション配置の間だけ: A = 立方体の所に追加・IJKL = 立方体の周りを回る(左移動の A と同じキーなので、他の時は働かせない)
 window.addEventListener('keydown', (e) => {
   // 通常のWASD/矢印キー操作は阻害しない(Alt/Ctrl/Metaは無視、Shiftだけは許容)
   if (e.altKey || e.ctrlKey || e.metaKey) return;
   if (gate.active || isTypingTarget(e.target)) return;
-  // (R = 初期位置へ は「配置の調整」で扱う)
   if (devModes.annotate && e.code === 'KeyA') {
     if (!e.repeat && window.__annAddAtCube) window.__annAddAtCube(); // A = 立方体の所にアノテーションを追加
   } else if (devModes.annotate && e.code === 'KeyI') { orbitKeys.up = true; }
@@ -12294,16 +11899,10 @@ window.addEventListener('keyup', (e) => {
   else if (e.code === 'KeyL') orbitKeys.right = false;
 });
 
-// コピーボタン
-document.getElementById('copy-ds-btn')?.addEventListener('click', (e) => copyDatasetsRow(e.currentTarget));
-document.getElementById('copy-ann-btn')?.addEventListener('click', (e) => copyAnnotationRow(e.currentTarget));
-document.getElementById('copy-adj-btn')?.addEventListener('click', (e) => copyAdjustRow(e.currentTarget));
-
 onDevModeChange((name, on) => {
-  if (name === 'debug' || name === 'annotate') {
-    if (name === 'annotate' && !on) endOrbitImmediately();
-    applyDebugPanelVisibility();
-  }
+  if (name !== 'annotate') return;
+  if (!on) endOrbitImmediately();
+  applyDebugPanelVisibility();
 });
 applyDebugPanelVisibility(false);
 syncDevModeButtons();
@@ -12318,10 +11917,6 @@ function applyPointUI(ui, fromNum, { save = true } = {}) {
   pointSize = ui;
   sizeSlider.value = String(Math.min(SIZE_SLIDER_MAX, ui));
   if (!fromNum && sizeNum) sizeNum.value = fmtSizePx(ui);
-  const miniSlider = document.getElementById('size-mini-slider');
-  const miniVal    = document.getElementById('size-mini-val');
-  if (miniSlider) miniSlider.value = String(Math.min(SIZE_SLIDER_MAX, ui));
-  if (miniVal) miniVal.textContent = fmtSizePx(ui);
   applyPointSize();
   if (save) saveSetting('sizePx', ui);
 }
@@ -12420,77 +12015,6 @@ cacheBytesSlider.addEventListener('input', () => {
   cacheBytesVal.textContent = cacheMaxBytesMB;
   applyCacheAll();
 });
-
-// ── 先読みデータの操作ボタン(デバッグ欄) ──
-// 再ダウンロード: 現在のデータセットの保存データを破棄し、読込画面を出して全タイルを取り直す。
-document.getElementById('preload-redo-btn')?.addEventListener('click', () => {
-  if (!currentDataset || loadingDataset || LOCAL_DATASETS.has(currentDataset)) return;
-  loadTileset(currentDataset, { gate: 'switch', force: true });
-});
-// 全削除: 全データセットの保存データ(Cache Storage)を削除する。表示中のタイルはそのまま。
-// window.confirm は埋め込み表示(サンドボックス)や一部のVR/キオスク用ブラウザで出せないため、
-// 「3秒以内にもう一度押すと削除」の2回押し方式で確認する。
-document.getElementById('preload-clear-btn')?.addEventListener('click', () => openDeleteAllDialog());
-
-// ── ネットワーク/端末プロファイル(自動チューニング) ──
-// 回線・CPU・メモリから lod(画質1-20)/jobs(DL並列)/tiles・mb(LRU上限) を自動振り分け。
-// ユーザーは画質スライダーで上書き可能。
-const PROFILES = {
-  low:   { lod:  5, jobs:  4, tiles:  600, mb:  384, label: 'Low'   },
-  mid:   { lod:  8, jobs:  8, tiles: 1000, mb:  768, label: 'Mid'   },
-  high:  { lod: 12, jobs: 16, tiles: 2000, mb: 1536, label: 'High'  },
-  ultra: { lod: 16, jobs: 24, tiles: 4000, mb: 3072, label: 'Ultra' },
-};
-
-// 端末・回線からの自動判定(URL指定やデバッグ欄の選択とは独立)
-function detectAutoProfile() {
-  const conn  = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-  const cores = navigator.hardwareConcurrency || 0;
-  const mem   = navigator.deviceMemory || 0; // GB (Safari未対応)
-  const eType = conn && conn.effectiveType;  // '4g' | '3g' | '2g' | 'slow-2g'
-  const dl    = conn && conn.downlink;       // Mbps
-  const save  = conn && conn.saveData;
-
-  // 1. データセーバー / 極端な低速回線 → Low
-  if (save || eType === 'slow-2g' || eType === '2g') {
-    return { key: 'low', reason: '低速回線またはデータセーバー有効' };
-  }
-  // 2. 3G or タッチデバイスでコア4以下 → Mid
-  if (eType === '3g' || (isTouchDevice && cores > 0 && cores <= 4)) {
-    return { key: 'mid', reason: '3G回線または低コアのタッチ端末' };
-  }
-  // 3. ハイエンド条件: 4G+ で downlink >= 20Mbps かつ コア >= 8 かつ memory >= 8GB
-  if ((eType === '4g' || !eType) && dl && dl >= 20 && cores >= 8 && (!mem || mem >= 8)) {
-    return { key: 'ultra', reason: '高速回線+高性能端末' };
-  }
-  // 4. デフォルト → High
-  return {
-    key: 'high',
-    reason: conn ? `${eType || '4g'}回線` : '回線情報なし',
-  };
-}
-
-// プロファイル(デバッグ欄・?profile=)は表示レベルの一括指定として扱う
-// (Low=3 / Mid=4 / High=5 / Ultra=7、Auto=端末から判定したレベルで自動調整)
-const autoProfile = detectAutoProfile();
-console.log(`Auto profile: ${autoProfile.key} (${autoProfile.reason})`);
-function setProfileSelection(sel, { fromUser = false } = {}) {
-  if (sel !== 'auto' && !PROFILES[sel]) sel = 'auto';
-  profileSelection = sel;
-  if (sel === 'auto') { setLevel(PROFILE_LEVEL[autoProfile.key] || 5, { keepAuto: true }); setLevelAuto(true); }
-  else setLevel(PROFILE_LEVEL[sel]);
-  syncProfileButtons();
-  if (fromUser) syncUrlParams();
-}
-function syncProfileButtons() {
-  const cur = document.getElementById('profile-current');
-  if (cur) cur.textContent = `→ 表示レベル ${levelState.level}${levelState.auto ? '(自動)' : ''}`;
-  document.querySelectorAll('#profile-btns .dbg-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.profile === profileSelection ? 'true' : 'false'));
-}
-document.querySelectorAll('#profile-btns .dbg-btn').forEach(b => {
-  b.addEventListener('click', () => setProfileSelection(b.dataset.profile, { fromUser: true }));
-});
-{ const forced = _params.get('profile'); if (forced && PROFILES[forced]) profileSelection = forced; }
 
 // ── 描く点の下限: 描いた点がこれより少ない時は、細かいデータを読んで増やす(データにある分まで) ──
 // 表示レベルを選ぶと、その上限の8割。下限を上限より上げたら上限も同じ数で上がる。同じ時は描く点をその数の ±5% に収める
@@ -12783,7 +12307,7 @@ function levelAutoReset() {
 
 // ── 見た目と重さの指標(1〜10) ──
 // 見た目: タイルの細かさ(画質)と点の割合、解像度から。重さ: 描画する点数の上限と描画解像度(塗るピクセル数)から。
-function effectiveDpr(cap) { return Math.min(NATIVE_DPR, cap, renderDprCapOn ? RENDER_DPR_CAP : Infinity); }
+function effectiveDpr(cap) { return Math.min(NATIVE_DPR, cap); }
 function levelScores(et, dens, budget, dpr) {
   const detail = clamp01(Math.log(64 / et) / Math.log(64 / 6));
   const sharp = dpr >= 1.5 ? 1 : 0.9;
@@ -12916,16 +12440,16 @@ function levelAutoTick(dt) {
   lodSlider.addEventListener('input', (e) => { if (e.isTrusted) markLevelCustom(); });
 })();
 
-// 初期値: ?profile= > 前回の設定 > 端末から判定
+// 初期値: ?profile= > 前回の設定 > レベル 4
 {
+  const forced = _params.get('profile');
+  if (forced && PROFILE_LEVEL[forced]) profileSelection = forced;
   let L = savedSettings.level, auto = savedSettings.levelAuto;
   if (profileSelection !== 'auto') { L = PROFILE_LEVEL[profileSelection]; auto = false; }
   if (!L) L = 4;
   if (auto === undefined) auto = false;
   levelState.auto = auto;
   setLevel(L, { keepAuto: true, save: false });
-  syncProfileButtons();
-  onLevelUiChange(syncProfileButtons);
 }
 // 緯度経度(度) → 平面直角座標(X=北向き m, Y=東向き m)。国土地理院の計算式(クリューゲル級数)
 function latLonToJprcs(lat, lon, zone) {
@@ -14236,10 +13760,8 @@ function syncNavUi() {
   const face = topdownState.active && topdownState.view === 'face';
   const m = topdownState.active ? (face ? 'face' : 'top') : navState.mode;
   document.querySelectorAll('[data-nav-mode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.navMode === m ? 'true' : 'false'));
-  document.body.classList.toggle('nav-orbit', !topdownState.active && navState.mode === 'orbit');
   document.body.classList.toggle('nav-walk', !topdownState.active && navState.mode === 'walk');
   document.body.classList.toggle('topdown-open', topdownState.active);
-  document.body.classList.toggle('face-open', face);
   if (window.__layoutReady && _navLayoutKey !== m) { _navLayoutKey = m; requestAnimationFrame(layoutBottomUi); }
   const spd = document.getElementById('speed-cycle');
   if (spd) {
@@ -14371,20 +13893,6 @@ document.getElementById('speed-cycle')?.addEventListener('click', () => {
   showToast(`移動の速さ: ${SPEED_LABEL[speedStepKey]}(モデルの大きさに合わせた速さの ${SPEED_STEPS[speedStepKey]}倍)`);
 });
 setSpeedStep(SPEED_STEPS[savedSettings.speedStep] ? savedSettings.speedStep : 'normal');
-// 速さの表示(0.3秒おき)
-let _speedUiAt = 0;
-let _speedEls = null;
-function renderSpeedReadout() {
-  const now = performance.now();
-  if (now - _speedUiAt < 300) return;
-  _speedUiAt = now;
-  if (!_speedEls) _speedEls = [document.getElementById('speed-readout'), ...document.querySelectorAll('.speed-readout')].filter(Boolean);
-  if (!_speedEls.length) return;
-  const v = topdownState.active ? topdownState.rangeM * 0.5 : navMoveSpeed();
-  const txt = v >= 100 ? `${Math.round(v)} m/秒` : `${v.toFixed(v >= 10 ? 0 : (v >= 1 ? 1 : 2))} m/秒`;
-  for (const el of _speedEls) if (el.textContent !== txt) el.textContent = txt;
-}
-
 // ── 小さなお知らせ ──
 let _navToastTimer = null;
 function showToast(text, ms = 2200) {
@@ -14445,10 +13953,10 @@ function showToast(text, ms = 2200) {
   const autoHtml = (touch) => `
     <h3>巡回(決まった経路で視点を自動で動かす)</h3>
     <dl><dt>巡回ボタン</dt><dd>パネルを開く。▶ 再生で動き出す(パネルを閉じても動き続ける)。■ 止めるで終わる。「位置」で経路の上のどこへでも</dd>
-    <dt>経路</dt><dd>楕円 / 螺旋 / 寄りながら回る(寄る前の距離の何割まで寄るか) / 円弧の往復 / 直線(モデルの前を往復) / 縦の楕円(上と下を通る) / 外形に沿う / 階ごとに周回(1段の高さ) / 降下・上昇 / 引き / 8の字 / ★を順に(★で止まる秒数ごと、または 次へで進む${touch ? '' : '。PageDown / PageUp キーでも'}) / 説明を順に(説明パネルを一覧の順に見て回る。進め方は ★を順に と同じ) / 記録(自分で動かした視点を記録して再生) / 切り口を追う</dd>
+    <dt>経路</dt><dd>楕円 / 螺旋 / 寄りながら回る(寄る前の距離の何割まで寄るか) / 円弧の往復 / 直線(モデルの前を往復) / 縦の楕円(上と下を通る) / 外形に沿う / 階ごとに周回(1段の高さ) / 降下・上昇 / 引き / 8の字 / ★を順に(★で止まる秒数ごと、または 次へで進む${touch ? '' : '。PageDown / PageUp キーでも'}) / 説明を順に(説明パネルを一覧の順に見て回る。進め方は ★を順に と同じ。「止まる所」で説明ごとに見る方位・見下ろす角度・距離を直せ、annotations.csv に書き出せる) / 記録(自分で動かした視点を記録して再生) / 切り口を追う</dd>
     <dt>断面と</dt><dd>断面の動きが「巡回の経路に付く」の時は、▶ で進むのは切り口だけ(自分の視点は動かない)。経路の「切り口を追う」は、巡回が断面を端から端へ動かし、正面から付いていく(その間、断面の動きは選べない)</dd>
     <dt>高さの基準</dt><dd>モデルの下端から / モデルから一定(真下の点群から同じ高さを保つ。楕円・直線・外形・8の字・円弧)</dd>
-    <dt>視線</dt><dd>モデル中央 / 進行方向 / 少し先 / 水平 / 進行方向の横 / 向きを固定 / 注目点(${touch ? 'タップ' : 'クリック'}で追加、複数は順に) / 真下 / ★の向き / 記録の向き</dd>
+    <dt>視線</dt><dd>モデル中央 / 進行方向 / 少し先 / 水平 / 進行方向の横 / 向きを固定 / 注目点(${touch ? 'タップ' : 'クリック'}で追加、複数は順に) / 真下 / ★の向き(説明を順にでは 説明の向き) / 記録の向き</dd>
     <dt>速さ</dt><dd>一定(往復は折り返しの手前で滑らかに減速) / 緩急。「速さ」(遅く〜速く)か「時間」(秒)で決める。曲がる所・近い時に減速も</dd>
     <dt>再生の仕方</dt><dd>繰り返し / 往復 / 1回、逆向き、終わったら元の視点に戻る</dd>
     <dt>表示とVR</dt><dd>経路の線(止まっている時 / 常に / 表示しない)、VR 中の速さの上限</dd>
@@ -15714,7 +15222,6 @@ function openDeleteAllDialog() {
     onOk: async () => {
       await clearAllPreloadData();
       if (typeof hidePreloadChip === 'function') hidePreloadChip();
-      if (typeof updatePreloadInfo === 'function') updatePreloadInfo(true);
       for (const ds of [...DATASETS, ...REMOVED_DATASETS]) refreshDsInfo(ds.id, { allowNetwork: false });
       showToast('保存したタイルをすべて削除しました');
     },
@@ -15803,28 +15310,6 @@ function renderChooserFullAll() {
     : `未保存 ${fmtInt(s.n)}件 · ${s.unknownBytes && !s.bytes ? '容量不明' : `約${formatBytes(s.bytes)}`} · ${fmtDuration(s.sec || null)}${s.pending ? '(確認中を除く)' : ''}`;
   info.innerHTML = `<span>レベル${L}: ${escapeHtml(line(a, 'すべて保存済み'))}</span><span>完全保存: ${escapeHtml(line(f, 'すべて保存済み'))}</span>`;
 }
-// 動作確認用(開発者ツールのコンソールから状態を確認できる)
-testHooks.store = { fullDl, fullDlCancel, fullDlEnqueue, openSaveDialog, resetSettingsToDefaults: () => resetSettingsToDefaults(), tileLoadStats, CACHE_DEVICE_MB, CACHE_DEVICE_TILES, isMovingRecently, cubeUniforms,
-  gapFill: () => 0, shape: () => pointShape, levelAutoTick, stopLoop: () => renderer.setAnimationLoop(null) };
-testHooks.nav = { dolly, pitch: () => pitchTarget, pickAt, nav: navState, speed: navMoveSpeed, speedStep: (k) => setSpeedStep(k), speedKey: () => speedStepKey, sceneToW,
-  measure: measureState, level: levelState, et: () => lodErrorTarget, budget: () => pcVis.budget, dsInfo };
-
-// ── 描画解像度の上限(デバッグ欄) ──
-function syncDprUi() {
-  const btn = document.getElementById('dpr-cap-btn');
-  const info = document.getElementById('dpr-info');
-  if (btn) {
-    btn.setAttribute('aria-pressed', renderDprCapOn ? 'true' : 'false');
-    btn.textContent = renderDprCapOn ? '上限 2x(ON)' : '上限 2x(OFF)';
-  }
-  if (info) info.textContent = `端末 ${NATIVE_DPR.toFixed(2)}x → 描画 ${currentRenderDpr().toFixed(2)}x`;
-}
-document.getElementById('dpr-cap-btn')?.addEventListener('click', () => {
-  renderDprCapOn = !renderDprCapOn;
-  applyRenderScale();
-  syncDprUi();
-});
-syncDprUi();
 
 // ── 画面下・作業モードの配置 ──
 // --credit-h: 下のクレジット行の高さ(描画中の表示などをその上に置く)
@@ -16207,7 +15692,6 @@ function resetSettingsToDefaults(o = {}) {
   fire(document.getElementById('gsi-zoom-slider'), '0');
   press('gsi-toggle', false);
   setSpeedStep('normal');
-  if (renderDprCapOn) { renderDprCapOn = false; applyRenderScale(); syncDprUi(); } // 描画解像度の上限はなし
   const sc = document.getElementById('scale-slider');
   if (sc && Math.abs(parseFloat(sc.value) - 1) > 1e-6) { sc.value = '1.0'; sc.dispatchEvent(new Event('input')); }
   if (!o.quiet) showToast('設定を初期値に戻しました');
@@ -16362,7 +15846,6 @@ function resetRecToDefaults() {
   document.getElementById('reset-quick-btn')?.addEventListener('click', () => { if (!gate.active) open(true); });
   dlg.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); } });
   dlg.addEventListener('click', (e) => { if (e.target === dlg) close(); });
-  testHooks.resetAll = { open, counts: resetAllCounts, run: resetAllToDefaults, autoDefaults: () => autoPrefsFrom({}) };
 })();
 const cdm = document.getElementById('cache-device-mb');
 if (cdm) cdm.textContent = String(CACHE_DEVICE_MB);
@@ -16688,7 +16171,7 @@ function enterVrAndOpen(id) {
   vrPendingId = id;
   chooseDataset(id);
 }
-const vrLoadHud = (() => {
+(function setupVrLoadHud() {
   const canvas = document.createElement('canvas');
   canvas.width = 1024; canvas.height = 220;
   const ctx = canvas.getContext('2d');
@@ -16738,7 +16221,6 @@ const vrLoadHud = (() => {
     draw(...texts());
     mesh.visible = true;
   }, 250);
-  return { mesh, texts };
 })();
 
 (function setupChooserEdit() {
@@ -17142,11 +16624,9 @@ const SLICE_AXIS = { h: ['高さ', '下端から'], ew: ['南北', '南端から
 // 自動で往復: 端から端までの秒数(片道)。スライダーは右ほど速い(秒数が短い)
 const SLICE_AUTO_SECS = [60, 45, 30, 25, 20, 15, 12, 10, 8, 6, 5, 4, 3], SLICE_AUTO_SEC_DEF = 15;
 const SLICE_AHEAD_DEF = 2.4; // 視点・経路に付く: 前方(球の半径)の初期値(m)
-const SLICE_AUTO_OLD = { slow: 30, normal: 15, fast: 6 }; // 保存した値が 遅く / ふつう / 速く の時
 function sliceAutoSecFrom(sv) {
   const v = Number(sv.autoSec);
-  if (SLICE_AUTO_SECS.includes(v)) return v;
-  return SLICE_AUTO_OLD[sv.autoSpeed] || SLICE_AUTO_SEC_DEF;
+  return SLICE_AUTO_SECS.includes(v) ? v : SLICE_AUTO_SEC_DEF;
 }
 const CUT_FLY_KINDS_LIST = ['rise', 'scatter', 'wind', 'collapse', 'glow'];
 const CUT_FLY_LABEL_LIST = { rise: '舞い上がる', scatter: '舞い散る', wind: '風に流れる', collapse: '崩れる', glow: '光る' };
@@ -17154,13 +16634,10 @@ const CUT_FLY_LABEL_LIST = { rise: '舞い上がる', scatter: '舞い散る', w
 // 切り口を表示 は初めはオフ。切る時に舞う は初めはオフ・種類は 舞い上がる
 // 舞う点: ptc = 粒子で軽く(初め) / 表示中の点(光る は いつも表示中の点)
 const cutLook = (() => {
-  const s = savedSettings.cutLook, sv = savedSettings.slice || {}, cv = savedSettings.clip || {};
-  const kind = s && CUT_FLY_KINDS_LIST.includes(s.kind) ? s.kind : 'rise';
-  const ptc = !(s && s.ptc === false);
-  if (s && (s.v === 1 || s.v === 2)) return { frame: s.frame === true, edge: s.edge !== false, fly: s.fly === true, kind, ptc };
-  return { frame: false, edge: (typeof sv.edgeOn === 'boolean' ? sv.edgeOn : true) || cv.edge !== false, fly: false, kind, ptc };
+  const s = savedSettings.cutLook || {};
+  return { frame: s.frame === true, edge: s.edge !== false, fly: s.fly === true, kind: CUT_FLY_KINDS_LIST.includes(s.kind) ? s.kind : 'rise', ptc: s.ptc !== false };
 })();
-function cutLookSave() { saveSetting('cutLook', { v: 2, frame: cutLook.frame, edge: cutLook.edge, fly: cutLook.fly, kind: cutLook.kind, ptc: cutLook.ptc }); }
+function cutLookSave() { saveSetting('cutLook', { frame: cutLook.frame, edge: cutLook.edge, fly: cutLook.fly, kind: cutLook.kind, ptc: cutLook.ptc }); }
 let cutFlyT = 0; // 切る時に舞う: ノイズの時間
 const SLICE_DIRS_V = ['ew', 'ns', 'view'], SLICE_DIRS_FIX = ['h', 'ew', 'ns', 'view', 'gaze'];
 const _sliceSaved = savedSettings.slice || {};
@@ -17174,8 +16651,8 @@ const sliceState = {
   viewYaw: 0,                   // 「今の方角」「今の視線」で決めた向き(左右)
   viewPitch: 0,                 // 「今の視線」で決めた傾き(上下。下向きが負)。「視線に追従」では今の視線
   travelTilt: _sliceSaved.travelTilt === true,  // 視線に追従の形: 傾く面(視線に直角)
-  travelSphere: _sliceSaved.shapeV === 2 ? _sliceSaved.travelSphere === true : true, // 視点・経路に付く形: 目を中心にした球(初めは球。この印の無い保存も球で始める)
-  travelAhead: _sliceSaved.aheadV === 3 && Number.isFinite(_sliceSaved.travelAhead2) ? Math.max(0, Math.min(100000, _sliceSaved.travelAhead2)) : SLICE_AHEAD_DEF, // 視点・経路に付く: カメラの前方・球の半径(m)
+  travelSphere: _sliceSaved.travelSphere !== false, // 視点・経路に付く形: 目を中心にした球(初めは球)
+  travelAhead: Number.isFinite(_sliceSaved.travelAhead2) ? Math.max(0, Math.min(100000, _sliceSaved.travelAhead2)) : SLICE_AHEAD_DEF, // 視点・経路に付く: カメラの前方・球の半径(m)
   sphC: new THREE.Vector3(),    // 球の中心(ワールド。目の位置。VR の右手で置いた時はその所)
   ballHold: false,              // VR の右手で置いた球(中心はそのまま。視点に付いていかない)
   ballR: 0.5,                   // VR の右手で置いた球の半径(ワールド m)
@@ -17184,12 +16661,12 @@ const sliceState = {
   edge: cutLook.edge,           // 切り口を強調(共通の見せ方)
   frame: cutLook.frame,         // 外枠(白い線)を表示(共通の見せ方)
   movedAt: 0,                   // 最後に動かした時刻(枠を出す)
-  lastV: SLICE_DIRS_V.includes(_sliceSaved.lastV) ? _sliceSaved.lastV : SLICE_DIRS_V.includes(_sliceSaved.dir) ? _sliceSaved.dir : 'view', // 「縦」で始める向き(前回の縦の向き)
-  lastFix: SLICE_DIRS_FIX.includes(_sliceSaved.lastFix) ? _sliceSaved.lastFix : SLICE_DIRS_FIX.includes(_sliceSaved.dir) ? _sliceSaved.dir : 'h', // 視点・経路に付くのをやめた時の向き
+  lastV: SLICE_DIRS_V.includes(_sliceSaved.lastV) ? _sliceSaved.lastV : 'view', // 「縦」で始める向き(前回の縦の向き)
+  lastFix: SLICE_DIRS_FIX.includes(_sliceSaved.lastFix) ? _sliceSaved.lastFix : 'h', // 視点・経路に付くのをやめた時の向き
 };
 function sliceSavePrefs() {
-  saveSetting('slice', { dir: sliceState.dir, mode: sliceState.mode, thick: sliceState.thick, autoSec: sliceState.autoSec, edgeOn: sliceState.edge, frame: sliceState.frame,
-    travelTilt: sliceState.travelTilt, travelSphere: sliceState.travelSphere, travelAhead2: sliceState.travelAhead, aheadV: 3, lastV: sliceState.lastV, lastFix: sliceState.lastFix, shapeV: 2 });
+  saveSetting('slice', { dir: sliceState.dir, mode: sliceState.mode, thick: sliceState.thick, autoSec: sliceState.autoSec,
+    travelTilt: sliceState.travelTilt, travelSphere: sliceState.travelSphere, travelAhead2: sliceState.travelAhead, lastV: sliceState.lastV, lastFix: sliceState.lastFix });
 }
 // 向きごとの法線(W系。ワールドと同じ向き)。片側を消す時は、既定で法線の向いている側を消す
 const _sliceN = new THREE.Vector3();
@@ -17737,7 +17214,6 @@ function sliceSumPos() {
   });
   $('cut-close').addEventListener('click', () => { panel.hidden = true; clipDrawCancel(); sliceSyncUi(); clipSyncUi(); });
   psecSetup(panel, knifeSecStore);
-  testHooks.knife = { open: () => { if (panel.hidden) railBtn.click(); }, close: () => { if (!panel.hidden) $('cut-close').click(); } };
   $('cut-on').addEventListener('click', () => { if (!sliceState.on && topdownState.active && topdownState.view === 'face') faceSliceOn(); else sliceSetOn(!sliceState.on); });
   panel.querySelectorAll('[data-cut-dir]').forEach(b => b.addEventListener('click', () => sliceSetDir(b.dataset.cutDir)));
   // 縦: 前回の縦の向きで切る(もう縦で切っている時は、そのまま)
@@ -17829,8 +17305,7 @@ const clipState = {
   on: false,
   shape: CLIP_SHAPE_LABEL[_clipSaved.shape] ? _clipSaved.shape : 'box',
   keep: _clipSaved.keep === 'out' ? 'out' : 'in',
-  frame: _clipSaved.frameV === 3 ? _clipSaved.frame !== false : true, // 外枠を表示(初めは表示。この印の無い保存も表示で始める)
-  edge: false,               // 切り口を強調(範囲には使わない)
+  frame: _clipSaved.frame !== false, // 外枠を表示(初めは表示)
   lodSkip: _clipSaved.lodSkip !== false,     // 外は細かく読まない(内側を残す時)
   bmode: _clipSaved.bmode === 'fixed' ? 'fixed' : 'auto', // 境界: 自動で追従 / 固定
   step: [0.01, 0.1, 1].includes(_clipSaved.step) ? _clipSaved.step : 0.1, // −/＋ の刻み(m)
@@ -17851,7 +17326,7 @@ const clipState = {
   floorY: null,         // 階のチェック・高さの帯で決めた [下端, 上端](ほかの操作で変わったら、チェックと帯をやめる)
 };
 function clipSavePrefs() {
-  saveSetting('clip', { shape: clipState.shape, keep: clipState.keep, frame: clipState.frame, frameV: 3, edge: clipState.edge,
+  saveSetting('clip', { shape: clipState.shape, keep: clipState.keep, frame: clipState.frame,
     lodSkip: clipState.lodSkip, bmode: clipState.bmode, step: clipState.step });
 }
 // 切り口の見せ方を変える
@@ -18109,7 +17584,6 @@ const _clipV = new THREE.Vector3();
 
 // ── シェーダへ(毎フレーム。ワールド座標は表示倍率・位置で変わる) ──
 const _clipFinv = new THREE.Matrix4(), _clipL = new THREE.Matrix4();
-function clipEdgeWidth() { return Math.max(0.03, Math.min(0.3, Math.max(clipState.hu, clipState.hv) / 150)); }
 function clipApply() {
   const u = cubeUniforms;
   if (!clipState.on || !clipState.has) { if (u.uClipMode.value !== 0) u.uClipMode.value = 0; return; }
@@ -18136,7 +17610,6 @@ function clipApply() {
     clipState.poly.forEach(([s, t], i) => { if (i < CLIP_POLY_MAX) arr[i].set(s, t); });
     u.uClipPolyN.value = clipState.shape === 'poly' ? Math.min(CLIP_POLY_MAX, clipState.poly.length) : 0;
   }
-  u.uClipEdgeW.value = clipState.edge ? clipEdgeWidth() : 0;
 }
 // メッシュ(端末の3Dモデル・メッシュのタイル)の材質に、同じ判定を入れる(初めて切り抜いた時から。uniform は点群と共有)
 function clipInjectMaterial(m) {
@@ -18146,7 +17619,7 @@ function clipInjectMaterial(m) {
   m.onBeforeCompile = function (shader, r) {
     if (prev) prev.call(this, shader, r);
     if (!shader.fragmentShader.includes('#include <clipping_planes_fragment>') || !shader.vertexShader.includes('#include <project_vertex>')) return;
-    for (const k of ['uClipMode', 'uClipShape', 'uClipM', 'uClipH', 'uClipPoly', 'uClipPolyN', 'uClipEdgeW', 'uClipB', 'uClipBN']) shader.uniforms[k] = cubeUniforms[k];
+    for (const k of ['uClipMode', 'uClipShape', 'uClipM', 'uClipH', 'uClipPoly', 'uClipPolyN', 'uClipB', 'uClipBN']) shader.uniforms[k] = cubeUniforms[k];
     shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vClipW;')
       .replace('#include <project_vertex>', '#include <project_vertex>\nvClipW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
     shader.fragmentShader = shader.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vClipW;\n' + CLIP_GLSL)
@@ -19240,15 +18713,6 @@ function clipSyncUi() {
   clipSyncUi();
 })();
 window.__clipReady = true;
-testHooks.clip = { state: clipState, bounds: clipBounds, setOn: clipSetOn, fromModel: clipMakeFromModel, setEnd: (k, v) => { clipEditBegin(); clipSetEnd(k, v); clipChanged(); },
-  setPolygonW: (pts) => { const ok = clipSetPolygonW(pts); if (ok) { clipEditBegin(); clipChanged({ resetBounds: true }); } return ok; },
-  findFloors: () => { const r = clipFindFloors(); clipState.floors = r; clipRenderFloors(); clipSyncUi(); return r; }, floorOnly: clipFloorOnly, floorPlan: clipFloorPlan, bandOnly: clipBandOnly, bandCut: clipBandCut,
-  collect: () => { const r = clipCollectPoints(); return r.total; }, rawW: () => { const b = clipRawBoxW(); return b.isEmpty() ? null : [b.min.toArray(), b.max.toArray()]; },
-  boundsW: () => { const b = clipBoundsW(new THREE.Box3()); return b.isEmpty() ? null : [b.min.toArray(), b.max.toArray()]; }, keepW: (x, y, z) => clipKeepW(clipParams(), x, y, z),
-  extentsEN: () => { const ax = clipAxes(0); let e0 = Infinity, e1 = -Infinity, n0 = Infinity, n1 = -Infinity, y0 = Infinity, y1 = -Infinity, c = 0;
-    for (const o of clipPointObjects(false)) { const pos = o.geometry.attributes.position; clipForEachPoint(o, 0, pos.count, clipObjToW(o, new THREE.Matrix4()), (x, y, z) => { const e = x * ax.ex + z * ax.ez, n = x * ax.nx + z * ax.nz; c++; e0 = Math.min(e0, e); e1 = Math.max(e1, e); n0 = Math.min(n0, n); n1 = Math.max(n1, n); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }); }
-    return { c, e: [e0, e1], n: [n0, n1], y: [y0, y1], ny: topdownState.northYaw }; },
-  drawTap: (cx, cy) => window.__clipDrawTap(cx, cy), drawStart: clipDrawStart, drawFinish: clipDrawFinish, snap: clipRegionSnap, load: clipRegionLoad, changed: clipChanged };
 
 // ═══════════════ 色分け ═══════════════
 // 元の色 / 高さ(青→赤) / 白色(真っ白。陰影は他と同じ)。切り替えると点の形も 元の色=立方体 / 高さ・白色=丸 にする
@@ -19671,7 +19135,6 @@ function levelTick() {
     _levelShown = show;
     const b = document.getElementById('level-btn');
     if (b) b.disabled = !show;
-    document.body.classList.toggle('tilted', show);
   }
 }
 (function setupLevel() {
@@ -19941,8 +19404,7 @@ function autoPrefsFrom(sv) {
     speedMode: _aOne(sv.speedMode, ['speed', 'time'], 'speed'),
     speed: autoNum(sv.speed, 1, 9, 5),               // 1(遅く)〜9(速く)
     timeSec: autoNum(sv.timeSec, 2, 3600, 40),       // 時間で指定: 1周(片道・1巡)の秒数
-    // 経路の大きさ(1 = 外形の四隅を通る楕円。小さいとモデルの中を通る)。1 を超える値は初期値に戻す
-    size: Number(sv.size) > 1 ? 0.5 : autoNum(sv.size, 0.1, 1, 0.5),
+    size: autoNum(sv.size, 0.1, 1, 0.5),             // 経路の大きさ(1 = 外形の四隅を通る楕円。小さいとモデルの中を通る)
     heightM: autoNum(sv.heightM, 0, 100000, 1.6),    // 経路の高さ(m)(モデルの下端から)
     heightRef: _aOne(sv.heightRef, ['base', 'ground'], 'base'), // 高さの基準: モデルの下端 / 地面(真下の点群)
     aglM: autoNum(sv.aglM, 0.1, 100000, 1.6),        // モデルからの高さ(m)(真下の点群から)
@@ -19967,7 +19429,7 @@ function autoPrefsFrom(sv) {
     eye: _aOne(sv.eye, ['path', 'slice'], 'path'),    // 進むもの: path = 自分の視点 / slice = 切り口だけ(断面の動きの「巡回の経路に付く」。仮の視点が断面を動かし、自分は自由に見る)
     vrCap: autoNum(sv.vrCap, 1, 10, 3),              // VR 中の速さの上限(m/秒)
     recSel: typeof sv.recSel === 'string' ? sv.recSel : '',
-    secOpen: Object.assign({ path: true, look: true, cutmotion: true, cutmode: false, cutlook: false, speed: true, play: false, view: false }, sv.secOpen || {}),
+    secOpen: Object.assign({ path: true, stop: true, look: true, cutmotion: true, cutmode: false, cutlook: false, speed: true, play: false, view: false }, sv.secOpen || {}),
     lineDir: _aOne(sv.lineDir, ['par', 'perp'], 'par'), // 直線: 視線に並行 / 視線に直角
     sx: autoMulSnap(sv.sx), sz: autoMulSnap(sv.sz), sy: autoMulSnap(sv.sy), // 形の倍率: 横・奥行き・高さ
   };
@@ -20132,25 +19594,45 @@ function autoTourPoints() {
   }).filter(p => [p.pos.x, p.pos.y, p.pos.z, p.yaw, p.pitch].every(Number.isFinite));
 }
 
-// 説明を順に: 説明パネル(アノテーション)を一覧の順に。止まる所は、モデルの中心から見て説明の外側(説明の表示する距離の 7 割まで、
-// 4 m まで。表示倍率に合わせる)の少し上から、球とパネルの間を見る所
+// 説明を順に: 説明パネル(アノテーション)を一覧の順に。止まる所は、説明(球とパネルの間)を見る方位・見下ろす角度・距離で決める。
+// 説明ごとに決めた値(annotations.csv の viewYaw・viewDown・viewDist)を使い、決めていない値は自動:
+// モデルの中心から見て説明の外側(説明の開く距離の 7 割、1〜4 m)の少し上から、中心の方を向いて見る
+const ANN_VIEW_KEYS = ['viewYaw', 'viewDown', 'viewDist'];
+const ANN_AUTO_DOWN = THREE.MathUtils.radToDeg(Math.atan2(0.2, 1));
+// 説明を見る点(球とパネルの間。ワールド)
+function annStopFocus(it, out = new THREE.Vector3()) {
+  const A = it.group.position;
+  return out.set(A.x, A.y + it.panel.position.y * (worldScale || 1) * 0.5, A.z);
+}
+// 自動の値 { viewYaw(度), viewDown(度), viewDist(m) }。C: モデルの中心(ワールド)
+function annStopAuto(it, C) {
+  const A = it.group.position, ws = worldScale || 1;
+  let dx = C ? A.x - C.x : 0, dz = C ? A.z - C.z : 0, L = Math.hypot(dx, dz);
+  if (L < 1e-3 * ws) { dx = dolly.position.x - A.x; dz = dolly.position.z - A.z; L = Math.hypot(dx, dz); }
+  if (L < 1e-6) { dx = 0; dz = 1; L = 1; }
+  const D = Math.min(4, Math.max(1, (it.dist || 10) * 0.7));
+  return { viewYaw: normalizeDeg(THREE.MathUtils.radToDeg(Math.atan2(dx / L, dz / L))), viewDown: ANN_AUTO_DOWN, viewDist: D * Math.hypot(1, 0.2) };
+}
+// 止まる所 { pos, yaw, pitch, F, auto, eff }。eff は使う値(決めた値か自動)
+function annStopPose(it, C) {
+  const a = it.ann || {}, auto = annStopAuto(it, C), eff = {};
+  for (const k of ANN_VIEW_KEYS) eff[k] = a[k] != null ? a[k] : auto[k];
+  const F = annStopFocus(it);
+  const yaw = THREE.MathUtils.degToRad(eff.viewYaw), down = THREE.MathUtils.degToRad(eff.viewDown);
+  const dir = new THREE.Vector3(-Math.sin(yaw) * Math.cos(down), -Math.sin(down), -Math.cos(yaw) * Math.cos(down));
+  const pos = F.clone().addScaledVector(dir, -eff.viewDist * (worldScale || 1));
+  return { pos, yaw, pitch: autoClampPitch(-down), F, auto, eff };
+}
+function annModelCenter() {
+  const box = modelWorldBox(new THREE.Box3());
+  return box.isEmpty() ? null : box.getCenter(new THREE.Vector3());
+}
+// 経路の点(idx: annotationItems の何番目か)
 function autoAnnPoints() {
   if (!annotationItems.length) return [];
-  const box = modelWorldBox(new THREE.Box3());
-  const C = box.isEmpty() ? null : box.getCenter(new THREE.Vector3());
-  const ws = worldScale || 1;
-  return annotationItems.map((it) => {
-    const A = it.group.position;
-    const F = new THREE.Vector3(A.x, A.y + it.panel.position.y * ws * 0.5, A.z);
-    let dx = C ? A.x - C.x : 0, dz = C ? A.z - C.z : 0, L = Math.hypot(dx, dz);
-    if (L < 1e-3 * ws) { dx = dolly.position.x - A.x; dz = dolly.position.z - A.z; L = Math.hypot(dx, dz); }
-    if (L < 1e-6) { dx = 0; dz = 1; L = 1; }
-    dx /= L; dz /= L;
-    const D = Math.min(4, Math.max(1, (it.dist || 10) * 0.7)) * ws;
-    const pos = new THREE.Vector3(F.x + dx * D, F.y + D * 0.2, F.z + dz * D);
-    const v = F.clone().sub(pos);
-    return { pos, yaw: Math.atan2(-v.x, -v.z), pitch: autoClampPitch(Math.atan2(v.y, Math.hypot(v.x, v.z))) };
-  }).filter(p => [p.pos.x, p.pos.y, p.pos.z, p.yaw, p.pitch].every(Number.isFinite));
+  const C = annModelCenter();
+  return annotationItems.map((it, idx) => { const P = annStopPose(it, C); return { pos: P.pos, yaw: P.yaw, pitch: P.pitch, idx }; })
+    .filter(p => [p.pos.x, p.pos.y, p.pos.z, p.yaw, p.pitch].every(Number.isFinite));
 }
 // ── 注目点(データごと・端末に保存) ──
 const AUTO_FOCUS_KEY = 'tilesViewer.autoFocus.v1';
@@ -20830,11 +20312,7 @@ function autoTourModeSync() {
   const r = g.remap(par, s._nm ? 0 : s.dwell, nm ? 0 : s.dwell, vOld, vNew);
   g.setV(vNew);
   s._nm = nm; s.tourLeft = 0;
-  if (autoIsPP(g)) {
-    let best = 0, bd = Infinity;
-    for (let j = 0; j < 512; j++) { const u = j / 1024, dd = Math.abs(autoSOf(g, u) - r.u); if (dd < bd) { bd = dd; best = u; } }
-    s.u = best;
-  } else s.u = r.u;
+  s.u = autoUForS(g, r.u);
   if (nm && r.moving) {
     const back = oldPP ? autoFrac(s.u) >= 0.5 : s.reverse;
     s.tourDir = back ? -1 : 1; s.tourAt = back ? r.i : (r.i + 1) % g.n;
@@ -20844,6 +20322,136 @@ function autoTourModeSync() {
   if (s.status === 'play') autoBeginBlend(0.5);
   autoSyncUi(); quickBarSync();
 }
+// 経路の上の所 sv(0〜1)に当たる u(往復の時は行きの半分から探す)
+function autoUForS(g, sv) {
+  if (!autoIsPP(g)) return sv;
+  let best = 0, bd = Infinity;
+  for (let j = 0; j < 512; j++) { const u = j / 1024, d = Math.abs(autoSOf(g, u) - sv); if (d < bd) { bd = d; best = u; } }
+  return best;
+}
+
+// ── 説明を順に: 止まる所を直す(巡回パネルの「止まる所」) ──
+let autoAnnSel = 0;          // 直す説明(annotationItems の何番目か)
+let _autoAnnFollow = null;   // 巡回が止まっていた説明(変わった時だけ選び直す)
+// 巡回が止まっている(次へで進む時は向かっている)説明の番号。無ければ null
+function autoAnnTourStop() {
+  const s = autoState, g = s.geo;
+  if (s.path !== 'ann' || s.status === 'idle' || !g || g.kind !== 'tour' || !g.pts) return null;
+  let k;
+  if (autoNextMode()) k = s.tourAt;
+  else { const L = g.locate(autoSOf(g, s.u)); if (!L.at) return null; k = L.i; }
+  const p = g.pts[k];
+  return p ? p.idx : null;
+}
+// 選んでいる説明(巡回が別の説明に止まったら、その説明を選ぶ)
+function autoAnnSelItem() {
+  const at = autoAnnTourStop();
+  if (at != null && at !== _autoAnnFollow) autoAnnSel = at;
+  _autoAnnFollow = at;
+  const n = annotationItems.length;
+  if (autoAnnSel >= n || autoAnnSel < 0) autoAnnSel = 0;
+  return n ? annotationItems[autoAnnSel] : null;
+}
+// i 番目の説明の止まる所へ行く。次へで進む巡回の再生中はそのまま続け、それ以外はそこで一時停止する。
+// live: 値を動かしている間(乗り移らずにすぐ置く)
+function autoAnnGo(i, { live = false } = {}) {
+  const s = autoState;
+  if (s.path !== 'ann' || !annotationItems[i]) return;
+  autoAnnSel = i;
+  if (!annotationsVisible) { setAnnotationsVisible(true); saveSetting('annotationsVisible', true); }
+  if (s.status !== 'idle') { const g = autoBuild(); if (!g) return; s.geo = g; s.geoKey = autoGeoKey(); }
+  const g = s.status !== 'idle' ? s.geo : autoBuild();
+  if (!g || !g.pts) return;
+  const k = g.pts.findIndex(p => p.idx === i);
+  if (k < 0) return;
+  if (g.setV) g.setV(autoV(g));
+  const sv = g.uAt(k);
+  if (s.status === 'play' && autoNextMode()) {
+    s.u = sv; s.tourAt = k; s.tourDir = 1; s.tourLeft = 0; s.lookYaw = null; s.lookOff = { yaw: 0, pitch: 0 };
+    if (live) s.blend = null; else autoBeginBlend(0.5);
+  } else {
+    if (s.status === 'play') autoPause('button');
+    autoScrubTo(autoUForS(g, sv));
+    s.tourAt = k; s.tourDir = 1; s.tourLeft = 0;
+  }
+  _autoAnnFollow = i;
+  autoSyncUi(); quickBarSync();
+}
+// 止まる所の値を変える(null は自動)。変えたら、その説明の止まる所へ行って見せる
+let _annViewRecT = 0, _annViewRecId = null;
+function autoAnnSet(i, patch, { live = false } = {}) {
+  const it = annotationItems[i];
+  if (!it || !it.ann) return;
+  for (const k of ANN_VIEW_KEYS) if (k in patch) it.ann[k] = annViewNorm(k, patch[k]);
+  const id = it.ann.datasetId;
+  if (_annViewRecId != null && _annViewRecId !== id) annRecord(_annViewRecId);
+  _annViewRecId = id;
+  clearTimeout(_annViewRecT);
+  _annViewRecT = setTimeout(() => { const x = _annViewRecId; _annViewRecId = null; if (x != null) annRecord(x); }, 300);
+  autoAnnGo(i, { live });
+}
+// 今いる所から説明を見る向き・距離を、i 番目の説明の止まる所にする
+function autoAnnCapture(i) {
+  const it = annotationItems[i];
+  if (!it) return;
+  const E = renderer.xr.isPresenting ? camera.position.clone() : camera.getWorldPosition(new THREE.Vector3());
+  const v = annStopFocus(it).sub(E), L = v.length(), ws = worldScale || 1;
+  if (L < ANN_VIEW_RANGE.viewDist[0] * ws) { showToast('説明に近すぎます。少し離れてから押してください'); return; }
+  const down = THREE.MathUtils.radToDeg(Math.atan2(-v.y, Math.hypot(v.x, v.z)));
+  autoAnnSet(i, { viewYaw: THREE.MathUtils.radToDeg(Math.atan2(-v.x, -v.z)), viewDown: down, viewDist: L / ws });
+  const [lo, hi] = ANN_VIEW_RANGE.viewDown;
+  showToast(down < lo || down > hi ? `止まる所にしました(見下ろす角度は ${lo}〜${hi}° にそろえました)` : '今の視点を、この説明の止まる所にしました');
+}
+// 距離のスライダーの目盛り(m)
+function autoAnnDistStops() {
+  const m = autoModelGeo(), ws = worldScale || 1;
+  const max = Math.min(ANN_VIEW_RANGE.viewDist[1], Math.max(30, m ? Math.ceil(2 * m.U / ws) : 30));
+  return lenStops(30, max, ANN_VIEW_RANGE.viewDist[0]);
+}
+// 方位を東西南北で(北が分かる時)
+function annCompass(yawDeg) {
+  if (!topdownState.hasGeoNorth) return '';
+  const b = ((THREE.MathUtils.radToDeg(topdownState.northYaw) - yawDeg) % 360 + 360) % 360;
+  return ['北', '北東', '東', '南東', '南', '南西', '西', '北西'][Math.round(b / 45) % 8];
+}
+// パネルの表示
+function autoAnnStopUi() {
+  const $ = (id) => document.getElementById(id);
+  const on = autoState.path === 'ann';
+  setHiddenIf($('auto-stop-sec'), !on);
+  if (!on) return;
+  const it = autoAnnSelItem(), n = annotationItems.length;
+  const a = it && it.ann ? it.ann : {};
+  const P = it ? annStopPose(it, annModelCenter()) : null;
+  const nSet = annotationItems.filter(x => x.ann && ANN_VIEW_KEYS.some(k => x.ann[k] != null)).length;
+  setTextIf($('auto-sum-stop'), n ? `${autoAnnSel + 1} / ${n} · 直した説明 ${nSet}件` : '説明なし');
+  setTextIf($('auto-stop-name'), it ? `${autoAnnSel + 1} / ${n} ${a.title || '(タイトルなし)'}` : '説明パネルがありません');
+  const set = ANN_VIEW_KEYS.filter(k => a[k] != null);
+  const LABEL = { viewYaw: '方位', viewDown: '見下ろす角度', viewDist: '距離' };
+  setTextIf($('auto-stop-state'), !it ? '' : !set.length ? 'すべて自動' : `決めた値: ${set.map(k => LABEL[k]).join('・')}${set.length < 3 ? '(ほかは自動)' : ''}`);
+  for (const id of ['auto-stop-prev', 'auto-stop-next']) setDisabledIf($(id), n < 2);
+  for (const id of ['auto-stop-go', 'auto-stop-cap', 'auto-stop-yaw', 'auto-stop-down', 'auto-stop-dist']) setDisabledIf($(id), !it);
+  setDisabledIf($('auto-stop-auto'), !set.length);
+  const tag = (k) => (a[k] == null ? '(自動)' : '');
+  if (P) {
+    const yaw = Math.round(P.eff.viewYaw), down = Math.round(P.eff.viewDown), dist = P.eff.viewDist;
+    const setV = (el, v) => { if (el && document.activeElement !== el && el.value !== String(v)) el.value = String(v); };
+    setV($('auto-stop-yaw'), yaw);
+    setV($('auto-stop-down'), down);
+    lenSlider($('auto-stop-dist'), autoAnnDistStops(), dist);
+    const cp = annCompass(P.eff.viewYaw);
+    setTextIf($('auto-stop-yaw-val'), `${yaw}°${cp ? `・${cp}向き` : ''}${tag('viewYaw')}`);
+    setTextIf($('auto-stop-down-val'), `${down < 0 ? `見上げる ${-down}` : down}°${tag('viewDown')}`);
+    setTextIf($('auto-stop-dist-val'), `${fmtLenM(dist)} m${tag('viewDist')}`);
+    const far = dist > (it.dist || 10) + 1e-6;
+    setHiddenIf($('auto-stop-warn-row'), !far);
+    if (far) setTextIf($('auto-stop-warn'), `この距離では説明パネルが開きません(開く距離 ${fmtLenM(it.dist || 10)} m。アノテーション配置で変えられます)`);
+  } else {
+    for (const id of ['auto-stop-yaw-val', 'auto-stop-down-val', 'auto-stop-dist-val']) setTextIf($(id), '-');
+    setHiddenIf($('auto-stop-warn-row'), true);
+  }
+}
+
 // 記録: 記録した視点を、記録した速さ(×倍率)でたどる
 function autoBuildRecord(m) {
   const s = autoState, rec = autoRecCurrent();
@@ -21512,6 +21120,7 @@ function autoSyncUi() {
       : `このデータの★ ${nBm}件を、今いる所に近い★から順に進みます(最後の★の次は最初の★へ)`)
       : `★が2件以上必要です(いま ${nBm}件)。データ名の隣の ★ で、今の視点を追加できます`);
   }
+  autoAnnStopUi();
   const nF = autoFocusPts().length;
   setTextIf($('auto-focus-info'), nF ? `注目点 ${nF}件(黄色い印)${nF > 1 ? `を ${s.focusSec}秒ごとに順に見る` : 'を見続ける'}` : '注目点がありません(モデル中央を見ます)');
   setDisabledIf($('auto-focus-clear'), !nF);
@@ -21524,7 +21133,8 @@ function autoSyncUi() {
   // 見出しの今の値
   const sum = (id, t) => setTextIf($(id), t);
   sum('auto-sum-path', P === 'line' ? `直線(視線に${s.lineDir === 'par' ? '並行' : '直角'})` : AUTO_PATHS[P]);
-  sum('auto-sum-look', AUTO_LOOKS[s.look]);
+  const lookName = ann && s.look === 'bm' ? '説明の向き' : AUTO_LOOKS[s.look];
+  sum('auto-sum-look', lookName);
   sum('auto-sum-speed', `${s.ease ? '緩急' : '一定'} · ${autoTimeText(g)}`);
   sum('auto-sum-play', `${{ loop: '繰り返し', pingpong: '往復', once: '1回' }[s.play]}${s.reverse ? ' · 逆向き' : ''}${s.returnHome ? ' · 元の視点に戻る' : ''}`);
   sum('auto-sum-view', `線: ${{ stopped: '止まっている時', always: '常に', off: '表示しない' }[s.lineMode]} · VR ${s.vrCap} m/秒まで`);
@@ -21539,7 +21149,7 @@ function autoSyncUi() {
   const stc = `auto-status ${autoRec.on ? 'pause' : s.status}`;
   if (st.className !== stc) st.className = stc;
   setTextIf(st, autoRec.on ? '● 記録中: 視点を動かしてください(■ 記録を終える で保存)'
-    : s.status === 'play' ? (s.blend ? `経路へ移っています · ${AUTO_PATHS[P]}` : `再生中 · ${AUTO_PATHS[P]} · ${AUTO_LOOKS[s.look]}${s.lookOff.yaw || s.lookOff.pitch ? '(向きをずらしています。視線のボタンで戻す)' : ''}${autoVirtual() ? ' · 切り口だけ進む' : ''}`)
+    : s.status === 'play' ? (s.blend ? `経路へ移っています · ${AUTO_PATHS[P]}` : `再生中 · ${AUTO_PATHS[P]} · ${lookName}${s.lookOff.yaw || s.lookOff.pitch ? '(向きをずらしています。視線のボタンで戻す)' : ''}${autoVirtual() ? ' · 切り口だけ進む' : ''}`)
     : s.status === 'pause' ? ({ user: '一時停止中(操作したため)。▶ 再生で今の視点から続きへ', blocked: '一時停止中(移動・真上・読み込みのため)。▶ 再生で続きから',
       nogeo: '一時停止中(経路を作れません)', vr: '一時停止中(VR で止めました)。▶ 再生で続きから', scrub: '位置を選びました。▶ 再生でここから' }[s.pausedBy] || '一時停止中。▶ 再生で続きから')
     : s.ended ? `最後まで動きました${s.returnHome ? '(元の視点に戻ります)' : ''}。▶ 再生でもう一度`
@@ -21679,6 +21289,26 @@ function tmSyncSoon() { if (!_tmRaf) _tmRaf = requestAnimationFrame(() => { _tmR
   $('auto-agl').addEventListener('input', (e) => { s.aglM = Math.max(0.1, lenPick(autoLenStops('agl').stops, e.target)); autoRefresh(); });
   $('auto-time').addEventListener('change', (e) => { s.timeSec = autoNum(e.target.value, 2, 3600, 40); e.target.value = String(s.timeSec); autoSave(); autoSyncUi(); });
   $('auto-pos').addEventListener('input', (e) => autoScrubTo(Number(e.target.value) / 1000));
+  // 説明を順に: 止まる所
+  const annStep = (d) => { const n = annotationItems.length; if (n) autoAnnGo(((autoAnnSel + d) % n + n) % n); };
+  $('auto-stop-prev').addEventListener('click', () => annStep(-1));
+  $('auto-stop-next').addEventListener('click', () => annStep(1));
+  $('auto-stop-go').addEventListener('click', () => autoAnnGo(autoAnnSel));
+  $('auto-stop-cap').addEventListener('click', () => autoAnnCapture(autoAnnSel));
+  $('auto-stop-auto').addEventListener('click', () => { autoAnnSet(autoAnnSel, { viewYaw: null, viewDown: null, viewDist: null }); showToast('止まる所を自動に戻しました'); });
+  $('auto-stop-yaw').addEventListener('input', (e) => autoAnnSet(autoAnnSel, { viewYaw: Number(e.target.value) }, { live: true }));
+  $('auto-stop-down').addEventListener('input', (e) => autoAnnSet(autoAnnSel, { viewDown: Number(e.target.value) }, { live: true }));
+  $('auto-stop-dist').addEventListener('input', (e) => autoAnnSet(autoAnnSel, { viewDist: lenPick(autoAnnDistStops(), e.target) }, { live: true }));
+  $('auto-stop-export').addEventListener('click', () => {
+    downloadTextFile('annotations.csv', buildAnnotationsCsv(), 'text/csv;charset=utf-8');
+    exportMetaExported('annAt');
+    showToast('annotations.csv を書き出しました(止まる所は viewYaw・viewDown・viewDist の列)');
+  });
+  $('auto-stop-import').addEventListener('click', () => {
+    openExportInChooser();
+    const f = $('ch-csv-file');
+    if (f) { f.value = ''; f.click(); }
+  });
   // 注目点
   $('auto-focus-add').addEventListener('click', () => {
     autoFocusArmed = !autoFocusArmed;
@@ -21729,25 +21359,6 @@ function tmSyncSoon() { if (!_tmRaf) _tmRaf = requestAnimationFrame(() => { _tmR
   autoSyncUi();
   autoMarkersUpdate();
 })();
-testHooks.auto = { autoState, autoPlay, autoPause, autoStop, autoBuild, autoEval, autoRate, autoV, autoModelGeo, autoTourPoints, autoTimeText,
-  autoS, autoSOf, autoScrubTo, autoFwdTime, pickDownAt, autoRecStart, autoRecStop, autoRecList, autoRec, autoFocusPts, autoFocusSave, autoLookTarget,
-  autoGroundAt, autoLine: () => autoLine, autoIsPP, worldScale: () => worldScale, autoTourStep, autoNextMode, bmCapture, bmSetList, bmList, slowGainAt, slowStickGain, slowIdx: () => slowIdx,
-  edit: autoEdit, editActive: autoEditActive, editSet: autoEditSet, rotate: autoRotate, editMove: autoEditMove, editScale: autoEditScale, editRotate: autoEditRotate, editHeight: autoEditHeight };
-testHooks.lod = {
-  nodeVals: () => { const out = []; for (const tr of allTileRenderers()) for (const t of tr.visibleTiles) { const n = t.engineData && t.engineData.scene; if (n && t.__pts) { const o = t.__pts[0]; out.push({ uri: t.content && t.content.uri, depth: t.internal.depth, dist: t.traversal.distanceFromCamera, error: t.traversal.error, ge: t.geometricError, tileDens: o ? o.userData.tileDens : null, hidden: !!n.userData.pcBudgetHidden, visible: n.visible, refine: t.refine, pts: n.userData.pointCount || 0, parentUri: t.parent && t.parent.content && t.parent.content.uri, fx: !!n.userData.nearFx, densC: n.userData.densC || 1, densF: n.userData.densF ?? 1, densFT: n.userData.densFT ?? 1, fadeLv: n.userData.fadeLv ?? null, fxD: nearFx.active ? t.engineData.boundingVolume.distanceToPoint(nearFxEyeLocal(tr).__nfEye) : null, fxW: nearFx.active ? nearFxTileW(tr, t) : 0 }); } } return out; },
-  fadingVals: () => [...pcFadeOut.entries()].map(([sc, e]) => ({ uri: e.tile.content && e.tile.content.uri, fadeLv: sc.userData.fadeLv ?? null, tileDens: e.tile.__pts && e.tile.__pts[0] ? e.tile.__pts[0].userData.tileDens : null, inGroup: sc.parent === e.tr.group, visible: sc.visible })),
-  groupKids: () => allTileRenderers().reduce((a, tr) => a + tr.group.children.length, 0),
-  localVals: () => { const out = []; for (const inst of localInstances.values()) { if (!inst.pc) continue; for (const nd of inst.pc.shown) out.push({ depth: nd.depth, count: nd.count, dN: nd.dN, tileDens: nd.obj ? nd.obj.userData.tileDens : null, fadeLv: nd.obj ? nd.obj.userData.fadeLv ?? null : null, fx: !!nd.fx, fxW: nd.fxW || 0 }); out.push({ fading: inst.pc.fading.size, stats: { ...inst.pc.stats } }); } return out; } };
-testHooks.ptFx = { state: () => ({ ...ptFx }), set: setPtFx, keys: PT_FX_KEYS, dist: () => nearFxM, setDist: setNearFxM, size: () => nearFxSz, setSize: setNearFxSize,
-  cone: () => nearConeDeg, setCone: setNearCone, lodAng: () => nearLodAng, setLodAng: setNearLodAng,
-  tileW: (tile) => { const w = nearFxTileW(tiles, tile); return [w, _nfIn]; }, volAng: nearFxVolAng, playerW: nearFxPlayerW,
-  bell: nearFxBell, lv: () => nearFx.lv, farCut: () => pcVis.stats.farCut, nearAct: () => _pcNearAct, focus: () => ({ active: nearFx.active, dist: nearFx.dist, point: nearFx.point.toArray() }),
-  consts: { dist: nearFxDist(), off: nearFxOff(), r: nearFxR(), boost: NEAR_FX_BOOST, fadeMs: PC_FADE_MS, min: NEAR_FX_MIN, max: NEAR_FX_MAX, step: NEAR_FX_STEP, def: NEAR_FX_DEF,
-    szMin: NEAR_SZ_MIN, szMax: NEAR_SZ_MAX, szStep: NEAR_SZ_STEP, szDef: NEAR_SZ_DEF, angDef: NEAR_LANG_DEF } };
-testHooks.nav = Object.assign(testHooks.nav || {}, { railVert: () => ({ ...railVert }), baseSpeed: navBaseSpeed, modelDiag: navModelDiag, crossSec: NAV_CROSS_SEC, moveSpeed: navMoveSpeed });
-testHooks.chooserAll = { removeAll: () => placeRemoveAllDatasets(), restoreAll: () => placeRestoreAllDatasets(), removed: () => REMOVED_DATASETS.map(d => d.id), list: () => DATASETS.map(d => d.id) };
-testHooks.autoPlace = { place: () => autoState.place && { ...autoState.place }, reset: () => autoPlaceAnchor(true) };
-testHooks.len = { lenStops, sliceAheadStops, autoLenStops, faceRotate, faceFlipSide, faceDirNow, layoutRail, isPhoneLandscape, sliceSyncLive };
 
 // ═══════════════ スマホ: ページが拡大されたままにならないように ═══════════════
 // ・入力欄の文字は 16px(iPhone は 16px 未満の入力欄に触ると自動で拡大する)。CSS で指定
@@ -21963,7 +21574,7 @@ testHooks.len = { lenStops, sliceAheadStops, autoLenStops, faceRotate, faceFlipS
 // 編集するとすぐ、モデルごとにこの端末へ一時保存し(localStorage)、この端末では常にその内容を使う。
 // annotations.csv はデータの一覧の「書き出し」から書き出す。
 const ANN_KEY = 'tilesViewer.annotations.v1';
-const ANN_FIELDS = ['x', 'y', 'z', 'title', 'body', 'radius', 'dist'];
+const ANN_FIELDS = ['x', 'y', 'z', 'title', 'body', 'radius', 'dist', 'viewYaw', 'viewDown', 'viewDist'];
 let ANNOTATIONS_CSV = []; // annotations.csv の内容(戻す時に使う)
 function annLoadStore() {
   const s = lsGet(ANN_KEY);
@@ -21971,7 +21582,8 @@ function annLoadStore() {
 }
 function annSaveStore(s) { lsSet(ANN_KEY, s); }
 const annPick = (a) => Object.fromEntries(ANN_FIELDS.map(f => [f, a[f]]));
-const annFieldSame = (x, y) => (typeof x === 'number' ? placeSame(x, y) : String(x ?? '') === String(y ?? ''));
+const annFieldSame = (x, y) => (x == null || y == null ? x == null && y == null
+  : typeof x === 'number' ? placeSame(x, y) : String(x) === String(y));
 function annSameList(a, b) {
   if (a.length !== b.length) return false;
   return a.every((p, i) => ANN_FIELDS.every(f => annFieldSame(p[f], b[i][f])));
@@ -21983,19 +21595,6 @@ function annItemDirty(a) { const o = annOrig(a); return !!o && !ANN_FIELDS.every
 function annDeletedOrig(id) {
   const used = new Set(annList(id).map(a => a._src).filter(k => k != null));
   return annCsvList(id).map((a, k) => ({ a, k })).filter(({ k }) => !used.has(k));
-}
-// 何件目かの記録が無い一時保存の内容: 同じ内容 → 同じタイトル → 同じ並びの順で元データと対応させる
-function annInferSrc(id, items) {
-  const csv = annCsvList(id), used = new Set(), src = items.map(() => null);
-  const pass = (match) => items.forEach((a, i) => {
-    if (src[i] != null) return;
-    const k = csv.findIndex((c, j) => !used.has(j) && match(c, a, i, j));
-    if (k >= 0) { src[i] = k; used.add(k); }
-  });
-  pass((c, a) => ANN_FIELDS.every(f => annFieldSame(c[f], a[f])));
-  pass((c, a) => String(c.title ?? '') === String(a.title ?? ''));
-  pass((c, a, i, j) => i === j);
-  return src;
 }
 const annList = (id) => ANNOTATIONS.filter(a => a.datasetId === id);
 const annCsvList = (id) => ANNOTATIONS_CSV.filter(a => a.datasetId === id);
@@ -22013,8 +21612,8 @@ function applyAnnotationEdits() {
     if (!Array.isArray(list)) { delete st.models[id]; changed = true; continue; }
     const items = list.map(a => ({ datasetId: id, x: Number(a.x) || 0, y: Number(a.y) || 0, z: Number(a.z) || 0,
       title: String(a.title ?? ''), body: String(a.body ?? ''), radius: Number(a.radius) || 0.25, dist: Number(a.dist) || 10,
+      viewYaw: annViewNorm('viewYaw', a.viewYaw), viewDown: annViewNorm('viewDown', a.viewDown), viewDist: annViewNorm('viewDist', a.viewDist),
       _src: Number.isInteger(a.src) ? a.src : null }));
-    if (!list.some(a => a && typeof a === 'object' && 'src' in a)) annInferSrc(id, items).forEach((k, i) => { items[i]._src = k; });
     const nCsv = annCsvList(id).length, usedK = new Set();
     for (const a of items) {
       if (a._src == null || a._src < 0 || a._src >= nCsv || usedK.has(a._src)) a._src = null;
@@ -22056,10 +21655,11 @@ function annRevert(id) {
 }
 // annotations.csv(一覧の並び順。外したデータ・端末の3Dデータの分は含めない)
 function buildAnnotationsCsv() {
-  const head = 'datasetId,x,y,z,title,body,radius,dist';
+  const head = 'datasetId,x,y,z,title,body,radius,dist,viewYaw,viewDown,viewDist';
   const q = (s) => { s = String(s ?? ''); return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+  const v = (x, d) => (x == null ? '' : placeFmt(x, d)); // 止まる所: 空 = 自動
   const row = (a) => [a.datasetId, (Number(a.x) || 0).toFixed(2), (Number(a.y) || 0).toFixed(2), (Number(a.z) || 0).toFixed(2),
-    q(a.title), q(a.body), placeFmt(a.radius, 3), placeFmt(a.dist, 1)].join(',');
+    q(a.title), q(a.body), placeFmt(a.radius, 3), placeFmt(a.dist, 1), v(a.viewYaw, 1), v(a.viewDown, 1), v(a.viewDist, 2)].join(',');
   const order = DATASETS.filter(d => !LOCAL_DATASETS.has(d.id)).map(d => d.id);
   const known = new Set(order), removed = new Set(REMOVED_DATASETS.map(d => d.id));
   const rows = [];
@@ -22173,7 +21773,7 @@ function buildAnnotationsCsv() {
     if (id == null || isLocalId(id)) return;
     flushRecord();
     const p = cubeModelPoint();
-    ANNOTATIONS.push({ datasetId: id, x: p.x, y: p.y, z: p.z, title: 'タイトル', body: '本文', radius: 0.25, dist: 10 });
+    ANNOTATIONS.push({ datasetId: id, x: p.x, y: p.y, z: p.z, title: 'タイトル', body: '本文', radius: 0.25, dist: 10, viewYaw: null, viewDown: null, viewDist: null });
     annRecord(id);
     annRebuild(id);
     sel = annList(id).length - 1;
@@ -22293,24 +21893,7 @@ function buildAnnotationsCsv() {
   onDevModeChange((name, on) => { if (name === 'annotate' && on) { lastId = curId(); sel = -1; renderList(); } if (name === 'annotate' && !on) { sel = -1; paintSelection(); } });
   window.__annAddAtCube = addAtCube;
   window.__annRefresh = refreshLive;
-  testHooks.annSelect = select;
 })();
-// 動作確認用
-testHooks.layout = { isTabletLayout };
-testHooks.cam = { eye: () => camera.getWorldPosition(new THREE.Vector3()).toArray(), dir: () => camera.getWorldDirection(new THREE.Vector3()).toArray() };
-testHooks.slice = { sliceState, sphPlanes: () => SLICE_CLIP_SPH.length, sphDirs: () => SLICE_SPH_DIRS.map(d => d.toArray()), autoSecs: SLICE_AUTO_SECS, aheadStops: () => sliceAheadStops(), sliceNormal: () => sliceNormal().toArray(), sliceWorldPlane: () => { const p = sliceWorldPlane(); return [p.n.toArray(), p.d]; },
-  frameVerts: () => sliceFrame.children.filter(c => c.visible).map(c => { const a = c.geometry.attributes.position; const o = []; for (let i = 0; i < a.count; i++) o.push([a.getX(i), a.getY(i), a.getZ(i)]); return o; }),
-  setPitch: (p) => { pitchTarget = p; camera.rotation.x = p; camera.updateMatrixWorld(true); },
-  orthoDir: () => orthoCamera.getWorldDirection(new THREE.Vector3()).toArray(), orthoUp: () => orthoCamera.up.toArray(), topdown: topdownState };
-testHooks.color = { frameColor: () => sliceFrame.children[0].material.color.getHex(), frag: () => sharedCubeMaterial.fragmentShader, vert: () => sharedCubeMaterial.vertexShader,
-  mat: () => { const m = sharedCubeMaterial; return [m.transparent, m.blending, m.depthWrite, m.alphaToCoverage]; }, shape: () => pointShape };
-testHooks.shader = { frameKinds: () => sliceFrame.children.map(c => c.type), white: () => ({ blending: sharedCubeMaterial.blending, frag: sharedCubeMaterial.fragmentShader, vert: sharedCubeMaterial.vertexShader }) };
-testHooks.fit = { fitNdc: () => { if (!topdownState.active) return null; const box = modelWorldBox(); if (box.isEmpty()) return null; orthoCamera.updateMatrixWorld(true); let m = 0; const v = new THREE.Vector3(); for (let i = 0; i < 8; i++) { v.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).project(orthoCamera); m = Math.max(m, Math.abs(v.x), Math.abs(v.y)); } return m; }, sliceFrameVisible: () => sliceFrame.visible, mat: () => ({ blending: sharedCubeMaterial.blending, transparent: sharedCubeMaterial.transparent, depthWrite: sharedCubeMaterial.depthWrite }), structVisible: () => [structBoxLines.visible, structGridMajor.visible] };
-testHooks.view = { sliceState, sliceRange, sliceSetOn, sliceSetDir, sliceSetPos, sliceWorldPlane, lookState, structState, modelWorldBox, topdown: topdownState, bmList, levelNow, cubeUniforms };
-testHooks.nudge = { placeNudge: () => placeNudgeKey, annNudge: () => annNudgeKey, NUDGE_STEPS, annOrig, annDeletedOrig };
-testHooks.gate = { csvSrcLoad, workChangesCount, csvSourceUsed, vrHudTexts: () => vrLoadHud.texts(), gateActive: () => gate.active, current: () => currentDataset };
-testHooks.csv = { buildAnnotationsCsv, buildDatasetsCsv, annLoadStore, placeLoadStore, annList, removed: () => REMOVED_DATASETS, datasets: () => DATASETS };
-testHooks.pc = { setBudget: (n) => setPointBudget(n), drawn: () => drawnPts.last, setLevel: (L) => setLevel(L), setMinPts, minPtsEff, lodMin, lodEt, density: () => pointDensity, pcStats: () => pcVis.stats, placeLoadStore, placeIsDirty, buildDatasetsCsv, datasets: () => DATASETS };
 
 // ── 説明パネル表示トグル ──
 (function setupAnnotationToggle() {
@@ -22473,7 +22056,7 @@ function layoutTopdownBar() {
 }
 
 // 真上・正対のバーをたたむ(見出しの行だけ。初めはたたむ)
-let tdFold = savedSettings.tdFoldV === 2 ? savedSettings.tdFold !== false : true;
+let tdFold = savedSettings.tdFold !== false;
 function setTdFold(on, save = true) {
   tdFold = !!on;
   const bar = document.getElementById('topdown-bar');
@@ -22481,7 +22064,7 @@ function setTdFold(on, save = true) {
   const fb = document.getElementById('tdb-fold');
   setAttrIf(fb, 'aria-expanded', tdFold ? 'false' : 'true');
   setTextIf(fb, tdFold ? '▸' : '▾');
-  if (save) { saveSetting('tdFold', tdFold); saveSetting('tdFoldV', 2); }
+  if (save) saveSetting('tdFold', tdFold);
   if (window.__layoutReady) layoutTopdownBar();
 }
 (function setupTopdown() {
@@ -22807,10 +22390,6 @@ window.addEventListener('resize', () => {
   if (topdownState.active) { updateTopdownFrustum(); updateScaleBar(); }
 });
 
-// tilesに登録した「VR用左右目カメラ」の追跡
-let _vrEyeCamerasRegistered = false;
-const _vrEyeCams = []; // 登録中のサブカメラ参照
-
 // VRカメラ姿勢分解用の再利用バッファ
 const _vrPos   = new THREE.Vector3();
 const _vrQuat  = new THREE.Quaternion();
@@ -22886,8 +22465,6 @@ function perfTick() {
   ];
   const text = lines.join('\n');
   if (perfEl.textContent !== text) perfEl.textContent = text;
-  // 先読みデータ欄も「表示時の取得」回数が変わるので合わせて更新
-  updatePreloadInfo();
 }
 
 
@@ -23314,11 +22891,6 @@ function batchDataObjects() {
   }
   return out;
 }
-function batchPositions(step) {
-  const r = sliceRange(), out = [];
-  for (let k = 1; k < 100000; k++) { const p = r.min + k * step; if (p >= r.max - 1e-6) break; out.push(p); }
-  return { r, list: out };
-}
 // 連続保存の位置の一覧: 断面の向き(切っていなければ、真上は高さ・正対は見ている向き)で、端から端まで間隔ごとに置き、
 // 読み込んであるデータ(画面の外も)が切り口の面に無い位置を除く。表示する枚数と保存する画像は、この一覧どおり
 function batchPlanNormal() {
@@ -23658,9 +23230,6 @@ renderer.xr.addEventListener('sessionend', () => {
   vrTools.right.down = vrTools.left.down = false;
   if (vrTools.left.grab) vrClipGrabEnd();
 });
-testHooks.choose = (id) => chooseDataset(id);
-testHooks.tools = { measureState, measureClearAll, measureSetTool, measureCsv, measureStoreSave, measureRestore, shareUrl, shareParse, shareCapture, shareOpen, makeZip, crc32, batchPositions, batchRun, renderViewCanvas, exportNoteLines,
-  vrSliceBegin, vrSliceHold, vrClipGrabBegin, vrClipGrabHold, vrClipGrabEnd, vrTools, vrCtrls };
 
 
 // ═══════════════ 演出 ═══════════════
@@ -23717,7 +23286,7 @@ function fxFontWarm() {
 }
 setTimeout(() => { if (window.requestIdleCallback) requestIdleCallback(fxFontWarm, { timeout: 3000 }); else fxFontWarm(); }, 2500);
 const fxState = {
-  pattern: _fxSaved.patV === 2 && FX_PATTERNS[_fxSaved.pattern] ? _fxSaved.pattern : 'scatter',
+  pattern: FX_PATTERNS[_fxSaved.pattern] ? _fxSaved.pattern : 'scatter',
   status: 'idle',            // 'idle' | 'play' | 'pause'
   pausedBy: null,            // 'user' | 'measure' | 'batch'(連続保存の間)
   t: 0,                      // 光る: 経過時間(秒。速さを掛けたもの)
@@ -23727,8 +23296,8 @@ const fxState = {
   gains: Object.assign({}, _fxSaved.gains || {}),
   fronts: Object.assign({}, _fxSaved.fronts || {}),
   // 文字の書体・色(すべてのモデルで共通)。文字そのものはモデルごと(texts)
-  text: _fxSaved.textV === 2 ? { font: FX_FONTS.includes(_fxSaved.text?.font) ? _fxSaved.text.font : 'mincho',
-          color: ['orig', 'one', 'height'].includes(_fxSaved.text?.color) ? _fxSaved.text.color : 'height' } : { font: 'mincho', color: 'height' },
+  text: { font: FX_FONTS.includes(_fxSaved.text?.font) ? _fxSaved.text.font : 'mincho',
+    color: ['orig', 'one', 'height'].includes(_fxSaved.text?.color) ? _fxSaved.text.color : 'height' },
   texts: fxCleanTexts(_fxSaved.texts),   // モデルごとの文字 { データの id: 文字 }。無いモデルはタイトル
   dsMesh: (_fxSaved.dsMesh && typeof _fxSaved.dsMesh === 'object') ? Object.assign({}, _fxSaved.dsMesh) : {}, // 点群でないと分かった Web のデータセット { id: true }
   pre: 0,                    // 始める前に元の点群を見せる残りの時間(秒)
@@ -23743,7 +23312,7 @@ const fxState = {
   status2: '',               // パネルに出す状態の補足
 };
 function fxSavePrefs() {
-  saveSetting('fx', { pattern: fxState.pattern, patV: 2, gains: fxState.gains, fronts: fxState.fronts, text: fxState.text, textV: 2, texts: fxState.texts, dsMesh: fxState.dsMesh,
+  saveSetting('fx', { pattern: fxState.pattern, gains: fxState.gains, fronts: fxState.fronts, text: fxState.text, texts: fxState.texts, dsMesh: fxState.dsMesh,
     morph: fxState.morph, recLen: fxState.recLen, partPtc: fxState.partPtc });
 }
 window.__fxReady = true;
@@ -25870,12 +25439,12 @@ const _shareSaved = savedSettings.share || {};
 const sharePrefs = {
   imgQ: _shareSaved.imgQ === 'hq' ? 'hq' : 'fast',
   imgRes: ['screen', 'fhd', '4k', '8k'].includes(_shareSaved.imgRes) ? _shareSaved.imgRes : 'screen',
-  dest: _shareSaved.destV === 2 && ['download', 'photos', 'folder'].includes(_shareSaved.dest) ? _shareSaved.dest : 'photos',
+  dest: ['download', 'photos', 'folder'].includes(_shareSaved.dest) ? _shareSaved.dest : 'photos',
   // 画像・動画に入れる文字(データ名・日時・断面と切り抜きの様子・出典・計測の値と外形の寸法・縮尺と方位)
   ov: Object.assign({ name: true, date: true, state: true, credit: true, labels: true, scale: true }, (_shareSaved.ov && typeof _shareSaved.ov === 'object') ? _shareSaved.ov : {}),
 };
 const SHARE_OV_KEYS = ['name', 'date', 'state', 'credit', 'labels', 'scale'];
-function shareSavePrefs() { saveSetting('share', { imgQ: sharePrefs.imgQ, imgRes: sharePrefs.imgRes, dest: sharePrefs.dest, destV: 2, ov: sharePrefs.ov }); }
+function shareSavePrefs() { saveSetting('share', { imgQ: sharePrefs.imgQ, imgRes: sharePrefs.imgRes, dest: sharePrefs.dest, ov: sharePrefs.ov }); }
 const SHARE_SEC_DEF = { dest: false, ov: false, img: true, rec: true, link: true };
 const shareSecStore = {
   get: (k) => { const key = `share.${k}`; return key in _psecSaved ? !!_psecSaved[key] : !!SHARE_SEC_DEF[k]; },
@@ -27072,21 +26641,8 @@ document.addEventListener('input', (e) => {
   cutLookSyncUi();
 });
 cutLookSyncUi();
-testHooks.look = { state: cutLook, set: cutLookSet, hist: fxSH, ptc: cutPtc, sample: cutPtcSample };
-testHooks.vrUi = { ui: vrUi, layout: vrUiLayout, draw: vrUiDraw, warm: () => warmDone, pickRay, toast: vrToast, png: () => vrUi.canvas.toDataURL(),
-  pickCenter: () => { const o = camera.getWorldPosition(new THREE.Vector3()), d = camera.getWorldDirection(new THREE.Vector3()); const a = pickRay(o, d), b = pickAt(innerWidth / 2, innerHeight / 2); return { ray: a && a.point.toArray(), at: b && b.point.toArray() }; },
-  press: (id) => { const it = vrUiLayout().find(x => x.t === 'b' && x.id === id); if (it && !it.dis) it.act(); return !!it; } };
-testHooks.vrFns = { size: autoVrSize, height: autoVrHeight, liveAdj: autoVrLiveAdj };
-testHooks.vrSim = { tick: vrUiTick, trigger: vrUiTrigger, ctrls: vrCtrls, camera, moveFocus: vrUiMoveFocus, stickTick: vrUiStickTick,
-  asXr: (fn) => { const x = renderer.xr, old = x.isPresenting; x.isPresenting = true; try { return fn(); } finally { x.isPresenting = old; } },
-  tickMeasure: () => tickMeasure(), addPoint: measureAddPoint, renderPanel: renderMeasurePanel, xrEnd: () => renderer.xr.dispatchEvent({ type: 'sessionend' }), hoverTick: vrMeasureHoverTick, hover: () => vrMHover, glow: vrMGlow, glowSet: vrMGlowSet, pickAsync: pickRayAsync, pickGpu: pickRayAsyncGpu, pkw: () => pkw, pkwGather, pkwPrefetch, cubeU: cubeUniforms, pickCone: () => cubeUniforms.uPickCone, goHome: vrGoHome, home: homePose, vrCut, sliceBegin: vrSliceBegin, sliceHold: vrSliceHold, ballTick: vrBallTick, tools: vrTools, slice: () => sliceState,
-  sliceU: () => ({ sph: cubeUniforms.uSliceSph.value, S: cubeUniforms.uSliceSphere.value.toArray(), mode: cubeUniforms.uSliceMode.value }) };
-testHooks.fx = { state: fxState, part: fxPart, real: fxReal, viewsMap: fxViews, ptc: fxPtc, partPtc: fxPartPtc, frame: () => datasetFrame, morph: fxMorph, targets: fxTargets, views: () => [...fxViews.values()].map(v => ({ key: v.key, ready: v.ready, pts: v.pts, vis: v.obj.visible, root: v.root, mode: v.mat.uniforms.uFxMode.value })), saveLv: fxSaveLv, viewMap: fxViews, play: fxPlay, pause: fxPause, stop: fxStop, setPattern: fxSetPattern, demo: fxDemoStart, next: fxNext,
-  uniforms: () => ({ mode: cubeUniforms.uFxMode.value, cutOn: cubeUniforms.uFxCutOn.value, cutP: cubeUniforms.uFxCutP.value.toArray(), histN: cubeUniforms.uFxHN.value, seg: cubeUniforms.uPSeg.value.toArray(), pt: cubeUniforms.uPT.value, holder: fxMorph.holder, partner: fxMorph.partner, mainHidden: fxReal.mainHidden, frozen: fxReal.frozenMain, steps: cubeUniforms.uPSteps.value }),
-  textShape: fxTextShape, capture: fxCaptureState, apply: fxApplyCaptured, rec: recState, recStart, recStop, loadDataset: fxLoadDataset, bmGo, bmCapture, vrButtons: fxVrButtons };
 
 let _renderPausedForChooser = false;
-testHooks.renderPaused = () => _renderPausedForChooser;
 renderer.setAnimationLoop(() => {
   // VR の計測: 点群の座標をワーカーへ送る・そろったら点を探してもらう
   pkwTick();
@@ -27268,14 +26824,6 @@ renderer.setAnimationLoop(() => {
   if (tiles && !topdownState.active) {
     // カメラ登録は常に PC用 camera ひとつだけ。
     // VR時はサブカメラを直接登録せず、この camera にXRカメラのワールド姿勢を手動コピーする。
-    if (_vrEyeCamerasRegistered) {
-      // 過去の登録が残っていれば解除
-      for (const eye of _vrEyeCams) {
-        try { tiles.deleteCamera(eye); } catch {}
-      }
-      _vrEyeCams.length = 0;
-      _vrEyeCamerasRegistered = false;
-    }
     if (!_tilesCameraRegistered) {
       tiles.setCamera(camera);
       _tilesCameraRegistered = true;
@@ -27368,9 +26916,8 @@ renderer.setAnimationLoop(() => {
   perfTick();
   // 描く点の下限
   lodMinTick();
-  // 表示レベルの自動調整・速さの表示
+  // 表示レベルの自動調整
   levelAutoTick(dt);
-  renderSpeedReadout();
   // 初めて出す物を前もって描いておく
   warmUpTick();
 });
